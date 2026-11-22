@@ -52,6 +52,31 @@ add_action('wp_head', function () {
     }
     </script>
     <style>
+        
+        /* Header Visibility & Overlap Fix */
+        .page-id-2740 .site-header,
+        .page-id-1925 .site-header,
+        .page-id-2740 .ast-primary-header-bar,
+        .page-id-1925 .ast-primary-header-bar {
+            background: rgba(255, 255, 255, 0.97) !important;
+            box-shadow: 0 2px 14px rgba(15, 23, 42, 0.08) !important;
+            position: relative !important;
+            z-index: 50 !important;
+        }
+        .page-id-2740 .site-header *,
+        .page-id-1925 .site-header * {
+            color: #0f172a !important;
+        }
+        .page-id-2740 .ts-nav-highlight > a,
+        .page-id-1925 .ts-nav-highlight > a {
+            color: #0f766e !important;
+        }
+        .page-id-2740 .ts-wrap,
+        .page-id-1925 .ts-wrap {
+            margin-top: 28px !important;
+            padding-top: 8px !important;
+        }
+
         /* Nav Highlight */
         .ts-nav-highlight > a { color: #0f766e !important; font-weight: 700 !important; }
 
@@ -226,7 +251,7 @@ add_filter('the_content', function ($content) {
                 'client' => 'Hiland Greens', 'location' => 'Maheshtala, Kolkata',
                 'app' => 'Water Treatment Plant — 40 m³/hr', 'oem' => 'Ion Exchange',
                 'oem_url' => 'https://www.technoservicesengineering.com/ion-exchange/',
-                'prod_url' => 'https://www.technoservicesengineering.com/wtp/',
+                'prod_url' => 'https://www.technoservicesengineering.com/product/water-treatment-plant-2/',
                 'scope' => 'Design, Supply, Installation, Testing & Commissioning (SITC) of high-capacity 40 m³/hr WTP for multi-tower residential township.',
                 'impact' => 'Consistent potable water quality across thousands of residents with automated backwash and minimal chemical footprint.',
                 'img' => $img0
@@ -236,7 +261,7 @@ add_filter('the_content', function ($content) {
                 'client' => 'Olympia Real Estate (Aqua Beaumont)', 'location' => 'Tangra, Kolkata',
                 'app' => 'Water Treatment Plant — 10 m³/hr', 'oem' => 'Ion Exchange',
                 'oem_url' => 'https://www.technoservicesengineering.com/ion-exchange/',
-                'prod_url' => 'https://www.technoservicesengineering.com/wtp/',
+                'prod_url' => 'https://www.technoservicesengineering.com/product/water-treatment-plant-2/',
                 'scope' => 'Turnkey 10 m³/hr filtration and softening plant engineered for compact urban residential utility footprints.',
                 'impact' => 'Eliminates hardness and iron scaling across domestic plumbing and HVAC loops.',
                 'img' => $img1
@@ -246,7 +271,7 @@ add_filter('the_content', function ($content) {
                 'client' => 'Primarc Southwinds', 'location' => 'Sonarpur, Kolkata',
                 'app' => 'Centralised Hydro-Pneumatic Pumping System', 'oem' => 'Grundfos',
                 'oem_url' => 'https://www.technoservicesengineering.com/grundfos/',
-                'prod_url' => 'https://www.technoservicesengineering.com/hydropneumatic-systems/',
+                'prod_url' => 'https://www.technoservicesengineering.com/product/hydropneumatic-systems-2/',
                 'scope' => 'VFD-controlled multi-pump hydro-pneumatic booster station delivering constant pressure across high-rise residential floors.',
                 'impact' => 'Up to 35% power reduction vs. conventional fixed-speed boosters with whisper-quiet operation.',
                 'img' => $img2
@@ -256,7 +281,7 @@ add_filter('the_content', function ($content) {
                 'client' => 'ITC Sonar', 'location' => 'Kolkata, West Bengal',
                 'app' => 'IE5 Smart Hydro-Pneumatic System', 'oem' => 'Grundfos',
                 'oem_url' => 'https://www.technoservicesengineering.com/grundfos/',
-                'prod_url' => 'https://www.technoservicesengineering.com/hydropneumatic-systems/',
+                'prod_url' => 'https://www.technoservicesengineering.com/product/hydropneumatic-systems-2/',
                 'scope' => 'Ultra-premium efficiency IE5 permanent-magnet motor pumping upgrade for 5-star hospitality water distribution.',
                 'impact' => 'Zero pressure fluctuation during peak guest occupancy alongside measurable LEED/Green Hotel energy savings.',
                 'img' => ''
@@ -266,7 +291,7 @@ add_filter('the_content', function ($content) {
                 'client' => 'Infosys Business Center', 'location' => 'New Town, Kolkata',
                 'app' => 'Integrated HVAC & PHE Pumping Systems', 'oem' => 'Grundfos',
                 'oem_url' => 'https://www.technoservicesengineering.com/grundfos/',
-                'prod_url' => 'https://www.technoservicesengineering.com/hvac-pumps/',
+                'prod_url' => 'https://www.technoservicesengineering.com/product/chiller-pumps/',
                 'scope' => 'Precision chilled-water HVAC circulation and public health engineering (PHE) pumping infrastructure.',
                 'impact' => 'High-reliability continuous operation engineered for mission-critical enterprise IT campuses.',
                 'img' => ''
@@ -276,7 +301,7 @@ add_filter('the_content', function ($content) {
                 'client' => 'RPSG K12 School', 'location' => 'Taratola, Kolkata',
                 'app' => 'HVAC, Fire-Fighting & PHE Pumping Suite', 'oem' => 'Grundfos',
                 'oem_url' => 'https://www.technoservicesengineering.com/grundfos/',
-                'prod_url' => 'https://www.technoservicesengineering.com/pumping/',
+                'prod_url' => 'https://www.technoservicesengineering.com/product/booster-pumps/',
                 'scope' => 'Single-window mechanical utility package integrating HVAC, life-safety fire pumps, and domestic PHE water supply.',
                 'impact' => 'Unified maintenance, rapid commissioning, and full statutory safety compliance.',
                 'img' => ''
@@ -286,7 +311,7 @@ add_filter('the_content', function ($content) {
                 'client' => 'MES Panagarh', 'location' => 'Panagarh, West Bengal',
                 'app' => '1,200 KLD Sewage Treatment Plant (STP)', 'oem' => 'Ion Exchange',
                 'oem_url' => 'https://www.technoservicesengineering.com/ion-exchange/',
-                'prod_url' => 'https://www.technoservicesengineering.com/etp-stp/',
+                'prod_url' => 'https://www.technoservicesengineering.com/product/sewage-treatment-plant-2/',
                 'scope' => 'Large-scale 1,200 KLD turnkey STP for Military Engineer Services including biological treatment and tertiary recycling.',
                 'impact' => 'Enables sustainable non-potable water reuse for landscaping and flushing across the defence garrison.',
                 'img' => ''
@@ -382,7 +407,7 @@ add_filter('the_content', function ($content) {
                                 <li>Automated cascade control, dry-run protection &amp; BMS integration</li>
                                 <li>Proven across ITC Sonar, Primarc Southwinds &amp; luxury hospitality</li>
                             </ul>
-                            <a href="https://www.technoservicesengineering.com/hydropneumatic-systems/" class="ts-btn">Explore Hydro-Pneumatic Systems →</a>
+                            <a href="https://www.technoservicesengineering.com/product/hydropneumatic-systems-2/" class="ts-btn">Explore Hydro-Pneumatic Systems →</a>
                         </div>
                         <div class="ts-arch-visual">
                             <span class="ts-badge ts-badge-dark">IE5 Ultra-Premium Efficiency</span>
@@ -401,8 +426,8 @@ add_filter('the_content', function ($content) {
                                 <li>Greywater recovery aligned with IGBC &amp; GRIHA Green Building norms</li>
                             </ul>
                             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                                <a href="https://www.technoservicesengineering.com/wtp/" class="ts-btn">WTP Solutions</a>
-                                <a href="https://www.technoservicesengineering.com/etp-stp/" class="ts-btn ts-btn-eco">STP / ETP Solutions</a>
+                                <a href="https://www.technoservicesengineering.com/product/water-treatment-plant-2/" class="ts-btn">WTP Solutions</a>
+                                <a href="https://www.technoservicesengineering.com/product/sewage-treatment-plant-2/" class="ts-btn ts-btn-eco">STP / ETP Solutions</a>
                             </div>
                         </div>
                         <div class="ts-arch-visual">
@@ -421,7 +446,7 @@ add_filter('the_content', function ($content) {
                                 <li>Precision hydraulic balancing to prevent chiller delta-T syndrome</li>
                                 <li>UL/FM &amp; NBC-compliant fire hydrant and sprinkler pumping skids</li>
                             </ul>
-                            <a href="https://www.technoservicesengineering.com/hvac-pumps/" class="ts-btn">Explore HVAC Pumping →</a>
+                            <a href="https://www.technoservicesengineering.com/product/chiller-pumps/" class="ts-btn">Explore HVAC Pumping →</a>
                         </div>
                         <div class="ts-arch-visual">
                             <span class="ts-badge ts-badge-dark">24×7 Mission-Critical Reliability</span>
