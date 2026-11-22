@@ -77,6 +77,31 @@ add_action('wp_head', function () {
             padding-top: 8px !important;
         }
 
+        
+        /* Global Header Dropdown Visibility Fix */
+        .site-header, .ast-primary-header-bar { z-index: 999 !important; }
+        .main-header-menu .sub-menu,
+        .ast-desktop .main-header-menu .sub-menu,
+        .ast-builder-menu .sub-menu {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            opacity: 1 !important;
+            z-index: 9999 !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 10px !important;
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16) !important;
+            padding: 6px 0 !important;
+        }
+        .main-header-menu .sub-menu li,
+        .main-header-menu .sub-menu a {
+            background: #ffffff !important;
+            color: #0f172a !important;
+        }
+        .main-header-menu .sub-menu a:hover {
+            background: #f0f9ff !important;
+            color: #0284c7 !important;
+        }
+
         /* Nav Highlight */
         .ts-nav-highlight > a { color: #0f766e !important; font-weight: 700 !important; }
 
