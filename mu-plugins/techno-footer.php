@@ -278,9 +278,11 @@ add_action('wp_footer', function () {
                     <div class="tsf-offices">
                         <div class="tsf-office"><strong>Kolkata HQ:</strong> 1st Floor, 84, Purna Chandra Mitra Ln, Swiss Park, Tollygunge, Kolkata – 700033</div>
                         <div class="tsf-office"><strong>Guwahati Branch:</strong> House No. 1, Dr. R P Baruah Road, 1st Floor, Dispur, Assam – 781006</div>
+                        <div class="tsf-office"><strong>Works:</strong> E4-38/3, Factory Complex Road, Palan Industrial Estate, Maheshtala, Kolkata – 700141</div>
                     </div>
                     <div class="tsf-contact-links">
-                        <a class="tsf-contact-pill" href="tel:+919831690211">📞 +91 98316 90211</a>
+                        <a class="tsf-contact-pill" href="tel:+919831690211">📞 +91 98316 90211 / 96742 17718</a>
+                        <a class="tsf-contact-pill" href="https://www.linkedin.com/company/techno-services-engineering-systems-private-limited/home/" target="_blank" rel="noopener noreferrer" style="background:rgba(10,102,194,0.28);border-color:#38bdf8;">in LinkedIn</a>
                         <a class="tsf-contact-pill" href="tel:03335101659">☎️ 033 3510 1659</a>
                         <a class="tsf-contact-pill" href="mailto:enquiry@technoservicesengineering.com">✉️ enquiry@technoservicesengineering.com</a>
                     </div>
