@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Techno Services Brand Pre-Load Intro
- * Description: Ultra-short (~1.4s) zero-latency brand motion intro on the Homepage with automatic MP4 drop-in support and sessionStorage throttling.
+ * Description: Brand video pre-load intro on the Homepage with a brief (~1.1s) hydraulic spiral lead-in/fallback and sessionStorage throttling.
  */
 
 if (!defined('ABSPATH')) exit;
@@ -21,7 +21,7 @@ add_action('wp_head', function () {
             overflow: hidden;
             opacity: 1;
             transform: translateY(0);
-            transition: opacity .52s cubic-bezier(0.16, 1, 0.3, 1), transform .62s cubic-bezier(0.76, 0, 0.24, 1);
+            transition: opacity .48s cubic-bezier(0.16, 1, 0.3, 1), transform .58s cubic-bezier(0.76, 0, 0.24, 1);
             pointer-events: all;
         }
         #tsIntroOverlay.ts-intro-done {
@@ -32,15 +32,35 @@ add_action('wp_head', function () {
         #tsIntroOverlay.ts-intro-gone {
             display: none !important;
         }
-        #tsIntroCanvas, #tsIntroVideo {
+        #tsIntroCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 1;
+            transition: opacity .35s ease;
+        }
+        #tsIntroVideo {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity .35s ease;
         }
-        #tsIntroVideo { display: none; opacity: 0.9; }
-
+        #tsIntroVideo.ts-vid-ready {
+            opacity: 1;
+        }
+        .ts-intro-vignette {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: radial-gradient(circle at 50% 50%, rgba(2, 8, 20, 0.28) 0%, rgba(2, 6, 16, 0.68) 100%);
+            pointer-events: none;
+        }
         .ts-intro-center {
             position: relative;
             z-index: 3;
@@ -52,15 +72,15 @@ add_action('wp_head', function () {
             pointer-events: none;
         }
         .ts-intro-ring {
-            width: 92px;
-            height: 92px;
+            width: 88px;
+            height: 88px;
             border-radius: 50%;
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 18px;
-            animation: tsIntroPop .55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            margin-bottom: 16px;
+            animation: tsIntroPop .42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         .ts-intro-ring::before {
             content: "";
@@ -68,24 +88,24 @@ add_action('wp_head', function () {
             inset: -4px;
             border-radius: 50%;
             background: conic-gradient(from 0deg, #38bdf8, #10b981, #f59e0b, #38bdf8);
-            animation: tsIntroSpin 1.2s linear infinite;
+            animation: tsIntroSpin 1.1s linear infinite;
             -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
             mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
         }
         .ts-intro-core {
-            width: 78px;
-            height: 78px;
+            width: 74px;
+            height: 74px;
             border-radius: 50%;
             background: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 36px rgba(56, 189, 248, 0.45);
+            box-shadow: 0 0 36px rgba(56, 189, 248, 0.5);
             overflow: hidden;
         }
         .ts-intro-core img {
-            width: 58px;
-            height: 58px;
+            width: 54px;
+            height: 54px;
             object-fit: contain;
         }
         .ts-intro-brand {
@@ -94,45 +114,47 @@ add_action('wp_head', function () {
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: #ffffff;
+            text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
             margin: 0 0 6px;
             opacity: 0;
-            transform: translateY(10px);
-            animation: tsIntroText .4s cubic-bezier(0.16, 1, 0.3, 1) .05s forwards;
+            transform: translateY(8px);
+            animation: tsIntroText .35s cubic-bezier(0.16, 1, 0.3, 1) .06s forwards;
         }
         .ts-intro-tag {
             font-size: 11.5px;
             font-weight: 700;
             letter-spacing: 0.24em;
             text-transform: uppercase;
-            background: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24);
+            background: linear-gradient(90deg, #7dd3fc, #34d399, #fbbf24);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             opacity: 0;
-            transform: translateY(8px);
-            animation: tsIntroText .4s cubic-bezier(0.16, 1, 0.3, 1) .15s forwards;
+            transform: translateY(6px);
+            animation: tsIntroText .35s cubic-bezier(0.16, 1, 0.3, 1) .14s forwards;
         }
         .ts-intro-bar {
-            width: 180px;
+            width: 170px;
             height: 2.5px;
-            background: rgba(255,255,255,0.14);
+            background: rgba(255,255,255,0.18);
             border-radius: 99px;
-            margin-top: 18px;
+            margin-top: 16px;
             overflow: hidden;
         }
         .ts-intro-bar-fill {
             height: 100%;
             width: 0%;
             background: linear-gradient(90deg, #38bdf8, #10b981, #f59e0b);
-            animation: tsIntroLoad 2.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation: tsIntroLoad var(--ts-bar-dur, 2.5s) cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
         #tsIntroSkip {
             position: absolute;
             right: 22px;
             bottom: 22px;
             z-index: 4;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.2);
-            color: #cbd5e1;
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(255,255,255,0.24);
+            backdrop-filter: blur(8px);
+            color: #e2e8f0;
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.08em;
@@ -142,10 +164,10 @@ add_action('wp_head', function () {
             cursor: pointer;
             transition: background .2s, color .2s;
         }
-        #tsIntroSkip:hover { background: rgba(255,255,255,0.18); color: #fff; }
+        #tsIntroSkip:hover { background: rgba(255,255,255,0.2); color: #fff; }
 
         @keyframes tsIntroSpin { to { transform: rotate(360deg); } }
-        @keyframes tsIntroPop { from { transform: scale(0.72); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes tsIntroPop { from { transform: scale(0.76); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         @keyframes tsIntroText { to { opacity: 1; transform: translateY(0); } }
         @keyframes tsIntroLoad { to { width: 100%; } }
         @media (prefers-reduced-motion: reduce) {
@@ -153,7 +175,6 @@ add_action('wp_head', function () {
         }
     </style>
     <script>
-    // Prevent flash if already played this session (unless ?replay_intro=1)
     (function(){
         var force = window.location.search.indexOf('replay_intro=1') !== -1;
         if (!force && sessionStorage.getItem('ts_intro_played') === '1') {
@@ -171,15 +192,17 @@ add_action('wp_body_open', function () {
     $logo_url = $logo_id ? wp_get_attachment_image_url($logo_id, 'full') : '';
     $mp4_path = ABSPATH . 'wp-content/uploads/ts-assets/intro.mp4';
     $has_mp4  = file_exists($mp4_path);
+    $mp4_ver  = $has_mp4 ? filemtime($mp4_path) : 0;
     ?>
     <noscript><style>#tsIntroOverlay{display:none!important;}</style></noscript>
-    <div id="tsIntroOverlay" role="presentation" aria-hidden="true">
+    <div id="tsIntroOverlay" role="presentation" aria-hidden="true" style="--ts-bar-dur: <?php echo $has_mp4 ? '2.6s' : '1.2s'; ?>;">
         <canvas id="tsIntroCanvas"></canvas>
         <?php if ($has_mp4): ?>
-            <video id="tsIntroVideo" autoplay muted playsinline preload="auto" style="display:block;">
-                <source src="/wp-content/uploads/ts-assets/intro.mp4" type="video/mp4" />
+            <video id="tsIntroVideo" autoplay muted playsinline preload="auto">
+                <source src="/wp-content/uploads/ts-assets/intro.mp4?v=<?php echo (int) $mp4_ver; ?>" type="video/mp4" />
             </video>
         <?php endif; ?>
+        <div class="ts-intro-vignette"></div>
         <div class="ts-intro-center">
             <div class="ts-intro-ring">
                 <div class="ts-intro-core">
@@ -187,7 +210,7 @@ add_action('wp_body_open', function () {
                         <img id="tsIntroLogo" src="<?php echo esc_url($logo_url); ?>" alt="Techno Services" />
                     <?php else: ?>
                         <img id="tsIntroLogo" src="" alt="TS" style="display:none;" />
-                        <span id="tsIntroFb" style="font-weight:900;color:#0c4a6e;font-size:26px;">TS</span>
+                        <span id="tsIntroFb" style="font-weight:900;color:#0c4a6e;font-size:24px;">TS</span>
                     <?php endif; ?>
                 </div>
             </div>
@@ -203,17 +226,18 @@ add_action('wp_body_open', function () {
         var ov = document.getElementById('tsIntroOverlay');
         if (!ov || document.documentElement.classList.contains('ts-skip-intro')) return;
 
-        var dismissed = false, rafId = 0;
+        var dismissed = false, rafId = 0, canvasStopped = false;
         window.tsDismissIntro = function(){
             if (dismissed) return;
             dismissed = true;
             sessionStorage.setItem('ts_intro_played', '1');
             ov.classList.add('ts-intro-done');
             if (rafId) cancelAnimationFrame(rafId);
-            setTimeout(function(){ ov.classList.add('ts-intro-gone'); }, 620);
+            var v = document.getElementById('tsIntroVideo');
+            if (v) { try { v.pause(); } catch(e){} }
+            setTimeout(function(){ ov.classList.add('ts-intro-gone'); }, 600);
         };
 
-        // Sync logo from header once DOM parses
         document.addEventListener('DOMContentLoaded', function(){
             var iImg = document.getElementById('tsIntroLogo');
             var iFb  = document.getElementById('tsIntroFb');
@@ -226,7 +250,7 @@ add_action('wp_body_open', function () {
             }
         });
 
-        // Procedural 60fps Hydraulic-Turbine + Solar-Pulse Motion Canvas
+        // Short (~1.1s) Hydraulic Spiral Lead-In / Fallback
         var c = document.getElementById('tsIntroCanvas');
         if (c && c.getContext) {
             var ctx = c.getContext('2d');
@@ -235,39 +259,37 @@ add_action('wp_body_open', function () {
             var cx = w / 2, cy = h / 2;
             var streams = [];
             var colors = ['#38bdf8', '#0ea5e9', '#10b981', '#f59e0b'];
-            for (var i = 0; i < 48; i++) {
-                var ang = (Math.PI * 2 * i) / 48;
+            for (var i = 0; i < 42; i++) {
+                var ang = (Math.PI * 2 * i) / 42;
                 streams.push({
                     ang: ang,
-                    rad: Math.max(w, h) * (0.35 + Math.random() * 0.35),
-                    spd: 3.2 + Math.random() * 3.5,
-                    rot: 0.045 + Math.random() * 0.03,
+                    rad: Math.max(w, h) * (0.28 + Math.random() * 0.28),
+                    spd: 9.5 + Math.random() * 6.5,
+                    rot: 0.055 + Math.random() * 0.03,
                     col: colors[i % colors.length],
-                    sz: 1.6 + Math.random() * 2.2
+                    sz: 1.6 + Math.random() * 2
                 });
             }
             var t0 = performance.now();
             function frame(now){
-                if (dismissed) return;
-                var dt = (now - t0) / 2800;
-                ctx.fillStyle = 'rgba(4, 10, 22, 0.24)';
+                if (dismissed || canvasStopped) return;
+                var dt = (now - t0) / 1100;
+                ctx.fillStyle = 'rgba(4, 10, 22, 0.28)';
                 ctx.fillRect(0, 0, w, h);
 
-                // Expanding sonar hydraulic ring
-                var pulseR = 46 + (dt * Math.min(w, h) * 0.48);
+                var pulseR = 44 + (dt * Math.min(w, h) * 0.42);
                 ctx.beginPath();
                 ctx.arc(cx, cy, pulseR, 0, Math.PI * 2);
                 ctx.strokeStyle = 'rgba(56, 189, 248, ' + Math.max(0, 0.35 * (1 - dt)) + ')';
                 ctx.lineWidth = 2;
                 ctx.stroke();
 
-                // Spiraling hydraulic & power energy streaks converging on brand core
                 for (var i = 0; i < streams.length; i++) {
                     var s = streams[i];
                     var ox = cx + Math.cos(s.ang) * s.rad;
                     var oy = cy + Math.sin(s.ang) * s.rad;
                     s.ang += s.rot;
-                    s.rad = Math.max(44, s.rad - s.spd);
+                    s.rad = Math.max(42, s.rad - s.spd);
                     var nx = cx + Math.cos(s.ang) * s.rad;
                     var ny = cy + Math.sin(s.ang) * s.rad;
                     ctx.beginPath();
@@ -283,15 +305,33 @@ add_action('wp_body_open', function () {
             rafId = requestAnimationFrame(frame);
         }
 
-        // Auto-lift after ~1.4 seconds (hard failsafe at 2.2s)
+        // Video Playback & Timing
         var vid = document.getElementById('tsIntroVideo');
         if (vid) {
+            var started = false;
+            function onVidPlay(){
+                if (started) return;
+                started = true;
+                vid.classList.add('ts-vid-ready');
+                if (c) {
+                    c.style.opacity = '0';
+                    setTimeout(function(){ canvasStopped = true; if (rafId) cancelAnimationFrame(rafId); }, 380);
+                }
+                // Let the custom brand video play for 2.6s (or until ended)
+                setTimeout(tsDismissIntro, 2600);
+            }
+            vid.addEventListener('playing', onVidPlay);
             vid.addEventListener('ended', tsDismissIntro);
-            setTimeout(tsDismissIntro, 3200);
+            var p = vid.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch(function(){ setTimeout(tsDismissIntro, 1250); });
+            }
+            // Hard failsafe if video stalls on slow mobile
+            setTimeout(tsDismissIntro, 4200);
         } else {
-            setTimeout(tsDismissIntro, 2800);
+            // Short spiral-only fallback (~1.25s)
+            setTimeout(tsDismissIntro, 1250);
         }
-        setTimeout(tsDismissIntro, 4000);
     })();
     </script>
     <?php
