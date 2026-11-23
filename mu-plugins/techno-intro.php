@@ -97,7 +97,7 @@ add_action('wp_head', function () {
             margin: 0 0 6px;
             opacity: 0;
             transform: translateY(10px);
-            animation: tsIntroText .45s cubic-bezier(0.16, 1, 0.3, 1) .18s forwards;
+            animation: tsIntroText .4s cubic-bezier(0.16, 1, 0.3, 1) .05s forwards;
         }
         .ts-intro-tag {
             font-size: 11.5px;
@@ -109,7 +109,7 @@ add_action('wp_head', function () {
             -webkit-text-fill-color: transparent;
             opacity: 0;
             transform: translateY(8px);
-            animation: tsIntroText .45s cubic-bezier(0.16, 1, 0.3, 1) .32s forwards;
+            animation: tsIntroText .4s cubic-bezier(0.16, 1, 0.3, 1) .15s forwards;
         }
         .ts-intro-bar {
             width: 180px;
@@ -123,7 +123,7 @@ add_action('wp_head', function () {
             height: 100%;
             width: 0%;
             background: linear-gradient(90deg, #38bdf8, #10b981, #f59e0b);
-            animation: tsIntroLoad 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation: tsIntroLoad 2.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
         #tsIntroSkip {
             position: absolute;
@@ -240,7 +240,7 @@ add_action('wp_body_open', function () {
                 streams.push({
                     ang: ang,
                     rad: Math.max(w, h) * (0.35 + Math.random() * 0.35),
-                    spd: 7 + Math.random() * 7,
+                    spd: 3.2 + Math.random() * 3.5,
                     rot: 0.045 + Math.random() * 0.03,
                     col: colors[i % colors.length],
                     sz: 1.6 + Math.random() * 2.2
@@ -249,7 +249,7 @@ add_action('wp_body_open', function () {
             var t0 = performance.now();
             function frame(now){
                 if (dismissed) return;
-                var dt = (now - t0) / 1400;
+                var dt = (now - t0) / 2800;
                 ctx.fillStyle = 'rgba(4, 10, 22, 0.24)';
                 ctx.fillRect(0, 0, w, h);
 
@@ -287,11 +287,11 @@ add_action('wp_body_open', function () {
         var vid = document.getElementById('tsIntroVideo');
         if (vid) {
             vid.addEventListener('ended', tsDismissIntro);
-            setTimeout(tsDismissIntro, 1800);
+            setTimeout(tsDismissIntro, 3200);
         } else {
-            setTimeout(tsDismissIntro, 1400);
+            setTimeout(tsDismissIntro, 2800);
         }
-        setTimeout(tsDismissIntro, 2200);
+        setTimeout(tsDismissIntro, 4000);
     })();
     </script>
     <?php
