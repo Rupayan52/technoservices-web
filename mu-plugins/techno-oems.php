@@ -134,7 +134,7 @@ function ts_get_oem_pages() {
             ]
         ],
         1953 => [
-            'slug' => 'marathon-motors', 'name' => 'Marathon Electric', 'accent' => '#2563eb', 'accent_dark' => '#0f172a',
+            'slug' => 'marathon-motors', 'name' => 'WEG / Marathon Motors', 'accent' => '#2563eb', 'accent_dark' => '#0f172a',
             'kicker' => 'Authorized Partner • HT & LT Industrial Electric Motors',
             'title' => 'Marathon Electric HT & LT Motors',
             'subtitle' => 'Rugged 3.3–11 kV High Tension motors and IE2/IE3/IE4 Low Tension safe-area & flameproof motors engineered for continuous heavy-industry duty.',
