@@ -212,11 +212,11 @@ add_filter('the_content', function ($content) {
 
                 <div class="tsc-loc-grid">
                     <div class="tsc-loc-list">
-                        <button type="button" class="tsc-loc-btn active" onclick="tscSwitchMap(this, 'https://maps.google.com/maps?q=84+Purna+Chandra+Mitra+Lane,+Swiss+Park,+Tollygunge,+Kolkata+700033&t=&z=16&ie=UTF8&iwloc=&output=embed')">
+                        <button type="button" class="tsc-loc-btn active" onclick="tscSwitchMap(this, 'https://maps.google.com/maps?q=22.5031106,88.3482115+(Techno+Services+Engineering+Systems+Pvt.+Ltd.)&t=&z=17&ie=UTF8&iwloc=B&output=embed')">
                             <span class="tsc-loc-tag">Corporate Office • HQ</span>
                             <h4>Kolkata Corporate Office</h4>
-                            <p>1st Floor, 84, Purna Chandra Mitra Lane, Swiss Park, Badam Talla, Tollygunge, Kolkata – 700 033, West Bengal</p>
-                            <a class="tsc-loc-dir" href="https://www.google.com/maps/search/?api=1&query=84+Purna+Chandra+Mitra+Lane+Swiss+Park+Tollygunge+Kolkata+700033" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Open in Google Maps ↗</a>
+                            <p>1st Floor, 84, Purna Chandra Mitra Ln, beside Riddhi School, Swiss Park, Badam Talla, Tollygunge, Kolkata – 700 033, West Bengal</p>
+                            <a class="tsc-loc-dir" href="https://www.google.com/maps/search/84,+Purna+Chandra+Mitra+Ln,+beside+Riddhi+School,+Swiss+Park,+Badam+Talla,+Tollygunge,+Kolkata,+West+Bengal+700033,+India/@22.5031106,88.3482115,17z?hl=en" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Open in Google Maps ↗</a>
                         </button>
 
                         <button type="button" class="tsc-loc-btn" onclick="tscSwitchMap(this, 'https://maps.google.com/maps?q=Dr+R+P+Baruah+Road,+Dispur,+Guwahati,+Assam+781006&t=&z=15&ie=UTF8&iwloc=&output=embed')">
@@ -235,7 +235,7 @@ add_filter('the_content', function ($content) {
                     </div>
 
                     <div class="tsc-map-box">
-                        <iframe id="tscMapFrame" src="https://maps.google.com/maps?q=84+Purna+Chandra+Mitra+Lane,+Swiss+Park,+Tollygunge,+Kolkata+700033&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Techno Services Office Location"></iframe>
+                        <iframe id="tscMapFrame" src="https://maps.google.com/maps?q=22.5031106,88.3482115+(Techno+Services+Engineering+Systems+Pvt.+Ltd.)&t=&z=17&ie=UTF8&iwloc=B&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Techno Services Office Location"></iframe>
                     </div>
                 </div>
             </section>
