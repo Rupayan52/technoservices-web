@@ -112,3 +112,12 @@ add_filter('the_content', function ($content) {
 
     return $content;
 }, 115);
+
+// ts_scrub_about_turnkey: remove legacy DB/meta 'Turnkey' wording on /about-us/
+add_action('template_redirect', function () {
+    if (is_admin() || (!is_page(2166) && !is_page('about-us'))) return;
+    ob_start(function ($html) {
+        $html = preg_replace('/\bTurnkey\s+EPC\b/i', 'Concept-to-Commissioning', $html);
+        return str_replace(['Turnkey', 'turnkey', 'TURNKEY'], ['Customized', 'customized', 'CUSTOMIZED'], $html);
+    });
+}, 0);

@@ -311,7 +311,7 @@ add_filter('the_content', function ($content) {
                         <span class="tsbg-pill">SAM Turbo</span>
                         <span class="tsbg-pill">Concept to Commissioning</span>
                     </div>
-                    <a id="tsbgLink" href="<?php echo esc_url("$base/applications/"); ?>" class="tsbg-btn-primary">Explore Pumping Applications &rarr;</a>
+                    <a id="tsbgLink" href="<?php echo esc_url("$base/pumping/"); ?>" class="tsbg-btn-primary">Explore Pumping Applications &rarr;</a>
                 </div>
                 <div class="tsbg-stat-card">
                     <div class="tsbg-stat-lbl" id="tsbgStatLbl">Field Capability Highlight</div>
@@ -376,7 +376,7 @@ add_filter('the_content', function ($content) {
                 title: 'Industrial, Intake & Commercial Pumping Systems',
                 desc: 'Every pumping system is engineered case-by-case—covering high-head river intake, mine de-watering, abrasive slurry handling, HVAC chilled water, fire-fighting, and hydro-pneumatic boosting.',
                 pills: ['Grundfos', 'Aqua Machineries', 'SAM Turbo', 'Concept to Commissioning'],
-                link: base + '/applications/',
+                link: base + '/pumping/',
                 cta: 'Explore Pumping Applications →',
                 statLbl: 'Field Capability Highlight',
                 statVal: '5 to 15,000 m³/hr Flow Range • Barge & Plant-Floor Execution',
