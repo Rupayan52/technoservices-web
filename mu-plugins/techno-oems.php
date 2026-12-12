@@ -26,7 +26,7 @@ function ts_get_oem_pages() {
                 ['Motor Class', 'IE3 / IE4 / IE5 Integrated Frequency Converter (MGE)'],
                 ['Wetted Metallurgy', 'AISI 304, AISI 316, Cast Iron (EN-GJL-200), Titanium'],
                 ['Smart Controls', 'CU 352 Controller, GENIbus, Modbus RTU/TCP, BACnet'],
-                ['Techno Services Scope', 'Hydraulic Sizing, Energy Audits, Turnkey SITC, Genuine Spares & AMC']
+                ['Techno Services Scope', 'Case-Specific Sizing, Energy Audits, SITC, Genuine Spares & AMC']
             ],
             'refs' => [
                 ['ITC Sonar, Kolkata', 'IE5 Smart Hydro-Pneumatic Pumping System'],
@@ -39,12 +39,12 @@ function ts_get_oem_pages() {
             'slug' => 'ion-exchange', 'name' => 'Ion Exchange', 'accent' => '#0f766e', 'accent_dark' => '#064e3b',
             'kicker' => 'Authorized Partner • Total Water & Environment Management',
             'title' => 'Ion Exchange Water & Wastewater Systems',
-            'subtitle' => 'India\'s premier water treatment technology—spanning potable WTPs, high-recovery RO plants, and 1,200+ KLD Sewage & Effluent Treatment Plants executed turnkey by Techno Services.',
+            'subtitle' => 'India\'s premier water treatment technology—spanning potable WTPs, high-recovery RO plants, and 1,200+ KLD Sewage & Effluent Treatment Plants engineered from concept to commissioning by Techno Services.',
             'badges' => ['INDION® Resins & Membranes', 'WTP • RO • STP • ETP', '1,200+ KLD Executed', 'CPCB / NGT Compliant'],
             'kpis' => [['1,200 KLD', 'MES Panagarh STP Executed'], ['40 m³/hr', 'Hiland Greens WTP Executed'], ['10 m³/hr', 'Olympia Aqua Beaumont WTP'], ['Up to 85%', 'Water Recovery & Reuse']],
             'lines' => [
                 ['key' => 'wtp', 'tab' => 'Potable WTP', 'title' => 'Multi-Stage Water Treatment & Softening Plants', 'desc' => 'Modular FRP and MSRL filtration trains removing iron, turbidity, color, odor, and hardness to meet strict IS 10500 drinking water norms.', 'bullets' => ['Capacities from 5 m³/hr to 200+ m³/hr', 'Iron removal, PSF, ACF & ion-exchange softening', 'Manual, multiport, or PLC pneumatic auto-backwash'], 'link' => "$base/wtp/"],
-                ['key' => 'stp', 'tab' => 'STP & ETP', 'title' => 'Zero-Odor Sewage (STP) & Effluent Treatment (ETP)', 'desc' => 'MBBR, SBR, and MBR biological plants engineered to recycle 100% of wastewater for HVAC cooling towers, flushing, and landscaping.', 'bullets' => ['Packaged 10 KLD skids to 2,500+ KLD turnkey plants', 'Outlet BOD < 10 mg/L & TSS < 10 mg/L (NGT norms)', 'Proven 1,200 KLD Defence execution at MES Panagarh'], 'link' => "$base/etp-stp/"],
+                ['key' => 'stp', 'tab' => 'STP & ETP', 'title' => 'Zero-Odor Sewage (STP) & Effluent Treatment (ETP)', 'desc' => 'MBBR, SBR, and MBR biological plants engineered to recycle 100% of wastewater for HVAC cooling towers, flushing, and landscaping.', 'bullets' => ['Packaged 10 KLD skids to 2,500+ KLD customized plants', 'Outlet BOD < 10 mg/L & TSS < 10 mg/L (NGT norms)', 'Proven 1,200 KLD Defence execution at MES Panagarh'], 'link' => "$base/etp-stp/"],
                 ['key' => 'ro', 'tab' => 'RO & Process Water', 'title' => 'Industrial Reverse Osmosis & Demineralization', 'desc' => 'High-recovery brackish RO and DM plants for boiler feed, pharma, F&B, and commercial drinking water.', 'bullets' => ['Low-fouling TFC membranes & UF pre-treatment', 'Online TDS/pH/ORP instrumentation & CIP skids', 'INDION® specialty chemicals & antiscalants'], 'link' => "$base/ro/"]
             ],
             'specs' => [
@@ -52,10 +52,10 @@ function ts_get_oem_pages() {
                 ['Consumables & Media', 'INDION® Ion Exchange Resins, Membranes, Specialty Chemicals'],
                 ['Vessel Options', 'FRP Composite, MSRL (Rubber Lined), MSEP, SS316'],
                 ['Compliance', 'IS 10500 (Potable), CPCB / NGT Discharge Norms, IGBC / GRIHA'],
-                ['Techno Services Scope', 'Water Lab Assay, Process Design, Turnkey SITC, O&M & Chemical Supply']
+                ['Techno Services Scope', 'Water Lab Assay, Process Design, SITC, O&M & Chemical Supply']
             ],
             'refs' => [
-                ['MES Panagarh (Defence)', '1,200 KLD Turnkey Sewage Treatment Plant (STP)'],
+                ['MES Panagarh (Defence)', '1,200 KLD Customized Sewage Treatment Plant (STP)'],
                 ['Hiland Greens, Maheshtala', '40 m³/hr Multi-Tower Township Water Treatment Plant'],
                 ['Olympia Real Estate (Aqua Beaumont)', '10 m³/hr Compact Urban Water Treatment Plant']
             ]
@@ -101,7 +101,7 @@ function ts_get_oem_pages() {
                 ['Capacity Range', '25 m³/hr to 12,000+ m³/hr'],
                 ['Solids & SG Handling', 'Up to 1.8 SG abrasive slurries (65% solids by weight)'],
                 ['Metallurgy', '27% High-Chrome, WCB, SS316, CD4MCu, Alloy-20, Rubber-Lined'],
-                ['Techno Services Scope', 'Complete Pump + Gearbox + Fluid Coupling + Motor Turnkey Skids']
+                ['Techno Services Scope', 'Integrated Pump + Gearbox + Fluid Coupling + Motor Skids']
             ],
             'refs' => [
                 ['IndianOil (IOCL), Guwahati', '485 HP Barge-Mounted River Water Intake System (SAM Turbo & Greaves)'],
@@ -173,7 +173,7 @@ function ts_get_oem_pages() {
                 ['Motor Efficiency', 'IE2, IE3, IE4 & SynchroVERT® IE5 Packages'],
                 ['Power Rating', '0.12 kW to 1,000 kW (2, 4, 6, 8 Pole)'],
                 ['Special Variants', 'Flameproof (Ex d), Crane Duty, Roller Table, Textile, Smoke Spill'],
-                ['Drives & Controls', 'Industrial VFDs, Servo Systems & Turnkey MCC/PLC Panels'],
+                ['Drives & Controls', 'Industrial VFDs, Servo Systems & Customized MCC/PLC Panels'],
                 ['Techno Services Scope', 'Energy Audits, Drop-In IE4/IE5 Retrofits, VFD Panels & Spares']
             ],
             'refs' => [
@@ -311,7 +311,7 @@ add_filter('the_content', function ($content) {
         <section class="tso-sec">
             <div class="tso-sec-kicker">Authorized Product Portfolio</div>
             <h2 class="tso-h2">Explore <?php echo esc_html($p['name']); ?> Engineering Lines</h2>
-            <p class="tso-lead">Switch between product families below to inspect key engineering advantages and jump straight to the matching application calculator.</p>
+            <p class="tso-lead">Switch between product families below to inspect key engineering advantages and submit your case-specific requirement.</p>
 
             <div class="ts-tabs" data-ts-tab-group="oem-lines">
                 <?php foreach ($p['lines'] as $idx => $ln): ?>
@@ -332,7 +332,7 @@ add_filter('the_content', function ($content) {
                             <?php endforeach; ?>
                         </ul>
                         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                            <a href="<?php echo esc_url($ln['link']); ?>" class="ts-btn" style="background:var(--tso-acc);">Open Application &amp; Sizing Calculator →</a>
+                            <a href="<?php echo esc_url($ln['link']); ?>" class="ts-btn" style="background:var(--tso-acc);">Explore Application &amp; Request Sizing →</a>
                             <button type="button" class="ts-btn ts-btn-ghost" onclick="tsOpenModal('Datasheet Request: <?php echo esc_js($p['name'] . ' — ' . $ln['tab']); ?>')">Request Technical Datasheet</button>
                         </div>
                     </div>

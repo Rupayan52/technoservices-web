@@ -147,7 +147,7 @@ add_filter('the_content', function ($content) {
             <!-- DEPARTMENT FAST-TRACK -->
             <section class="tsc-depts">
                 <div class="tsc-dept" style="border-top-color:#0284c7;">
-                    <h3>Sales &amp; Turnkey Projects</h3>
+                    <h3>Sales &amp; Engineered Solutions</h3>
                     <p>New industrial pumping, WTP/RO/STP plants, HT/LT motors, and gearbox RFQs.</p>
                     <a href="tel:+919831690211">📞 +91 98316 90211</a>
                     <a href="mailto:enquiry@technoservicesengineering.com">✉️ Email RFQ</a>
@@ -284,8 +284,8 @@ add_filter('the_content', function ($content) {
         ob_start(); ?>
         <div class="ts-wrap" style="margin-top:0;">
             <div class="ts-sec">
-                <div class="ts-kicker">Expanded Public Infrastructure, PSU &amp; EPC Clientele</div>
-                <h2 class="ts-h2">Additional Major Clients &amp; EPC Partners</h2>
+                <div class="ts-kicker">Expanded Public Infrastructure, PSU &amp; Industrial Clientele</div>
+                <h2 class="ts-h2">Additional Major Clients &amp; Engineering Organizations Served</h2>
                 <div class="ts-clients">
                     <?php
                     $more = ['Airports Authority of India (AAI)', 'Kolkata Metro Rail Corp. (KMRCL)', 'Dept. of Irrigation', 'SAIL', 'DVC', 'NEEPCO', 'Star Cement', 'Rashmi Group', 'Tata Projects', 'GE', 'Thyssenkrupp', 'Kalpataru Power', 'Simplex Infrastructures', 'Alstom', 'Techno Electric', 'Macmet Engineering', 'BTL EPC Ltd.', 'Merlin Group', 'Mani Group', 'Urbana'];

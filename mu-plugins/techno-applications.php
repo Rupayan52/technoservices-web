@@ -14,7 +14,7 @@ function ts_get_application_pages() {
             'kicker' => 'Core Engineering Vertical • Pumping Systems',
             'title' => 'Industrial & Commercial Pumping Solutions',
             'subtitle' => 'From 650 HP HT mine de-watering and 485 HP barge-mounted river intakes to whisper-quiet IE5 hydro-pneumatic boosters—engineered end-to-end for zero-cavitation reliability.',
-            'badges' => ['Flow: 5 – 15,000 m³/hr', 'Head: Up to 450 m', 'SITC & Turnkey O&M', 'Grundfos • SAM Turbo • Aqua'],
+            'badges' => ['Flow: 5 – 15,000 m³/hr', 'Head: Up to 450 m', 'SITC & Lifecycle O&M', 'Grundfos • SAM Turbo • Aqua'],
             'kpis' => [['650 HP', 'Max Single HT Submersible Executed'], ['485 HP', 'Barge-Mounted Intake Reference'], ['Up to 38%', 'Energy Saved via IE5/VFD'], ['40+ Yrs', 'Hydraulic Design Expertise']],
             'stages' => [
                 ['01', 'Hydraulic Audit & Sizing', 'NPSH margin verification, TDH curve modeling, and fluid specific-gravity profiling before equipment selection.'],
@@ -52,7 +52,7 @@ function ts_get_application_pages() {
                 ['Drive Options', 'HT Electric Motors (6.6kV/11kV), LT Motors, Diesel Engines'],
                 ['Flagship Reference', 'IOCL Guwahati — 485 HP Barge-Mounted Intake (SAM Turbo & Greaves)']
             ],
-            'ref' => ['client' => 'Indian Oil Corporation Ltd. (IOCL), Guwahati', 'detail' => 'Turnkey 485 HP barge-mounted river water intake pumping station engineered with SAM Turbo & Greaves.'],
+            'ref' => ['client' => 'Indian Oil Corporation Ltd. (IOCL), Guwahati', 'detail' => 'Custom-engineered 485 HP barge-mounted river water intake pumping station delivered with SAM Turbo & Greaves.'],
             'oems' => ['SAM Turbo' => '/sam-turbo-industry-pvt-ltd/', 'Aqua Machineries' => '/aqua-machineries-pvt-ltd/']
         ],
         1906 => [
@@ -144,7 +144,7 @@ function ts_get_application_pages() {
                 ['Energy Standard', 'IE3 / IE4 / IE5 integrated frequency converters'],
                 ['Flagship References', 'Infosys Business Center (New Town), RPSG K12 School']
             ],
-            'ref' => ['client' => 'Infosys Business Center, New Town', 'detail' => 'Turnkey HVAC chilled-water and PHE pumping infrastructure engineered with Grundfos smart pumps.'],
+            'ref' => ['client' => 'Infosys Business Center, New Town', 'detail' => 'Customized HVAC chilled-water and PHE pumping systems engineered with Grundfos smart pumps.'],
             'oems' => ['Grundfos' => '/grundfos/']
         ],
 
@@ -152,7 +152,7 @@ function ts_get_application_pages() {
         1897 => [
             'group' => 'treatment', 'is_hub' => true, 'accent' => '#0f766e', 'accent_dark' => '#064e3b',
             'kicker' => 'Core Engineering Vertical • Water & Wastewater',
-            'title' => 'Turnkey Water & Wastewater Treatment Plants',
+            'title' => 'Customized Water & Wastewater Treatment Plants',
             'subtitle' => 'Closing the water loop for townships, industries, and defence garrisons—from 10 m³/hr potable WTPs and high-recovery RO plants to 1,200 KLD STPs and solar-powered systems.',
             'badges' => ['WTP • RO • ETP • STP', 'Zero Liquid Discharge', 'Solar-Powered Options', 'Ion Exchange'],
             'kpis' => [['1,200 KLD', 'MES Panagarh STP Reference'], ['40 m³/hr', 'Hiland Greens WTP Executed'], ['Up to 85%', 'Greywater & Effluent Recovery'], ['CPCB / NGT', '100% Discharge Compliance']],
@@ -192,7 +192,7 @@ function ts_get_application_pages() {
                 ['Outlet Water Quality', 'Turbidity < 1 NTU, Iron < 0.1 mg/L, Hardness < 50 ppm'],
                 ['Flagship References', 'Hiland Greens (40 m³/hr), Olympia Aqua Beaumont (10 m³/hr)']
             ],
-            'ref' => ['client' => 'Hiland Greens & Olympia Real Estate', 'detail' => '40 m³/hr and 10 m³/hr turnkey WTPs commissioned in Maheshtala and Tangra using Ion Exchange technology.'],
+            'ref' => ['client' => 'Hiland Greens & Olympia Real Estate', 'detail' => '40 m³/hr and 10 m³/hr customized WTPs commissioned in Maheshtala and Tangra using Ion Exchange technology.'],
             'oems' => ['Ion Exchange' => '/ion-exchange/', 'Grundfos' => '/grundfos/']
         ],
         1921 => [
@@ -233,12 +233,12 @@ function ts_get_application_pages() {
             ],
             'specs' => [
                 ['Technologies', 'MBBR, SBR, MBR, Activated Sludge, Physico-Chemical ETP'],
-                ['Capacity Range', '10 KLD (Packaged FRP) to 2,500+ KLD (Civil/Turnkey)'],
+                ['Capacity Range', '10 KLD (Packaged FRP) to 2,500+ KLD (Custom-Engineered)'],
                 ['Outlet Norms', 'BOD < 10 mg/L, COD < 50 mg/L, TSS < 10 mg/L (NGT Ready)'],
                 ['Reuse Applications', 'Cooling Tower Makeup, Toilet Flushing, Landscaping, Dust Suppression'],
-                ['Flagship Reference', 'MES Panagarh — 1,200 KLD Turnkey STP (Ion Exchange)']
+                ['Flagship Reference', 'MES Panagarh — 1,200 KLD Sewage Treatment Plant (Ion Exchange)']
             ],
-            'ref' => ['client' => 'Military Engineer Services (MES), Panagarh', 'detail' => '1,200 KLD turnkey Sewage Treatment Plant executed with Ion Exchange for garrison-wide sustainable water recycling.'],
+            'ref' => ['client' => 'Military Engineer Services (MES), Panagarh', 'detail' => '1,200 KLD customized Sewage Treatment Plant executed with Ion Exchange for garrison-wide sustainable water recycling.'],
             'oems' => ['Ion Exchange' => '/ion-exchange/', 'Grundfos' => '/grundfos/']
         ],
 
@@ -286,7 +286,7 @@ function ts_get_application_pages() {
                 ['Cooling Methods', 'IC411 (TEFC), IC611 (CACA), IC81W (CACW)'],
                 ['Authorized OEMs', 'Marathon Electric, Bharat Bijlee']
             ],
-            'ref' => ['client' => 'Power, Steel & Mining Sector Installations', 'detail' => 'Supply and turnkey integration of HT motors for high-head intake pumps, ID/FD fans, and ash slurry drives.'],
+            'ref' => ['client' => 'Power, Steel & Mining Sector Installations', 'detail' => 'Supply, integration, and commissioning of HT motors for high-head intake pumps, ID/FD fans, and ash slurry drives.'],
             'oems' => ['Marathon Electric' => '/marathon-motors/', 'Bharat Bijlee' => '/bharat-bijlee/']
         ],
         1933 => [
@@ -332,7 +332,7 @@ function ts_get_application_pages() {
                 ['Panel Protection', 'IP54 / IP55 Powder-Coated Modular Enclosures'],
                 ['Applications', 'Hydro-Pneumatic Stations, WTP/RO/STP Skids, Mine De-Watering']
             ],
-            'ref' => ['client' => 'Automated Water & Commercial Pumping Installations', 'detail' => 'Turnkey VFD + PLC control panels deployed across townships, hospitality properties, and solar water stations.'],
+            'ref' => ['client' => 'Automated Water & Commercial Pumping Installations', 'detail' => 'Customized VFD + PLC control panels engineered and deployed across townships, hospitality properties, and solar water stations.'],
             'oems' => ['Grundfos' => '/grundfos/', 'Bharat Bijlee' => '/bharat-bijlee/']
         ],
         1937 => [
@@ -340,13 +340,13 @@ function ts_get_application_pages() {
             'kicker' => 'Advisory & Retention • Guaranteed ROI',
             'title' => 'Pumping & Plant Energy Audits',
             'subtitle' => 'Pumping systems consume up to 25% of industrial & commercial electricity—and most run 20%–40% below peak efficiency. Our non-intrusive ultrasonic audits pinpoint exact kWh waste and payback.',
-            'badges' => ['Non-Intrusive Ultrasonic', 'Clamp-On Power Logging', '12–18 Month ROI', 'Turnkey Retrofit Execution'],
+            'badges' => ['Non-Intrusive Ultrasonic', 'Clamp-On Power Logging', '12–18 Month ROI', 'End-to-End Retrofit Execution'],
             'kpis' => [['20–40%', 'Typical Pumping Power Saved'], ['Zero', 'Shutdown Needed for Audit'], ['12–18 Mo', 'Average Retrofit Payback'], ['CO₂', 'Quantified ESG Carbon Report']],
             'stages' => [
                 ['01', 'Non-Intrusive Field Logging', 'Clamp-on ultrasonic flowmeters, pressure gauges, and 3-phase power analyzers measure live wire-to-water efficiency.'],
                 ['02', 'System Curve Diagnostics', 'Identifying throttled valves, oversized impellers, degraded wear rings, and fixed-speed part-load waste.'],
                 ['03', 'Bankable ROI Report', 'Detailed audit report comparing current baseline kWh against IE5/VFD retrofit cost and payback months.'],
-                ['04', 'Turnkey Retrofit & Verification', 'We supply, install, commission, and re-measure post-retrofit savings to verify promised ROI.']
+                ['04', 'Retrofit Execution & Verification', 'We supply, install, commission, and re-measure post-retrofit savings to verify promised ROI.']
             ],
             'specs' => [
                 ['Audit Instruments', 'Ultrasonic Transit-Time Flowmeter, 3-Phase Power Analyzer, Vibration Meter'],
@@ -561,7 +561,7 @@ add_filter('the_content', function ($content) {
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:12px;">
                     <button type="button" class="ts-btn" style="background:var(--tsa-acc);" onclick="tsOpenModal('Technical RFQ: <?php echo esc_js($p['title']); ?>')">Request Engineering Proposal →</button>
-                    <a href="#tsa-calculator" class="ts-btn ts-btn-outline">Launch Sizing Calculator ↓</a>
+                    <a href="#tsa-calculator" class="ts-btn ts-btn-outline">Launch Preliminary Estimator ↓</a>
                 </div>
             </div>
         </section>
@@ -616,8 +616,8 @@ add_filter('the_content', function ($content) {
             <?php if ($group === 'pumping'): ?>
                 <div>
                     <div class="tsa-sec-kicker" style="color:#38bdf8;">Interactive Hydraulic Estimator</div>
-                    <h2 class="tsa-h2" style="color:#fff;">Pump Duty-Point &amp; Motor HP Calculator</h2>
-                    <p style="color:#cbd5e1;font-size:14.5px;line-height:1.65;margin-bottom:22px;">Dial in your required flow rate, total dynamic head, and fluid specific gravity to estimate shaft power and recommended motor sizing.</p>
+                    <h2 class="tsa-h2" style="color:#fff;">Preliminary Duty-Point Estimator (Indicative Only)</h2>
+                    <p style="color:#cbd5e1;font-size:14.5px;line-height:1.65;margin-bottom:22px;">Share your approximate flow rate, head, and fluid specific gravity for an indicative power reference. Every enquiry is addressed as a specific case—final equipment is always engineered by our technical team, never self-selected from generic curves.</p>
                     <div class="tsa-sl-row"><div class="tsa-sl-hdr"><label for="tsaP1">Flow Rate (m³/hr)</label><span id="tsaP1v">120 m³/hr</span></div><input type="range" id="tsaP1" class="tsa-range" min="10" max="1500" step="10" value="120" /></div>
                     <div class="tsa-sl-row"><div class="tsa-sl-hdr"><label for="tsaP2">Total Dynamic Head (m)</label><span id="tsaP2v">45 m</span></div><input type="range" id="tsaP2" class="tsa-range" min="10" max="250" step="5" value="45" /></div>
                     <div class="tsa-sl-row" style="margin-bottom:0;"><div class="tsa-sl-hdr"><label for="tsaP3">Fluid Specific Gravity (SG)</label><span id="tsaP3v">1.00 (Water)</span></div><input type="range" id="tsaP3" class="tsa-range" min="1.0" max="1.6" step="0.05" value="1.0" /></div>
@@ -630,7 +630,7 @@ add_filter('the_content', function ($content) {
                 </div>
             <?php elseif ($group === 'treatment'): ?>
                 <div>
-                    <div class="tsa-sec-kicker" style="color:#6ee7b7;">Interactive Treatment Sizing Tool</div>
+                    <div class="tsa-sec-kicker" style="color:#6ee7b7;">Preliminary Plant Requirement Estimator</div>
                     <h2 class="tsa-h2" style="color:#fff;">Plant Capacity &amp; Water Reuse Estimator</h2>
                     <p style="color:#cbd5e1;font-size:14.5px;line-height:1.65;margin-bottom:22px;">Estimate hourly treatment throughput, annual recycled water volume, and tanker/municipal water cost savings.</p>
                     <div class="tsa-sl-row"><div class="tsa-sl-hdr"><label for="tsaT1">Daily Plant Capacity (KLD)</label><span id="tsaT1v">200 KLD</span></div><input type="range" id="tsaT1" class="tsa-range" min="10" max="1500" step="10" value="200" /></div>
@@ -646,7 +646,7 @@ add_filter('the_content', function ($content) {
             <?php else: ?>
                 <div>
                     <div class="tsa-sec-kicker" style="color:#fbbf24;">Interactive Efficiency &amp; Payback Tool</div>
-                    <h2 class="tsa-h2" style="color:#fff;">Motor Upgrade &amp; VFD ROI Calculator</h2>
+                    <h2 class="tsa-h2" style="color:#fff;">Pumping Energy Audit &amp; VFD Savings Estimator</h2>
                     <p style="color:#cbd5e1;font-size:14.5px;line-height:1.65;margin-bottom:22px;">Calculate annual energy savings from upgrading legacy drives to IE3/IE4/IE5 motors or adding VFD automation.</p>
                     <div class="tsa-sl-row"><div class="tsa-sl-hdr"><label for="tsaE1">Installed Motor Load (kW)</label><span id="tsaE1v">75 kW</span></div><input type="range" id="tsaE1" class="tsa-range" min="5" max="500" step="5" value="75" /></div>
                     <div class="tsa-sl-row"><div class="tsa-sl-hdr"><label for="tsaE2">Annual Operating Hours</label><span id="tsaE2v">5,500 hrs/yr</span></div><input type="range" id="tsaE2" class="tsa-range" min="1500" max="8400" step="100" value="5500" /></div>

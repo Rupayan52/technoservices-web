@@ -47,7 +47,7 @@ function ts_get_all_projects_data() {
             'client' => 'Indian Oil Corporation Ltd. (IOCL)', 'location' => 'Guwahati, Assam',
             'app' => '485 HP Barge-Mounted River Water Intake System', 'oem' => 'SAM Turbo & Greaves',
             'oem_url' => "$base/sam-turbo-industry-pvt-ltd/", 'app_url' => "$base/intake/",
-            'scope' => 'Turnkey 485 HP barge-mounted river water intake pumping station built to withstand Brahmaputra seasonal level variations and silt loads.',
+            'scope' => 'Custom-engineered 485 HP barge-mounted river water intake pumping station built to withstand Brahmaputra seasonal level variations and silt loads.',
             'impact' => '24×7 refinery raw water security with silt-resistant hydraulics and modular barge stability.'
         ],
 
@@ -57,7 +57,7 @@ function ts_get_all_projects_data() {
             'client' => 'Hiland Greens', 'location' => 'Maheshtala, Kolkata',
             'app' => 'Water Treatment Plant — 40 m³/hr', 'oem' => 'Ion Exchange',
             'oem_url' => "$base/ion-exchange/", 'app_url' => "$base/wtp/",
-            'scope' => 'Turnkey SITC of 40 m³/hr potable water treatment plant serving a multi-tower residential township.',
+            'scope' => 'Supply, installation & commissioning of 40 m³/hr potable water treatment plant serving a multi-tower residential township.',
             'impact' => 'Consistent IS 10500 potable water quality with automated backwash and low chemical consumption.'
         ],
         [
@@ -105,7 +105,7 @@ function ts_get_all_projects_data() {
             'client' => 'MES Panagarh', 'location' => 'Panagarh, West Bengal',
             'app' => '1,200 KLD Sewage Treatment Plant (STP)', 'oem' => 'Ion Exchange',
             'oem_url' => "$base/ion-exchange/", 'app_url' => "$base/etp-stp/",
-            'scope' => 'Large-scale 1,200 KLD turnkey STP for Military Engineer Services with biological treatment and tertiary recycling.',
+            'scope' => 'Large-scale 1,200 KLD customized STP for Military Engineer Services with biological treatment and tertiary recycling.',
             'impact' => 'Enables sustainable non-potable water reuse across the defence garrison.'
         ],
 
@@ -214,7 +214,7 @@ add_filter('the_content', function ($content) {
             <section class="tsp-hero">
                 <div class="tsp-hero-inner">
                     <div class="tsp-kicker">Executed Engineering Portfolio • 2007 – Present</div>
-                    <h1>Turnkey Installations Across Heavy Industry, Infrastructure &amp; Smart Water</h1>
+                    <h1>Engineered Installations Across Heavy Industry, Infrastructure &amp; Smart Water</h1>
                     <p>Explore 14 flagship references across Power, Mining, Oil &amp; Gas, Luxury Hospitality, IT Campuses, Defence, and Solar Water—engineered from concept to commissioning across Eastern and North-East India.</p>
                     <div class="tsp-hbadges">
                         <span class="tsp-hbadge">650 HP HT Mine De-Watering</span>
@@ -234,7 +234,7 @@ add_filter('the_content', function ($content) {
                 <div class="tsp-kpi"><div class="tsp-kpi-val">₹30.6 Cr</div><div class="tsp-kpi-lbl">FY 2023–24 Revenue Milestone</div></div>
                 <div class="tsp-kpi tsp-kpi-amber"><div class="tsp-kpi-val">6 States</div><div class="tsp-kpi-lbl">WB • Odisha • Jharkhand • Bihar • Assam • Tripura</div></div>
                 <div class="tsp-kpi"><div class="tsp-kpi-val">23+</div><div class="tsp-kpi-lbl">Enterprise &amp; PSU Clients</div></div>
-                <div class="tsp-kpi" style="border-top-color:#0f766e;"><div class="tsp-kpi-val">100%</div><div class="tsp-kpi-lbl">Turnkey SITC &amp; O&amp;M Backed</div></div>
+                <div class="tsp-kpi" style="border-top-color:#0f766e;"><div class="tsp-kpi-val">100%</div><div class="tsp-kpi-lbl">Concept-to-Commissioning &amp; O&amp;M</div></div>
             </section>
 
             <section class="ts-sec" id="tsp-explorer">
@@ -318,8 +318,8 @@ add_filter('the_content', function ($content) {
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:12px;">
                     <a href="#tsp-ind-grid" class="ts-btn" style="background:#d97706;">Explore Industrial Projects ↓</a>
-                    <a href="#tsp-slurry-calc" class="ts-btn ts-btn-outline">Launch Slurry / HT Power Calculator</a>
-                    <button type="button" class="ts-btn" onclick="tsOpenModal('Industrial Turnkey RFQ')">Speak to Industrial Desk</button>
+                    <a href="#tsp-slurry-calc" class="ts-btn ts-btn-outline">Launch Preliminary Duty Estimator</a>
+                    <button type="button" class="ts-btn" onclick="tsOpenModal('Industrial Engineering RFQ')">Speak to Industrial Desk</button>
                 </div>
             </div>
         </section>
@@ -374,7 +374,7 @@ add_filter('the_content', function ($content) {
         <!-- INTERACTIVE HEAVY-DUTY / SLURRY POWER CALCULATOR -->
         <section class="ts-sec ts-calc-box" id="tsp-slurry-calc">
             <div>
-                <div class="ts-kicker" style="color:#fbbf24;">Interactive Industrial Sizing Tool</div>
+                <div class="ts-kicker" style="color:#fbbf24;">Preliminary Industrial Duty Estimator (Indicative Only)</div>
                 <h2 class="ts-h2" style="color:#fff;">Slurry &amp; High-Head Duty-Point Estimator</h2>
                 <p style="color:#cbd5e1;font-size:15px;line-height:1.65;margin-bottom:24px;">Configure flow, total dynamic head, and slurry specific gravity (1.0 for river water up to 1.8 for dense ash/mineral slurry) to estimate required shaft power and HT/LT motor rating.</p>
                 <div class="ts-slider-row"><div class="ts-slider-hdr"><label for="tspQ">Flow Rate (m³/hr)</label><span id="tspQv">450 m³/hr</span></div><input type="range" id="tspQ" class="ts-range" min="50" max="3000" step="25" value="450" /></div>

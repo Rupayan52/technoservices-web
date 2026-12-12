@@ -287,7 +287,7 @@ add_filter('the_content', function ($content) {
                 'app' => 'Water Treatment Plant — 10 m³/hr', 'oem' => 'Ion Exchange',
                 'oem_url' => 'https://www.technoservicesengineering.com/ion-exchange/',
                 'prod_url' => 'https://www.technoservicesengineering.com/product/water-treatment-plant-2/',
-                'scope' => 'Turnkey 10 m³/hr filtration and softening plant engineered for compact urban residential utility footprints.',
+                'scope' => 'Customized 10 m³/hr filtration and softening plant engineered for compact urban residential utility footprints.',
                 'impact' => 'Eliminates hardness and iron scaling across domestic plumbing and HVAC loops.',
                 'img' => $img1
             ],
@@ -337,7 +337,7 @@ add_filter('the_content', function ($content) {
                 'app' => '1,200 KLD Sewage Treatment Plant (STP)', 'oem' => 'Ion Exchange',
                 'oem_url' => 'https://www.technoservicesengineering.com/ion-exchange/',
                 'prod_url' => 'https://www.technoservicesengineering.com/product/sewage-treatment-plant-2/',
-                'scope' => 'Large-scale 1,200 KLD turnkey STP for Military Engineer Services including biological treatment and tertiary recycling.',
+                'scope' => 'Large-scale 1,200 KLD customized STP for Military Engineer Services including biological treatment and tertiary recycling.',
                 'impact' => 'Enables sustainable non-potable water reuse for landscaping and flushing across the defence garrison.',
                 'img' => ''
             ]
@@ -352,7 +352,7 @@ add_filter('the_content', function ($content) {
                         <span class="ts-hero-pill">Commercial &amp; High-Rise MEP</span>
                         <span class="ts-hero-pill">IE5 Smart Pumping</span>
                         <span class="ts-hero-pill">WTP / RO / 1,200+ KLD STP</span>
-                        <span class="ts-hero-pill">Turnkey SITC &amp; O&amp;M</span>
+                        <span class="ts-hero-pill">Concept to Commissioning &amp; O&amp;M</span>
                     </div>
                     <h1>Intelligent Water &amp; Pumping Infrastructure for Modern Buildings</h1>
                     <p>From 5-star hotels and IT campuses to defence garrisons and green townships, Techno Services engineers high-efficiency pumping, water treatment, and automation systems that slash OPEX and guarantee 24×7 uptime.</p>
@@ -446,7 +446,7 @@ add_filter('the_content', function ($content) {
                             <h3 style="font-size:24px;margin:0 0 10px;">Zero-Liquid-Discharge Water &amp; Wastewater Plants</h3>
                             <p style="color:#475569;line-height:1.65;">Complete raw-to-potable and sewage recycling ecosystems tailored for townships, hospitals, IT parks, and defence establishments.</p>
                             <ul class="ts-arch-list">
-                                <li>Turnkey WTPs (10 m³/hr to 100+ m³/hr) &amp; commercial RO systems</li>
+                                <li>Customized WTPs (10 m³/hr to 100+ m³/hr) &amp; commercial RO systems</li>
                                 <li>High-capacity STPs up to 1,200+ KLD (MES Panagarh reference)</li>
                                 <li>Greywater recovery aligned with IGBC &amp; GRIHA Green Building norms</li>
                             </ul>
@@ -457,7 +457,7 @@ add_filter('the_content', function ($content) {
                         </div>
                         <div class="ts-arch-visual">
                             <span class="ts-badge ts-badge-green">Closed-Loop Water Recycling</span>
-                            <strong style="font-size:20px;">Turnkey SITC from 10 m³/hr WTP to 1,200 KLD STP.</strong>
+                            <strong style="font-size:20px;">Concept-to-commissioning execution from 10 m³/hr WTP to 1,200 KLD STP.</strong>
                         </div>
                     </div>
 
@@ -600,7 +600,7 @@ add_filter('the_content', function ($content) {
                     <div><div class="ts-kpi-num">40+</div><div class="ts-kpi-lbl">Years Collective Expertise</div></div>
                     <div><div class="ts-kpi-num">₹30.6 Cr</div><div class="ts-kpi-lbl">FY 2023–24 Revenue</div></div>
                     <div><div class="ts-kpi-num">23+</div><div class="ts-kpi-lbl">Enterprise &amp; Govt Clients</div></div>
-                    <div><div class="ts-kpi-num">100%</div><div class="ts-kpi-lbl">Turnkey SITC &amp; O&amp;M Support</div></div>
+                    <div><div class="ts-kpi-num">100%</div><div class="ts-kpi-lbl">Concept to Commissioning &amp; O&amp;M Support</div></div>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:12px;">
                     <a href="https://www.technoservicesengineering.com/infrastructure/" class="ts-btn">Explore Infrastructure</a>
@@ -624,7 +624,7 @@ add_filter('the_content', function ($content) {
                 <div class="ts-timeline">
                     <div class="ts-mile"><div class="ts-mile-yr">2007</div><div class="ts-mile-txt">Founded by Mr. Nilanjan Das as a specialized engineering solution provider.</div></div>
                     <div class="ts-mile"><div class="ts-mile-yr">2009</div><div class="ts-mile-txt">Incorporated as Techno Services Engineering Systems Pvt. Ltd.</div></div>
-                    <div class="ts-mile"><div class="ts-mile-yr">2015</div><div class="ts-mile-txt">Expanded into turnkey water treatment &amp; pumping automation systems.</div></div>
+                    <div class="ts-mile"><div class="ts-mile-yr">2015</div><div class="ts-mile-txt">Expanded into customized water treatment &amp; pumping automation systems.</div></div>
                     <div class="ts-mile"><div class="ts-mile-yr">2016</div><div class="ts-mile-txt">Breakthrough HT submersible pumping order for Tata Steel.</div></div>
                     <div class="ts-mile"><div class="ts-mile-yr">2018</div><div class="ts-mile-txt">Opened Guwahati branch office to drive North-East India expansion.</div></div>
                     <div class="ts-mile"><div class="ts-mile-yr">2022</div><div class="ts-mile-txt">Established dedicated manufacturing facility for renewable energy products.</div></div>
@@ -755,7 +755,7 @@ add_action('wp_footer', function () {
         <div class="ts-modal">
             <button type="button" class="ts-modal-close" onclick="tsCloseModal()" aria-label="Close">&times;</button>
             <h3 id="tsModalTitle">Techno Services Desk</h3>
-            <p>Fast-track support for existing clients (O&amp;M / AMC) and new turnkey project enquiries.</p>
+            <p>Fast-track support for existing clients (O&amp;M / AMC) and new case-specific engineering enquiries.</p>
             <div class="ts-quick-links">
                 <a class="ts-quick-item" href="tel:+919831690211">📞 Call Service &amp; Sales Desk <span>+91 98316 90211 | 033 3510 1659</span></a>
                 <a class="ts-quick-item" id="tsModalMail" href="mailto:enquiry@technoservicesengineering.com?subject=Project%20%2F%20AMC%20Enquiry">✉️ Email Engineering Desk <span>enquiry@technoservicesengineering.com</span></a>

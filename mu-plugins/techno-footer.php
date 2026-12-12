@@ -274,7 +274,7 @@ add_action('wp_footer', function () {
                             <div class="tsf-brand-tag">Concept to Commissioning • Est. 2007</div>
                         </div>
                     </div>
-                    <p class="tsf-desc">Turnkey engineering integrator for Pumping, Water Treatment, Power Transmission &amp; Smart Solar Water across Eastern and North-East India.</p>
+                    <p class="tsf-desc">Authorized OEM partner &amp; customized engineering specialist for Pumping, Water Treatment, Power Transmission &amp; Smart Solar Water across Eastern and North-East India.</p>
                     <div class="tsf-offices">
                         <div class="tsf-office"><strong>Kolkata HQ:</strong> 1st Floor, 84, Purna Chandra Mitra Ln, Swiss Park, Tollygunge, Kolkata – 700033</div>
                         <div class="tsf-office"><strong>Guwahati Branch:</strong> House No. 1, Dr. R P Baruah Road, 1st Floor, Dispur, Assam – 781006</div>
@@ -324,14 +324,14 @@ add_action('wp_footer', function () {
                         <a class="tsf-oem-chip" href="<?php echo esc_url("$base/aqua-machineries-pvt-ltd/"); ?>">Aqua Machineries</a>
                         <a class="tsf-oem-chip" href="<?php echo esc_url("$base/sam-turbo-industry-pvt-ltd/"); ?>">SAM Turbo</a>
                         <a class="tsf-oem-chip" href="<?php echo esc_url("$base/premium/"); ?>">Premium</a>
-                        <a class="tsf-oem-chip" href="<?php echo esc_url("$base/marathon-motors/"); ?>">Marathon</a>
+                        <a class="tsf-oem-chip" href="<?php echo esc_url("$base/marathon-motors/"); ?>">WEG / Marathon</a>
                         <a class="tsf-oem-chip" href="<?php echo esc_url("$base/bharat-bijlee/"); ?>">Bharat Bijlee</a>
                     </div>
                 </div>
 
                 <!-- COL 4: COMPACT 2-COLUMN PRODUCTS DIRECTORY -->
                 <div class="tsf-col">
-                    <h4>Products Catalog</h4>
+                    <h4>Engineering Divisions</h4>
                     <ul class="tsf-list tsf-list-2col">
                         <li><a href="<?php echo esc_url("$base/product/horizontal-centrifugal-pumps/"); ?>">Centrifugal Pumps</a></li>
                         <li><a href="<?php echo esc_url("$base/product/vertical-cantilever-pumps/"); ?>">Cantilever Pumps</a></li>

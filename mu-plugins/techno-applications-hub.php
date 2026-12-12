@@ -103,7 +103,7 @@ add_filter('the_content', function ($content) {
     </style>
     <div class="ts-app-hub">
         <section class="ts-ah-hero">
-            <div class="ts-ah-kicker">Turnkey Engineering Divisions • Concept to Commissioning</div>
+            <div class="ts-ah-kicker">Multi-Disciplinary Engineering Divisions • Concept to Commissioning</div>
             <h1>Industrial &amp; Infrastructure Applications</h1>
             <p>Explore our specialized engineering solutions across Pumping Systems, Water &amp; Wastewater Treatment, Power Transmission, and Smart Solar Water.</p>
         </section>
@@ -126,7 +126,7 @@ add_filter('the_content', function ($content) {
             <div class="ts-ah-card" style="border-top-color:#0f766e;">
                 <div>
                     <h2>Water &amp; Wastewater Treatment</h2>
-                    <p>Turnkey WTP, RO, STP, ETP, and ZLD plants backed by Ion Exchange process technology.</p>
+                    <p>Customized WTP, RO, STP, ETP, and ZLD plants backed by Ion Exchange process technology.</p>
                     <ul class="ts-ah-links">
                         <li><a href="<?php echo esc_url("$base/wtp/"); ?>">→ Water Treatment Plants (WTP)</a></li>
                         <li><a href="<?php echo esc_url("$base/ro/"); ?>">→ Reverse Osmosis (RO)</a></li>

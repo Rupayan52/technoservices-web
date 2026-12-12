@@ -220,12 +220,12 @@ add_filter('the_content', function ($content) {
                         <p class="tsh-hero-p">Multidisciplinary system integrator serving India's flagship Power, Mining, Oil &amp; Gas, Luxury Hospitality, IT, and Defence infrastructure—backed by 40+ years of collective engineering mastery.</p>
                         <div class="tsh-cta-row">
                             <a href="#tsh-finder" class="tsh-btn-glow">Launch 2-Step Solution Finder ↓</a>
-                            <button type="button" class="tsh-btn-glass" onclick="tsOpenModal('Homepage Turnkey Project Enquiry')">Request Engineering Proposal →</button>
+                            <button type="button" class="tsh-btn-glass" onclick="tsOpenModal('Homepage Tailored Engineering Enquiry')">Request Engineering Proposal →</button>
                         </div>
                         <div style="display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:#94a3b8;font-weight:600;">
                             <span>✓ Kolkata HQ &amp; Guwahati Branch</span>
                             <span>✓ 7 Tier-1 Global OEMs</span>
-                            <span>✓ Turnkey SITC &amp; O&amp;M</span>
+                            <span>✓ Concept to Commissioning &amp; O&amp;M</span>
                         </div>
                     </div>
 
@@ -250,7 +250,7 @@ add_filter('the_content', function ($content) {
                             </div>
                             <div class="tsh-hud-tile">
                                 <div class="tsh-hud-val" style="color:#a78bfa;">1,200 KLD</div>
-                                <div class="tsh-hud-lbl">MES Panagarh Turnkey Defence STP</div>
+                                <div class="tsh-hud-lbl">MES Panagarh Defence STP</div>
                             </div>
                         </div>
                         <div class="tsh-hud-foot">
@@ -280,9 +280,9 @@ add_filter('the_content', function ($content) {
         <!-- 3. INTERACTIVE 2-STEP ENGINEERING SOLUTION FINDER -->
         <section class="tsh-sec" id="tsh-finder">
             <div class="tsh-container">
-                <div class="tsh-kicker">Interactive Engineering Concierge</div>
-                <h2 class="tsh-h2">Find Your Exact System Architecture in 10 Seconds</h2>
-                <p class="tsh-lead">Select your industry and operational goal below—get an instant OEM recommendation, verified execution reference, and direct link to the matching sizing calculator.</p>
+                <div class="tsh-kicker">Case-Specific Engineering Desk</div>
+                <h2 class="tsh-h2">Tailored Solutions — Engineered Case-by-Case</h2>
+                <p class="tsh-lead">No two industrial or commercial plants share identical hydraulic conditions. Select your sector and operational need below to explore our aligned OEM ecosystem and route your specific case directly to our engineering team.</p>
 
                 <div class="tsh-finder">
                     <div>
@@ -306,7 +306,7 @@ add_filter('the_content', function ($content) {
 
                     <div class="tsh-result-card" id="tshFinderOut">
                         <div>
-                            <span class="tsh-res-badge" id="tshFBadge">Recommended Architecture</span>
+                            <span class="tsh-res-badge" id="tshFBadge">Aligned Engineering Scope</span>
                             <h3 id="tshFTitle">High-Head Mine De-Watering &amp; Ash Slurry Systems</h3>
                             <p id="tshFDesc">Pontoon-mounted HT submersibles and 27% high-chrome slurry skids engineered for abrasive, continuous 24×7 heavy-industry duty.</p>
                             <div class="tsh-res-meta">
@@ -315,8 +315,8 @@ add_filter('the_content', function ($content) {
                             </div>
                         </div>
                         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                            <a id="tshFLink" href="<?php echo esc_url("$base/industrial/"); ?>" class="tsh-btn-glow" style="padding:11px 18px;font-size:13.5px;">Open Sizing Calculator →</a>
-                            <button type="button" class="tsh-btn-glass" style="padding:11px 16px;font-size:13.5px;" onclick="tsOpenModal('Solution Finder RFQ: ' + document.getElementById('tshFTitle').textContent)">Request Quote</button>
+                            <a id="tshFLink" href="<?php echo esc_url("$base/industrial/"); ?>" class="tsh-btn-glow" style="padding:11px 18px;font-size:13.5px;">Explore Application Details →</a>
+                            <button type="button" class="tsh-btn-glass" style="padding:11px 16px;font-size:13.5px;" onclick="tsOpenModal('Solution Finder RFQ: ' + document.getElementById('tshFTitle').textContent)">Submit Your Specific Case</button>
                         </div>
                     </div>
                 </div>
@@ -390,7 +390,7 @@ add_filter('the_content', function ($content) {
                         <div class="tsh-bento-ico">🏛️</div>
                         <h3>Govt. &amp; Defence Infrastructure</h3>
                         <ul>
-                            <li>Turnkey SITC of large-scale STPs, WTPs &amp; indoor pumping stations</li>
+                            <li>Concept-to-commissioning execution of STPs, WTPs &amp; indoor pumping stations</li>
                             <li>River water intake stations &amp; community solar water supply schemes</li>
                             <li>Executed for MES Panagarh (1,200 KLD STP) &amp; Govt. of West Bengal</li>
                         </ul>
@@ -403,20 +403,20 @@ add_filter('the_content', function ($content) {
         <!-- 5. INTERACTIVE LEGACY VS SMART PLANT COMPARISON -->
         <section class="tsh-comp-wrap">
             <div class="tsh-container">
-                <div class="tsh-kicker" style="color:#38bdf8;">Why Facility Leaders Switch to Techno Services</div>
-                <h2 class="tsh-h2" style="color:#fff;">Legacy Pump Room vs. Techno Services Smart Plant</h2>
-                <p class="tsh-lead" style="color:#cbd5e1;">Toggle between a conventional fixed-speed installation and our IE5 + VFD automated architecture to see the operational impact.</p>
+                <div class="tsh-kicker" style="color:#38bdf8;">Field Diagnostics • Pumping Energy Audits</div>
+                <h2 class="tsh-h2" style="color:#fff;">Before vs. After: Pumping Energy Audit &amp; Optimization</h2>
+                <p class="tsh-lead" style="color:#cbd5e1;">We conduct on-site pumping energy audits to measure actual flow, head, and power waste—then engineer targeted retrofits. Toggle below to compare an unaudited system against a post-audit optimized plant.</p>
 
                 <div class="tsh-toggle-bar" role="tablist">
-                    <button type="button" class="tsh-tbtn active-eco" id="tshBtnSmart" onclick="tshSetComp('smart')">⚡ Techno Services IE5 Smart Plant</button>
-                    <button type="button" class="tsh-tbtn" id="tshBtnLegacy" onclick="tshSetComp('legacy')">Conventional Fixed-Speed Plant</button>
+                    <button type="button" class="tsh-tbtn active-eco" id="tshBtnSmart" onclick="tshSetComp('smart')">⚡ Post-Audit Optimized System</button>
+                    <button type="button" class="tsh-tbtn" id="tshBtnLegacy" onclick="tshSetComp('legacy')">Before Audit (Unaudited System)</button>
                 </div>
 
                 <div class="tsh-comp-grid" id="tshCompCards">
-                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Energy Consumption</div><div class="tsh-comp-val" id="tshC1" style="color:#34d399;">-35% kWh</div><div style="font-size:14px;color:#cbd5e1;" id="tshD1">VFD &amp; IE5 permanent-magnet motors match exact real-time demand.</div></div>
-                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Pressure &amp; Flow Control</div><div class="tsh-comp-val" id="tshC2" style="color:#38bdf8;">±0.1 Bar</div><div style="font-size:14px;color:#cbd5e1;" id="tshD2">Closed-loop PID cascade control eliminates top-floor pressure drops.</div></div>
-                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Protection &amp; Uptime</div><div class="tsh-comp-val" id="tshC3" style="color:#a78bfa;">24×7 BMS</div><div style="font-size:14px;color:#cbd5e1;" id="tshD3">Auto dry-run shutdown, soft-start &amp; Modbus/BACnet fault telemetry.</div></div>
-                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Retrofit Payback</div><div class="tsh-comp-val" id="tshC4" style="color:#fbbf24;">12–18 Mo</div><div style="font-size:14px;color:#cbd5e1;" id="tshD4">Verified via non-intrusive ultrasonic flow &amp; power energy audits.</div></div>
+                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Measured Power Draw</div><div class="tsh-comp-val" id="tshC1" style="color:#34d399;">-20% to 35%</div><div style="font-size:14px;color:#cbd5e1;" id="tshD1">Audit-verified impeller trimming, hydraulic matching &amp; VFD/IE5 upgrades cut kWh waste.</div></div>
+                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Hydraulic Duty Match</div><div class="tsh-comp-val" id="tshC2" style="color:#38bdf8;">Peak BEP</div><div style="font-size:14px;color:#cbd5e1;" id="tshD2">Pumps operate near Best Efficiency Point without throttled discharge valves.</div></div>
+                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Equipment Reliability</div><div class="tsh-comp-val" id="tshC3" style="color:#a78bfa;">Low Vibration</div><div style="font-size:14px;color:#cbd5e1;" id="tshD3">Eliminating cavitation and overload extends seal, bearing, and motor service life.</div></div>
+                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Audit-Backed Payback</div><div class="tsh-comp-val" id="tshC4" style="color:#fbbf24;">12–18 Mo</div><div style="font-size:14px;color:#cbd5e1;" id="tshD4">Pre- and post-retrofit ultrasonic flow &amp; power logs validate actual ROI.</div></div>
                 </div>
 
                 <div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;">
@@ -460,6 +460,7 @@ add_filter('the_content', function ($content) {
             </div>
         </section>
 
+        <!-- TS_BRAND_GROWTH_SLOT -->
         <!-- 7. FINAL HIGH-CONVERSION CTA -->
         <section class="tsh-sec" style="padding-top:0;">
             <div class="tsh-container">
@@ -545,9 +546,9 @@ add_action('wp_footer', function () {
             pumping_industrial: ['High-Head Mine De-Watering & Ash Slurry Systems', 'Pontoon-mounted HT submersibles and 27% high-chrome slurry skids engineered for abrasive, continuous 24×7 heavy-industry duty.', 'Aqua Machineries • SAM Turbo', 'Tata Steel (650 HP) & NTPC Barh', base + '/mine-de-watering/'],
             pumping_oilgas: ['Barge-Mounted River Water Intake Stations', 'Heavy-duty silt-tolerant intake pumps engineered to handle monsoon level swings and continuous refinery raw-water demand.', 'SAM Turbo • Aqua Machineries', 'IndianOil (IOCL) Guwahati (485 HP)', base + '/intake/'],
             pumping_commercial: ['IE5 Smart Hydro-Pneumatic & HVAC Pumping', 'Constant-pressure VFD booster skids and chilled-water pumps slashing building electrical OPEX by up to 38%.', 'Grundfos', 'ITC Sonar, Infosys New Town & Primarc', base + '/hydropneumatic-systems/'],
-            pumping_govt: ['Turnkey River Intake & Dead-Water Salvage', 'High-reliability municipal, defence, and power intake pumping stations engineered from concept to commissioning.', 'Aqua Machineries • Grundfos', 'NTPC Bongaigaon & Govt. of WB', base + '/intake/'],
-            treatment: ['Turnkey WTP, High-Recovery RO & 1,200+ KLD STP', 'Closed-loop potable water and zero-odor biological wastewater plants meeting IS 10500 and CPCB/NGT norms.', 'Ion Exchange • Grundfos', 'MES Panagarh (1,200 KLD) & Hiland Greens (40 m³/hr)', base + '/treatment/'],
-            power: ['HT/LT Motors, Gearboxes, Fluid Couplings & SCADA', 'Drop-in industrial drive trains (3.3–11 kV HT motors, helical gearboxes, shock-absorbing couplings) and PLC/VFD panels.', 'Bharat Bijlee • Marathon • Premium', 'NTPC Barh & Core-Sector Plants', base + '/power-transmission/'],
+            pumping_govt: ['Engineered River Intake & Dead-Water Salvage', 'High-reliability municipal, defence, and power intake pumping stations engineered from concept to commissioning.', 'Aqua Machineries • Grundfos', 'NTPC Bongaigaon & Govt. of WB', base + '/intake/'],
+            treatment: ['Customized WTP, High-Recovery RO & 1,200+ KLD STP', 'Closed-loop potable water and zero-odor biological wastewater plants meeting IS 10500 and CPCB/NGT norms.', 'Ion Exchange • Grundfos', 'MES Panagarh (1,200 KLD) & Hiland Greens (40 m³/hr)', base + '/treatment/'],
+            power: ['HT/LT Motors, Gearboxes, Fluid Couplings & SCADA', 'Drop-in industrial drive trains (3.3–11 kV HT motors, helical gearboxes, shock-absorbing couplings) and PLC/VFD panels.', 'Bharat Bijlee • WEG / Marathon • Premium', 'NTPC Barh & Core-Sector Plants', base + '/power-transmission/'],
             audit: ['Non-Intrusive Ultrasonic Pumping Energy Audits', 'Clamp-on flow & 3-phase power diagnostics pinpointing 20%–40% electrical waste with a 12–18 month IE5 retrofit payback.', 'Grundfos • Bharat Bijlee', 'Hospitality, IT & Industrial Retrofits', base + '/energy-audits/'],
             solar: ['Solar-Powered Smart Water & Carbon Credit Systems', 'Decentralized solar PV pumping, seasonal TDS control, and rainwater harvesting built for green buildings and communities.', 'Techno Services Renewable', 'Ambassa (Tripura) & Paruldanga (Bolpur)', base + '/renewable-energy-products/']
         };
@@ -579,24 +580,24 @@ add_action('wp_footer', function () {
         var bs = document.getElementById('tshBtnSmart'), bl = document.getElementById('tshBtnLegacy');
         if (mode === 'smart') {
             bs.className = 'tsh-tbtn active-eco'; bl.className = 'tsh-tbtn';
-            document.getElementById('tshC1').textContent = '-35% kWh'; document.getElementById('tshC1').style.color = '#34d399';
-            document.getElementById('tshD1').textContent = 'VFD & IE5 permanent-magnet motors match exact real-time demand.';
-            document.getElementById('tshC2').textContent = '±0.1 Bar'; document.getElementById('tshC2').style.color = '#38bdf8';
-            document.getElementById('tshD2').textContent = 'Closed-loop PID cascade control eliminates top-floor pressure drops.';
-            document.getElementById('tshC3').textContent = '24×7 BMS'; document.getElementById('tshC3').style.color = '#a78bfa';
-            document.getElementById('tshD3').textContent = 'Auto dry-run shutdown, soft-start & Modbus/BACnet fault telemetry.';
+            document.getElementById('tshC1').textContent = '-20% to 35%'; document.getElementById('tshC1').style.color = '#34d399';
+            document.getElementById('tshD1').textContent = 'Audit-verified impeller trimming, hydraulic matching & VFD/IE5 upgrades cut kWh waste.';
+            document.getElementById('tshC2').textContent = 'Peak BEP'; document.getElementById('tshC2').style.color = '#38bdf8';
+            document.getElementById('tshD2').textContent = 'Pumps operate near Best Efficiency Point without throttled discharge valves.';
+            document.getElementById('tshC3').textContent = 'Low Vibration'; document.getElementById('tshC3').style.color = '#a78bfa';
+            document.getElementById('tshD3').textContent = 'Eliminating cavitation and overload extends seal, bearing, and motor service life.';
             document.getElementById('tshC4').textContent = '12–18 Mo'; document.getElementById('tshC4').style.color = '#fbbf24';
-            document.getElementById('tshD4').textContent = 'Verified via non-intrusive ultrasonic flow & power energy audits.';
+            document.getElementById('tshD4').textContent = 'Pre- and post-retrofit ultrasonic flow & power logs validate actual ROI.';
         } else {
             bl.className = 'tsh-tbtn active'; bs.className = 'tsh-tbtn';
-            document.getElementById('tshC1').textContent = '100% Draw'; document.getElementById('tshC1').style.color = '#f87171';
-            document.getElementById('tshD1').textContent = 'Fixed-speed motors waste massive energy throttling valves at part-load.';
-            document.getElementById('tshC2').textContent = 'Erratic'; document.getElementById('tshC2').style.color = '#fb923c';
-            document.getElementById('tshD2').textContent = 'Pressure spikes, water hammer, and weak flow during peak demand.';
-            document.getElementById('tshC3').textContent = 'Manual'; document.getElementById('tshC3').style.color = '#94a3b8';
-            document.getElementById('tshD3').textContent = 'High risk of seal burnouts, dry-running, and reactive breakdowns.';
-            document.getElementById('tshC4').textContent = 'Rising OPEX'; document.getElementById('tshC4').style.color = '#f87171';
-            document.getElementById('tshD4').textContent = 'Compounding monthly electricity bills and frequent motor rewinding.';
+            document.getElementById('tshC1').textContent = 'Hidden Waste'; document.getElementById('tshC1').style.color = '#f87171';
+            document.getElementById('tshD1').textContent = 'Oversized pumps and throttled valves burn excess kWh every operating hour.';
+            document.getElementById('tshC2').textContent = 'Off-Curve'; document.getElementById('tshC2').style.color = '#fb923c';
+            document.getElementById('tshD2').textContent = 'Operating far from Best Efficiency Point causes cavitation and pressure swings.';
+            document.getElementById('tshC3').textContent = 'High Wear'; document.getElementById('tshC3').style.color = '#94a3b8';
+            document.getElementById('tshD3').textContent = 'Frequent mechanical seal failures, bearing wear, and unplanned downtime.';
+            document.getElementById('tshC4').textContent = 'Unmeasured'; document.getElementById('tshC4').style.color = '#f87171';
+            document.getElementById('tshD4').textContent = 'Compounding power bills with no baseline diagnostics to guide upgrades.';
         }
     }
     </script>
