@@ -166,9 +166,10 @@ add_filter('the_content', function ($content) {
             margin-bottom: 12px;
             color: #ffffff;
         }
-        .tsbg-stat-sub {
-            font-size: 13px;
-            color: #dbeafe;
+        .tsbg-panel .tsbg-stat-sub {
+            font-size: 13.5px;
+            color: #e0f2fe !important;
+            opacity: 0.95;
             line-height: 1.55;
             margin: 0;
         }
@@ -279,6 +280,8 @@ add_filter('the_content', function ($content) {
         .tsbg-btn-ghost:hover { background: #f0f9ff; border-color: #21559B; }
 
         @media (max-width: 860px) {
+            .tsbg-panel .tsbg-btn-primary { font-size: 13px; padding: 11px 15px; white-space: nowrap; }
+            .tsbg-kicker { font-size: 10.5px; letter-spacing: 0.1em; border-radius: 12px; }
             .tsbg-panel, .tsbg-dual { grid-template-columns: 1fr; }
             .tsbg-div-box, .tsbg-card { padding: 24px 20px; }
         }
