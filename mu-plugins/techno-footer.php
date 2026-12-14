@@ -246,6 +246,9 @@ add_action('wp_head', function () {
             .tsf-list-2col { grid-template-columns: 1fr 1fr; }
             .tsf-bottom { padding-right: 0; flex-direction: column; align-items: flex-start; }
         }
+    
+        /* FOOTER CONTRAST FIX */
+        #ts-footer, #ts-footer p, #ts-footer div{color:#cbd5e1}
     </style>
     <?php
 }, 92);

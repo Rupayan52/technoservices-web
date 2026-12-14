@@ -69,6 +69,10 @@ add_action('wp_head', function () {
             .tslm-cli-card{height:50px;min-width:136px;padding:8px 16px}
             .tslm-cli-card img{max-height:26px!important;max-width:108px!important}
         }
+    
+        /* VISIBILITY FIX: Recolor white-on-transparent logos + crisp fallback wordmarks */
+        
+        .tslm-wordmark-fb{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:13.5px!important;font-weight:800!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:#0f294d!important;text-align:center!important;padding:4px 8px!important;line-height:1.2!important}
     </style>
     <?php
 }, 98);
@@ -131,14 +135,14 @@ add_action('wp_footer', function () {
 
         function oemCard(o){
             var inner = HAS_LOGO.has(o.slug)
-                ? '<img src="' + U + '/' + o.slug + '.png" alt="' + o.name + '" title="' + o.name + '" loading="lazy">'
+                ? '<img src="' + U + '/' + o.slug + '.png" alt="' + o.name + '" title="' + o.name + '" loading="eager">'
                 : '<span class="tslm-oem-dot"></span><span class="tslm-oem-fallback">' + o.name + '</span>';
             return '<a class="tslm-oem-card" href="' + o.url + '" aria-label="' + o.name + '">' + inner + '</a>';
         }
 
         function cliCard(c){
             var inner = HAS_LOGO.has(c.slug)
-                ? '<img src="' + U + '/' + c.slug + '.png" alt="' + c.name + '" title="' + c.name + '" loading="lazy">'
+                ? '<img src="' + U + '/' + c.slug + '.png" alt="' + c.name + '" title="' + c.name + '" loading="eager">'
                 : '<span class="tslm-cli-fallback">' + c.name + '</span>';
             return '<div class="tslm-cli-card" title="' + c.name + '">' + inner + '</div>';
         }

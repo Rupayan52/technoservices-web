@@ -244,7 +244,7 @@ function ts_get_application_pages() {
 
         // ================= POWER TRANSMISSION VERTICAL =================
         1899 => [
-            'group' => 'power', 'is_hub' => true, 'accent' => '#d97706', 'accent_dark' => '#0f172a',
+            'group' => 'power', 'is_hub' => true, 'accent' => '#b45309', 'accent_dark' => '#0f172a',
             'kicker' => 'Core Engineering Vertical • Drives & Efficiency',
             'title' => 'Power Transmission, Motors & Automation',
             'subtitle' => 'Complete electro-mechanical drive trains—from 11kV HT motors and heavy-duty planetary gearboxes to PLC/SCADA automation and ultrasonic pumping energy audits.',
@@ -267,7 +267,7 @@ function ts_get_application_pages() {
             'oems' => ['Bharat Bijlee' => '/bharat-bijlee/', 'Marathon Electric' => '/marathon-motors/', 'Premium Transmission' => '/premium/']
         ],
         1931 => [
-            'group' => 'power', 'accent' => '#d97706', 'accent_dark' => '#0f172a',
+            'group' => 'power', 'accent' => '#b45309', 'accent_dark' => '#0f172a',
             'kicker' => 'Power Transmission • High Voltage Drives',
             'title' => 'High Tension (HT) Electric Motors',
             'subtitle' => '3.3 kV, 6.6 kV, and 11 kV squirrel-cage and slip-ring HT motors engineered for cement mills, steel plants, power-station auxiliaries, and high-head mine de-watering.',
@@ -290,7 +290,7 @@ function ts_get_application_pages() {
             'oems' => ['Marathon Electric' => '/marathon-motors/', 'Bharat Bijlee' => '/bharat-bijlee/']
         ],
         1933 => [
-            'group' => 'power', 'accent' => '#d97706', 'accent_dark' => '#0f172a',
+            'group' => 'power', 'accent' => '#b45309', 'accent_dark' => '#0f172a',
             'kicker' => 'Power Transmission • Low Voltage Drives',
             'title' => 'Low Tension (LT) & IE3/IE4 Efficiency Motors',
             'subtitle' => 'High-efficiency safe-area, flameproof (Ex d), and inverter-duty LT motors engineered to slash industrial electricity costs with drop-in IEC frame compatibility.',
@@ -359,7 +359,7 @@ function ts_get_application_pages() {
             'oems' => ['Grundfos' => '/grundfos/', 'Bharat Bijlee' => '/bharat-bijlee/']
         ],
         1765 => [
-            'group' => 'power', 'accent' => '#d97706', 'accent_dark' => '#0f172a',
+            'group' => 'power', 'accent' => '#b45309', 'accent_dark' => '#0f172a',
             'kicker' => 'Power Transmission • Mechanical Drives',
             'title' => 'Industrial Gearboxes & Fluid Couplings',
             'subtitle' => 'High-torque Helical, Bevel-Helical, Planetary, and Worm gearboxes paired with shock-absorbing Fluid Couplings—engineered for conveyors, crushers, cooling towers, and ash slurry drives.',
@@ -484,6 +484,15 @@ add_action('wp_head', function () {
         .tsa-hub-card h3 { font-size: 18px; font-weight: 700; color: #0f172a; margin: 0 0 8px; }
         .tsa-hub-card p { font-size: 14px; color: #475569; line-height: 1.6; margin: 0 0 16px; }
         .tsa-hub-link { margin-top: auto; font-size: 13.5px; font-weight: 700; color: var(--tsa-acc); }
+    
+        /* SITE-WIDE VISIBILITY FIX: Override Astra global white button text on inactive Stage cards */
+        button.tsa-step, .tsa-step{color:#0f172a!important}
+        button.tsa-step .tsa-step-ttl, .tsa-step .tsa-step-ttl{color:#0f172a!important;opacity:1!important}
+        button.tsa-step .tsa-step-desc, .tsa-step .tsa-step-desc{color:#475569!important;opacity:1!important}
+        button.tsa-step.active, .tsa-step.active, button.tsa-step.is-active, .tsa-step.is-active{color:#ffffff!important}
+        button.tsa-step.active .tsa-step-ttl, .tsa-step.active .tsa-step-ttl, button.tsa-step.is-active .tsa-step-ttl{color:#ffffff!important}
+        button.tsa-step.active .tsa-step-desc, .tsa-step.active .tsa-step-desc, button.tsa-step.is-active .tsa-step-desc{color:#e2e8f0!important}
+        .tsa-step-num{opacity:1!important}
     </style>
     <?php
 }, 30);
@@ -656,7 +665,7 @@ add_filter('the_content', function ($content) {
                     <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:#94a3b8;font-weight:700;">Estimated Annual Electricity Savings (at ₹9/kWh)</div>
                     <div class="tsa-res-big" id="tsaOutMain">₹6,68,250 / yr</div>
                     <div class="tsa-res-sub" id="tsaOutSub">74,250 kWh/yr saved • 60.9 Tonnes CO₂ avoided annually</div>
-                    <button type="button" class="ts-btn" style="width:100%;background:#d97706;" onclick="tsOpenModal('Drive & Audit RFQ: ' + document.getElementById('tsaE1v').textContent + ' (' + document.getElementById('tsaOutMain').textContent + ' est. savings)')">Schedule On-Site Power Audit →</button>
+                    <button type="button" class="ts-btn" style="width:100%;background:#b45309;" onclick="tsOpenModal('Drive & Audit RFQ: ' + document.getElementById('tsaE1v').textContent + ' (' + document.getElementById('tsaOutMain').textContent + ' est. savings)')">Schedule On-Site Power Audit →</button>
                 </div>
             <?php endif; ?>
         </section>
