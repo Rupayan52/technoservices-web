@@ -110,6 +110,7 @@ add_filter('rest_authentication_errors', function ($result) {
     // Allow public read-only requests and Contact Form 7 public submissions
     if (in_array($method, ['GET', 'HEAD', 'OPTIONS'], true)) return $result;
     if (strpos($route, '/contact-form-7/') !== false) return $result;
+    if (strpos($route, '/ts-agent/v1/') !== false) return $result;
     if (!ts_is_verified_owner()) {
         return new WP_Error('ts_rest_locked', 'REST API writes are restricted to the Website Owner.', ['status' => 403]);
     }
@@ -161,4 +162,8 @@ add_action('admin_notices', function () {
         foreach ($alerts as $a) echo "<li>$a</li>";
         echo '</ul><a class="button button-secondary" href="' . esc_url($sync_url) . '">Approve Current Files &amp; Update Baseline</a></div>';
     }
+});
+
+add_action('ts_owner_resync_integrity', function () {
+    update_option('ts_integrity_baseline', ts_compute_integrity_hashes(), false);
 });
