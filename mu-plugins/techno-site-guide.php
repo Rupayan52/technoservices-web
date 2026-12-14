@@ -1,14 +1,14 @@
 <?php
 /**
- * Plugin Name: Techno Services — Techno AI Personalized Whole-Website Guide
- * Description: Interactive whole-website guidance system powered by Techno AI with passive browser/edge personalization, cross-page Follow-Me Spotlight Tours, Command-K Search, and Context-Aware Techno AI.
+ * Plugin Name: Techno Services — Detailed Techno AI Whole-Website Guide
+ * Description: Executive dual-mode guidance system combining granular section-by-section page walkthroughs, descriptive role pathfinding, passive Techno AI 6-stop whole-website Follow-Me tours, Command-K Search, and Context-Aware Techno AI.
  */
 if (!defined('ABSPATH')) exit;
 
 add_filter('litespeed_optimize_js_excludes', function ($list) {
     $list[] = 'ts-site-guide-js';
     $list[] = 'ts_tour_prompt_never_v2';
-    $list[] = 'ts_cross_tour_v1';
+    $list[] = 'ts_cross_tour_v2';
     return $list;
 });
 add_filter('litespeed_optimize_css_excludes', function ($list) {
@@ -40,7 +40,7 @@ add_action('wp_head', function () {
             opacity:0!important;pointer-events:none!important;transform:translateY(10px)!important;
         }
 
-        /* 1. Bottom-Left Techno AI | Guide Trigger Pill */
+        /* 1. Bottom-Left Techno AI | Guide Pill */
         #ts-guide-fab{
             position:fixed!important;left:18px!important;bottom:calc(18px + env(safe-area-inset-bottom, 0px))!important;
             z-index:999980!important;height:44px!important;
@@ -59,36 +59,25 @@ add_action('wp_head', function () {
             display:inline-flex!important;align-items:center!important;justify-content:center!important;
             color:#fff!important;flex-shrink:0!important;position:relative!important;
         }
-        .tsgf-pulse::after{
-            content:'';position:absolute;inset:-3px;border-radius:50%;border:1.5px solid rgba(56,189,248,.58);
-            animation:tsgfRing 2.6s ease-out infinite;
-        }
+        .tsgf-pulse::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1.5px solid rgba(56,189,248,.58);animation:tsgfRing 2.6s ease-out infinite}
         @keyframes tsgfRing{0%{transform:scale(.9);opacity:.85}100%{transform:scale(1.45);opacity:0}}
-        .tsgf-live{
-            position:absolute!important;right:-1px!important;bottom:-1px!important;
-            width:8px!important;height:8px!important;border-radius:50%!important;
-            background:#34d399!important;border:1.5px solid #091428!important;box-shadow:0 0 8px rgba(52,211,153,.9)!important;
-        }
+        .tsgf-live{position:absolute!important;right:-1px!important;bottom:-1px!important;width:8px!important;height:8px!important;border-radius:50%!important;background:#34d399!important;border:1.5px solid #091428!important;box-shadow:0 0 8px rgba(52,211,153,.9)!important}
         .tsgf-lbl{font-size:13px!important;font-weight:800!important;white-space:nowrap!important;color:#fff!important}
         .tsgf-div{width:1px!important;height:13px!important;background:rgba(148,163,184,.34)!important;flex-shrink:0!important}
         .tsgf-sub{font-size:12px!important;font-weight:600!important;color:#93c5fd!important;white-space:nowrap!important}
-        .tsgf-kbd{
-            font-size:10px!important;font-weight:700!important;color:#93c5fd!important;
-            background:rgba(255,255,255,.1)!important;border:1px solid rgba(148,163,184,.28)!important;
-            padding:3px 6px!important;border-radius:6px!important;line-height:1!important;
-        }
+        .tsgf-kbd{font-size:10px!important;font-weight:700!important;color:#93c5fd!important;background:rgba(255,255,255,.1)!important;border:1px solid rgba(148,163,184,.28)!important;padding:3px 6px!important;border-radius:6px!important;line-height:1!important}
 
-        /* 2. Executive Command & Guidance Modal */
+        /* 2. Executive Command Modal */
         #ts-guide-backdrop{
             position:fixed!important;inset:0!important;z-index:999990!important;
-            background:rgba(6,12,24,.72)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+            background:rgba(6,12,24,.74)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
             display:none!important;align-items:center!important;justify-content:center!important;padding:20px!important;
         }
         #ts-guide-backdrop.open{display:flex!important}
         .tsgm-shell{
-            width:100%!important;max-width:860px!important;max-height:88vh!important;
-            background:#ffffff!important;border:1px solid rgba(148,163,184,.22)!important;border-radius:24px!important;
-            box-shadow:0 36px 80px -12px rgba(4,9,20,.55)!important;overflow:hidden!important;
+            width:100%!important;max-width:880px!important;max-height:89vh!important;
+            background:#ffffff!important;border:1px solid rgba(148,163,184,.24)!important;border-radius:24px!important;
+            box-shadow:0 36px 80px -12px rgba(4,9,20,.56)!important;overflow:hidden!important;
             display:flex!important;flex-direction:column!important;animation:tsgmPop .22s cubic-bezier(.16,1,.3,1);
         }
         @keyframes tsgmPop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -99,7 +88,7 @@ add_action('wp_head', function () {
         }
         .tsgm-htop{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:14px!important;margin-bottom:14px!important}
         .tsgm-kicker{display:inline-flex!important;align-items:center!important;gap:6px!important;font-size:10px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.14em!important;color:#7dd3fc!important;margin-bottom:4px!important}
-        .tsgm-title{margin:0!important;font-size:19.5px!important;font-weight:800!important;color:#fff!important;line-height:1.2!important;letter-spacing:-0.02em!important}
+        .tsgm-title{margin:0!important;font-size:19.5px!important;font-weight:800!important;color:#fff!important;line-height:1.2!important}
         .tsgm-sub{margin:4px 0 0!important;font-size:12.5px!important;color:#cbd5e1!important;line-height:1.45!important}
         .tsgm-close{
             width:34px!important;height:34px!important;padding:0!important;border-radius:999px!important;
@@ -108,7 +97,6 @@ add_action('wp_head', function () {
         }
         .tsgm-close:hover{background:rgba(255,255,255,.22)!important}
 
-        /* Single-Row Segmented Tab Bar */
         .tsgm-tabs{
             display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;
             background:rgba(5,12,26,.46)!important;border:1px solid rgba(148,163,184,.18)!important;
@@ -124,17 +112,17 @@ add_action('wp_head', function () {
         .tsgm-tab.active{background:#ffffff!important;color:#0b1c39!important;box-shadow:0 4px 12px rgba(7,14,28,.22)!important}
         .tsgm-tab-ai.active{background:linear-gradient(135deg,#e0f2fe,#ffffff)!important;color:#153b73!important}
 
-        .tsgm-body{padding:20px 24px!important;overflow-y:auto!important;flex:1 1 auto!important;background:#f8fafc!important;-webkit-overflow-scrolling:touch}
+        .tsgm-body{padding:18px 24px!important;overflow-y:auto!important;flex:1 1 auto!important;background:#f8fafc!important;-webkit-overflow-scrolling:touch}
         .tsgm-pane{display:none!important}
         .tsgm-pane.active{display:block!important}
 
-        /* Pane 1: Techno AI Personalized Guide + Interactive Role Switcher */
+        /* Pane 1: AI Personalized Briefing + Rich 2x2 Descriptive Role Cards */
         .tsgm-ai-hero{
             background:linear-gradient(135deg,#0b1c39 0%,#153b73 60%,#1e40af 100%)!important;
-            color:#ffffff!important;border-radius:16px!important;padding:17px 19px!important;margin-bottom:14px!important;
-            display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
-            box-shadow:0 10px 24px rgba(15,41,77,.18)!important;
+            color:#ffffff!important;border-radius:16px!important;padding:16px 18px!important;margin-bottom:14px!important;
+            box-shadow:0 10px 24px rgba(15,41,77,.16)!important;
         }
+        .tsgm-ai-hero-top{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important}
         .tsgm-ai-badge{
             display:inline-flex!important;align-items:center!important;gap:5px!important;
             font-size:10px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.12em!important;
@@ -142,24 +130,40 @@ add_action('wp_head', function () {
             padding:3px 9px!important;border-radius:999px!important;margin-bottom:6px!important;
         }
         .tsgm-ai-hero h4{margin:0 0 4px!important;font-size:15.5px!important;font-weight:800!important;color:#fff!important}
-        .tsgm-ai-hero p{margin:0!important;font-size:12.3px!important;color:#cbd5e1!important;max-width:500px!important;line-height:1.45!important}
+        .tsgm-ai-hero p{margin:0!important;font-size:12.2px!important;color:#cbd5e1!important;max-width:520px!important;line-height:1.45!important}
+        .tsgm-hero-chips{display:flex!important;flex-wrap:wrap!important;gap:5px!important;margin-top:10px!important}
+        .tsgm-hero-chips span{background:rgba(255,255,255,.1)!important;border:1px solid rgba(147,197,253,.24)!important;color:#e0f2fe!important;padding:3px 8px!important;border-radius:999px!important;font-size:10.6px!important;font-weight:700!important}
+        .tsgm-hero-btns{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:12px!important}
 
-        .tsgm-roles{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin-bottom:14px!important}
+        .tsgm-primary-btn{
+            background:#ffffff!important;color:#0b1c39!important;border:none!important;
+            border-radius:10px!important;padding:10px 15px!important;font-size:12.4px!important;font-weight:800!important;
+            cursor:pointer!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;white-space:nowrap!important;
+        }
+        .tsgm-primary-btn:hover{background:#e0f2fe!important}
+        .tsgm-primary-btn.ghost{background:rgba(255,255,255,.12)!important;color:#ffffff!important;border:1px solid rgba(148,163,184,.35)!important}
+        .tsgm-primary-btn.ghost:hover{background:rgba(255,255,255,.2)!important}
+        .tsgm-primary-btn.cobalt{background:linear-gradient(135deg,#21559B,#153b73)!important;color:#fff!important}
+
+        .tsgm-sec-lbl{font-size:11px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.1em!important;color:#475569!important;margin:0 0 8px!important}
+        .tsgm-roles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin-bottom:14px!important}
         .tsgm-role{
-            text-align:left!important;background:#ffffff!important;border:1.5px solid #e2e8f0!important;border-radius:12px!important;
-            padding:10px 11px!important;cursor:pointer!important;transition:all .16s ease!important;
-            display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;
+            text-align:left!important;background:#ffffff!important;border:1.5px solid #e2e8f0!important;border-radius:14px!important;
+            padding:12px 13px!important;cursor:pointer!important;transition:all .16s ease!important;
+            display:flex!important;gap:11px!important;align-items:flex-start!important;width:100%!important;
         }
         .tsgm-role:hover{border-color:#93c5fd!important;background:#f8fbff!important}
-        .tsgm-role.active{border-color:#21559B!important;background:#eff6ff!important;box-shadow:0 4px 12px rgba(33,85,155,.1)!important}
+        .tsgm-role.active{border-color:#21559B!important;background:#eff6ff!important;box-shadow:0 6px 16px rgba(33,85,155,.11)!important}
         .tsgm-rico{
-            width:30px!important;height:30px!important;padding:0!important;border-radius:8px!important;
+            width:36px!important;height:36px!important;padding:0!important;border-radius:10px!important;
             background:#dbeafe!important;color:#21559B!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;
         }
         .tsgm-rico.teal{background:#ccfbf1!important;color:#0f766e!important}
         .tsgm-rico.amber{background:#fef3c7!important;color:#b45309!important}
         .tsgm-rico.purple{background:#f3e8ff!important;color:#7e22ce!important}
-        .tsgm-role strong{display:block!important;font-size:12.2px!important;font-weight:800!important;color:#0f172a!important;line-height:1.2!important}
+        .tsgm-rtxt{min-width:0!important}
+        .tsgm-role strong{display:block!important;font-size:13.2px!important;font-weight:800!important;color:#0f172a!important;line-height:1.25!important}
+        .tsgm-role span{display:block!important;font-size:11.5px!important;color:#475569!important;line-height:1.38!important;margin-top:2px!important}
 
         .tsgm-route-box{
             background:#ffffff!important;border:1px solid #cbd5e1!important;border-top:3px solid #21559B!important;
@@ -175,24 +179,27 @@ add_action('wp_head', function () {
         }
         .tsgm-step:hover{border-color:#21559B!important;background:#eff6ff!important;transform:translateY(-1px)}
         .tsgm-step small{display:block!important;font-size:9.8px!important;font-weight:800!important;text-transform:uppercase!important;color:#21559B!important;letter-spacing:.08em!important;margin-bottom:3px!important}
-        .tsgm-step strong{display:block!important;font-size:12.7px!important;font-weight:800!important;color:#0f172a!important;line-height:1.25!important}
+        .tsgm-step strong{display:block!important;font-size:12.6px!important;font-weight:800!important;color:#0f172a!important;line-height:1.25!important}
         .tsgm-step span{display:block!important;font-size:11.3px!important;color:#475569!important;line-height:1.38!important}
 
-        /* Pane 2: Interactive Whole-Website Tour Itinerary */
+        /* Pane 2: Dual-Mode Interactive Tour Launcher */
+        .tsgm-mode-bar{
+            display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;
+            background:#e2e8f0!important;padding:4px!important;border-radius:12px!important;margin-bottom:12px!important;
+        }
+        .tsgm-mode-btn{
+            background:transparent!important;border:none!important;border-radius:9px!important;padding:9px 10px!important;
+            font-size:12.2px!important;font-weight:800!important;color:#334155!important;cursor:pointer!important;transition:all .15s!important;
+        }
+        .tsgm-mode-btn.active{background:#ffffff!important;color:#0f294d!important;box-shadow:0 2px 8px rgba(15,23,42,.08)!important}
+
         .tsgm-tour-hero{
             background:linear-gradient(135deg,#0b1c39,#1a4482)!important;color:#fff!important;
-            border-radius:16px!important;padding:18px 20px!important;
-            display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;margin-bottom:14px!important;
+            border-radius:16px!important;padding:16px 18px!important;
+            display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin-bottom:13px!important;
         }
-        .tsgm-tour-hero h4{margin:0 0 4px!important;font-size:15.5px!important;font-weight:800!important;color:#fff!important}
-        .tsgm-tour-hero p{margin:0!important;font-size:12.4px!important;color:#cbd5e1!important;max-width:460px!important;line-height:1.45!important}
-        .tsgm-primary-btn{
-            background:#ffffff!important;color:#0b1c39!important;border:none!important;
-            border-radius:10px!important;padding:10px 16px!important;font-size:12.6px!important;font-weight:800!important;
-            cursor:pointer!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;white-space:nowrap!important;
-        }
-        .tsgm-primary-btn:hover{background:#e0f2fe!important}
-        .tsgm-primary-btn.cobalt{background:linear-gradient(135deg,#21559B,#153b73)!important;color:#fff!important}
+        .tsgm-tour-hero h4{margin:0 0 4px!important;font-size:15px!important;font-weight:800!important;color:#fff!important}
+        .tsgm-tour-hero p{margin:0!important;font-size:12.2px!important;color:#cbd5e1!important;max-width:470px!important;line-height:1.45!important}
 
         .tsgm-stop-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
         .tsgm-stop-chip{
@@ -204,9 +211,9 @@ add_action('wp_head', function () {
             width:26px!important;height:26px!important;border-radius:8px!important;background:#dbeafe!important;color:#1d4ed8!important;
             font-size:11.5px!important;font-weight:800!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;margin-top:1px!important;
         }
+        .tsgm-stop-chip em{display:inline-block!important;font-style:normal!important;font-size:9.6px!important;font-weight:800!important;text-transform:uppercase!important;color:#21559B!important;letter-spacing:.07em!important;margin-bottom:2px!important}
         .tsgm-stop-chip strong{display:block!important;font-size:12.6px!important;font-weight:800!important;color:#0f172a!important;line-height:1.25!important}
-        .tsgm-stop-chip em{display:inline-block!important;font-style:normal!important;font-size:9.8px!important;font-weight:800!important;text-transform:uppercase!important;color:#21559B!important;letter-spacing:.06em!important;margin-bottom:2px!important}
-        .tsgm-stop-chip span{display:block!important;font-size:11.2px!important;color:#64748b!important;margin-top:2px!important;line-height:1.38!important}
+        .tsgm-stop-chip span{display:block!important;font-size:11.2px!important;color:#475569!important;margin-top:3px!important;line-height:1.38!important}
 
         /* Pane 3: Command-K Search */
         .tsgm-search-wrap{position:relative!important;margin-bottom:12px!important}
@@ -217,17 +224,14 @@ add_action('wp_head', function () {
         }
         .tsgm-search:focus{border-color:#21559B!important;box-shadow:0 0 0 3px rgba(33,85,155,.12)!important}
         .tsgm-search-ico{position:absolute!important;left:13px!important;top:50%!important;transform:translateY(-50%)!important;color:#64748b!important;pointer-events:none!important}
-        .tsgm-results{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;max-height:310px!important;overflow-y:auto!important}
-        .tsgm-res{
-            display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
-            background:#ffffff!important;border:1px solid #e2e8f0!important;border-radius:11px!important;padding:10px 12px!important;text-decoration:none!important;
-        }
+        .tsgm-results{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;max-height:320px!important;overflow-y:auto!important}
+        .tsgm-res{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;background:#ffffff!important;border:1px solid #e2e8f0!important;border-radius:11px!important;padding:10px 12px!important;text-decoration:none!important}
         .tsgm-res:hover{border-color:#21559B!important;background:#eff6ff!important}
         .tsgm-res strong{display:block!important;font-size:12.8px!important;font-weight:800!important;color:#0f172a!important}
         .tsgm-res span{display:block!important;font-size:11.3px!important;color:#64748b!important;margin-top:2px!important}
         .tsgm-res em{font-style:normal!important;font-size:9.5px!important;font-weight:800!important;text-transform:uppercase!important;padding:3px 7px!important;border-radius:6px!important;background:#f1f5f9!important;color:#334155!important;white-space:nowrap!important}
 
-        /* Pane 4: Techno AI Interactive Workspace */
+        /* Pane 4: Context-Aware Techno AI Workspace */
         .tsai-shell{background:#ffffff!important;border:1px solid #cbd5e1!important;border-radius:16px!important;overflow:hidden!important;box-shadow:0 8px 24px rgba(15,23,42,.06)!important;display:flex!important;flex-direction:column!important}
         .tsai-bar{background:linear-gradient(135deg,#0b172a,#173f78)!important;padding:11px 14px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;color:#fff!important}
         .tsai-brand{display:flex!important;align-items:center!important;gap:9px!important}
@@ -239,7 +243,7 @@ add_action('wp_head', function () {
         .tsai-clr{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.22)!important;color:#e2e8f0!important;padding:5px 10px!important;border-radius:8px!important;font-size:11px!important;font-weight:700!important;cursor:pointer!important}
         .tsai-clr:hover{background:rgba(255,255,255,.22)!important}
 
-        .tsai-feed{height:285px!important;overflow-y:auto!important;padding:14px!important;background:#f8fafc!important;display:flex!important;flex-direction:column!important;gap:10px!important}
+        .tsai-feed{height:290px!important;overflow-y:auto!important;padding:14px!important;background:#f8fafc!important;display:flex!important;flex-direction:column!important;gap:10px!important}
         .tsai-msg{max-width:88%!important;padding:10px 13px!important;border-radius:14px!important;font-size:13px!important;line-height:1.52!important;word-break:break-word!important}
         .tsai-msg.user{align-self:flex-end!important;background:linear-gradient(135deg,#21559B,#153b73)!important;color:#ffffff!important;border-bottom-right-radius:4px!important}
         .tsai-msg.bot{align-self:flex-start!important;background:#ffffff!important;color:#0f172a!important;border:1px solid #e2e8f0!important;border-bottom-left-radius:4px!important;box-shadow:0 2px 8px rgba(15,23,42,.04)!important}
@@ -277,40 +281,50 @@ add_action('wp_head', function () {
         .tsgm-foot-cta{background:none!important;border:none!important;color:#21559B!important;font-size:12.2px!important;font-weight:800!important;cursor:pointer!important;padding:0!important}
         .tsgm-foot-cta:hover{text-decoration:underline!important}
 
-        /* 3. Interactive Cross-Page Follow-Me Spotlight Tour Overlay */
+        /* 3. Detailed Executive Spotlight Tour Overlay */
         #ts-tour-overlay{position:fixed!important;inset:0!important;z-index:999995!important;display:none!important;pointer-events:none!important}
         #ts-tour-overlay.active{display:block!important}
         #ts-tour-spot{
             position:fixed!important;border-radius:14px!important;border:2.5px solid #38bdf8!important;
-            box-shadow:0 0 0 9999px rgba(6,12,24,.74),0 0 32px rgba(56,189,248,.52)!important;
+            box-shadow:0 0 0 9999px rgba(6,12,24,.76),0 0 32px rgba(56,189,248,.52)!important;
             transition:top .32s cubic-bezier(.16,1,.3,1),left .32s cubic-bezier(.16,1,.3,1),width .32s cubic-bezier(.16,1,.3,1),height .32s cubic-bezier(.16,1,.3,1)!important;
             pointer-events:none!important;
         }
         #ts-tour-card{
-            position:fixed!important;width:392px!important;max-width:calc(100vw - 24px)!important;
-            background:#ffffff!important;border:1px solid rgba(148,163,184,.35)!important;border-top:4px solid #21559B!important;
-            border-radius:18px!important;padding:16px 18px!important;box-shadow:0 28px 64px rgba(4,9,20,.5)!important;
+            position:fixed!important;width:436px!important;max-width:calc(100vw - 24px)!important;max-height:74dvh!important;overflow-y:auto!important;
+            background:#ffffff!important;border:1px solid rgba(148,163,184,.36)!important;border-top:4px solid #21559B!important;
+            border-radius:18px!important;padding:16px 18px!important;box-shadow:0 28px 64px rgba(4,9,20,.54)!important;
             pointer-events:auto!important;transition:top .28s ease,left .28s ease!important;
         }
         .tstc-meta{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;margin-bottom:8px!important}
+        .tstc-meta-l{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:wrap!important}
         .tstc-step{font-size:10px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.1em!important;color:#21559B!important;background:#eff6ff!important;padding:4px 9px!important;border-radius:999px!important}
-        .tstc-x{width:28px!important;height:28px!important;padding:0!important;border-radius:999px!important;background:#f1f5f9!important;border:none!important;color:#475569!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
-        .tstc-route{display:flex!important;flex-wrap:wrap!important;gap:5px!important;margin-bottom:10px!important}
+        .tstc-mode-sw{
+            font-size:10.2px!important;font-weight:800!important;color:#0f294d!important;background:#f1f5f9!important;border:1px solid #cbd5e1!important;
+            padding:4px 8px!important;border-radius:999px!important;cursor:pointer!important;
+        }
+        .tstc-mode-sw:hover{background:#e2e8f0!important}
+        .tstc-x{width:28px!important;height:28px!important;padding:0!important;border-radius:999px!important;background:#f1f5f9!important;border:none!important;color:#475569!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important}
+        .tstc-route{display:flex!important;gap:5px!important;margin-bottom:10px!important;overflow-x:auto!important;scrollbar-width:none;padding-bottom:2px!important}
+        .tstc-route::-webkit-scrollbar{display:none}
         .tstc-pill{
             background:#f1f5f9!important;border:1px solid #e2e8f0!important;color:#475569!important;
-            padding:4px 8px!important;border-radius:999px!important;font-size:10.6px!important;font-weight:700!important;cursor:pointer!important;
+            padding:4px 9px!important;border-radius:999px!important;font-size:10.6px!important;font-weight:700!important;cursor:pointer!important;white-space:nowrap!important;flex-shrink:0!important;
         }
         .tstc-pill.active{background:#21559B!important;border-color:#21559B!important;color:#ffffff!important}
         .tstc-pill.done{background:#dcfce7!important;border-color:#86efac!important;color:#166534!important}
-        .tstc-h{margin:0 0 5px!important;font-size:15.5px!important;font-weight:800!important;color:#0f172a!important;line-height:1.25!important}
-        .tstc-p{margin:0 0 8px!important;font-size:12.6px!important;color:#334155!important;line-height:1.5!important}
-        .tstc-why{background:#f8fafc!important;border-left:3px solid #38bdf8!important;padding:7px 10px!important;border-radius:6px!important;font-size:11.6px!important;color:#0f294d!important;margin-bottom:11px!important;line-height:1.4!important}
+        .tstc-kicker{font-size:10px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.11em!important;color:#0284c7!important;margin-bottom:3px!important}
+        .tstc-h{margin:0 0 6px!important;font-size:16px!important;font-weight:800!important;color:#0f172a!important;line-height:1.25!important}
+        .tstc-p{margin:0 0 10px!important;font-size:12.6px!important;color:#334155!important;line-height:1.5!important}
+        .tstc-bullets{list-style:none!important;margin:0 0 10px!important;padding:9px 11px!important;background:#f8fafc!important;border:1px solid #e2e8f0!important;border-radius:11px!important;display:flex!important;flex-direction:column!important;gap:5px!important}
+        .tstc-bullets li{position:relative!important;padding-left:15px!important;font-size:11.8px!important;color:#0f172a!important;line-height:1.4!important;font-weight:600!important;margin:0!important}
+        .tstc-bullets li::before{content:'';position:absolute;left:0;top:5px;width:6px;height:6px;border-radius:50%;background:#21559B}
+        .tstc-why{background:#eff6ff!important;border-left:3px solid #21559B!important;padding:7px 10px!important;border-radius:6px!important;font-size:11.5px!important;color:#0f294d!important;margin-bottom:11px!important;line-height:1.4!important}
         .tstc-prog{height:4px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:12px}
         .tstc-prog-fill{height:100%;background:linear-gradient(90deg,#21559B,#38bdf8);transition:width .25s ease}
         .tstc-nav{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:6px!important}
         .tstc-btn{padding:8px 12px!important;border-radius:9px!important;font-size:12px!important;font-weight:800!important;cursor:pointer!important;border:1px solid #cbd5e1!important;background:#f8fafc!important;color:#334155!important;white-space:nowrap!important}
         .tstc-btn.ai{background:#eff6ff!important;border-color:#93c5fd!important;color:#1d4ed8!important}
-        .tstc-btn.ai:hover{background:#dbeafe!important}
         .tstc-btn.pri{background:linear-gradient(135deg,#21559B,#153b73)!important;border-color:#21559B!important;color:#ffffff!important}
         .tstc-btn:disabled{opacity:.4!important;cursor:not-allowed!important}
 
@@ -321,7 +335,7 @@ add_action('wp_head', function () {
             .tsgf-sub{font-size:11.2px!important}
             .tsgf-kbd{display:none!important}
             #ts-guide-backdrop{padding:0!important;align-items:flex-end!important}
-            .tsgm-shell{max-width:100%!important;max-height:90dvh!important;border-radius:24px 24px 0 0!important;border-bottom:none!important}
+            .tsgm-shell{max-width:100%!important;max-height:91dvh!important;border-radius:24px 24px 0 0!important;border-bottom:none!important}
             .tsgm-grab{display:block!important}
             .tsgm-head{padding:10px 16px 14px!important}
             .tsgm-title{font-size:17px!important}
@@ -329,13 +343,16 @@ add_action('wp_head', function () {
             .tsgm-tab{font-size:11.4px!important;padding:8px 4px!important;gap:4px!important}
             .tsgm-tab svg{display:none!important}
             .tsgm-body{padding:14px 16px!important}
-            .tsgm-roles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+            .tsgm-roles{grid-template-columns:1fr!important;gap:8px!important}
             .tsgm-steps,.tsgm-stop-list,.tsgm-results{grid-template-columns:1fr!important}
-            .tsgm-primary-btn{width:100%!important}
+            .tsgm-hero-btns .tsgm-primary-btn{flex:1!important}
             .tsai-feed{height:44dvh!important;min-height:220px!important;max-height:330px!important}
             .tsgm-foot{padding:11px 16px calc(12px + env(safe-area-inset-bottom, 0px))!important}
             .tsgm-foot-note{display:none!important}
-            #ts-tour-card{left:12px!important;right:12px!important;width:auto!important;max-width:none!important;padding:14px 15px!important}
+            #ts-tour-card{left:12px!important;right:12px!important;width:auto!important;max-width:none!important;padding:14px 15px!important;max-height:60dvh!important}
+            .tstc-h{font-size:15px!important}
+            .tstc-p{font-size:12.2px!important}
+            .tstc-bullets li{font-size:11.3px!important}
         }
     </style>
     <?php
@@ -357,7 +374,7 @@ add_action('wp_footer', function () {
         <span class="tsgf-kbd">Ctrl K</span>
     </button>
 
-    <!-- Dedicated Unoptimized Stylesheet for Auto-Prompt Card (Immune to LiteSpeed CSS Combine) -->
+    <!-- Dedicated Unoptimized Stylesheet for Auto-Prompt Card -->
     <style id="ts-tour-prompt-css" data-no-optimize="1" data-cfasync="false">
         #ts-tour-prompt,#ts-tour-prompt *{
             box-sizing:border-box!important;
@@ -367,7 +384,7 @@ add_action('wp_footer', function () {
         #ts-tour-prompt{
             position:fixed!important;left:18px!important;right:auto!important;
             bottom:calc(76px + env(safe-area-inset-bottom, 0px))!important;
-            z-index:999985!important;width:348px!important;max-width:calc(100vw - 24px)!important;
+            z-index:999985!important;width:356px!important;max-width:calc(100vw - 24px)!important;
             display:block!important;margin:0!important;
             background:radial-gradient(circle at 90% 10%,rgba(56,189,248,.22),transparent 52%),linear-gradient(150deg,rgba(8,18,36,.97) 0%,rgba(16,40,78,.97) 100%)!important;
             backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
@@ -377,17 +394,13 @@ add_action('wp_footer', function () {
             transition:opacity .28s cubic-bezier(.16,1,.3,1),transform .28s cubic-bezier(.16,1,.3,1),visibility .28s!important;
         }
         #ts-tour-prompt.show{opacity:1!important;visibility:visible!important;transform:translateY(0) scale(1)!important;pointer-events:auto!important}
-        #ts-tour-prompt::after{
-            content:'';position:absolute;left:24px;bottom:-6px;width:11px;height:11px;
-            background:#0f264b;border-right:1px solid rgba(96,165,250,.48);border-bottom:1px solid rgba(96,165,250,.48);
-            transform:rotate(45deg);
-        }
+        #ts-tour-prompt::after{content:'';position:absolute;left:24px;bottom:-6px;width:11px;height:11px;background:#0f264b;border-right:1px solid rgba(96,165,250,.48);border-bottom:1px solid rgba(96,165,250,.48);transform:rotate(45deg)}
         #ts-tour-prompt .tstp-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin-bottom:7px!important}
         #ts-tour-prompt .tstp-kicker{display:inline-flex!important;align-items:center!important;gap:5px!important;font-size:10px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.1em!important;color:#7dd3fc!important}
         #ts-tour-prompt .tstp-x{width:24px!important;height:24px!important;padding:0!important;border-radius:999px!important;background:rgba(255,255,255,.12)!important;border:none!important;color:#cbd5e1!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:0!important;min-width:0!important;margin:0!important}
         #ts-tour-prompt .tstp-h{margin:0 0 5px!important;font-size:15px!important;font-weight:800!important;color:#ffffff!important;line-height:1.25!important}
         #ts-tour-prompt .tstp-p{margin:0 0 9px!important;font-size:12px!important;color:#cbd5e1!important;line-height:1.45!important}
-        #ts-tour-prompt .tstp-route{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px!important;margin-bottom:12px!important;font-size:10.5px!important;font-weight:700!important;color:#93c5fd!important}
+        #ts-tour-prompt .tstp-route{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px!important;margin-bottom:12px!important;font-size:10.4px!important;font-weight:700!important;color:#93c5fd!important}
         #ts-tour-prompt .tstp-route span{background:rgba(255,255,255,.09)!important;border:1px solid rgba(147,197,253,.24)!important;padding:2px 7px!important;border-radius:999px!important;color:#e0f2fe!important}
         #ts-tour-prompt .tstp-acts{display:flex!important;align-items:center!important;gap:8px!important}
         #ts-tour-prompt .tstp-go{flex:1!important;background:linear-gradient(135deg,#38bdf8,#21559B)!important;color:#ffffff!important;border:none!important;border-radius:10px!important;padding:9px 12px!important;font-size:12.2px!important;font-weight:800!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;white-space:nowrap!important;min-height:0!important;margin:0!important}
@@ -403,13 +416,13 @@ add_action('wp_footer', function () {
     <!-- Auto-Prompted Techno AI Personalized Tour Invitation -->
     <div id="ts-tour-prompt" role="dialog" aria-label="Techno AI Personalized Website Tour Prompt">
         <div class="tstp-top">
-            <span class="tstp-kicker" id="tsPromptBadge">&#10022; Techno AI &bull; Tailored Whole-Site Tour</span>
+            <span class="tstp-kicker" id="tsPromptBadge">&#10022; Techno AI &bull; Detailed Whole-Site Guide</span>
             <button type="button" class="tstp-x" id="tsPromptClose" aria-label="Dismiss for now">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
-        <h4 class="tstp-h" id="tsPromptTitle">Take a personalized tour of the whole site?</h4>
-        <p class="tstp-p" id="tsPromptBody">Walk interactively across our 4 divisions, pumping energy audit ROI tool, and verified project proofs in 45 seconds.</p>
+        <h4 class="tstp-h" id="tsPromptTitle">Take a detailed tour of the whole site?</h4>
+        <p class="tstp-p" id="tsPromptBody">Walk interactively across our 7 OEMs, 4 engineering divisions, energy audit ROI estimator, and verified project proofs.</p>
         <div class="tstp-route" id="tsPromptRoute"></div>
         <div class="tstp-acts">
             <button type="button" class="tstp-go" id="tsPromptStart">Start Interactive Tour &rarr;</button>
@@ -417,16 +430,16 @@ add_action('wp_footer', function () {
         </div>
     </div>
 
-    <!-- Command & Guidance Modal -->
+    <!-- Executive Guidance Modal -->
     <div id="ts-guide-backdrop" role="dialog" aria-modal="true" aria-label="Techno AI Website Guidance System">
         <div class="tsgm-shell">
             <div class="tsgm-head">
                 <div class="tsgm-grab"></div>
                 <div class="tsgm-htop">
                     <div>
-                        <div class="tsgm-kicker">&#10022; Powered by Techno AI &bull; Whole-Website Guide</div>
-                        <h3 class="tsgm-title">Your Interactive Techno Services Guide</h3>
-                        <p class="tsgm-sub">Tailored whole-site walkthrough, role-based quick paths, instant search, and live Techno AI assistant.</p>
+                        <div class="tsgm-kicker">&#10022; Powered by Techno AI &bull; Interactive Wayfinder</div>
+                        <h3 class="tsgm-title">How can we guide your visit today?</h3>
+                        <p class="tsgm-sub">Launch a personalized 6-stop whole-site walkthrough, inspect this page section-by-section, pick a role path, or ask Techno AI.</p>
                     </div>
                     <button type="button" class="tsgm-close" id="tsGuideClose" aria-label="Close Guide">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -435,11 +448,11 @@ add_action('wp_footer', function () {
                 <div class="tsgm-tabs" role="tablist">
                     <button type="button" class="tsgm-tab active" data-pane="roles">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                        Your Guide
+                        Paths
                     </button>
                     <button type="button" class="tsgm-tab" data-pane="tour">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                        Site Tour
+                        Guided Tour
                     </button>
                     <button type="button" class="tsgm-tab" data-pane="search">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -452,46 +465,57 @@ add_action('wp_footer', function () {
             </div>
 
             <div class="tsgm-body">
-                <!-- PANE 1: Personalized AI Overview + Role Perspective Switcher -->
+                <!-- PANE 1: Techno AI Briefing + Detailed 2x2 Role Paths -->
                 <div class="tsgm-pane active" data-pane="roles">
                     <div class="tsgm-ai-hero">
-                        <div>
-                            <div class="tsgm-ai-badge" id="tsGuideHeroBadge">&#10022; Techno AI Personalized Route</div>
-                            <h4 id="tsGuideHeroTitle">Whole-Website Interactive Engineering Tour</h4>
-                            <p id="tsGuideHeroDesc">Tailored automatically to your visit—launch the interactive follow-me tour across pages or switch perspective below.</p>
+                        <div class="tsgm-ai-hero-top">
+                            <div>
+                                <div class="tsgm-ai-badge" id="tsGuideHeroBadge">&#10022; Techno AI Personalized Route</div>
+                                <h4 id="tsGuideHeroTitle">Complete Techno Services Engineering Tour</h4>
+                                <p id="tsGuideHeroDesc">Tailored silently to your session—follow a 6-stop guided walkthrough across pages, or inspect this page section by section.</p>
+                            </div>
                         </div>
-                        <button type="button" class="tsgm-primary-btn" id="tsHeroLaunchTour">Launch Site Tour &rarr;</button>
+                        <div class="tsgm-hero-chips" id="tsGuideHeroChips"></div>
+                        <div class="tsgm-hero-btns">
+                            <button type="button" class="tsgm-primary-btn" id="tsHeroLaunchWhole">Start 6-Stop Whole-Site Tour &rarr;</button>
+                            <button type="button" class="tsgm-primary-btn ghost" id="tsHeroLaunchPage">This Page Deep Walkthrough</button>
+                        </div>
                     </div>
 
+                    <div class="tsgm-sec-lbl">Or Explore by Role Perspective</div>
                     <div class="tsgm-roles" id="tsRoleGrid">
-                        <button type="button" class="tsgm-role active" data-role="ai">
-                            <span class="tsgm-rico">&#10022;</span>
-                            <strong>Techno AI Pick</strong>
-                        </button>
-                        <button type="button" class="tsgm-role" data-role="plant">
-                            <span class="tsgm-rico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 20h20M4 20V8l6 4V8l6 4V4h4v16"/></svg></span>
-                            <strong>Plant &amp; Infra</strong>
+                        <button type="button" class="tsgm-role active" data-role="plant">
+                            <span class="tsgm-rico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V8l6 4V8l6 4V4h4v16"/></svg></span>
+                            <div class="tsgm-rtxt"><strong>Plant, Utility &amp; Infra Client</strong><span>Pumping, WTP/STP recycling, HT/LT drives, solar water &amp; energy audits.</span></div>
                         </button>
                         <button type="button" class="tsgm-role" data-role="oem">
-                            <span class="tsgm-rico teal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg></span>
-                            <strong>OEM Partner</strong>
+                            <span class="tsgm-rico teal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18"/></svg></span>
+                            <div class="tsgm-rtxt"><strong>Technology Provider / OEM</strong><span>Exploring an Eastern &amp; North-East India authorized channel partner.</span></div>
                         </button>
                         <button type="button" class="tsgm-role" data-role="talent">
-                            <span class="tsgm-rico amber"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
-                            <strong>Careers</strong>
+                            <span class="tsgm-rico amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                            <div class="tsgm-rtxt"><strong>Engineer &amp; Career Seeker</strong><span>Discovering our 4 operational squads, OEM training &amp; open tracks.</span></div>
+                        </button>
+                        <button type="button" class="tsgm-role" data-role="docs">
+                            <span class="tsgm-rico purple"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+                            <div class="tsgm-rtxt"><strong>Brochures, OEMs &amp; AMC Desk</strong><span>Corporate docs, official OEM portals, 3 hubs &amp; 24&times;7 field service.</span></div>
                         </button>
                     </div>
                     <div class="tsgm-route-box" id="tsRouteBox"></div>
                 </div>
 
-                <!-- PANE 2: Whole-Website Interactive Tour Itinerary -->
+                <!-- PANE 2: Dual-Mode Guided Tour (AI Whole-Website vs This Page Deep Dive) -->
                 <div class="tsgm-pane" data-pane="tour">
+                    <div class="tsgm-mode-bar">
+                        <button type="button" class="tsgm-mode-btn active" id="tsModeWholeBtn">&#10022; AI Whole-Website Tour (6 Stops)</button>
+                        <button type="button" class="tsgm-mode-btn" id="tsModePageBtn">This Page Deep Walkthrough</button>
+                    </div>
                     <div class="tsgm-tour-hero">
                         <div>
-                            <h4 id="tsTourHeroTitle">Interactive Whole-Website Tour</h4>
-                            <p id="tsTourHeroDesc">This guided spotlight follows you seamlessly across pages—tap any stop below to jump straight there, or start from Step 1.</p>
+                            <h4 id="tsTourHeroTitle">Complete Techno Services Engineering Tour</h4>
+                            <p id="tsTourHeroDesc">Follows you smoothly across pages with detailed specs, key takeaways, and 1-tap Techno AI questions at every stop.</p>
                         </div>
-                        <button type="button" class="tsgm-primary-btn" id="tsStartTourBtn">Start Whole-Site Tour &rarr;</button>
+                        <button type="button" class="tsgm-primary-btn" id="tsStartTourBtn">Start Guided Tour &rarr;</button>
                     </div>
                     <div class="tsgm-stop-list" id="tsTourPreviewList"></div>
                 </div>
@@ -543,19 +567,24 @@ add_action('wp_footer', function () {
         </div>
     </div>
 
-    <!-- Interactive Cross-Page Spotlight Tour Overlay -->
+    <!-- Detailed Dual-Mode Spotlight Tour Overlay -->
     <div id="ts-tour-overlay" aria-live="polite">
         <div id="ts-tour-spot"></div>
         <div id="ts-tour-card">
             <div class="tstc-meta">
-                <span class="tstc-step" id="tstcStep">STEP 1 OF 4</span>
+                <div class="tstc-meta-l">
+                    <span class="tstc-step" id="tstcStep">STOP 1 OF 6</span>
+                    <button type="button" class="tstc-mode-sw" id="tstcSwitchMode">Switch to Page Dive</button>
+                </div>
                 <button type="button" class="tstc-x" id="tstcClose" aria-label="End Tour">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
             <div class="tstc-route" id="tstcRoute"></div>
+            <div class="tstc-kicker" id="tstcKicker"></div>
             <h4 class="tstc-h" id="tstcTitle"></h4>
             <p class="tstc-p" id="tstcDesc"></p>
+            <ul class="tstc-bullets" id="tstcBullets"></ul>
             <div class="tstc-why" id="tstcWhy"></div>
             <div class="tstc-prog"><div class="tstc-prog-fill" id="tstcProg"></div></div>
             <div class="tstc-nav">
@@ -582,29 +611,27 @@ add_action('wp_footer', function () {
         var routeBox = document.getElementById('tsRouteBox');
         var tourPrevList = document.getElementById('tsTourPreviewList');
 
-        // Ensure overlays are direct children of body so no parent CSS clips them
         [backdrop, overlay, tourPrompt].forEach(function(el){
             if (el && el.parentNode !== document.body) document.body.appendChild(el);
         });
 
-        /* 1. PASSIVE 5-LAYER DIAGNOSTIC COLLECTOR (Zero PII, Zero Popups) */
+        /* 1. PASSIVE 5-LAYER DIAGNOSTIC COLLECTOR (Zero PII) */
         var MEM_KEY = 'ts_visit_mem_v1';
-        var PLAN_CACHE_KEY = 'ts_ai_guide_plan_v1';
-        var CROSS_TOUR_KEY = 'ts_cross_tour_v1';
+        var PLAN_CACHE_KEY = 'ts_ai_guide_plan_v2';
+        var CROSS_TOUR_KEY = 'ts_cross_tour_v2';
         var PROMPT_NEVER_KEY = 'ts_tour_prompt_never_v2';
         var PROMPT_SEEN_KEY = 'ts_tour_started_session_v2';
-        var maxScrollPct = 0;
-        var lingeredSection = 'hero';
 
-        window.addEventListener('scroll', function(){
-            var h = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-            var pct = Math.round((window.scrollY / h) * 100);
-            if (pct > maxScrollPct) maxScrollPct = pct;
-        }, {passive:true});
+        function normPath(u){
+            try {
+                var p = new URL(u, window.location.origin).pathname || '/';
+                p = p.replace(/\/+$/, '') + '/';
+                return p === '//' ? '/' : p;
+            } catch(e){ return '/'; }
+        }
 
         function collectDiagnostics(){
-            var path = (window.location.pathname || '/').replace(/\/+$/, '') + '/';
-            if (path === '//') path = '/';
+            var path = normPath(window.location.href);
             var mem = {visitCount: 0, pagesVisited: [], oemsViewed: [], lastDivision: ''};
             try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(MEM_KEY) || '{}')); } catch(e){}
             if (!sessionStorage.getItem('ts_visit_counted_v1')) {
@@ -612,14 +639,7 @@ add_action('wp_footer', function () {
                 try { sessionStorage.setItem('ts_visit_counted_v1', '1'); } catch(e){}
             }
             if (mem.pagesVisited.indexOf(path) === -1) mem.pagesVisited = mem.pagesVisited.concat([path]).slice(-10);
-            var oems = ['grundfos','ion-exchange','aqua-machineries','sam-turbo','premium-transmission','marathon','bharat-bijlee'];
-            oems.forEach(function(o){ if (path.indexOf(o) !== -1 && mem.oemsViewed.indexOf(o) === -1) mem.oemsViewed.push(o); });
-            if (path.indexOf('/pumping') !== -1) mem.lastDivision = 'pumping';
-            else if (path.indexOf('/treatment') !== -1) mem.lastDivision = 'treatment';
-            else if (path.indexOf('/power-transmission') !== -1) mem.lastDivision = 'drives';
-            else if (path.indexOf('/renewable-energy') !== -1) mem.lastDivision = 'solar';
             try { localStorage.setItem(MEM_KEY, JSON.stringify(mem)); } catch(e){}
-
             var qs = new URLSearchParams(window.location.search || '');
             var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
             return {
@@ -630,79 +650,229 @@ add_action('wp_footer', function () {
                 isMobile: window.innerWidth <= 768 || (navigator.maxTouchPoints || 0) > 0,
                 viewportW: window.innerWidth,
                 effectiveType: conn.effectiveType || '4g',
-                saveData: !!conn.saveData,
                 localHour: new Date().getHours(),
                 visitCount: mem.visitCount,
                 pagesVisited: mem.pagesVisited,
-                oemsViewed: mem.oemsViewed,
-                lastDivision: mem.lastDivision,
-                lingeredSection: lingeredSection,
-                maxScrollPct: maxScrollPct
+                oemsViewed: mem.oemsViewed
             };
         }
 
-        function normPath(u){
-            try {
-                var p = new URL(u, window.location.origin).pathname || '/';
-                p = p.replace(/\/+$/, '') + '/';
-                return p === '//' ? '/' : p;
-            } catch(e){ return '/'; }
-        }
-
-        /* Instant Deterministic Fallback Plan (<20ms before Techno AI responds) */
         function buildLocalFallback(diag){
-            var cur = diag.pathname || '/';
             var stops = [
-                {id:'home_marquee', path:'/', url:BASE + '/', selector:'#ts-executive-logo-marquee', pageLabel:'Home', title:'7 Authorized OEMs & Institutional Proof', desc:'Inspect our 7 authorized OEM principals and PSU / core-sector track record.', why:'Verifies authorized OEM backing immediately.', askPrompt:'Which of your 7 authorized OEM principals match my plant requirements?'},
-                {id:'pumping_div', path:'/pumping/', url:BASE + '/pumping/', selector:'main, #primary, .entry-content, h1', pageLabel:'Pumping', title:'Industrial & Building Pumping (5–15,000 m³/hr)', desc:'River intake, slurry & ash handling, 650 HP mine de-watering, HVAC & boosters.', why:'Core engineered fluid-handling division sized case-by-case.', askPrompt:'Walk me through your Industrial & Building Pumping solutions.'},
-                {id:'energy_audits', path:'/energy-audits/', url:BASE + '/energy-audits/', selector:'#ts-regional-audit-sim, main, h1', pageLabel:'Energy Audits', title:'Regional Pumping Audit & ROI Estimator', desc:'Screen annual kWh & ₹ waste across CESC, WBSEDCL & APDCL tariffs interactively.', why:'Typical 20–34% energy reduction with 12–18 month payback.', askPrompt:'Estimate annual pumping audit savings for a 200 kW plant load on CESC.'},
-                {id:'projects_matrix', path:'/projects/', url:BASE + '/projects/', selector:'#ts-scope-matrix, main, h1', pageLabel:'Projects', title:'Filterable Executed Projects Matrix', desc:'Filter verified Power, Mining, Oil & Gas, Water Recycling & IT benchmarks.', why:'Live proof of commissioned industrial & infra projects.', askPrompt:'Show me notable executed benchmarks across Power, Mining, or Water Recycling.'}
+                {
+                    id:'home_marquee', path:'/', url:BASE + '/', selector:'#ts-executive-logo-marquee',
+                    pageLabel:'OEMs & Proof', kicker:'CREDENTIALS • EST. 2007',
+                    title:'7 Authorized OEMs & Core-Sector Track Record',
+                    desc:'Tap any OEM card to inspect our authorized engineering scope across Grundfos, Ion Exchange, Aqua Machineries, SAM Turbo, Premium Transmission, WEG/Marathon & Bharat Bijlee.',
+                    highlights:['7 authorized global & Indian OEM principals under one roof','Trusted across Power, Mining, Oil & Gas, Defence & Hospitality','Backed by Kolkata HQ, Guwahati Branch & Maheshtala Works'],
+                    why:'Verifies authorized OEM backing and core-sector trust upfront.',
+                    askPrompt:'Which of your 7 authorized OEM principals match my plant requirements?'
+                },
+                {
+                    id:'home_spotlights', path:'/', url:BASE + '/', selector:'#ts-spotlight-tabs',
+                    pageLabel:'Spotlights', kicker:'HIGH-ROI SOLUTIONS • HOME',
+                    title:'Efficiency & Solar Water Interactive Spotlights',
+                    desc:'Switch between Pumping Energy Audit optimization proof and off-grid Smart Solar Potable Water solutions directly on the homepage.',
+                    highlights:['Non-intrusive ultrasonic flow & 3-phase power diagnostics','Typical 20–34% pumping power savings (12–18 mo payback)','Off-grid solar PV potable water with seasonal TDS balancing'],
+                    why:'Highlights immediate OPEX reduction and renewable water programs.',
+                    askPrompt:'Compare your Pumping Energy Audits and Smart Solar Potable Water solutions.'
+                },
+                {
+                    id:'pumping_div', path:'/pumping/', url:BASE + '/pumping/', selector:'.ts-hero, .elementor-widget-heading h1, h1',
+                    pageLabel:'Pumping', kicker:'DIVISION 01 • 5 TO 15,000 m³/HR',
+                    title:'Industrial & Building Pumping Systems',
+                    desc:'Custom-engineered fluid handling spanning river intake barges, abrasive slurry & ash handling, 650 HP mine de-watering, HVAC chilled water & hydropneumatic boosters.',
+                    highlights:['Flow coverage from 5 to 15,000 m³/hr across HT & LT drives','River intake, slurry, mine de-watering, HVAC & fire duty','Every pump sized case-by-case—never generic curve guesswork'],
+                    why:'Core fluid-handling division engineered for zero-downtime operation.',
+                    askPrompt:'Walk me through your Industrial & Building Pumping solutions.'
+                },
+                {
+                    id:'treatment_div', path:'/treatment/', url:BASE + '/treatment/', selector:'.ts-hero, .elementor-widget-heading h1, h1',
+                    pageLabel:'Treatment', kicker:'DIVISION 02 • UP TO 1,200+ KLD',
+                    title:'WTP, High-Recovery RO, ETP & STP Recycling',
+                    desc:'CPCB & NGT-compliant water treatment, industrial high-recovery RO, effluent treatment, and sewage recycling engineered with Ion Exchange technology.',
+                    highlights:['Clarification, UF/RO, DM plants, ETP & 1,200+ KLD STP','Engineered for strict CPCB/NGT discharge & reuse norms','Seamless integration from raw intake to recycled process water'],
+                    why:'Essential for industrial water reuse and regulatory compliance.',
+                    askPrompt:'Tell me about your WTP, RO, ETP, and 1,200+ KLD STP water recycling plants.'
+                },
+                {
+                    id:'energy_audits', path:'/energy-audits/', url:BASE + '/energy-audits/', selector:'#ts-regional-audit-sim, .ts-hero, h1',
+                    pageLabel:'Energy Audits', kicker:'INTERACTIVE TOOL • ROI SCREENING',
+                    title:'Regional Pumping Energy Audit & ROI Estimator',
+                    desc:'Screen annual kWh & ₹ electricity waste across CESC, WBSEDCL, APDCL, and Eastern HT grids before booking an ultrasonic on-site audit.',
+                    highlights:['Tariff-aware ROI simulator for Eastern & North-East grids','Pinpoints throttling loss, impeller oversizing & motor drift','Non-intrusive field testing with zero plant shutdown'],
+                    why:'Quantifies annual pumping electricity waste in under 30 seconds.',
+                    askPrompt:'Estimate annual pumping audit savings for a 200 kW plant load on CESC.'
+                },
+                {
+                    id:'projects_matrix', path:'/projects/', url:BASE + '/projects/', selector:'#ts-scope-matrix, .ts-hero, h1',
+                    pageLabel:'Projects', kicker:'VERIFIED PROOF • MULTI-SECTOR',
+                    title:'Filterable Executed Projects & Scope Matrix',
+                    desc:'Filter verified industrial and infrastructure benchmarks across Power, Mining, Oil & Gas, Water Recycling, IT Parks, and Luxury Hospitality.',
+                    highlights:['Filter installations by Power, Mining, Oil & Gas, Water & IT','Includes 650 HP mine stations & 1,200+ KLD recycling plants','Proven Concept to Commissioning multi-division execution'],
+                    why:'Concrete evidence of commissioned industrial & infra scale.',
+                    askPrompt:'Show me notable executed benchmarks across Power, Mining, or Water Recycling.'
+                }
             ];
-            // If visitor landed on an inner page already in stops, move it to index 0
+            var cur = diag.pathname || '/';
             var idx = stops.findIndex(function(s){ return normPath(s.path) === cur; });
             if (idx > 0) { var hit = stops.splice(idx, 1)[0]; stops.unshift(hit); }
             return {
                 source: 'local',
-                badge: 'Techno AI • Tailored Whole-Site Tour',
-                tourName: 'Whole-Website Interactive Engineering Tour',
-                promptTitle: 'Take a personalized tour of the whole site?',
-                promptBody: 'Walk interactively across our divisions, pumping energy audit ROI tool, and verified project proofs in 45 seconds.',
-                stops: stops,
-                quickLinks: stops.slice(0, 3).map(function(s){ return {title:s.title, desc:s.why, url:s.url, pageLabel:s.pageLabel}; })
+                badge: 'Techno AI • Detailed Whole-Site Guide',
+                tourName: 'Complete Techno Services Engineering Tour',
+                promptTitle: 'Take a detailed tour of the whole website?',
+                promptBody: 'Walk interactively across our 7 OEMs, 4 engineering divisions, energy audit ROI tool, and verified project proofs.',
+                stops: stops
             };
+        }
+
+        /* Granular Current-Page Deep Walkthrough (Restores full precision clarity of previous guide!) */
+        function getCurrentPageDeepStops(){
+            var curPath = normPath(window.location.href);
+            var curUrl = window.location.href.split('#')[0];
+            var known = [
+                {
+                    sel:'#ts-util-bar', pageLabel:'Hubs Bar', kicker:'TOP ACCESS • 3 HUBS',
+                    title:'3 Operational Hubs & Direct Access Bar',
+                    desc:'Quick access to Kolkata HQ, Guwahati Branch, Maheshtala Works, direct phone lines (+91 98316 90211), Pumping Energy Audits, Corporate Profile, and Careers.',
+                    highlights:['Direct click-to-call lines for engineering & AMC desks','Fast access to Pumping Energy Audits & Careers','Consistent across every page on desktop & mobile'],
+                    why:'Fastest route to reach our 3 regional hubs from any page.',
+                    askPrompt:'Share the addresses and contact details for Kolkata HQ, Guwahati Branch, and Maheshtala Works.'
+                },
+                {
+                    sel:'#ts-mega-nav', pageLabel:'4-Layer Menu', kicker:'SITE ARCHITECTURE • NAVIGATION',
+                    title:'4-Layer Engineering Navigation Menu',
+                    desc:'Browse Solutions & Divisions, 7 Authorized OEMs, Projects & Sectors, and Company & Talent cleanly from the top navigation bar.',
+                    highlights:['Structured into 4 divisions & 7 dedicated OEM partner pages','Submit Your Case button opens case-specific engineering intake','Responsive drawer menu engineered cleanly for phones'],
+                    why:'Lets you jump straight to any division, application, or OEM.',
+                    askPrompt:'Help me find the exact division or OEM page for my requirement.'
+                },
+                {
+                    sel:'#ts-executive-logo-marquee', pageLabel:'OEMs & Clients', kicker:'CREDENTIALS • EST. 2007',
+                    title:'7 Authorized OEMs & Core-Sector Clients',
+                    desc:'Tap any OEM logo card to inspect our authorized engineering scope, or review our PSU, Defence, core industry, and luxury hospitality client track record.',
+                    highlights:['Grundfos, Ion Exchange, Aqua Machineries, SAM Turbo','Premium Transmission, WEG/Marathon Motors & Bharat Bijlee','Trusted by major PSUs, Power, Mining & Defence facilities'],
+                    why:'Confirms direct authorized OEM backing before you enquire.',
+                    askPrompt:'Which OEM principals cover industrial pumping, motors, and water treatment?'
+                },
+                {
+                    sel:'#ts-regional-audit-sim', pageLabel:'ROI Simulator', kicker:'INTERACTIVE CALCULATOR • ENERGY AUDITS',
+                    title:'Eastern & NE India Energy Audit Estimator',
+                    desc:'Choose your regional utility tariff (CESC, WBSEDCL, APDCL) and connected motor kW to screen annual kWh and ₹ savings before an ultrasonic field audit.',
+                    highlights:['Live tariff presets for CESC, WBSEDCL, APDCL & HT grids','Estimates 20–34% typical pumping power reduction','Screens payback window (typically 12–18 months) instantly'],
+                    why:'Gives an immediate financial business case for a field audit.',
+                    askPrompt:'Estimate annual savings for a 250 kW pumping system running 24x7 on CESC.'
+                },
+                {
+                    sel:'#ts-scope-matrix', pageLabel:'Projects Matrix', kicker:'EXECUTION PROOF • FILTERABLE',
+                    title:'Filterable Projects & Scope Matrix',
+                    desc:'Filter verified heavy industrial, oil & gas, water recycling, and commercial execution benchmarks by sector directly on the page.',
+                    highlights:['Interactive sector filters for instant benchmark comparison','Real duty metrics across pumping, treatment & HT drives','Concept to Commissioning delivery proofs'],
+                    why:'Lets procurement & plant teams verify matching sector experience.',
+                    askPrompt:'Summarize your executed projects in Power, Mining, and Water Recycling.'
+                },
+                {
+                    sel:'#ts-spotlight-tabs', pageLabel:'Spotlights', kicker:'EFFICIENCY & ESG • INTERACTIVE TABS',
+                    title:'Efficiency & Sustainability Spotlights',
+                    desc:'Toggle between Pumping Energy Audit optimization proof and off-grid Smart Solar Potable Water solutions right on the homepage.',
+                    highlights:['Side-by-side comparison of OPEX audit & solar water programs','Click tabs directly inside the spotlight to explore both','Direct links to full technical pages & consultation'],
+                    why:'Highlights high-ROI efficiency and off-grid water capabilities.',
+                    askPrompt:'Explain how your ultrasonic energy audits and Smart Solar Water systems work.'
+                },
+                {
+                    sel:'#ts-brand-authority', pageLabel:'Squads & Scope', kicker:'ORGANIZATIONAL DEPTH',
+                    title:'4 Divisions, Engineering Squads & Principals',
+                    desc:'Explore all 4 engineering divisions interactively, see how our operational squads work, or initiate an OEM principal partnership.',
+                    highlights:['Application sizing, field diagnostics, Maheshtala Works & AMC','Multidisciplinary integration across fluid, water & power','Built for long-term plant uptime and OEM partnerships'],
+                    why:'Demonstrates the engineering bench behind every commissioning.',
+                    askPrompt:'How are your 4 engineering squads structured across Eastern India?'
+                },
+                {
+                    sel:'#ts-footer', pageLabel:'Hub Directory', kicker:'FOOTER • 24×7 AMC DESK',
+                    title:'Hub Directory & 24×7 AMC Service Desk',
+                    desc:'Full addresses for Kolkata HQ, Guwahati Branch, and Maheshtala Works, plus quick links to every division, brochure, and direct enquiry intake.',
+                    highlights:['Complete regional addresses for all 3 operational facilities','Quick links to all 4 divisions, OEMs & downloads','Direct access to engineering consultation anytime'],
+                    why:'Reliable reference footer for addresses, phone lines & AMC.',
+                    askPrompt:'Open the engineering consultation modal for a plant proposal or AMC.'
+                }
+            ];
+
+            var found = known.filter(function(c){
+                var el = document.querySelector(c.sel);
+                return el && el.offsetHeight > 18 && el.offsetWidth > 50;
+            }).map(function(c, i){
+                return {
+                    id:'page_known_' + i, path:curPath, url:curUrl, selector:c.sel,
+                    pageLabel:c.pageLabel, kicker:c.kicker, title:c.title, desc:c.desc,
+                    highlights:c.highlights, why:c.why, askPrompt:c.askPrompt
+                };
+            });
+
+            // On inner pages (e.g. /pumping/, /treatment/), auto-detect concrete visible section headings!
+            if (found.length < 4) {
+                var heads = Array.prototype.slice.call(document.querySelectorAll('h1, h2')).filter(function(h){
+                    if (h.closest('#ts-guide-backdrop, #ts-tour-overlay, #ts-tour-prompt, #ts-footer, #ts-mega-nav, #tsIntroOverlay')) return false;
+                    var t = (h.textContent || '').replace(/\s+/g, ' ').trim();
+                    return t.length >= 6 && t.length <= 90 && h.offsetHeight > 12 && h.offsetWidth > 60;
+                });
+                heads.slice(0, 4).forEach(function(h, idx){
+                    var uid = 'ts-auto-sec-' + idx;
+                    if (!h.id) h.id = uid;
+                    var t = (h.textContent || '').replace(/\s+/g, ' ').trim();
+                    var nextP = h.parentElement ? h.parentElement.querySelector('p') : null;
+                    var pTxt = nextP ? (nextP.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 155) : 'Inspect this engineering section directly on the page or ask Techno AI for technical scope details.';
+                    found.splice(Math.min(2 + idx, Math.max(0, found.length - 1)), 0, {
+                        id:'page_h_' + idx, path:curPath, url:curUrl, selector:'#' + h.id,
+                        pageLabel:'Section ' + (idx + 1), kicker:'ON THIS PAGE • SECTION ' + (idx + 1),
+                        title:t, desc:pTxt,
+                        highlights:['Click inside the highlighted section to inspect details','Engineered case-by-case by our application team','Tap Ask Techno AI below for instant technical answers'],
+                        why:'Key technical section on the current page.',
+                        askPrompt:'Explain the technical scope of "' + t + '" in detail.'
+                    });
+                });
+            }
+            return found;
         }
 
         var diag = collectDiagnostics();
         var activePlan = buildLocalFallback(diag);
-
         try {
             var cached = JSON.parse(sessionStorage.getItem(PLAN_CACHE_KEY) || 'null');
-            if (cached && Array.isArray(cached.stops) && cached.stops.length >= 3) activePlan = cached;
+            if (cached && Array.isArray(cached.stops) && cached.stops.length >= 4 && cached.stops[0].highlights) activePlan = cached;
         } catch(e){}
 
         var ROLES = {
             plant: {
-                title: 'Plant, Facility & Infrastructure Engineering Path',
+                title: 'Recommended Path for Plant, Utility & Infrastructure Teams',
                 steps: [
-                    {k:'Step 01 • Divisions', t:'4 Integrated Divisions', d:'Pumping, WTP/STP Recycling, Power Drives, and Smart Solar Water.', u: BASE + '/pumping/'},
-                    {k:'Step 02 • Screen ROI', t:'Regional Energy Audit Tool', d:'Estimate annual kWh & ₹ waste across CESC, WBSEDCL & APDCL tariffs.', u: BASE + '/energy-audits/'},
-                    {k:'Step 03 • Proof', t:'Projects Scope Matrix', d:'Filter verified Power, Mining, Oil & Gas, Water & IT installations.', u: BASE + '/projects/'}
+                    {k:'Step 01 • Explore Scope', t:'4 Integrated Divisions', d:'Review Pumping, WTP/STP Recycling, Power Drives, and Smart Solar Water.', u: BASE + '/pumping/'},
+                    {k:'Step 02 • Screen Savings', t:'Regional Energy Audit Tool', d:'Estimate annual kWh & ₹ waste across CESC, WBSEDCL & APDCL tariffs.', u: BASE + '/energy-audits/'},
+                    {k:'Step 03 • Verify Proof', t:'Projects Scope Matrix', d:'Filter executed benchmarks by Power, Mining, Oil & Gas, Water, or IT.', u: BASE + '/projects/'}
                 ]
             },
             oem: {
-                title: 'Technology Providers & OEM Principal Path',
+                title: 'Recommended Path for Technology Providers & OEM Principals',
                 steps: [
-                    {k:'Step 01 • Bench', t:'Track Record & 3 Hubs', d:'Kolkata HQ, Guwahati Branch & Maheshtala Works serving core industry.', u: BASE + '/about-us/'},
+                    {k:'Step 01 • Regional Bench', t:'Track Record & 3 Hubs', d:'Kolkata HQ, Guwahati Branch & Maheshtala Works serving PSUs & Core Industry.', u: BASE + '/about-us/'},
                     {k:'Step 02 • Ecosystem', t:'7 Authorized OEM Portals', d:'See how we represent Grundfos, Ion Exchange, WEG/Marathon & peers.', u: BASE + '/downloads/'},
                     {k:'Step 03 • Connect', t:'Principal Partnership Desk', d:'Connect directly with our regional expansion & engineering leadership.', u: BASE + '/contact-us/'}
                 ]
             },
             talent: {
-                title: 'Engineering & Workshop Careers Path',
+                title: 'Recommended Path for Engineering & Workshop Talent',
                 steps: [
-                    {k:'Step 01 • Squads', t:'4 Engineering Squads', d:'Application sizing, ultrasonic audits, Maheshtala Works & field AMC.', u: BASE + '/careers/'},
-                    {k:'Step 02 • Exposure', t:'Executed Benchmarks', d:'650 HP mine stations & 1,200 KLD recycling plants engineered in-house.', u: BASE + '/projects/'},
-                    {k:'Step 03 • Network', t:'Techno Services LinkedIn', d:'Follow live engineering updates, hiring drives, and OEM workshops.', u: 'https://www.linkedin.com/company/techno-services-engineering-systems-pvt-ltd/', ext:true}
+                    {k:'Step 01 • How We Work', t:'4 Engineering Squads', d:'Application sizing, ultrasonic audits, Maheshtala Works & field AMC.', u: BASE + '/careers/'},
+                    {k:'Step 02 • Real Projects', t:'Executed Benchmarks', d:'See the 650 HP mine stations & 1,200 KLD recycling plants we engineer.', u: BASE + '/projects/'},
+                    {k:'Step 03 • Follow Us', t:'Techno Services LinkedIn', d:'Follow live engineering updates, hiring drives, and OEM workshops.', u: 'https://www.linkedin.com/company/techno-services-engineering-systems-pvt-ltd/', ext:true}
+                ]
+            },
+            docs: {
+                title: 'Direct Access to Brochures, Official OEM Portals & 24×7 AMC',
+                steps: [
+                    {k:'Documentation', t:'Corporate Profile & Brochures', d:'Access company documentation and official OEM principal portals.', u: BASE + '/downloads/'},
+                    {k:'3 Operational Hubs', t:'Kolkata, Guwahati & Works', d:'Addresses, maps, direct phones, and 3-lane enquiry routing.', u: BASE + '/contact-us/'},
+                    {k:'Diagnostic Desk', t:'Pumping Energy Audits', d:'Non-intrusive ultrasonic flow & 3-phase power diagnostics.', u: BASE + '/energy-audits/'}
                 ]
             }
         };
@@ -730,72 +900,74 @@ add_action('wp_footer', function () {
             {t:'Bharat Bijlee (Authorized OEM)', d:'HT/LT motors, slip-ring drives & automation', cat:'OEM', u: BASE + '/bharat-bijlee/', kw:'bharat bijlee motors oem'}
         ];
 
-        var currentRole = 'ai';
+        var previewTourMode = 'whole'; // 'whole' | 'page'
         function renderRole(key){
-            currentRole = key || 'ai';
-            if (currentRole === 'ai') {
-                var links = activePlan.quickLinks || [];
-                var html = '<div class="tsgm-route-hd"><h4>&#10022; ' + (activePlan.tourName || 'Personalized Whole-Website Route') + '</h4></div><div class="tsgm-steps">';
-                links.forEach(function(s, i){
-                    html += '<a class="tsgm-step" href="' + s.url + '">' +
-                        '<div><small>Stop 0' + (i + 1) + ' • ' + (s.pageLabel || 'Explore') + '</small><strong>' + s.title + ' &rarr;</strong></div>' +
-                        '<span>' + s.desc + '</span></a>';
-                });
-                html += '</div>';
-                routeBox.innerHTML = html;
-                return;
-            }
-            var r = ROLES[currentRole] || ROLES.plant;
-            var html2 = '<div class="tsgm-route-hd"><h4>' + r.title + '</h4></div><div class="tsgm-steps">';
+            var r = ROLES[key] || ROLES.plant;
+            var html = '<div class="tsgm-route-hd"><h4>' + r.title + '</h4></div><div class="tsgm-steps">';
             r.steps.forEach(function(s){
                 var extra = s.ext ? ' target="_blank" rel="noopener noreferrer"' : '';
-                html2 += '<a class="tsgm-step" href="' + s.u + '"' + extra + '>' +
+                html += '<a class="tsgm-step" href="' + s.u + '"' + extra + '>' +
                     '<div><small>' + s.k + '</small><strong>' + s.t + ' &rarr;</strong></div>' +
                     '<span>' + s.d + '</span></a>';
             });
-            html2 += '</div>';
-            routeBox.innerHTML = html2;
+            html += '</div>';
+            routeBox.innerHTML = html;
+        }
+
+        function renderTourPreviewList(){
+            var isPage = (previewTourMode === 'page');
+            document.getElementById('tsModeWholeBtn').classList.toggle('active', !isPage);
+            document.getElementById('tsModePageBtn').classList.toggle('active', isPage);
+
+            var stops = isPage ? getCurrentPageDeepStops() : (activePlan.stops || []);
+            document.getElementById('tsTourHeroTitle').textContent = isPage
+                ? ('This Page Deep Walkthrough (' + stops.length + ' Sections)')
+                : (activePlan.tourName || 'Complete Techno Services Engineering Tour');
+            document.getElementById('tsTourHeroDesc').textContent = isPage
+                ? 'Highlights every key section, calculator, and navigation block on this page in sequence—tap any stop to jump straight there.'
+                : 'Follows you seamlessly across pages with technical specs, 3 bullet takeaways per stop, and 1-tap Techno AI answers.';
+            document.getElementById('tsStartTourBtn').innerHTML = isPage
+                ? 'Start Page Walkthrough &rarr;'
+                : 'Start ' + stops.length + '-Stop Whole-Site Tour &rarr;';
+
+            tourPrevList.innerHTML = stops.map(function(s, i){
+                var sub = (Array.isArray(s.highlights) && s.highlights[0]) ? s.highlights[0] : s.why;
+                return '<button type="button" class="tsgm-stop-chip" data-idx="' + i + '">' +
+                    '<span class="tsgm-stop-num">' + (i + 1) + '</span>' +
+                    '<div><em>' + (s.pageLabel || ('Stop ' + (i+1))) + '</em><strong>' + s.title + '</strong><span>' + sub + '</span></div></button>';
+            }).join('');
+            tourPrevList.querySelectorAll('.tsgm-stop-chip').forEach(function(btn){
+                btn.addEventListener('click', function(){
+                    var idx = parseInt(btn.dataset.idx, 10) || 0;
+                    closeModal();
+                    setTimeout(function(){ startTour(previewTourMode, idx); }, 40);
+                });
+            });
         }
 
         function renderPlanIntoUI(){
+            var stops = activePlan.stops || [];
             var pBadge = document.getElementById('tsPromptBadge');
             var pTitle = document.getElementById('tsPromptTitle');
             var pBody  = document.getElementById('tsPromptBody');
             var pRoute = document.getElementById('tsPromptRoute');
-            if (pBadge) pBadge.innerHTML = '&#10022; ' + (activePlan.badge || 'Techno AI • Personalized Tour');
-            if (pTitle) pTitle.textContent = activePlan.promptTitle || 'Take a personalized tour of the whole site?';
+            if (pBadge) pBadge.innerHTML = '&#10022; ' + (activePlan.badge || 'Techno AI • Detailed Whole-Site Guide');
+            if (pTitle) pTitle.textContent = activePlan.promptTitle || 'Take a detailed tour of the whole website?';
             if (pBody)  pBody.textContent = activePlan.promptBody || '';
-            if (pRoute) {
-                pRoute.innerHTML = (activePlan.stops || []).map(function(s){
-                    return '<span>' + s.pageLabel + '</span>';
-                }).join(' &rarr; ');
-            }
+            if (pRoute) pRoute.innerHTML = stops.map(function(s){ return '<span>' + s.pageLabel + '</span>'; }).join(' &rarr; ');
 
             var hb = document.getElementById('tsGuideHeroBadge');
             var ht = document.getElementById('tsGuideHeroTitle');
             var hd = document.getElementById('tsGuideHeroDesc');
+            var hc = document.getElementById('tsGuideHeroChips');
             if (hb) hb.innerHTML = '&#10022; ' + (activePlan.badge || 'Techno AI Personalized Route');
-            if (ht) ht.textContent = activePlan.tourName || 'Whole-Website Interactive Tour';
+            if (ht) ht.textContent = activePlan.tourName || 'Complete Techno Services Engineering Tour';
             if (hd) hd.textContent = activePlan.promptBody || '';
+            if (hc) hc.innerHTML = stops.map(function(s, i){ return '<span>' + (i+1) + '. ' + s.pageLabel + '</span>'; }).join('');
+            document.getElementById('tsModeWholeBtn').innerHTML = '&#10022; AI Whole-Website Tour (' + stops.length + ' Stops)';
+            document.getElementById('tsHeroLaunchWhole').innerHTML = 'Start ' + stops.length + '-Stop Whole-Site Tour &rarr;';
 
-            var tt = document.getElementById('tsTourHeroTitle');
-            if (tt) tt.textContent = activePlan.tourName || 'Interactive Whole-Website Tour';
-
-            if (tourPrevList) {
-                tourPrevList.innerHTML = (activePlan.stops || []).map(function(s, i){
-                    return '<button type="button" class="tsgm-stop-chip" data-idx="' + i + '">' +
-                        '<span class="tsgm-stop-num">' + (i + 1) + '</span>' +
-                        '<div><em>' + s.pageLabel + '</em><strong>' + s.title + '</strong><span>' + s.why + '</span></div></button>';
-                }).join('');
-                tourPrevList.querySelectorAll('.tsgm-stop-chip').forEach(function(btn){
-                    btn.addEventListener('click', function(){
-                        var idx = parseInt(btn.dataset.idx, 10) || 0;
-                        closeModal();
-                        setTimeout(function(){ startWholeSiteTour(idx); }, 40);
-                    });
-                });
-            }
-            renderRole(currentRole);
+            renderTourPreviewList();
         }
 
         function renderSearch(q){
@@ -813,7 +985,7 @@ add_action('wp_footer', function () {
             }).join('');
         }
 
-        /* 2. SILENT TECHNO AI PERSONALIZATION FETCH (1 call per session) */
+        /* 2. SILENT TECHNO AI PERSONALIZATION FETCH */
         (function fetchPersonalizedPlan(){
             if (activePlan && activePlan.source === 'techno_ai') return;
             fetch(API_BASE + '/api/guide-plan', {
@@ -821,7 +993,7 @@ add_action('wp_footer', function () {
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({diagnostics: diag})
             }).then(function(r){ return r.ok ? r.json() : null; }).then(function(plan){
-                if (plan && Array.isArray(plan.stops) && plan.stops.length >= 3) {
+                if (plan && Array.isArray(plan.stops) && plan.stops.length >= 4) {
                     activePlan = plan;
                     try { sessionStorage.setItem(PLAN_CACHE_KEY, JSON.stringify(plan)); } catch(e){}
                     renderPlanIntoUI();
@@ -847,9 +1019,10 @@ add_action('wp_footer', function () {
             if (name === 'ai' && aiFeed) setTimeout(function(){ aiFeed.scrollTop = aiFeed.scrollHeight; }, 40);
         }
 
-        /* 4. INTERACTIVE CROSS-PAGE "FOLLOW-ME" SPOTLIGHT TOUR ENGINE */
+        /* 4. DETAILED DUAL-MODE SPOTLIGHT ENGINE (Header-Safe Clamping + Cross-Page Follow-Me) */
+        var activeTourMode = 'whole';
         var tStops = [], tIdx = 0;
-        var pausedTourIdx = null;
+        var pausedTour = null;
 
         function saveCrossTourState(active, idx, planObj){
             try {
@@ -860,11 +1033,18 @@ add_action('wp_footer', function () {
 
         function findBestAnchor(selectorList){
             var sels = String(selectorList || '').split(',').map(function(s){ return s.trim(); }).filter(Boolean);
-            sels.push('main', '#primary', '.site-main', '.elementor-section', 'article', 'h1', '#ts-mega-nav');
+            sels.push('.ts-hero', '.elementor-widget-heading h1', 'h1', 'h2', '#ts-mega-nav');
             for (var i = 0; i < sels.length; i++) {
                 try {
                     var el = document.querySelector(sels[i]);
-                    if (el && el.offsetHeight > 24 && el.offsetWidth > 80) return el;
+                    if (!el || el.closest('#ts-guide-backdrop, #ts-tour-overlay, #ts-tour-prompt')) continue;
+                    if (el.offsetHeight > 18 && el.offsetWidth > 60) {
+                        // Prefer parent card/hero box for compact headings so spotlight frames the section nicely
+                        if ((el.tagName === 'H1' || el.tagName === 'H2') && el.parentElement && el.parentElement.offsetHeight < window.innerHeight * 0.55) {
+                            return el.parentElement;
+                        }
+                        return el;
+                    }
                 } catch(e){}
             }
             return document.getElementById('ts-mega-nav') || document.body;
@@ -875,11 +1055,16 @@ add_action('wp_footer', function () {
             var el = findBestAnchor(tStops[tIdx].selector);
             if (!el) return;
             var r = el.getBoundingClientRect();
+            var nav = document.getElementById('ts-mega-nav');
+            var isHeaderStop = (el.id === 'ts-mega-nav' || el.id === 'ts-util-bar');
+            var minTop = (!isHeaderStop && nav) ? Math.max(8, Math.round(nav.getBoundingClientRect().bottom) + 8) : 8;
+
             var pad = 6;
-            var top = Math.max(8, Math.min(window.innerHeight - 60, r.top - pad));
+            var top = Math.max(minTop, Math.min(window.innerHeight - 70, r.top - pad));
             var left = Math.max(8, r.left - pad);
             var width = Math.min(window.innerWidth - 16, Math.max(120, r.width + pad * 2));
-            var height = Math.min(window.innerHeight * 0.44, Math.max(60, r.height + pad * 2));
+            var maxH = window.innerWidth <= 680 ? window.innerHeight * 0.34 : window.innerHeight * 0.42;
+            var height = Math.min(maxH, Math.max(56, r.height + pad * 2));
 
             spot.style.top = top + 'px';
             spot.style.left = left + 'px';
@@ -887,19 +1072,19 @@ add_action('wp_footer', function () {
             spot.style.height = height + 'px';
 
             var isMob = window.innerWidth <= 680;
-            var ch = card.offsetHeight || 240;
+            var ch = card.offsetHeight || 300;
             if (isMob) {
                 var spotMid = top + height / 2;
-                card.style.top = (spotMid < window.innerHeight * 0.46)
-                    ? Math.max(12, window.innerHeight - ch - 18) + 'px'
-                    : '14px';
+                card.style.top = (spotMid < window.innerHeight * 0.44)
+                    ? Math.max(minTop, window.innerHeight - ch - 14) + 'px'
+                    : (minTop + 'px');
                 card.style.left = '12px';
             } else {
-                var cw = card.offsetWidth || 392;
+                var cw = card.offsetWidth || 436;
                 var cardLeft = Math.min(Math.max(14, left + (width - cw) / 2), window.innerWidth - cw - 14);
-                var cardTop = (top + height + ch + 22 < window.innerHeight) ? (top + height + 14) : Math.max(14, top - ch - 14);
-                if (top + height + ch + 22 >= window.innerHeight && top - ch - 14 < 14) {
-                    cardTop = Math.max(14, window.innerHeight - ch - 18);
+                var cardTop = (top + height + ch + 20 < window.innerHeight) ? (top + height + 14) : Math.max(minTop, top - ch - 14);
+                if (top + height + ch + 20 >= window.innerHeight && top - ch - 14 < minTop) {
+                    cardTop = Math.max(minTop, window.innerHeight - ch - 16);
                 }
                 card.style.left = cardLeft + 'px';
                 card.style.top = cardTop + 'px';
@@ -912,7 +1097,7 @@ add_action('wp_footer', function () {
             var targetPath = normPath(st.url || st.path || '/');
             var curPath = normPath(window.location.href);
 
-            if (targetPath !== curPath) {
+            if (activeTourMode === 'whole' && targetPath !== curPath) {
                 saveCrossTourState(true, idx, {badge: activePlan.badge, tourName: activePlan.tourName, stops: tStops});
                 var nxtBtn = document.getElementById('tstcNext');
                 if (nxtBtn) nxtBtn.textContent = 'Opening ' + st.pageLabel + '...';
@@ -921,14 +1106,32 @@ add_action('wp_footer', function () {
             }
 
             tIdx = idx;
-            saveCrossTourState(true, tIdx, {badge: activePlan.badge, tourName: activePlan.tourName, stops: tStops});
+            if (activeTourMode === 'whole') {
+                saveCrossTourState(true, tIdx, {badge: activePlan.badge, tourName: activePlan.tourName, stops: tStops});
+            }
             var el = findBestAnchor(st.selector);
-            if (el && el !== document.body) el.scrollIntoView({behavior:'smooth', block:'center'});
+            if (el && el !== document.body && el.id !== 'ts-mega-nav' && el.id !== 'ts-util-bar') {
+                el.scrollIntoView({behavior:'smooth', block:'center'});
+            } else if (el && (el.id === 'ts-mega-nav' || el.id === 'ts-util-bar')) {
+                window.scrollTo({top:0, behavior:'smooth'});
+            }
 
             document.getElementById('tstcStep').textContent = 'STOP ' + (tIdx + 1) + ' OF ' + tStops.length + ' • ' + String(st.pageLabel || '').toUpperCase();
+            document.getElementById('tstcSwitchMode').textContent = (activeTourMode === 'whole') ? 'Switch to Page Dive' : 'Switch to Whole-Site';
+            document.getElementById('tstcKicker').textContent = st.kicker || (activeTourMode === 'whole' ? 'WHOLE-WEBSITE GUIDE' : 'ON THIS PAGE');
             document.getElementById('tstcTitle').textContent = st.title;
             document.getElementById('tstcDesc').textContent = st.desc;
-            document.getElementById('tstcWhy').innerHTML = '<strong>Why this stop:</strong> ' + st.why + ' <span style="color:#64748b;">(Interactive highlight — feel free to click inside)</span>';
+
+            var bulletsEl = document.getElementById('tstcBullets');
+            var hl = Array.isArray(st.highlights) && st.highlights.length ? st.highlights : [];
+            if (hl.length) {
+                bulletsEl.style.display = 'flex';
+                bulletsEl.innerHTML = hl.map(function(item){ return '<li>' + String(item).replace(/</g,'&lt;') + '</li>'; }).join('');
+            } else {
+                bulletsEl.style.display = 'none';
+            }
+
+            document.getElementById('tstcWhy').innerHTML = '<strong>Key Takeaway:</strong> ' + String(st.why || '').replace(/</g,'&lt;');
             document.getElementById('tstcProg').style.width = (((tIdx + 1) / tStops.length) * 100) + '%';
             document.getElementById('tstcPrev').disabled = (tIdx === 0);
 
@@ -938,34 +1141,41 @@ add_action('wp_footer', function () {
                 return '<button type="button" class="' + cls + '" data-jump="' + i + '">' + (i + 1) + '. ' + s.pageLabel + '</button>';
             }).join('');
             routeWrap.querySelectorAll('.tstc-pill').forEach(function(pBtn){
-                pBtn.addEventListener('click', function(){
-                    goToTourStep(parseInt(pBtn.dataset.jump, 10) || 0);
-                });
+                pBtn.addEventListener('click', function(){ goToTourStep(parseInt(pBtn.dataset.jump, 10) || 0); });
             });
+            var activePill = routeWrap.querySelector('.tstc-pill.active');
+            if (activePill && activePill.scrollIntoView) activePill.scrollIntoView({inline:'center', block:'nearest'});
 
             var nextBtn = document.getElementById('tstcNext');
             if (tIdx === tStops.length - 1) {
                 nextBtn.innerHTML = 'Finish Tour &#10003;';
             } else {
                 var nxtStop = tStops[tIdx + 1];
-                var crossPage = normPath(nxtStop.url || nxtStop.path) !== curPath;
+                var crossPage = (activeTourMode === 'whole') && (normPath(nxtStop.url || nxtStop.path) !== curPath);
                 nextBtn.innerHTML = crossPage ? ('Go to ' + nxtStop.pageLabel + ' &rarr;') : 'Next &rarr;';
             }
 
             overlay.classList.add('active');
             document.body.classList.add('ts-tour-active');
             positionTour();
-            setTimeout(positionTour, 180);
-            setTimeout(positionTour, 480);
+            setTimeout(positionTour, 220);
+            setTimeout(positionTour, 520);
         }
 
-        function startWholeSiteTour(idx, customPlan){
+        function startTour(mode, idx, customPlan){
             hideTourPrompt(true);
-            var src = customPlan || activePlan;
-            tStops = (src && Array.isArray(src.stops) && src.stops.length) ? src.stops : buildLocalFallback(diag).stops;
-            pausedTourIdx = null;
+            activeTourMode = mode || 'whole';
+            if (activeTourMode === 'page') {
+                saveCrossTourState(false);
+                tStops = getCurrentPageDeepStops();
+            } else {
+                var src = customPlan || activePlan;
+                tStops = (src && Array.isArray(src.stops) && src.stops.length) ? src.stops : buildLocalFallback(diag).stops;
+            }
+            pausedTour = null;
             var resBtn = document.getElementById('tsAiResumeTour');
             if (resBtn) resBtn.style.display = 'none';
+            if (!tStops.length) return;
             goToTourStep(idx || 0);
         }
 
@@ -975,7 +1185,7 @@ add_action('wp_footer', function () {
             saveCrossTourState(false);
         }
 
-        /* 5. AUTO-PROMPT CARD (Fixed Viewport + Device-Persistent Opt-Out) */
+        /* 5. AUTO-PROMPT CARD */
         var promptTimer = null;
         function applyPromptPosition(){
             if (!tourPrompt) return;
@@ -991,7 +1201,7 @@ add_action('wp_footer', function () {
             } else {
                 tourPrompt.style.setProperty('left', '18px', 'important');
                 tourPrompt.style.setProperty('right', 'auto', 'important');
-                tourPrompt.style.setProperty('width', '348px', 'important');
+                tourPrompt.style.setProperty('width', '356px', 'important');
                 tourPrompt.style.setProperty('bottom', 'calc(76px + env(safe-area-inset-bottom, 0px))', 'important');
             }
         }
@@ -1016,7 +1226,6 @@ add_action('wp_footer', function () {
             }
             if (markSeen) { try { sessionStorage.setItem(PROMPT_SEEN_KEY, '1'); } catch(e){} }
         }
-
         function waitIntroThen(cb){
             var waited = 0;
             function check(){
@@ -1026,11 +1235,7 @@ add_action('wp_footer', function () {
                     var cs = window.getComputedStyle(intro);
                     introVisible = (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.15);
                 }
-                if (introVisible && waited < 6000) {
-                    waited += 150;
-                    promptTimer = setTimeout(check, 150);
-                    return;
-                }
+                if (introVisible && waited < 6000) { waited += 150; promptTimer = setTimeout(check, 150); return; }
                 cb();
             }
             promptTimer = setTimeout(check, 400);
@@ -1101,8 +1306,7 @@ add_action('wp_footer', function () {
                             var tid = setTimeout(function(){ window.location.href = a.url; }, 1100);
                             toast.innerHTML = '<span>Opening <strong>' + a.label + '</strong>...</span>';
                             var cBtn = document.createElement('button');
-                            cBtn.type = 'button';
-                            cBtn.textContent = 'Stay';
+                            cBtn.type = 'button'; cBtn.textContent = 'Stay';
                             cBtn.style.cssText = 'background:#fff;border:1px solid #10b981;color:#065f46;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:800;cursor:pointer;';
                             cBtn.onclick = function(){ clearTimeout(tid); toast.innerHTML = '<span>Cancelled — tap button above anytime.</span>'; };
                             toast.appendChild(cBtn);
@@ -1110,14 +1314,13 @@ add_action('wp_footer', function () {
                         }
                     } else if (a.type === 'open_modal') {
                         var mBtn = document.createElement('button');
-                        mBtn.type = 'button';
-                        mBtn.className = 'tsai-act-btn';
+                        mBtn.type = 'button'; mBtn.className = 'tsai-act-btn';
                         mBtn.innerHTML = 'Open Engineering Consultation &rarr;';
                         mBtn.onclick = function(){ closeModal(); if (typeof tsOpenModal === 'function') tsOpenModal(a.subject || 'Techno AI Consultation'); };
                         actRow.appendChild(mBtn);
                         if (!skipSave) setTimeout(function(){ closeModal(); if (typeof tsOpenModal === 'function') tsOpenModal(a.subject || 'Techno AI Consultation'); }, 700);
                     } else if (a.type === 'start_tour') {
-                        if (!skipSave) setTimeout(function(){ closeModal(); setTimeout(function(){ startWholeSiteTour(0); }, 60); }, 350);
+                        if (!skipSave) setTimeout(function(){ closeModal(); setTimeout(function(){ startTour('whole', 0); }, 60); }, 350);
                     }
                 });
                 if (actRow.children.length) box.appendChild(actRow);
@@ -1185,8 +1388,15 @@ add_action('wp_footer', function () {
         });
         searchIn.addEventListener('input', function(){ renderSearch(searchIn.value); });
 
-        document.getElementById('tsHeroLaunchTour').addEventListener('click', function(){ closeModal(); setTimeout(function(){ startWholeSiteTour(0); }, 40); });
-        document.getElementById('tsStartTourBtn').addEventListener('click', function(){ closeModal(); setTimeout(function(){ startWholeSiteTour(0); }, 40); });
+        document.getElementById('tsModeWholeBtn').addEventListener('click', function(){ previewTourMode = 'whole'; renderTourPreviewList(); });
+        document.getElementById('tsModePageBtn').addEventListener('click', function(){ previewTourMode = 'page'; renderTourPreviewList(); });
+        document.getElementById('tsHeroLaunchWhole').addEventListener('click', function(){ closeModal(); setTimeout(function(){ startTour('whole', 0); }, 40); });
+        document.getElementById('tsHeroLaunchPage').addEventListener('click', function(){ closeModal(); setTimeout(function(){ startTour('page', 0); }, 40); });
+        document.getElementById('tsStartTourBtn').addEventListener('click', function(){ closeModal(); setTimeout(function(){ startTour(previewTourMode, 0); }, 40); });
+
+        document.getElementById('tstcSwitchMode').addEventListener('click', function(){
+            startTour(activeTourMode === 'whole' ? 'page' : 'whole', 0);
+        });
         document.getElementById('tstcClose').addEventListener('click', endTour);
         document.getElementById('tstcPrev').addEventListener('click', function(){ if (tIdx > 0) goToTourStep(tIdx - 1); });
         document.getElementById('tstcNext').addEventListener('click', function(){
@@ -1194,7 +1404,7 @@ add_action('wp_footer', function () {
         });
         document.getElementById('tstcAskAi').addEventListener('click', function(){
             var st = tStops[tIdx];
-            pausedTourIdx = tIdx;
+            pausedTour = {mode: activeTourMode, idx: tIdx};
             overlay.classList.remove('active');
             document.body.classList.remove('ts-tour-active');
             var resBtn = document.getElementById('tsAiResumeTour');
@@ -1203,9 +1413,9 @@ add_action('wp_footer', function () {
             if (st && st.askPrompt) askTechnoAi(st.askPrompt, st.title);
         });
         document.getElementById('tsAiResumeTour').addEventListener('click', function(){
-            var idx = (pausedTourIdx !== null) ? pausedTourIdx : 0;
+            var p = pausedTour || {mode:'whole', idx:0};
             closeModal();
-            setTimeout(function(){ startWholeSiteTour(idx); }, 40);
+            setTimeout(function(){ startTour(p.mode, p.idx); }, 40);
         });
         document.getElementById('tsGuideDirectCase').addEventListener('click', function(){
             closeModal();
@@ -1215,7 +1425,7 @@ add_action('wp_footer', function () {
 
         document.getElementById('tsPromptStart').addEventListener('click', function(){
             hideTourPrompt(true);
-            setTimeout(function(){ startWholeSiteTour(0); }, 60);
+            setTimeout(function(){ startTour('whole', 0); }, 60);
         });
         document.getElementById('tsPromptNever').addEventListener('click', function(){
             try { localStorage.setItem(PROMPT_NEVER_KEY, '1'); } catch(e){}
@@ -1257,17 +1467,16 @@ add_action('wp_footer', function () {
             }
         });
 
+        renderRole('plant');
         renderPlanIntoUI();
         renderSearch('');
 
-        /* 8. BOOT LOGIC: Resume Cross-Page Follow-Me Tour OR Show Personalized Auto-Prompt */
+        /* 8. BOOT: Resume Cross-Page Tour OR Show Personalized Auto-Prompt */
         (function boot(){
             var pending = null;
             try { pending = JSON.parse(sessionStorage.getItem(CROSS_TOUR_KEY) || 'null'); } catch(e){}
             if (pending && pending.active && pending.plan && Array.isArray(pending.plan.stops)) {
-                waitIntroThen(function(){
-                    startWholeSiteTour(pending.idx || 0, pending.plan);
-                });
+                waitIntroThen(function(){ startTour('whole', pending.idx || 0, pending.plan); });
                 return;
             }
             var optedOut = false, seenSession = false;
