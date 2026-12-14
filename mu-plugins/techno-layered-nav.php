@@ -230,10 +230,19 @@ add_action('wp_head', function () {
             .tsu-loc,.tsu-sep.loc-sep{display:none!important}
         }
         @media(max-width:640px){
+            .tsu-in{padding:0 12px!important;height:34px!important;justify-content:center!important}
             .tsu-right{display:none!important}
-            .tsmn-in{padding:0 14px!important;height:64px!important}
-            .tsmn-cta{padding:9px 12px!important;font-size:12px!important}
+            .tsu-left{gap:10px!important;justify-content:center!important}
+            .tsmn-in{padding:0 12px!important;height:60px!important;gap:8px!important;max-width:100vw!important;overflow:hidden!important}
+            .tsmn-brand{gap:8px!important;min-width:0!important;flex:1 1 auto!important}
+            .tsmn-logo-box{width:34px!important;height:34px!important;border-radius:9px!important}
+            .tsmn-logo-box img{max-height:24px!important;max-width:24px!important}
+            .tsmn-btxt strong{font-size:14.2px!important;white-space:nowrap!important}
             .tsmn-btxt span{display:none!important}
+            .tsmn-cta{padding:8px 11px!important;font-size:11.6px!important;border-radius:8px!important;gap:4px!important}
+            .tsmn-cta svg{width:12px!important;height:12px!important}
+            .tsmn-burger{width:38px!important;height:38px!important;padding:0!important;justify-content:center!important;border-radius:9px!important}
+            .tsmn-burger-txt{display:none!important}
         }
     </style>
     <?php
@@ -470,11 +479,11 @@ add_action('wp_body_open', function () {
                 </li>
             </ul>
 
-            <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+            <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
                 <button type="button" class="tsmn-cta" onclick="if(typeof tsOpenModal==='function'){tsOpenModal('Case-Specific Engineering Consultation');}else{window.location.href='<?php echo esc_js("$b/contact-us/"); ?>';}">
                     Submit Your Case <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
                 </button>
-                <button type="button" class="tsmn-burger" id="tsMobBtn" aria-expanded="false">&#9776; Menu</button>
+                <button type="button" class="tsmn-burger" id="tsMobBtn" aria-expanded="false" aria-label="Toggle Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span class="tsmn-burger-txt">Menu</span></button>
             </div>
         </div>
 
