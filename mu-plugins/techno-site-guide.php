@@ -250,6 +250,7 @@ add_action('wp_footer', function () {
                     <button type="button" class="tsgm-tab active" data-pane="roles">1. Guided Paths by Role</button>
                     <button type="button" class="tsgm-tab" data-pane="tour">2. Live Page Walkthrough</button>
                     <button type="button" class="tsgm-tab" data-pane="search">3. Instant Search &amp; Jump</button>
+                    <button type="button" class="tsgm-tab" data-pane="ai">4. Ask AI Engineer &#10022;</button>
                 </div>
             </div>
 
@@ -296,6 +297,20 @@ add_action('wp_footer', function () {
                         <input type="text" id="tsGuideSearch" class="tsgm-search" placeholder="Search divisions, OEMs, tools (e.g. slurry, Grundfos, CESC audit, Guwahati, careers)..." autocomplete="off">
                     </div>
                     <div class="tsgm-results" id="tsGuideResults"></div>
+                </div>
+                <!-- PANE 4: Tier 2 Grounded AI Solutions Engineer -->
+                <div class="tsgm-pane" data-pane="ai">
+                    <div style="background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+                        <div id="tsAiFeed" style="max-height:255px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding-right:4px;">
+                            <div style="background:#eff6ff;border:1px solid #bfdbfe;color:#0f294d;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.5;">
+                                <strong>Techno Services AI Solutions Engineer:</strong> Ask about our 4 engineering divisions, 7 OEM principals, CESC/WBSEDCL/APDCL pumping audit savings, or share your plant requirement to route it directly to our engineering desk.
+                            </div>
+                        </div>
+                        <form id="tsAiForm" style="display:flex;gap:8px;margin:0;">
+                            <input type="text" id="tsAiInput" class="tsgm-search" style="padding-left:14px!important;" placeholder="e.g. Estimate savings for a 200 kW pump station on CESC, or connect me for a 1,200 KLD STP..." autocomplete="off">
+                            <button type="submit" class="tsgm-primary-btn" id="tsAiSend">Ask &rarr;</button>
+                        </form>
+                    </div>
                 </div>
             </div>
 
@@ -563,6 +578,42 @@ add_action('wp_footer', function () {
                 closeModal(); endTour();
             }
         });
+
+
+        var aiUrl = 'https://technoservices-ai.vercel.app/api/concierge';
+        var aiHist = [];
+        var aiForm = document.getElementById('tsAiForm');
+        var aiInput = document.getElementById('tsAiInput');
+        var aiFeed = document.getElementById('tsAiFeed');
+        if (aiForm) {
+            aiForm.addEventListener('submit', async function(e){
+                e.preventDefault();
+                var q = (aiInput.value || '').trim();
+                if (!q) return;
+                aiInput.value = '';
+                aiHist.push({role:'user', text:q});
+                aiFeed.innerHTML += '<div style="align-self:flex-end;background:#21559B;color:#fff;padding:9px 13px;border-radius:12px;font-size:13px;max-width:85%;">' + q.replace(/</g,'&lt;') + '</div>';
+                var waitId = 'tsAiWait_' + Date.now();
+                aiFeed.innerHTML += '<div id="' + waitId + '" style="color:#64748b;font-size:12px;">Analyzing with Techno Services engineering knowledge...</div>';
+                aiFeed.scrollTop = aiFeed.scrollHeight;
+                try {
+                    var r = await fetch(aiUrl, {
+                        method:'POST',
+                        headers:{'Content-Type':'application/json'},
+                        body:JSON.stringify({messages: aiHist})
+                    });
+                    var d = await r.json();
+                    var ans = d.reply || d.error || 'Please use Submit Your Case below to reach our engineers.';
+                    aiHist.push({role:'model', text:ans});
+                    var w = document.getElementById(waitId);
+                    if (w) w.outerHTML = '<div style="background:#f8fafc;border:1px solid #e2e8f0;color:#0f172a;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.5;white-space:pre-wrap;max-width:92%;">' + ans.replace(/</g,'&lt;') + '</div>';
+                } catch (err) {
+                    var w2 = document.getElementById(waitId);
+                    if (w2) w2.textContent = 'Concierge temporarily offline — click Submit Your Case below.';
+                }
+                aiFeed.scrollTop = aiFeed.scrollHeight;
+            });
+        }
 
         renderRole('plant');
         renderSearch('');
