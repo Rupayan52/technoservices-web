@@ -9,23 +9,23 @@ add_action('wp_head', function () {
     if (is_admin()) return; ?>
     <style id="ts-site-guide-css">
         /* Full Astra CSS Immunity */
-        #ts-guide-fab,#ts-guide-fab *,#ts-guide-backdrop,#ts-guide-backdrop *,#ts-tour-overlay,#ts-tour-overlay *{
+        #ts-guide-fab,#ts-guide-fab *,#ts-tour-prompt,#ts-tour-prompt *,#ts-guide-backdrop,#ts-guide-backdrop *,#ts-tour-overlay,#ts-tour-overlay *{
             box-sizing:border-box!important;
             font-family:'Plus Jakarta Sans','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important;
             letter-spacing:-0.01em;
         }
-        #ts-guide-fab button,#ts-guide-backdrop button,#ts-tour-overlay button{
+        button#ts-guide-fab,#ts-guide-fab button,#ts-tour-prompt button,#ts-guide-backdrop button,#ts-tour-overlay button{
             margin:0!important;min-height:0!important;min-width:0!important;text-transform:none!important;
             box-shadow:none!important;line-height:1.2!important;
         }
-        #ts-guide-fab svg,#ts-guide-backdrop svg,#ts-tour-overlay svg{
+        #ts-guide-fab svg,#ts-tour-prompt svg,#ts-guide-backdrop svg,#ts-tour-overlay svg{
             display:block!important;margin:0!important;padding:0!important;flex-shrink:0!important;
             position:static!important;transform:none!important;max-width:none!important;
         }
 
         /* Lock page scroll & hide competing floating pills while Guide or Tour is open */
         body.ts-guide-open{overflow:hidden!important}
-        body.ts-guide-open #ts-guide-fab,body.ts-tour-active #ts-guide-fab{opacity:0!important;pointer-events:none!important;transform:translateY(10px)!important}
+        body.ts-guide-open #ts-guide-fab,body.ts-tour-active #ts-guide-fab,body.ts-guide-open #ts-tour-prompt,body.ts-tour-active #ts-tour-prompt{opacity:0!important;pointer-events:none!important;transform:translateY(10px)!important}
 
         /* 1. Bottom-Left Glassmorphic Trigger (level with Quick Enquiry / AMC) */
         #ts-guide-fab{
@@ -282,7 +282,12 @@ add_action('wp_head', function () {
 
         /* Mobile Bottom-Sheet Refinement */
         @media(max-width:680px){
-            #ts-guide-fab{left:12px!important;bottom:calc(16px + env(safe-area-inset-bottom, 0px))!important;height:42px!important;padding:0 13px 0 9px!important}
+            #ts-guide-fab{left:12px!important;bottom:calc(16px + env(safe-area-inset-bottom, 0px))!important;height:42px!important;padding:0 12px 0 8px!important;gap:7px!important}
+            .tsgf-pulse{width:24px!important;height:24px!important}
+            .tsgf-lbl{font-size:12.2px!important}
+            .tsgf-sub{font-size:11.2px!important}
+            #ts-tour-prompt{left:12px!important;right:12px!important;width:auto!important;max-width:none!important;bottom:calc(68px + env(safe-area-inset-bottom, 0px))!important}
+            #ts-tour-prompt::after{left:22px}
             .tsgf-kbd{display:none!important}
             #ts-guide-backdrop{padding:0!important;align-items:flex-end!important}
             .tsgm-shell{max-width:100%!important;max-height:90dvh!important;border-radius:24px 24px 0 0!important;border-bottom:none!important}
@@ -315,14 +320,33 @@ add_action('wp_footer', function () {
     if (is_admin()) return;
     $b = 'https://www.technoservicesengineering.com';
     ?>
-    <!-- Bottom-Left On-Demand Site Guide Pill -->
-    <button type="button" id="ts-guide-fab" aria-label="Open Interactive Website Guide">
+    <!-- Bottom-Left Techno AI & Site Guide Pill -->
+    <button type="button" id="ts-guide-fab" aria-label="Open Techno AI and Website Guide">
         <span class="tsgf-pulse">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/><circle cx="19" cy="5" r="1.6"/></svg>
+            <i class="tsgf-live" aria-hidden="true"></i>
         </span>
-        <span class="tsgf-lbl">Site Guide</span>
+        <span class="tsgf-lbl">Techno AI</span>
+        <span class="tsgf-div" aria-hidden="true"></span>
+        <span class="tsgf-sub">Guide</span>
         <span class="tsgf-kbd">Ctrl K</span>
     </button>
+
+    <!-- Auto-Prompted Guided Tour Invitation (Device-Persistent Opt-Out) -->
+    <aside id="ts-tour-prompt" role="dialog" aria-label="Website Guided Tour Prompt">
+        <div class="tstp-top">
+            <span class="tstp-kicker">&#10022; Techno AI &bull; Guided Tour</span>
+            <button type="button" class="tstp-x" id="tsPromptClose" aria-label="Dismiss for now">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <h4 class="tstp-h">Take a quick tour of Techno Services?</h4>
+        <p class="tstp-p">See our 4 divisions, 7 OEM principals, energy audit ROI tool, and <strong>Techno AI</strong> assistant in 45 seconds.</p>
+        <div class="tstp-acts">
+            <button type="button" class="tstp-go" id="tsPromptStart">Take the Tour &rarr;</button>
+            <button type="button" class="tstp-never" id="tsPromptNever">Don&#8217;t show this again</button>
+        </div>
+    </aside>
 
     <!-- Command & Guidance Modal (Mobile Bottom Sheet / Desktop Palette) -->
     <div id="ts-guide-backdrop" role="dialog" aria-modal="true" aria-label="Techno Services Website Guidance System">
@@ -687,7 +711,7 @@ add_action('wp_footer', function () {
         }
 
         /* Wire Navigation & Modal Events */
-        fab.addEventListener('click', function(){ openModal(); });
+        fab.addEventListener('click', function(){ openModal('ai'); });
         closeBtn.addEventListener('click', closeModal);
         backdrop.addEventListener('click', function(e){ if (e.target === backdrop) closeModal(); });
         backdrop.querySelectorAll('.tsgm-tab').forEach(function(t){
@@ -884,6 +908,76 @@ add_action('wp_footer', function () {
 
         renderRole('plant');
         renderSearch('');
+
+        /* Auto-Prompted Guided Tour (Persists "Don't show this again" per device via localStorage) */
+        var tourPrompt = document.getElementById('ts-tour-prompt');
+        if (tourPrompt && tourPrompt.parentNode !== document.body) document.body.appendChild(tourPrompt);
+        var PROMPT_NEVER_KEY = 'ts_tour_prompt_never_v1';
+        var PROMPT_SESSION_KEY = 'ts_tour_prompt_seen_session_v1';
+        var promptTimer = null;
+
+        function hideTourPrompt(markSession){
+            if (promptTimer) { clearTimeout(promptTimer); promptTimer = null; }
+            if (tourPrompt) tourPrompt.classList.remove('show');
+            if (markSession) {
+                try { sessionStorage.setItem(PROMPT_SESSION_KEY, '1'); } catch(e){}
+            }
+        }
+
+        // Hide prompt automatically if user opens the guide or tour manually
+        var _origOpen = openModal;
+        openModal = function(pane){ hideTourPrompt(false); return _origOpen(pane); };
+        var _origStart = startTour;
+        startTour = function(idx){ hideTourPrompt(true); return _origStart(idx); };
+
+        var pStart = document.getElementById('tsPromptStart');
+        var pNever = document.getElementById('tsPromptNever');
+        var pClose = document.getElementById('tsPromptClose');
+
+        if (pStart) {
+            pStart.addEventListener('click', function(){
+                hideTourPrompt(true);
+                setTimeout(function(){ startTour(0); }, 80);
+            });
+        }
+        if (pNever) {
+            pNever.addEventListener('click', function(){
+                try { localStorage.setItem(PROMPT_NEVER_KEY, '1'); } catch(e){}
+                hideTourPrompt(true);
+            });
+        }
+        if (pClose) {
+            pClose.addEventListener('click', function(){
+                hideTourPrompt(true);
+            });
+        }
+
+        function scheduleTourPrompt(){
+            if (!tourPrompt) return;
+            try {
+                if (localStorage.getItem(PROMPT_NEVER_KEY) === '1') return;
+                if (sessionStorage.getItem(PROMPT_SESSION_KEY) === '1') return;
+            } catch(e){}
+            if (!getLiveTourStops().length) return;
+
+            var waited = 0;
+            function tryShow(){
+                if (backdrop.classList.contains('open') || overlay.classList.contains('active')) return;
+                // Wait cleanly if intro preloader is currently visible
+                var intro = document.querySelector('#ts-intro, #ts-preloader, .ts-intro-overlay');
+                var introVisible = intro && window.getComputedStyle(intro).display !== 'none' && parseFloat(window.getComputedStyle(intro).opacity || '1') > 0.1;
+                if (introVisible && waited < 6000) {
+                    waited += 400;
+                    promptTimer = setTimeout(tryShow, 400);
+                    return;
+                }
+                tourPrompt.classList.add('show');
+            }
+            promptTimer = setTimeout(tryShow, 1200);
+        }
+        if (document.readyState === 'complete') scheduleTourPrompt();
+        else window.addEventListener('load', scheduleTourPrompt);
+
     })();
     </script>
     <?php
