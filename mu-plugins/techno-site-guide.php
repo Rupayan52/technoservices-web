@@ -217,6 +217,48 @@ add_action('wp_head', function () {
             #ts-guide-fab{left:14px!important;bottom:14px!important;padding:9px 13px 9px 10px!important}
             .tsgm-head,.tsgm-body{padding:16px!important}
         }
+
+        /* Techno AI Executive Workspace */
+        .tsai-shell{background:#ffffff!important;border:1px solid #cbd5e1!important;border-radius:16px!important;overflow:hidden!important;box-shadow:0 8px 24px rgba(15,23,42,.06)!important;display:flex!important;flex-direction:column!important}
+        .tsai-bar{background:linear-gradient(135deg,#0b172a,#173f78)!important;padding:11px 15px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;color:#fff!important}
+        .tsai-brand{display:flex!important;align-items:center!important;gap:9px!important}
+        .tsai-av{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#38bdf8,#21559B);display:inline-flex!important;align-items:center!important;justify-content:center!important;font-weight:800;font-size:13px;color:#fff;flex-shrink:0}
+        .tsai-brand strong{display:block!important;font-size:13.5px!important;font-weight:800!important;line-height:1.15!important;color:#fff!important}
+        .tsai-brand span{display:inline-flex!important;align-items:center!important;gap:5px!important;font-size:10.8px!important;color:#93c5fd!important}
+        .tsai-dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 6px #34d399;display:inline-block}
+        .tsai-clr{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.2)!important;color:#e2e8f0!important;padding:4px 10px!important;border-radius:7px!important;font-size:11px!important;font-weight:700!important;cursor:pointer!important}
+        .tsai-clr:hover{background:rgba(255,255,255,.2)!important}
+
+        .tsai-feed{height:300px!important;overflow-y:auto!important;padding:15px!important;background:#f8fafc!important;display:flex!important;flex-direction:column!important;gap:11px!important}
+        .tsai-msg{max-width:88%!important;padding:11px 14px!important;border-radius:14px!important;font-size:13.2px!important;line-height:1.55!important;word-break:break-word!important}
+        .tsai-msg.user{align-self:flex-end!important;background:linear-gradient(135deg,#21559B,#153b73)!important;color:#ffffff!important;border-bottom-right-radius:4px!important}
+        .tsai-msg.bot{align-self:flex-start!important;background:#ffffff!important;color:#0f172a!important;border:1px solid #e2e8f0!important;border-bottom-left-radius:4px!important;box-shadow:0 2px 8px rgba(15,23,42,.04)!important}
+        .tsai-msg.bot strong{color:#0f294d!important;font-weight:800!important}
+        .tsai-msg.bot ul,.tsai-msg.bot ol{margin:6px 0 6px 18px!important;padding:0!important}
+        .tsai-msg.bot li{margin-bottom:4px!important}
+        .tsai-msg.bot a.tsai-ilink{color:#21559B!important;font-weight:700!important;text-decoration:underline!important}
+
+        /* Rich Action Cards inside Techno AI */
+        .tsai-act-row{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:8px!important}
+        .tsai-act-btn{display:inline-flex!important;align-items:center!important;gap:6px!important;background:#eff6ff!important;border:1px solid #93c5fd!important;color:#1d4ed8!important;padding:7px 12px!important;border-radius:9px!important;font-size:12px!important;font-weight:800!important;text-decoration:none!important;cursor:pointer!important;transition:all .15s ease!important}
+        .tsai-act-btn:hover{background:#21559B!important;color:#ffffff!important;border-color:#21559B!important}
+        .tsai-kpi-card{margin-top:9px!important;background:linear-gradient(135deg,#0f294d,#1e40af)!important;color:#fff!important;border-radius:12px!important;padding:12px 14px!important}
+        .tsai-kpi-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-top:8px!important}
+        .tsai-kpi-cell{background:rgba(255,255,255,.09)!important;border-radius:8px!important;padding:8px 10px!important}
+        .tsai-kpi-cell small{display:block!important;font-size:10px!important;text-transform:uppercase!important;color:#93c5fd!important;font-weight:700!important}
+        .tsai-kpi-cell strong{display:block!important;font-size:13.5px!important;color:#34d399!important;font-weight:800!important;margin-top:2px!important}
+        .tsai-nav-toast{margin-top:8px!important;background:#ecfdf5!important;border:1px solid #6ee7b7!important;color:#065f46!important;border-radius:10px!important;padding:8px 12px!important;font-size:12px!important;font-weight:700!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+
+        /* Quick-Prompt Chips & Input Bar */
+        .tsai-chips{display:flex!important;flex-wrap:wrap!important;gap:6px!important;padding:9px 14px!important;background:#ffffff!important;border-top:1px solid #e2e8f0!important}
+        .tsai-chip{background:#f1f5f9!important;border:1px solid #cbd5e1!important;color:#1e293b!important;padding:5px 10px!important;border-radius:999px!important;font-size:11.5px!important;font-weight:700!important;cursor:pointer!important;transition:all .15s!important}
+        .tsai-chip:hover{background:#eff6ff!important;border-color:#21559B!important;color:#21559B!important}
+        .tsai-form{display:flex!important;gap:8px!important;padding:10px 14px 12px!important;background:#ffffff!important;border-top:1px solid #f1f5f9!important;margin:0!important}
+        .tsai-typing{display:inline-flex;gap:4px;align-items:center;padding:4px 2px}
+        .tsai-typing i{width:6px;height:6px;border-radius:50%;background:#21559B;display:block;animation:tsaiBounce 1.1s infinite ease-in-out}
+        .tsai-typing i:nth-child(2){animation-delay:.18s}
+        .tsai-typing i:nth-child(3){animation-delay:.36s}
+        @keyframes tsaiBounce{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
     </style>
     <?php
 }, 96);
@@ -250,7 +292,7 @@ add_action('wp_footer', function () {
                     <button type="button" class="tsgm-tab active" data-pane="roles">1. Guided Paths by Role</button>
                     <button type="button" class="tsgm-tab" data-pane="tour">2. Live Page Walkthrough</button>
                     <button type="button" class="tsgm-tab" data-pane="search">3. Instant Search &amp; Jump</button>
-                    <button type="button" class="tsgm-tab" data-pane="ai">4. Ask AI Engineer &#10022;</button>
+                    <button type="button" class="tsgm-tab" data-pane="ai">4. Techno AI &#10022;</button>
                 </div>
             </div>
 
@@ -298,21 +340,32 @@ add_action('wp_footer', function () {
                     </div>
                     <div class="tsgm-results" id="tsGuideResults"></div>
                 </div>
-                <!-- PANE 4: Tier 2 Grounded AI Solutions Engineer -->
+                <!-- PANE 4: Techno AI Interactive Engineering Assistant -->
                 <div class="tsgm-pane" data-pane="ai">
-                    <div style="background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;">
-                        <div id="tsAiFeed" style="max-height:255px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding-right:4px;">
-                            <div style="background:#eff6ff;border:1px solid #bfdbfe;color:#0f294d;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.5;">
-                                <strong>Techno Services AI Solutions Engineer:</strong> Ask about our 4 engineering divisions, 7 OEM principals, CESC/WBSEDCL/APDCL pumping audit savings, or share your plant requirement to route it directly to our engineering desk.
+                    <div class="tsai-shell">
+                        <div class="tsai-bar">
+                            <div class="tsai-brand">
+                                <span class="tsai-av">&#10022;</span>
+                                <div>
+                                    <strong>Techno AI</strong>
+                                    <span><i class="tsai-dot"></i> Live Navigation, Audit ROI &amp; Engineering Desk</span>
+                                </div>
                             </div>
+                            <button type="button" class="tsai-clr" id="tsAiClear">New Chat</button>
                         </div>
-                        <form id="tsAiForm" style="display:flex;gap:8px;margin:0;">
-                            <input type="text" id="tsAiInput" class="tsgm-search" style="padding-left:14px!important;" placeholder="e.g. Estimate savings for a 200 kW pump station on CESC, or connect me for a 1,200 KLD STP..." autocomplete="off">
-                            <button type="submit" class="tsgm-primary-btn" id="tsAiSend">Ask &rarr;</button>
+                        <div id="tsAiFeed" class="tsai-feed"></div>
+                        <div class="tsai-chips" id="tsAiChips">
+                            <button type="button" class="tsai-chip" data-q="Estimate annual savings for a 200 kW pump station on CESC">200 kW CESC Audit ROI</button>
+                            <button type="button" class="tsai-chip" data-q="Open the Projects Scope Matrix page">Open Projects Matrix</button>
+                            <button type="button" class="tsai-chip" data-q="Start the live guided tour of this page">Start Page Tour</button>
+                            <button type="button" class="tsai-chip" data-q="Open the engineering enquiry modal for an STP plant">Book Engineer</button>
+                        </div>
+                        <form id="tsAiForm" class="tsai-form">
+                            <input type="text" id="tsAiInput" class="tsgm-search" style="padding:10px 14px!important;font-size:13.2px!important;" placeholder="Ask Techno AI anything or say 'open Grundfos page', 'estimate 150 kW WBSEDCL'..." autocomplete="off">
+                            <button type="submit" class="tsgm-primary-btn" id="tsAiSend" style="padding:10px 16px!important;">Send &rarr;</button>
                         </form>
                     </div>
                 </div>
-            </div>
 
             <div class="tsgm-foot">
                 <span><strong>Note:</strong> All engineering solutions are sized case-by-case by our technical team—never self-selected from generic pump curves.</span>
@@ -581,40 +634,159 @@ add_action('wp_footer', function () {
 
 
         var aiUrl = 'https://technoservices-ai.vercel.app/api/concierge';
+        var aiStoreKey = 'techno_ai_hist_v2';
         var aiHist = [];
+        try { aiHist = JSON.parse(sessionStorage.getItem(aiStoreKey) || '[]'); } catch(e) { aiHist = []; }
         var aiForm = document.getElementById('tsAiForm');
         var aiInput = document.getElementById('tsAiInput');
         var aiFeed = document.getElementById('tsAiFeed');
-        if (aiForm) {
-            aiForm.addEventListener('submit', async function(e){
-                e.preventDefault();
-                var q = (aiInput.value || '').trim();
-                if (!q) return;
-                aiInput.value = '';
-                aiHist.push({role:'user', text:q});
-                aiFeed.innerHTML += '<div style="align-self:flex-end;background:#21559B;color:#fff;padding:9px 13px;border-radius:12px;font-size:13px;max-width:85%;">' + q.replace(/</g,'&lt;') + '</div>';
-                var waitId = 'tsAiWait_' + Date.now();
-                aiFeed.innerHTML += '<div id="' + waitId + '" style="color:#64748b;font-size:12px;">Analyzing with Techno Services engineering knowledge...</div>';
-                aiFeed.scrollTop = aiFeed.scrollHeight;
-                try {
-                    var r = await fetch(aiUrl, {
-                        method:'POST',
-                        headers:{'Content-Type':'application/json'},
-                        body:JSON.stringify({messages: aiHist})
-                    });
-                    var d = await r.json();
-                    var ans = d.reply || d.error || 'Please use Submit Your Case below to reach our engineers.';
-                    aiHist.push({role:'model', text:ans});
-                    var w = document.getElementById(waitId);
-                    if (w) w.outerHTML = '<div style="background:#f8fafc;border:1px solid #e2e8f0;color:#0f172a;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.5;white-space:pre-wrap;max-width:92%;">' + ans.replace(/</g,'&lt;') + '</div>';
-                } catch (err) {
-                    var w2 = document.getElementById(waitId);
-                    if (w2) w2.textContent = 'Concierge temporarily offline — click Submit Your Case below.';
+        var aiClear = document.getElementById('tsAiClear');
+
+        function renderMd(raw){
+            var s = String(raw || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            s = s.replace(/\s+/g, ' ');
+            s = s.replace(/\s*(?:[-*•]|\d+\.)\s+(.*)/g, '<li>$1</li>');
+            s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g, '<a class="tsai-ilink" href="$2">$1 &rarr;</a>');
+            s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+            var lines = s.split('\n'), out = [], inUl = false;
+            lines.forEach(function(ln){
+                var m = ln.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)$/);
+                if (m) {
+                    if (!inUl) { out.push('<ul>'); inUl = true; }
+                    out.push('<li>' + m[1] + '</li>');
+                } else {
+                    if (inUl) { out.push('</ul>'); inUl = false; }
+                    if (ln.trim()) out.push('<div style="margin-bottom:5px;">' + ln + '</div>');
                 }
-                aiFeed.scrollTop = aiFeed.scrollHeight;
             });
+            if (inUl) out.push('</ul>');
+            return out.join('');
         }
 
+        function appendMsg(role, text, actions, skipSave){
+            var box = document.createElement('div');
+            box.className = 'tsai-msg ' + (role === 'user' ? 'user' : 'bot');
+            box.innerHTML = (role === 'user') ? String(text).replace(/</g,'&lt;') : renderMd(text);
+
+            if (Array.isArray(actions) && actions.length) {
+                var actRow = document.createElement('div');
+                actRow.className = 'tsai-act-row';
+                actions.forEach(function(a){                    if (a.type === 'audit_card' && a.card) {
+                        var c = a.card;
+                        var kpi = document.createElement('div');
+                        kpi.className = 'tsai-kpi-card';
+                        kpi.innerHTML =
+                            '<div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#93c5fd;">Techno AI Savings Estimate &bull; ' + c.kw + ' kW (' + c.utility + ')</div>' +
+                            '<div class="tsai-kpi-grid">' +
+                                '<div class="tsai-kpi-cell"><small>Est. Annual Savings</small><strong>' + c.inr_range + '</strong></div>' +
+                                '<div class="tsai-kpi-cell"><small>Energy Saved</small><strong style="color:#38bdf8;">' + c.kwh_range + '</strong></div>' +
+                            '</div>' +
+                            '<div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#dbeafe;">' +
+                                '<span>Typical Payback: <strong>' + c.payback + '</strong></span>' +
+                                '<a href="' + c.url + '" style="color:#fff;font-weight:800;text-decoration:underline;">Open Full Simulator &rarr;</a>' +
+                            '</div>';
+                        box.appendChild(kpi);
+                    } else if (a.type === 'navigate' && a.url) {
+                        var lnk = document.createElement('a');
+                        lnk.className = 'tsai-act-btn';
+                        lnk.href = a.url;
+                        lnk.innerHTML = 'Open ' + a.label + ' &rarr;';
+                        actRow.appendChild(lnk);
+                        if (a.auto && !skipSave) {
+                            var toast = document.createElement('div');
+                            toast.className = 'tsai-nav-toast';
+                            var tid = setTimeout(function(){ window.location.href = a.url; }, 1100);
+                            toast.innerHTML = '<span>Opening <strong>' + a.label + '</strong>...</span>';
+                            var cBtn = document.createElement('button');
+                            cBtn.type = 'button';
+                            cBtn.textContent = 'Stay Here';
+                            cBtn.style.cssText = 'background:#fff;border:1px solid #10b981;color:#065f46;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:800;cursor:pointer;';
+                            cBtn.onclick = function(){ clearTimeout(tid); toast.innerHTML = '<span>Navigation cancelled — click the button above anytime.</span>'; };
+                            toast.appendChild(cBtn);
+                            box.appendChild(toast);
+                        }
+                    } else if (a.type === 'open_modal') {
+                        var mBtn = document.createElement('button');
+                        mBtn.type = 'button';
+                        mBtn.className = 'tsai-act-btn';
+                        mBtn.innerHTML = 'Open Engineering Consultation &rarr;';
+                        mBtn.onclick = function(){ closeModal(); if (typeof tsOpenModal === 'function') tsOpenModal(a.subject || 'Techno AI Consultation'); };
+                        actRow.appendChild(mBtn);
+                        if (!skipSave) {
+                            setTimeout(function(){ closeModal(); if (typeof tsOpenModal === 'function') tsOpenModal(a.subject || 'Techno AI Consultation'); }, 700);
+                        }
+                    } else if (a.type === 'start_tour') {
+                        if (!skipSave) {
+                            setTimeout(function(){ closeModal(); startTour(0); }, 500);
+                        }
+                    }
+                });
+                if (actRow.children.length) box.appendChild(actRow);
+            }
+            aiFeed.appendChild(box);
+            aiFeed.scrollTop = aiFeed.scrollHeight;
+        }
+
+        function initAiFeed(){
+            aiFeed.innerHTML = '';
+            if (!aiHist.length) {
+                appendMsg('model', 'Welcome! I am **Techno AI**. I can **open any page** for you, **launch the live site tour**, calculate **CESC / WBSEDCL / APDCL pumping audit savings**, or connect you directly with our engineers.', [], true);
+            } else {
+                aiHist.forEach(function(m){ appendMsg(m.role, m.text, m.actions || [], true); });
+            }
+        }
+
+        async function askTechnoAi(q){
+            q = (q || '').trim();
+            if (!q) return;
+            aiHist.push({role:'user', text:q});
+            try { sessionStorage.setItem(aiStoreKey, JSON.stringify(aiHist.slice(-12))); } catch(e){}
+            appendMsg('user', q, [], true);
+
+            var wait = document.createElement('div');
+            wait.className = 'tsai-msg bot';
+            wait.innerHTML = '<span class="tsai-typing"><i></i><i></i><i></i></span>';
+            aiFeed.appendChild(wait);
+            aiFeed.scrollTop = aiFeed.scrollHeight;
+
+            try {
+                var r = await fetch(aiUrl, {
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify({messages: aiHist.map(function(x){ return {role:x.role, text:x.text}; })})
+                });
+                var d = await r.json();
+                wait.remove();
+                var ans = d.reply || d.error || 'Please click Submit Your Case below to reach our engineers.';
+                var acts = Array.isArray(d.actions) ? d.actions : [];
+                aiHist.push({role:'model', text:ans, actions:acts});
+                try { sessionStorage.setItem(aiStoreKey, JSON.stringify(aiHist.slice(-12))); } catch(e){}
+                appendMsg('model', ans, acts, false);
+            } catch (err) {
+                wait.innerHTML = 'Techno AI is temporarily offline — click <strong>Submit Your Case</strong> below.';
+            }
+        }
+
+        if (aiForm) {
+            initAiFeed();
+            aiForm.addEventListener('submit', function(e){
+                e.preventDefault();
+                var q = aiInput.value;
+                aiInput.value = '';
+                askTechnoAi(q);
+            });
+            document.querySelectorAll('#tsAiChips .tsai-chip').forEach(function(ch){
+                ch.addEventListener('click', function(){ askTechnoAi(ch.dataset.q); });
+            });
+            if (aiClear) {
+                aiClear.addEventListener('click', function(){
+                    aiHist = [];
+                    try { sessionStorage.removeItem(aiStoreKey); } catch(e){}
+                    initAiFeed();
+                });
+            }
+        }
         renderRole('plant');
         renderSearch('');
     })();
