@@ -5,7 +5,7 @@ source .env
 for file in mu-plugins/*.php; do
   fname=$(basename "$file")
   echo "Uploading $file..."
-  curl -sk --ssl-reqd --ftp-create-dirs \
+  curl -sk --ftp-ssl --ftp-pasv --ftp-create-dirs \
     -u "$FTP_USER:$FTP_PASS" \
     -T "$file" \
     "$FTP_HOST/public_html/wp-content/mu-plugins/$fname"
