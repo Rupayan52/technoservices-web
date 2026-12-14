@@ -5,6 +5,13 @@
  */
 if (!defined('ABSPATH')) exit;
 
+add_filter('litespeed_optimize_js_excludes', function ($list) {
+    $list[] = 'ts-site-guide-js';
+    $list[] = 'ts_tour_prompt_never_v2';
+    return $list;
+});
+
+
 add_action('wp_head', function () {
     if (is_admin()) return; ?>
     <style id="ts-site-guide-css">
@@ -912,13 +919,29 @@ add_action('wp_footer', function () {
         /* Auto-Prompted Guided Tour (Device-Persistent Opt-Out via localStorage) */
         var tourPrompt = document.getElementById('ts-tour-prompt');
         if (tourPrompt && tourPrompt.parentNode !== document.body) document.body.appendChild(tourPrompt);
-        var PROMPT_NEVER_KEY = 'ts_tour_prompt_never_v1';
-        var PROMPT_TOURED_KEY = 'ts_tour_started_session_v1';
+        var PROMPT_NEVER_KEY = 'ts_tour_prompt_never_v2';
+        var PROMPT_TOURED_KEY = 'ts_tour_started_session_v2';
         var promptTimer = null;
+
+        function showTourPrompt(){
+            if (!tourPrompt) return;
+            tourPrompt.classList.add('show');
+            tourPrompt.style.setProperty('display', 'block', 'important');
+            tourPrompt.style.setProperty('opacity', '1', 'important');
+            tourPrompt.style.setProperty('visibility', 'visible', 'important');
+            tourPrompt.style.setProperty('pointer-events', 'auto', 'important');
+            tourPrompt.style.setProperty('transform', 'translateY(0) scale(1)', 'important');
+        }
 
         function hideTourPrompt(markToured){
             if (promptTimer) { clearTimeout(promptTimer); promptTimer = null; }
-            if (tourPrompt) tourPrompt.classList.remove('show');
+            if (tourPrompt) {
+                tourPrompt.classList.remove('show');
+                tourPrompt.style.setProperty('opacity', '0', 'important');
+                tourPrompt.style.setProperty('visibility', 'hidden', 'important');
+                tourPrompt.style.setProperty('pointer-events', 'none', 'important');
+                tourPrompt.style.setProperty('transform', 'translateY(14px) scale(.97)', 'important');
+            }
             if (markToured) {
                 try { sessionStorage.setItem(PROMPT_TOURED_KEY, '1'); } catch(e){}
             }
@@ -961,20 +984,20 @@ add_action('wp_footer', function () {
             function tryShow(){
                 if (backdrop && backdrop.classList.contains('open')) return;
                 if (overlay && overlay.classList.contains('active')) return;
-                var intro = document.querySelector('#ts-intro, #ts-preloader, #ts-intro-overlay, .ts-intro-overlay');
+                var intro = document.getElementById('tsIntroOverlay') || document.querySelector('#ts-intro, #ts-preloader');
                 var introVisible = false;
                 if (intro) {
                     var cs = window.getComputedStyle(intro);
                     introVisible = (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.15);
                 }
-                if (introVisible && waited < 4500) {
+                if (introVisible && waited < 6000) {
                     waited += 350;
                     promptTimer = setTimeout(tryShow, 350);
                     return;
                 }
-                tourPrompt.classList.add('show');
+                showTourPrompt();
             }
-            promptTimer = setTimeout(tryShow, 900);
+            promptTimer = setTimeout(tryShow, 800);
         })();
     })();
     </script>
