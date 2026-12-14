@@ -80,7 +80,7 @@ add_action('wp_footer', function () {
     ?>
     <script id="ts-logo-marquee-js">
     document.addEventListener('DOMContentLoaded', function(){
-        var HAS_LOGO = new Set(["aqua-machineries", "bharat-bijlee", "bhel", "grundfos", "infosys", "iocl", "itc", "jindal", "ntpc", "oil-india", "primarc", "ps-group", "sail", "tata-steel", "wipro"]);
+        var HAS_LOGO = new Set(["grundfos", "ion-exchange", "aqua-machineries", "sam-turbo", "bharat-bijlee", "tata-steel", "ntpc", "iocl", "itc", "infosys", "wipro", "larsen-toubro", "oil-india", "jindal", "dalmia-cement", "shapoorji-pallonji", "taj-bengal", "the-westin", "novotel", "hyatt-regency", "ambuja-realty", "ps-group", "primarc"]);
         var BASE = '<?php echo esc_js($b); ?>';
         var U = '<?php echo esc_js($u); ?>';
 
