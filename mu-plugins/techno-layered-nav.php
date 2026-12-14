@@ -1,86 +1,239 @@
 <?php
 /**
- * Plugin Name: Techno Services Layered Header & Mega-Menu Architecture
- * Description: Replaces the flat Astra header with a top utility strip and a 4-layer structured mega-menu promoting key footer destinations.
+ * Plugin Name: Techno Services Layered Header & Designer Mega-Menu
+ * Description: Executive B2B industrial header with slim dark utility bar, single-line precision nav, floating architectural mega-panels, and mobile drawer.
  */
 if (!defined('ABSPATH')) exit;
 
 add_action('wp_head', function () {
     if (is_admin()) return; ?>
     <style id="ts-layered-nav-css">
-        /* Cleanly suppress Astra Header Builder once layered header mounts */
+        /* Suppress Astra Header Builder cleanly */
         body.ts-layered-nav-active header#masthead{display:none!important}
 
-        /* 1. Top Corporate Utility Strip (kept below preloader & modal z-index) */
-        #ts-util-bar{background:#0b1120;color:#cbd5e1;font-size:12px;border-bottom:1px solid rgba(147,197,253,.16);position:relative;z-index:900}
-        .tsu-in{max-width:1280px;margin:0 auto;padding:7px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-        .tsu-left,.tsu-right{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
-        .tsu-loc{color:#93c5fd;font-weight:700;letter-spacing:.02em}
-        .tsu-link{color:#e2e8f0!important;text-decoration:none!important;font-weight:600;transition:color .15s}
-        .tsu-link:hover{color:#38bdf8!important}
-        .tsu-pill{background:rgba(33,85,155,.55);border:1px solid rgba(147,197,253,.35);color:#fff!important;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;text-decoration:none!important}
-        .tsu-pill:hover{background:#21559B}
-
-        /* 2. Sticky Layered Primary Mega-Menu */
-        #ts-mega-nav{background:#ffffff;border-bottom:1px solid #e2e8f0;box-shadow:0 6px 24px rgba(15,23,42,.06);position:sticky;top:0;z-index:899}
-        body.admin-bar #ts-mega-nav{top:32px}
-        .tsmn-in{max-width:1280px;margin:0 auto;padding:0 20px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box}
-        .tsmn-brand{display:flex;align-items:center;gap:10px;text-decoration:none!important;flex-shrink:0}
-        .tsmn-brand img{max-height:42px;width:auto;display:block}
-        .tsmn-btxt strong{display:block;font-size:15px;font-weight:800;color:#0f294d;line-height:1.15}
-        .tsmn-btxt span{display:block;font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#21559B}
-
-        .tsmn-list{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:4px;height:100%}
-        .tsmn-item{position:static;height:100%;display:flex;align-items:center}
-        .tsmn-trig{background:none;border:none;padding:9px 13px;border-radius:9px;font-size:13.6px;font-weight:700;color:#0f172a!important;cursor:pointer;display:inline-flex;align-items:center;gap:5px;text-decoration:none!important;transition:background .15s,color .15s}
-        .tsmn-item:hover .tsmn-trig,.tsmn-trig:hover,.tsmn-item.ts-open .tsmn-trig{background:#f0f9ff;color:#21559B!important}
-        .tsmn-caret{font-size:10px;opacity:.7;transition:transform .2s}
-        .tsmn-item:hover .tsmn-caret,.tsmn-item.ts-open .tsmn-caret{transform:rotate(180deg)}
-
-        /* Mega Panel Dropdown */
-        .tsmn-panel{position:absolute;left:0;right:0;top:100%;background:#ffffff;border-top:2px solid #21559B;border-bottom:1px solid #cbd5e1;box-shadow:0 24px 48px rgba(15,23,42,.14);padding:24px 20px 28px;display:none;z-index:905}
-        .tsmn-item:hover .tsmn-panel,.tsmn-item.ts-open .tsmn-panel{display:block}
-        .tsmn-p-in{max-width:1240px;margin:0 auto}
-        .tsmn-cols-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-        .tsmn-cols-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-        .tsmn-col{background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid var(--mc,#21559B);border-radius:14px;padding:15px 17px}
-        .tsmn-col h4{margin:0 0 10px;font-size:13.8px;font-weight:800;color:#0f294d}
-        .tsmn-col h4 a{color:#0f294d!important;text-decoration:none!important}
-        .tsmn-col h4 a:hover{color:#21559B!important}
-        .tsmn-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-        .tsmn-links a{font-size:12.8px;font-weight:600;color:#334155!important;text-decoration:none!important;display:flex;align-items:center;justify-content:space-between;padding:4px 6px;border-radius:6px;transition:background .15s,color .15s}
-        .tsmn-links a:hover{background:#e0f2fe;color:#0f294d!important}
-        .tsmn-badge{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:999px;background:#dbeafe;color:#1e40af}
-        .tsmn-badge-g{background:#dcfce7;color:#166534}
-
-        .tsmn-oems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-        .tsmn-oem{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;text-decoration:none!important;display:block;transition:transform .15s,border-color .15s}
-        .tsmn-oem:hover{transform:translateY(-2px);border-color:#21559B;background:#f0f9ff}
-        .tsmn-oem strong{display:block;font-size:13.8px;font-weight:800;color:#0f294d;margin-bottom:3px}
-        .tsmn-oem span{display:block;font-size:11.8px;color:#475569;line-height:1.4}
-
-        .tsmn-pfoot{margin-top:15px;padding-top:13px;border-top:1px solid #e2e8f0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:12.3px;color:#475569}
-        .tsmn-cta{background:#21559B;color:#fff!important;border:none;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
-        .tsmn-cta:hover{background:#174077}
-
-        /* Mobile Accordion Drawer */
-        .tsmn-burger{display:none;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:800;color:#0f294d;cursor:pointer}
-        #ts-mob-drawer{display:none;background:#fff;border-bottom:2px solid #21559B;padding:14px 20px 22px;max-height:80vh;overflow-y:auto}
-        #ts-mob-drawer.open{display:block}
-        .tsmd-grp{border-bottom:1px solid #e2e8f0;padding:10px 0}
-        .tsmd-hd{width:100%;background:none;border:none;padding:6px 0;display:flex;justify-content:space-between;align-items:center;font-size:14.5px;font-weight:800;color:#0f294d;cursor:pointer;text-align:left}
-        .tsmd-sub{display:none;padding:8px 0 4px 10px;flex-direction:column;gap:8px}
-        .tsmd-grp.open .tsmd-sub{display:flex}
-        .tsmd-sub a{font-size:13.5px;font-weight:600;color:#334155!important;text-decoration:none!important}
-
-        @media(max-width:1080px){
-            .tsmn-list{display:none}
-            .tsmn-burger{display:inline-flex;align-items:center;gap:6px}
-            .tsu-loc{display:none}
+        /* Scoped Astra Reset (prevents theme padding, ul indents, and button wrapping) */
+        #ts-util-bar,#ts-util-bar *,#ts-mega-nav,#ts-mega-nav *{
+            box-sizing:border-box!important;
+            font-family:'Plus Jakarta Sans','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important;
+            letter-spacing:-0.01em;
         }
-        @media(max-width:600px){
-            .tsu-right{display:none}
-            .tsmn-cta{padding:8px 12px;font-size:12px}
+        #ts-mega-nav ul,#ts-mega-nav li{
+            margin:0!important;padding:0!important;list-style:none!important;background:none!important;border:0!important;
+        }
+        #ts-mega-nav button{
+            margin:0!important;min-height:0!important;box-shadow:none!important;text-transform:none!important;letter-spacing:-0.01em!important;
+        }
+
+        /* 1. Slim Architectural Utility Strip */
+        #ts-util-bar{
+            background:#070e1c!important;color:#94a3b8!important;border-bottom:1px solid rgba(148,163,184,.14)!important;
+            position:relative;z-index:900;font-size:11.8px!important;line-height:1.2!important;
+        }
+        .tsu-in{
+            max-width:1280px;margin:0 auto!important;padding:0 24px!important;height:38px!important;
+            display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;
+        }
+        .tsu-left,.tsu-right{display:flex!important;align-items:center!important;gap:12px!important;white-space:nowrap!important}
+        .tsu-loc{color:#93c5fd!important;font-weight:600!important;display:inline-flex!important;align-items:center!important;gap:6px!important}
+        .tsu-sep{width:1px;height:12px;background:rgba(148,163,184,.25);display:inline-block}
+        .tsu-link{
+            color:#cbd5e1!important;text-decoration:none!important;font-weight:500!important;font-size:11.8px!important;
+            display:inline-flex!important;align-items:center!important;gap:5px!important;padding:0!important;line-height:1.2!important;transition:color .15s ease;
+        }
+        .tsu-link:hover{color:#ffffff!important}
+        .tsu-audit-pill{
+            display:inline-flex!important;align-items:center!important;gap:6px!important;
+            background:rgba(33,85,155,.35)!important;border:1px solid rgba(96,165,250,.38)!important;
+            color:#e0f2fe!important;padding:4px 10px!important;border-radius:999px!important;
+            font-size:11px!important;font-weight:700!important;line-height:1!important;text-decoration:none!important;transition:all .18s ease;
+        }
+        .tsu-audit-pill:hover{background:#21559B!important;border-color:#60a5fa!important;color:#fff!important}
+        .tsu-dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px rgba(52,211,153,.8);display:inline-block}
+
+        /* 2. Sticky Glass-White Main Navigation Bar */
+        #ts-mega-nav{
+            background:rgba(255,255,255,.96)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+            border-bottom:1px solid rgba(15,23,42,.08)!important;box-shadow:0 4px 24px rgba(15,23,42,.04)!important;
+            position:sticky;top:0;z-index:899;
+        }
+        body.admin-bar #ts-mega-nav{top:32px}
+        .tsmn-in{
+            max-width:1280px;margin:0 auto!important;padding:0 24px!important;height:72px!important;
+            display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;
+        }
+
+        /* Brand Lockup */
+        .tsmn-brand{display:inline-flex!important;align-items:center!important;gap:12px!important;text-decoration:none!important;flex-shrink:0!important}
+        .tsmn-logo-box{
+            width:40px;height:40px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;
+            display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden;flex-shrink:0;
+        }
+        .tsmn-logo-box img{max-height:30px!important;max-width:30px!important;width:auto!important;display:block!important}
+        .tsmn-btxt strong{display:block!important;font-size:16px!important;font-weight:800!important;color:#0b172a!important;line-height:1.1!important;letter-spacing:-0.02em!important}
+        .tsmn-btxt span{display:block!important;font-size:9.5px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#21559B!important;margin-top:3px!important;line-height:1!important}
+
+        /* Single-Line Precision Nav Triggers */
+        .tsmn-list{display:flex!important;align-items:center!important;gap:4px!important;height:100%!important}
+        .tsmn-item{position:static!important;height:100%!important;display:flex!important;align-items:center!important}
+        .tsmn-trig{
+            position:relative!important;background:transparent!important;border:none!important;
+            padding:10px 14px!important;border-radius:9px!important;
+            font-size:13.5px!important;font-weight:600!important;line-height:1!important;
+            color:#1e293b!important;cursor:pointer!important;white-space:nowrap!important;
+            display:inline-flex!important;align-items:center!important;gap:6px!important;
+            text-decoration:none!important;transition:color .16s ease,background .16s ease;
+        }
+        .tsmn-trig::after{
+            content:'';position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:2px;
+            background:#21559B;transform:scaleX(0);transform-origin:center;transition:transform .2s cubic-bezier(.16,1,.3,1);
+        }
+        .tsmn-item:hover .tsmn-trig,.tsmn-item.ts-open .tsmn-trig,.tsmn-trig:hover{
+            color:#21559B!important;background:rgba(33,85,155,.05)!important;
+        }
+        .tsmn-item:hover .tsmn-trig::after,.tsmn-item.ts-open .tsmn-trig::after{transform:scaleX(1)}
+        .tsmn-chev{width:13px;height:13px;opacity:.55;transition:transform .2s ease,opacity .2s ease;flex-shrink:0}
+        .tsmn-item:hover .tsmn-chev,.tsmn-item.ts-open .tsmn-chev{transform:rotate(180deg);opacity:1;color:#21559B}
+
+        /* Floating Elevated Mega-Panel with Seamless Hover Bridge */
+        .tsmn-panel-wrap{
+            position:absolute;left:0;right:0;top:100%;padding:12px 24px 0!important;
+            opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none;
+            transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1),visibility .2s;
+            z-index:905;
+        }
+        .tsmn-panel-wrap::before{content:'';position:absolute;top:-14px;left:0;right:0;height:16px}
+        .tsmn-item:hover .tsmn-panel-wrap,.tsmn-item.ts-open .tsmn-panel-wrap{
+            opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;
+        }
+        .tsmn-sheet{
+            max-width:1232px;margin:0 auto!important;background:#ffffff!important;
+            border:1px solid rgba(15,23,42,.09)!important;border-radius:18px!important;
+            box-shadow:0 28px 60px -12px rgba(11,17,32,.22),0 4px 16px rgba(15,23,42,.06)!important;
+            overflow:hidden!important;
+        }
+
+        /* Editorial Grid Layouts inside Sheet */
+        .tsmn-split-4{display:grid!important;grid-template-columns:1fr 1fr 1fr 310px!important}
+        .tsmn-split-3{display:grid!important;grid-template-columns:1fr 1fr 330px!important}
+        .tsmn-split-oem{display:grid!important;grid-template-columns:1fr 310px!important}
+
+        .tsmn-col{padding:24px 22px!important;border-right:1px solid #f1f5f9!important}
+        .tsmn-col-hd{
+            display:flex!important;align-items:center!important;justify-content:space-between!important;
+            padding-bottom:12px!important;margin-bottom:10px!important;border-bottom:1px solid #f1f5f9!important;
+            text-decoration:none!important;
+        }
+        .tsmn-col-title{display:inline-flex!important;align-items:center!important;gap:8px!important;font-size:12.5px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.06em!important;color:#0f294d!important}
+        .tsmn-ico{
+            width:26px;height:26px;border-radius:7px;background:#eff6ff;color:#21559B;
+            display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0;
+        }
+        .tsmn-ico.teal{background:#f0fdfa;color:#0f766e}
+        .tsmn-ico.amber{background:#fffbeb;color:#d97706}
+        .tsmn-col-hd:hover .tsmn-col-title{color:#21559B!important}
+
+        /* Crisp Compact Links */
+        .tsmn-links{display:flex!important;flex-direction:column!important;gap:2px!important}
+        .tsmn-links a{
+            display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+            padding:8px 10px!important;margin:0 -10px!important;border-radius:9px!important;
+            text-decoration:none!important;transition:background .15s ease;
+        }
+        .tsmn-links a:hover{background:#f1f5f9!important}
+        .tsmn-lt{display:block!important;font-size:13.3px!important;font-weight:600!important;color:#0f172a!important;line-height:1.25!important}
+        .tsmn-links a:hover .tsmn-lt{color:#21559B!important}
+        .tsmn-ld{display:block!important;font-size:11.5px!important;font-weight:400!important;color:#64748b!important;margin-top:2px!important;line-height:1.3!important}
+        .tsmn-tag{
+            font-size:9.5px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.06em!important;
+            padding:3px 7px!important;border-radius:6px!important;line-height:1!important;white-space:nowrap!important;flex-shrink:0;
+        }
+        .tsmn-tag.solar{background:#dcfce7!important;color:#15803d!important}
+        .tsmn-tag.roi{background:#dbeafe!important;color:#1d4ed8!important}
+
+        /* Dark Executive Spotlight Column */
+        .tsmn-spot{
+            background:linear-gradient(155deg,#091428 0%,#122b54 60%,#1c4480 100%)!important;
+            padding:24px!important;color:#fff!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:14px!important;
+        }
+        .tsmn-spot-k{font-size:10px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.12em!important;color:#7dd3fc!important;margin-bottom:6px!important}
+        .tsmn-spot h4{margin:0 0 8px!important;font-size:16.5px!important;font-weight:800!important;color:#fff!important;line-height:1.3!important}
+        .tsmn-spot p{margin:0!important;font-size:12.4px!important;color:#cbd5e1!important;line-height:1.55!important}
+        .tsmn-spot-stat{
+            background:rgba(255,255,255,.07)!important;border:1px solid rgba(147,197,253,.2)!important;
+            border-radius:11px!important;padding:11px 13px!important;margin:4px 0!important;
+        }
+        .tsmn-spot-stat strong{display:block!important;font-size:18px!important;font-weight:800!important;color:#34d399!important;line-height:1.15!important}
+        .tsmn-spot-stat span{display:block!important;font-size:11px!important;color:#bfdbfe!important;margin-top:2px!important}
+        .tsmn-spot-links{display:flex!important;flex-direction:column!important;gap:6px!important;padding-top:10px!important;border-top:1px solid rgba(148,163,184,.18)!important}
+        .tsmn-spot-links a{
+            font-size:12.3px!important;font-weight:600!important;color:#e2e8f0!important;text-decoration:none!important;
+            display:flex!important;align-items:center!important;justify-content:space-between!important;padding:4px 0!important;
+        }
+        .tsmn-spot-links a:hover{color:#7dd3fc!important}
+        .tsmn-spot-btn{
+            display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+            background:#ffffff!important;color:#0b1c39!important;padding:10px 14px!important;border-radius:9px!important;
+            font-size:12.6px!important;font-weight:800!important;text-decoration:none!important;line-height:1!important;transition:transform .15s ease;
+        }
+        .tsmn-spot-btn:hover{transform:translateY(-1px);background:#f0f9ff!important}
+
+        /* OEM Grid Inside Sheet */
+        .tsmn-oem-wrap{padding:22px 24px!important}
+        .tsmn-oem-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+        .tsmn-oem{
+            display:block!important;padding:12px 14px!important;border-radius:11px!important;
+            background:#f8fafc!important;border:1px solid #e2e8f0!important;text-decoration:none!important;
+            transition:all .16s ease;
+        }
+        .tsmn-oem:hover{background:#eff6ff!important;border-color:#93c5fd!important;transform:translateY(-1px)}
+        .tsmn-oem-top{display:flex!important;align-items:center!important;justify-content:space-between!important;margin-bottom:4px!important}
+        .tsmn-oem strong{font-size:13.5px!important;font-weight:800!important;color:#0f294d!important;line-height:1.2!important}
+        .tsmn-oem em{font-style:normal!important;font-size:9.5px!important;font-weight:700!important;text-transform:uppercase!important;color:#21559B!important;background:#dbeafe!important;padding:2px 6px!important;border-radius:5px!important;line-height:1!important}
+        .tsmn-oem span{display:block!important;font-size:11.6px!important;color:#475569!important;line-height:1.38!important}
+
+        /* Bottom Micro-Strip Inside Sheet */
+        .tsmn-sfoot{
+            background:#f8fafc!important;border-top:1px solid #e2e8f0!important;padding:11px 24px!important;
+            display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+            font-size:12px!important;color:#475569!important;
+        }
+        .tsmn-sfoot a{font-weight:700!important;color:#21559B!important;text-decoration:none!important;white-space:nowrap!important}
+        .tsmn-sfoot a:hover{text-decoration:underline!important}
+
+        /* Designer Primary CTA Button */
+        .tsmn-cta{
+            background:linear-gradient(135deg,#21559B 0%,#153b73 100%)!important;
+            color:#ffffff!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:10px!important;
+            padding:10px 18px!important;font-size:13px!important;font-weight:700!important;line-height:1!important;
+            cursor:pointer!important;white-space:nowrap!important;flex-shrink:0!important;
+            display:inline-flex!important;align-items:center!important;gap:7px!important;
+            box-shadow:0 4px 12px rgba(33,85,155,.26)!important;transition:transform .16s ease,box-shadow .16s ease;
+        }
+        .tsmn-cta:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(33,85,155,.35)!important;background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%)!important}
+
+        /* Mobile Drawer */
+        .tsmn-burger{
+            display:none!important;background:#f1f5f9!important;border:1px solid #cbd5e1!important;border-radius:9px!important;
+            padding:9px 13px!important;font-size:13px!important;font-weight:700!important;color:#0f294d!important;cursor:pointer!important;line-height:1!important;
+        }
+        #ts-mob-drawer{display:none;background:#ffffff;border-bottom:2px solid #21559B;padding:12px 20px 22px!important;max-height:80vh;overflow-y:auto;box-shadow:0 20px 40px rgba(15,23,42,.15)}
+        #ts-mob-drawer.open{display:block!important}
+        .tsmd-grp{border-bottom:1px solid #e2e8f0!important;padding:10px 0!important}
+        .tsmd-hd{width:100%!important;background:none!important;border:none!important;padding:6px 0!important;display:flex!important;justify-content:space-between!important;align-items:center!important;font-size:14px!important;font-weight:800!important;color:#0f294d!important;cursor:pointer!important;text-align:left!important}
+        .tsmd-sub{display:none;padding:8px 0 4px 12px!important;flex-direction:column!important;gap:9px!important}
+        .tsmd-grp.open .tsmd-sub{display:flex!important}
+        .tsmd-sub a{font-size:13.2px!important;font-weight:600!important;color:#334155!important;text-decoration:none!important}
+
+        @media(max-width:1120px){
+            .tsmn-list{display:none!important}
+            .tsmn-burger{display:inline-flex!important;align-items:center!important;gap:6px!important}
+            .tsu-loc,.tsu-sep.loc-sep{display:none!important}
+        }
+        @media(max-width:640px){
+            .tsu-right{display:none!important}
+            .tsmn-in{padding:0 14px!important;height:64px!important}
+            .tsmn-cta{padding:9px 12px!important;font-size:12px!important}
+            .tsmn-btxt span{display:none!important}
         }
     </style>
     <?php
@@ -94,18 +247,24 @@ add_action('wp_body_open', function () {
         $img = wp_get_attachment_image_src(get_theme_mod('custom_logo'), 'medium');
         if (!empty($img[0])) $logo = $img[0];
     }
+    $chev = '<svg class="tsmn-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5L10 12.5L15 7.5"/></svg>';
     ?>
     <div id="ts-util-bar">
         <div class="tsu-in">
             <div class="tsu-left">
-                <span class="tsu-loc">Est. 2007 • Kolkata HQ | Guwahati | Maheshtala Works</span>
+                <span class="tsu-loc">Est. 2007 &bull; Kolkata HQ &middot; Guwahati &middot; Maheshtala Works</span>
+                <span class="tsu-sep loc-sep"></span>
                 <a class="tsu-link" href="tel:+919831690211">+91 98316 90211</a>
+                <span class="tsu-sep"></span>
                 <a class="tsu-link" href="tel:03335101659">033 3510 1659</a>
             </div>
             <div class="tsu-right">
-                <a class="tsu-pill" href="<?php echo esc_url("$b/energy-audits/"); ?>">Pumping Energy Audits</a>
-                <a class="tsu-link" href="<?php echo esc_url("$b/downloads/"); ?>">Corporate Profile &amp; OEMs</a>
+                <a class="tsu-audit-pill" href="<?php echo esc_url("$b/energy-audits/"); ?>"><span class="tsu-dot"></span> Pumping Energy Audits</a>
+                <span class="tsu-sep"></span>
+                <a class="tsu-link" href="<?php echo esc_url("$b/downloads/"); ?>">Corporate Profile</a>
+                <span class="tsu-sep"></span>
                 <a class="tsu-link" href="<?php echo esc_url("$b/careers/"); ?>">Careers &amp; Team</a>
+                <span class="tsu-sep"></span>
                 <a class="tsu-link" href="https://www.linkedin.com/company/techno-services-engineering-systems-pvt-ltd/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
             </div>
         </div>
@@ -114,7 +273,7 @@ add_action('wp_body_open', function () {
     <nav id="ts-mega-nav" aria-label="Primary Engineering Navigation">
         <div class="tsmn-in">
             <a class="tsmn-brand" href="<?php echo esc_url("$b/"); ?>">
-                <?php if ($logo): ?><img src="<?php echo esc_url($logo); ?>" alt="Techno Services Logo"><?php endif; ?>
+                <?php if ($logo): ?><span class="tsmn-logo-box"><img src="<?php echo esc_url($logo); ?>" alt="Techno Services"></span><?php endif; ?>
                 <div class="tsmn-btxt">
                     <strong>Techno Services</strong>
                     <span>Concept to Commissioning</span>
@@ -124,51 +283,79 @@ add_action('wp_body_open', function () {
             <ul class="tsmn-list">
                 <!-- 1. SOLUTIONS & DIVISIONS -->
                 <li class="tsmn-item">
-                    <button type="button" class="tsmn-trig" aria-expanded="false">Solutions &amp; Divisions <span class="tsmn-caret">&#9662;</span></button>
-                    <div class="tsmn-panel">
-                        <div class="tsmn-p-in">
-                            <div class="tsmn-cols-4">
-                                <div class="tsmn-col" style="--mc:#21559B;">
-                                    <h4><a href="<?php echo esc_url("$b/pumping/"); ?>">Industrial &amp; Building Pumping &rarr;</a></h4>
+                    <button type="button" class="tsmn-trig" aria-expanded="false">Solutions &amp; Divisions <?php echo $chev; ?></button>
+                    <div class="tsmn-panel-wrap">
+                        <div class="tsmn-sheet">
+                            <div class="tsmn-split-4">
+                                <div class="tsmn-col">
+                                    <a class="tsmn-col-hd" href="<?php echo esc_url("$b/pumping/"); ?>">
+                                        <span class="tsmn-col-title">
+                                            <span class="tsmn-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><path d="M12 5V2M19 12h3M12 22v-3M2 12h3"/></svg></span>
+                                            Pumping Systems
+                                        </span>
+                                        <span style="font-size:12px;color:#21559B;font-weight:700;">&rarr;</span>
+                                    </a>
                                     <ul class="tsmn-links">
-                                        <li><a href="<?php echo esc_url("$b/intake/"); ?>">River Water &amp; Barge Intake</a></li>
-                                        <li><a href="<?php echo esc_url("$b/slurry/"); ?>">Slurry &amp; Ash Handling</a></li>
-                                        <li><a href="<?php echo esc_url("$b/mine-de-watering/"); ?>">Mine De-Watering (HT/LT)</a></li>
-                                        <li><a href="<?php echo esc_url("$b/hydropneumatic-systems/"); ?>">Hydropneumatic Boosters</a></li>
-                                        <li><a href="<?php echo esc_url("$b/hvac-pumps/"); ?>">HVAC &amp; Chilled Water Pumps</a></li>
+                                        <li><a href="<?php echo esc_url("$b/intake/"); ?>"><div><span class="tsmn-lt">River Water &amp; Barge Intake</span><span class="tsmn-ld">Variable monsoon-level raw water stations</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/slurry/"); ?>"><div><span class="tsmn-lt">Slurry &amp; Ash Handling</span><span class="tsmn-ld">High-chrome abrasive industrial pumping</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/mine-de-watering/"); ?>"><div><span class="tsmn-lt">Mine De-Watering (HT/LT)</span><span class="tsmn-ld">Pontoon &amp; high-head pit clearance</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/hydropneumatic-systems/"); ?>"><div><span class="tsmn-lt">Hydropneumatic Boosters</span><span class="tsmn-ld">IE5 pressure-managed commercial stations</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/hvac-pumps/"); ?>"><div><span class="tsmn-lt">HVAC &amp; Chilled Water</span><span class="tsmn-ld">Variable-flow building utility loops</span></div></a></li>
                                     </ul>
                                 </div>
-                                <div class="tsmn-col" style="--mc:#0f766e;">
-                                    <h4><a href="<?php echo esc_url("$b/treatment/"); ?>">Water, Wastewater &amp; Solar &rarr;</a></h4>
+
+                                <div class="tsmn-col">
+                                    <a class="tsmn-col-hd" href="<?php echo esc_url("$b/treatment/"); ?>">
+                                        <span class="tsmn-col-title">
+                                            <span class="tsmn-ico teal"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
+                                            Water &amp; Solar
+                                        </span>
+                                        <span style="font-size:12px;color:#0f766e;font-weight:700;">&rarr;</span>
+                                    </a>
                                     <ul class="tsmn-links">
-                                        <li><a href="<?php echo esc_url("$b/wtp/"); ?>">Water Treatment Plants (WTP)</a></li>
-                                        <li><a href="<?php echo esc_url("$b/ro/"); ?>">Industrial High-Recovery RO</a></li>
-                                        <li><a href="<?php echo esc_url("$b/etp-stp/"); ?>">ETP &amp; STP Water Recycling</a></li>
-                                        <li><a href="<?php echo esc_url("$b/renewable-energy-products/"); ?>">Smart Solar Potable Water <span class="tsmn-badge tsmn-badge-g">Solar</span></a></li>
+                                        <li><a href="<?php echo esc_url("$b/wtp/"); ?>"><div><span class="tsmn-lt">Water Treatment Plants (WTP)</span><span class="tsmn-ld">Clarification, filtration &amp; process water</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/ro/"); ?>"><div><span class="tsmn-lt">Industrial High-Recovery RO</span><span class="tsmn-ld">Boiler feed &amp; demineralization plants</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/etp-stp/"); ?>"><div><span class="tsmn-lt">ETP &amp; STP Water Recycling</span><span class="tsmn-ld">CPCB/NGT compliant reuse up to 1,200+ KLD</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/renewable-energy-products/"); ?>"><div><span class="tsmn-lt">Smart Solar Potable Water</span><span class="tsmn-ld">Off-grid PV pumping &amp; mineral balancing</span></div><span class="tsmn-tag solar">Solar</span></a></li>
                                     </ul>
                                 </div>
-                                <div class="tsmn-col" style="--mc:#d97706;">
-                                    <h4><a href="<?php echo esc_url("$b/power-transmission/"); ?>">Power Drives &amp; Automation &rarr;</a></h4>
+
+                                <div class="tsmn-col">
+                                    <a class="tsmn-col-hd" href="<?php echo esc_url("$b/power-transmission/"); ?>">
+                                        <span class="tsmn-col-title">
+                                            <span class="tsmn-ico amber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+                                            Drives &amp; Motors
+                                        </span>
+                                        <span style="font-size:12px;color:#d97706;font-weight:700;">&rarr;</span>
+                                    </a>
                                     <ul class="tsmn-links">
-                                        <li><a href="<?php echo esc_url("$b/ht-motor/"); ?>">HT Motors (Up to 11 kV)</a></li>
-                                        <li><a href="<?php echo esc_url("$b/lt-motor/"); ?>">LT, IE3/IE5 &amp; Slip Ring Motors</a></li>
-                                        <li><a href="<?php echo esc_url("$b/power-transmission/"); ?>">Helical/Worm Gearboxes &amp; Couplings</a></li>
-                                        <li><a href="<?php echo esc_url("$b/automation/"); ?>">VFD Panels &amp; Plant Automation</a></li>
+                                        <li><a href="<?php echo esc_url("$b/ht-motor/"); ?>"><div><span class="tsmn-lt">HT Motors (Up to 11 kV)</span><span class="tsmn-ld">Heavy-duty drives for core sectors</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/lt-motor/"); ?>"><div><span class="tsmn-lt">LT, IE3/IE5 &amp; Slip Ring Motors</span><span class="tsmn-ld">High-efficiency &amp; hazardous-area builds</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/power-transmission/"); ?>"><div><span class="tsmn-lt">Gearboxes &amp; Fluid Couplings</span><span class="tsmn-ld">Helical, worm &amp; drop-in retrofits</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/automation/"); ?>"><div><span class="tsmn-lt">VFD Panels &amp; Automation</span><span class="tsmn-ld">PLC/SCADA &amp; energy-saving drive controls</span></div></a></li>
                                     </ul>
                                 </div>
-                                <div class="tsmn-col" style="--mc:#0284c7;">
-                                    <h4><a href="<?php echo esc_url("$b/energy-audits/"); ?>">Diagnostics &amp; Lifecycle AMC &rarr;</a></h4>
-                                    <ul class="tsmn-links">
-                                        <li><a href="<?php echo esc_url("$b/energy-audits/"); ?>">Pumping Energy Audits <span class="tsmn-badge">ROI Tool</span></a></li>
-                                        <li><a href="<?php echo esc_url("$b/contact-us/"); ?>">Maheshtala Works &amp; Skid Assembly</a></li>
-                                        <li><a href="<?php echo esc_url("$b/contact-us/"); ?>">24&times;7 Field Service &amp; AMC Desk</a></li>
-                                        <li><a href="<?php echo esc_url("$b/downloads/"); ?>">Corporate Brochures &amp; Specs</a></li>
-                                    </ul>
+
+                                <div class="tsmn-spot">
+                                    <div>
+                                        <div class="tsmn-spot-k">Flagship Diagnostic Desk</div>
+                                        <h4>Non-Intrusive Pumping Energy Audits</h4>
+                                        <p>Clamp-on ultrasonic flow &amp; 3-phase power logging with zero plant shutdown.</p>
+                                    </div>
+                                    <div class="tsmn-spot-stat">
+                                        <strong>20% – 35% kWh Saved</strong>
+                                        <span>Typical 12–18 month audit-verified payback</span>
+                                    </div>
+                                    <div class="tsmn-spot-links">
+                                        <a href="<?php echo esc_url("$b/contact-us/"); ?>"><span>Maheshtala Works &amp; Assembly</span><span>&rarr;</span></a>
+                                        <a href="<?php echo esc_url("$b/contact-us/"); ?>"><span>24&times;7 Field Service &amp; AMC Desk</span><span>&rarr;</span></a>
+                                    </div>
+                                    <a class="tsmn-spot-btn" href="<?php echo esc_url("$b/energy-audits/"); ?>">Launch Regional ROI Estimator &rarr;</a>
                                 </div>
                             </div>
-                            <div class="tsmn-pfoot">
-                                <span>Every system is engineered case-by-case to site duty—never self-selected from generic curves.</span>
-                                <a href="<?php echo esc_url("$b/downloads/"); ?>" style="font-weight:800;color:#21559B;text-decoration:none;">Company Brochures &amp; Official OEM Portals &rarr;</a>
+                            <div class="tsmn-sfoot">
+                                <span><strong>Case-Specific Engineering:</strong> Every system is sized individually to site duty—never self-selected from generic catalog curves.</span>
+                                <a href="<?php echo esc_url("$b/downloads/"); ?>">Company Brochures &amp; Official OEM Portals &rarr;</a>
                             </div>
                         </div>
                     </div>
@@ -176,18 +363,34 @@ add_action('wp_body_open', function () {
 
                 <!-- 2. AUTHORIZED OEMS -->
                 <li class="tsmn-item">
-                    <button type="button" class="tsmn-trig" aria-expanded="false">Authorized OEMs <span class="tsmn-caret">&#9662;</span></button>
-                    <div class="tsmn-panel">
-                        <div class="tsmn-p-in">
-                            <div class="tsmn-oems">
-                                <a class="tsmn-oem" href="<?php echo esc_url("$b/grundfos/"); ?>"><strong>Grundfos</strong><span>Intelligent Commercial, HVAC, Booster &amp; Dosing Pumps</span></a>
-                                <a class="tsmn-oem" href="<?php echo esc_url("$b/ion-exchange/"); ?>"><strong>Ion Exchange</strong><span>WTP, High-Recovery RO, ETP, STP &amp; Water Recycling</span></a>
-                                <a class="tsmn-oem" href="<?php echo esc_url("$b/aqua-machineries/"); ?>"><strong>Aqua Machineries</strong><span>Heavy River Intake, Submersible &amp; Mine De-Watering</span></a>
-                                <a class="tsmn-oem" href="<?php echo esc_url("$b/sam-turbo/"); ?>"><strong>SAM Turbo</strong><span>High-Chrome Abrasive Slurry, Chemical &amp; Process Pumps</span></a>
-                                <a class="tsmn-oem" href="<?php echo esc_url("$b/premium-transmission/"); ?>"><strong>Premium Transmission</strong><span>Industrial Helical/Worm Gearboxes &amp; Fluid Couplings</span></a>
-                                <a class="tsmn-oem" href="<?php echo esc_url("$b/marathon/"); ?>"><strong>WEG / Marathon Motors</strong><span>IE3/IE5 Efficiency, Flameproof &amp; Hazardous-Area Motors</span></a>
-                                <a class="tsmn-oem" href="<?php echo esc_url("$b/bharat-bijlee/"); ?>"><strong>Bharat Bijlee</strong><span>HT/LT Industrial Motors, Slip-Ring &amp; Drive Systems</span></a>
-                                <a class="tsmn-oem" style="background:#eff6ff;border-color:#21559B;" href="<?php echo esc_url("$b/downloads/"); ?>"><strong>Official OEM Portals &rarr;</strong><span>Visit official principal sites &amp; Techno Services brochures</span></a>
+                    <button type="button" class="tsmn-trig" aria-expanded="false">Authorized OEMs <?php echo $chev; ?></button>
+                    <div class="tsmn-panel-wrap">
+                        <div class="tsmn-sheet">
+                            <div class="tsmn-split-oem">
+                                <div class="tsmn-oem-wrap">
+                                    <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#64748b;margin-bottom:12px;">7 Authorized Global &amp; Indian Principals</div>
+                                    <div class="tsmn-oem-grid">
+                                        <a class="tsmn-oem" href="<?php echo esc_url("$b/grundfos/"); ?>"><div class="tsmn-oem-top"><strong>Grundfos</strong><em>Pumping</em></div><span>Intelligent commercial, HVAC, booster &amp; dosing pumps</span></a>
+                                        <a class="tsmn-oem" href="<?php echo esc_url("$b/ion-exchange/"); ?>"><div class="tsmn-oem-top"><strong>Ion Exchange</strong><em>Water</em></div><span>WTP, high-recovery RO, ETP, STP &amp; recycling plants</span></a>
+                                        <a class="tsmn-oem" href="<?php echo esc_url("$b/aqua-machineries/"); ?>"><div class="tsmn-oem-top"><strong>Aqua Machineries</strong><em>Heavy</em></div><span>River intake, submersible &amp; mine de-watering systems</span></a>
+                                        <a class="tsmn-oem" href="<?php echo esc_url("$b/sam-turbo/"); ?>"><div class="tsmn-oem-top"><strong>SAM Turbo</strong><em>Slurry</em></div><span>High-chrome abrasive slurry, chemical &amp; process pumps</span></a>
+                                        <a class="tsmn-oem" href="<?php echo esc_url("$b/premium-transmission/"); ?>"><div class="tsmn-oem-top"><strong>Premium Transmission</strong><em>Drives</em></div><span>Industrial helical/worm gearboxes &amp; fluid couplings</span></a>
+                                        <a class="tsmn-oem" href="<?php echo esc_url("$b/marathon/"); ?>"><div class="tsmn-oem-top"><strong>WEG / Marathon</strong><em>Motors</em></div><span>IE3/IE5 high-efficiency &amp; flameproof industrial motors</span></a>
+                                        <a class="tsmn-oem" href="<?php echo esc_url("$b/bharat-bijlee/"); ?>"><div class="tsmn-oem-top"><strong>Bharat Bijlee</strong><em>HT/LT</em></div><span>HT/LT motors, slip-ring drives &amp; variable automation</span></a>
+                                    </div>
+                                </div>
+                                <div class="tsmn-spot">
+                                    <div>
+                                        <div class="tsmn-spot-k">For Technology Providers</div>
+                                        <h4>Partner Across Eastern &amp; North-East India</h4>
+                                        <p>Looking for an established engineering channel with PSU/Defence credentials, Maheshtala Works, and field commissioning teams?</p>
+                                    </div>
+                                    <div class="tsmn-spot-links">
+                                        <a href="<?php echo esc_url("$b/downloads/"); ?>"><span>Visit Official OEM Portals</span><span>&nearr;</span></a>
+                                        <a href="<?php echo esc_url("$b/about-us/#ts-performance-credentials"); ?>"><span>View Regional Footprint</span><span>&rarr;</span></a>
+                                    </div>
+                                    <a class="tsmn-spot-btn" href="<?php echo esc_url("$b/contact-us/"); ?>">Discuss Principal Partnership &rarr;</a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -195,66 +398,67 @@ add_action('wp_body_open', function () {
 
                 <!-- 3. PROJECTS & SECTORS -->
                 <li class="tsmn-item">
-                    <button type="button" class="tsmn-trig" aria-expanded="false">Projects &amp; Sectors <span class="tsmn-caret">&#9662;</span></button>
-                    <div class="tsmn-panel">
-                        <div class="tsmn-p-in">
-                            <div class="tsmn-cols-3">
-                                <div class="tsmn-col" style="--mc:#21559B;">
-                                    <h4>Execution Benchmarks</h4>
+                    <button type="button" class="tsmn-trig" aria-expanded="false">Projects &amp; Sectors <?php echo $chev; ?></button>
+                    <div class="tsmn-panel-wrap">
+                        <div class="tsmn-sheet">
+                            <div class="tsmn-split-3">
+                                <div class="tsmn-col">
+                                    <div class="tsmn-col-hd"><span class="tsmn-col-title">Execution Benchmarks</span></div>
                                     <ul class="tsmn-links">
-                                        <li><a href="<?php echo esc_url("$b/projects/"); ?>">All Executed Projects &amp; Scope Matrix</a></li>
-                                        <li><a href="<?php echo esc_url("$b/industrial/"); ?>">Heavy Industrial Installations</a></li>
-                                        <li><a href="<?php echo esc_url("$b/infrastructure/"); ?>">Infrastructure &amp; Municipal Installations</a></li>
+                                        <li><a href="<?php echo esc_url("$b/projects/"); ?>"><div><span class="tsmn-lt">All Executed Projects &amp; Scope Matrix</span><span class="tsmn-ld">Filter benchmarks by industry &amp; duty profile</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/industrial/"); ?>"><div><span class="tsmn-lt">Heavy Industrial Installations</span><span class="tsmn-ld">Steel, thermal power, refineries &amp; mining</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/infrastructure/"); ?>"><div><span class="tsmn-lt">Infrastructure &amp; Municipal</span><span class="tsmn-ld">IT parks, defence garrisons, hospitality &amp; townships</span></div></a></li>
                                     </ul>
                                 </div>
-                                <div class="tsmn-col" style="--mc:#0f766e;">
-                                    <h4>Core Sectors Served</h4>
+                                <div class="tsmn-col">
+                                    <div class="tsmn-col-hd"><span class="tsmn-col-title">Core Sectors &amp; Proof</span></div>
                                     <ul class="tsmn-links">
-                                        <li><a href="<?php echo esc_url("$b/projects/#ts-scope-matrix"); ?>">Thermal Power, Mining &amp; Steel</a></li>
-                                        <li><a href="<?php echo esc_url("$b/projects/#ts-scope-matrix"); ?>">Oil &amp; Gas Refineries &amp; PSUs</a></li>
-                                        <li><a href="<?php echo esc_url("$b/projects/#ts-scope-matrix"); ?>">Defence, IT Parks &amp; Hospitality</a></li>
+                                        <li><a href="<?php echo esc_url("$b/about-us/#ts-performance-credentials"); ?>"><div><span class="tsmn-lt">Anonymized Performance Snapshots</span><span class="tsmn-ld">Challenge &rarr; Approach &rarr; Verified Outcome</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/projects/#ts-scope-matrix"); ?>"><div><span class="tsmn-lt">Power, Mining, Oil &amp; Gas Case Matrix</span><span class="tsmn-ld">650 HP HT de-watering &amp; 485 HP barge intakes</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/projects/#ts-scope-matrix"); ?>"><div><span class="tsmn-lt">Water Recycling &amp; Solar Systems</span><span class="tsmn-ld">1,200 KLD STP &amp; off-grid potable solar WTP</span></div></a></li>
                                     </ul>
                                 </div>
-                                <div class="tsmn-col" style="--mc:#0284c7;">
-                                    <h4>Verified Credentials</h4>
-                                    <ul class="tsmn-links">
-                                        <li><a href="<?php echo esc_url("$b/about-us/#ts-performance-credentials"); ?>">Anonymized Performance Snapshots</a></li>
-                                        <li><a href="<?php echo esc_url("$b/energy-audits/"); ?>">Regional Energy Audit ROI Estimator</a></li>
-                                    </ul>
+                                <div class="tsmn-spot">
+                                    <div>
+                                        <div class="tsmn-spot-k">19+ Years Track Record</div>
+                                        <h4>Confidentiality-First Industrial Execution</h4>
+                                        <p>Serving PSUs, Defence, heavy core industries, and modern infrastructure across Eastern &amp; North-East India since 2007.</p>
+                                    </div>
+                                    <a class="tsmn-spot-btn" href="<?php echo esc_url("$b/projects/"); ?>">Explore Projects Matrix &rarr;</a>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </li>
 
-                <!-- 4. COMPANY, TALENT & PRINCIPALS -->
+                <!-- 4. COMPANY & TALENT -->
                 <li class="tsmn-item">
-                    <button type="button" class="tsmn-trig" aria-expanded="false">Company &amp; Talent <span class="tsmn-caret">&#9662;</span></button>
-                    <div class="tsmn-panel">
-                        <div class="tsmn-p-in">
-                            <div class="tsmn-cols-3">
-                                <div class="tsmn-col" style="--mc:#21559B;">
-                                    <h4>Organization</h4>
+                    <button type="button" class="tsmn-trig" aria-expanded="false">Company &amp; Talent <?php echo $chev; ?></button>
+                    <div class="tsmn-panel-wrap">
+                        <div class="tsmn-sheet">
+                            <div class="tsmn-split-3">
+                                <div class="tsmn-col">
+                                    <div class="tsmn-col-hd"><span class="tsmn-col-title">Organization &amp; Downloads</span></div>
                                     <ul class="tsmn-links">
-                                        <li><a href="<?php echo esc_url("$b/about-us/"); ?>">About Us &amp; Regional Footprint</a></li>
-                                        <li><a href="<?php echo esc_url("$b/about-us/#ts-performance-credentials"); ?>">For Technology Providers &amp; Principals</a></li>
-                                        <li><a href="<?php echo esc_url("$b/downloads/"); ?>">Corporate Profile &amp; Brochures</a></li>
+                                        <li><a href="<?php echo esc_url("$b/about-us/"); ?>"><div><span class="tsmn-lt">About Techno Services</span><span class="tsmn-ld">Regional footprint, credentials &amp; engineering ethos</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/downloads/"); ?>"><div><span class="tsmn-lt">Corporate Profile &amp; Brochures</span><span class="tsmn-ld">Official company docs &amp; OEM principal links</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/contact-us/"); ?>"><div><span class="tsmn-lt">3 Physical Operational Hubs</span><span class="tsmn-ld">Kolkata HQ, Guwahati Branch &amp; Maheshtala Works</span></div></a></li>
                                     </ul>
                                 </div>
-                                <div class="tsmn-col" style="--mc:#0284c7;">
-                                    <h4>Team &amp; Careers</h4>
+                                <div class="tsmn-col">
+                                    <div class="tsmn-col-hd"><span class="tsmn-col-title">Engineering Squads &amp; Careers</span></div>
                                     <ul class="tsmn-links">
-                                        <li><a href="<?php echo esc_url("$b/careers/"); ?>">Engineering Squads &amp; Culture <span class="tsmn-badge tsmn-badge-g">Careers</span></a></li>
-                                        <li><a href="<?php echo esc_url("$b/careers/"); ?>">Open Application &amp; Field Tracks</a></li>
+                                        <li><a href="<?php echo esc_url("$b/careers/"); ?>"><div><span class="tsmn-lt">Careers &amp; Team Culture</span><span class="tsmn-ld">Application, field audit, workshop &amp; sales squads</span></div><span class="tsmn-tag solar">Hiring</span></a></li>
+                                        <li><a href="https://www.linkedin.com/company/techno-services-engineering-systems-pvt-ltd/" target="_blank" rel="noopener noreferrer"><div><span class="tsmn-lt">Follow Us on LinkedIn &nearr;</span><span class="tsmn-ld">Engineering insights, updates &amp; talent openings</span></div></a></li>
                                     </ul>
                                 </div>
-                                <div class="tsmn-col" style="--mc:#0f766e;">
-                                    <h4>3 Operational Hubs</h4>
-                                    <ul class="tsmn-links">
-                                        <li><a href="<?php echo esc_url("$b/contact-us/"); ?>">Kolkata HQ (Tollygunge)</a></li>
-                                        <li><a href="<?php echo esc_url("$b/contact-us/"); ?>">Guwahati Branch (Dispur)</a></li>
-                                        <li><a href="<?php echo esc_url("$b/contact-us/"); ?>">Maheshtala Works (Palan Ind. Estate)</a></li>
-                                    </ul>
+                                <div class="tsmn-spot">
+                                    <div>
+                                        <div class="tsmn-spot-k">Built by Engineers</div>
+                                        <h4>Real Plants. Real OEM Technology.</h4>
+                                        <p>Hands-on exposure across application sizing, ultrasonic plant audits, Maheshtala Works assembly, and field commissioning.</p>
+                                    </div>
+                                    <a class="tsmn-spot-btn" href="<?php echo esc_url("$b/careers/"); ?>">Explore Engineering Tracks &rarr;</a>
                                 </div>
                             </div>
                         </div>
@@ -266,8 +470,10 @@ add_action('wp_body_open', function () {
                 </li>
             </ul>
 
-            <div style="display:flex;align-items:center;gap:10px;">
-                <button type="button" class="tsmn-cta" onclick="if(typeof tsOpenModal==='function'){tsOpenModal('Case-Specific Engineering Consultation');}else{window.location.href='<?php echo esc_js("$b/contact-us/"); ?>';}">Submit Your Case &rarr;</button>
+            <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+                <button type="button" class="tsmn-cta" onclick="if(typeof tsOpenModal==='function'){tsOpenModal('Case-Specific Engineering Consultation');}else{window.location.href='<?php echo esc_js("$b/contact-us/"); ?>';}">
+                    Submit Your Case <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </button>
                 <button type="button" class="tsmn-burger" id="tsMobBtn" aria-expanded="false">&#9776; Menu</button>
             </div>
         </div>
