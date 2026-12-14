@@ -30,7 +30,7 @@ add_action('wp_head', function () {
         /* 1. Bottom-Left Glassmorphic Trigger (level with Quick Enquiry / AMC) */
         #ts-guide-fab{
             position:fixed!important;left:18px!important;bottom:calc(18px + env(safe-area-inset-bottom, 0px))!important;
-            z-index:99980!important;height:44px!important;
+            z-index:999980!important;height:44px!important;
             display:inline-flex!important;align-items:center!important;gap:9px!important;
             background:linear-gradient(135deg,rgba(9,20,40,.94),rgba(18,43,84,.94))!important;
             backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -333,7 +333,7 @@ add_action('wp_footer', function () {
     </button>
 
     <!-- Auto-Prompted Guided Tour Invitation (Device-Persistent Opt-Out) -->
-    <aside id="ts-tour-prompt" role="dialog" aria-label="Website Guided Tour Prompt">
+    <div id="ts-tour-prompt" role="dialog" aria-label="Website Guided Tour Prompt">
         <div class="tstp-top">
             <span class="tstp-kicker">&#10022; Techno AI &bull; Guided Tour</span>
             <button type="button" class="tstp-x" id="tsPromptClose" aria-label="Dismiss for now">
@@ -346,7 +346,7 @@ add_action('wp_footer', function () {
             <button type="button" class="tstp-go" id="tsPromptStart">Take the Tour &rarr;</button>
             <button type="button" class="tstp-never" id="tsPromptNever">Don&#8217;t show this again</button>
         </div>
-    </aside>
+    </div>
 
     <!-- Command & Guidance Modal (Mobile Bottom Sheet / Desktop Palette) -->
     <div id="ts-guide-backdrop" role="dialog" aria-modal="true" aria-label="Techno Services Website Guidance System">
@@ -482,7 +482,7 @@ add_action('wp_footer', function () {
         </div>
     </div>
 
-    <script id="ts-site-guide-js">
+    <script id="ts-site-guide-js" data-no-optimize="1" data-no-defer="1" data-cfasync="false">
     (function(){
         var BASE = '<?php echo esc_js($b); ?>';
         var fab = document.getElementById('ts-guide-fab');
@@ -909,26 +909,22 @@ add_action('wp_footer', function () {
         renderRole('plant');
         renderSearch('');
 
-        /* Auto-Prompted Guided Tour (Persists "Don't show this again" per device via localStorage) */
+        /* Auto-Prompted Guided Tour (Device-Persistent Opt-Out via localStorage) */
         var tourPrompt = document.getElementById('ts-tour-prompt');
         if (tourPrompt && tourPrompt.parentNode !== document.body) document.body.appendChild(tourPrompt);
         var PROMPT_NEVER_KEY = 'ts_tour_prompt_never_v1';
-        var PROMPT_SESSION_KEY = 'ts_tour_prompt_seen_session_v1';
+        var PROMPT_TOURED_KEY = 'ts_tour_started_session_v1';
         var promptTimer = null;
 
-        function hideTourPrompt(markSession){
+        function hideTourPrompt(markToured){
             if (promptTimer) { clearTimeout(promptTimer); promptTimer = null; }
             if (tourPrompt) tourPrompt.classList.remove('show');
-            if (markSession) {
-                try { sessionStorage.setItem(PROMPT_SESSION_KEY, '1'); } catch(e){}
+            if (markToured) {
+                try { sessionStorage.setItem(PROMPT_TOURED_KEY, '1'); } catch(e){}
             }
         }
 
-        // Hide prompt automatically if user opens the guide or tour manually
-        var _origOpen = openModal;
-        openModal = function(pane){ hideTourPrompt(false); return _origOpen(pane); };
-        var _origStart = startTour;
-        startTour = function(idx){ hideTourPrompt(true); return _origStart(idx); };
+        if (fab) fab.addEventListener('click', function(){ hideTourPrompt(false); });
 
         var pStart = document.getElementById('tsPromptStart');
         var pNever = document.getElementById('tsPromptNever');
@@ -943,41 +939,43 @@ add_action('wp_footer', function () {
         if (pNever) {
             pNever.addEventListener('click', function(){
                 try { localStorage.setItem(PROMPT_NEVER_KEY, '1'); } catch(e){}
-                hideTourPrompt(true);
+                hideTourPrompt(false);
             });
         }
         if (pClose) {
             pClose.addEventListener('click', function(){
-                hideTourPrompt(true);
+                hideTourPrompt(false);
             });
         }
 
-        function scheduleTourPrompt(){
+        (function scheduleTourPrompt(){
             if (!tourPrompt) return;
+            var optedOut = false, touredThisTab = false;
             try {
-                if (localStorage.getItem(PROMPT_NEVER_KEY) === '1') return;
-                if (sessionStorage.getItem(PROMPT_SESSION_KEY) === '1') return;
+                optedOut = (localStorage.getItem(PROMPT_NEVER_KEY) === '1');
+                touredThisTab = (sessionStorage.getItem(PROMPT_TOURED_KEY) === '1');
             } catch(e){}
-            if (!getLiveTourStops().length) return;
+            if (optedOut || touredThisTab) return;
 
             var waited = 0;
             function tryShow(){
-                if (backdrop.classList.contains('open') || overlay.classList.contains('active')) return;
-                // Wait cleanly if intro preloader is currently visible
-                var intro = document.querySelector('#ts-intro, #ts-preloader, .ts-intro-overlay');
-                var introVisible = intro && window.getComputedStyle(intro).display !== 'none' && parseFloat(window.getComputedStyle(intro).opacity || '1') > 0.1;
-                if (introVisible && waited < 6000) {
-                    waited += 400;
-                    promptTimer = setTimeout(tryShow, 400);
+                if (backdrop && backdrop.classList.contains('open')) return;
+                if (overlay && overlay.classList.contains('active')) return;
+                var intro = document.querySelector('#ts-intro, #ts-preloader, #ts-intro-overlay, .ts-intro-overlay');
+                var introVisible = false;
+                if (intro) {
+                    var cs = window.getComputedStyle(intro);
+                    introVisible = (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.15);
+                }
+                if (introVisible && waited < 4500) {
+                    waited += 350;
+                    promptTimer = setTimeout(tryShow, 350);
                     return;
                 }
                 tourPrompt.classList.add('show');
             }
-            promptTimer = setTimeout(tryShow, 1200);
-        }
-        if (document.readyState === 'complete') scheduleTourPrompt();
-        else window.addEventListener('load', scheduleTourPrompt);
-
+            promptTimer = setTimeout(tryShow, 900);
+        })();
     })();
     </script>
     <?php
