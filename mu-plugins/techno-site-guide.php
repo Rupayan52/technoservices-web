@@ -300,7 +300,7 @@ add_action('wp_head', function () {
             .tsgf-pulse{width:24px!important;height:24px!important}
             .tsgf-lbl{font-size:12.2px!important}
             .tsgf-sub{font-size:11.2px!important}
-            #ts-tour-prompt{left:12px!important;right:12px!important;width:auto!important;max-width:none!important;bottom:calc(68px + env(safe-area-inset-bottom, 0px))!important}
+            #ts-tour-prompt{left:12px!important;right:12px!important;width:auto!important;max-width:none!important;bottom:calc(72px + env(safe-area-inset-bottom, 0px))!important}
             #ts-tour-prompt::after{left:22px}
             .tsgf-kbd{display:none!important}
             #ts-guide-backdrop{padding:0!important;align-items:flex-end!important}
@@ -355,7 +355,7 @@ add_action('wp_footer', function () {
         }
         #ts-tour-prompt{
             position:fixed!important;left:18px!important;right:auto!important;
-            bottom:calc(74px + env(safe-area-inset-bottom, 0px))!important;
+            bottom:calc(76px + env(safe-area-inset-bottom, 0px))!important;
             z-index:999985!important;width:332px!important;max-width:calc(100vw - 24px)!important;
             display:block!important;margin:0!important;
             background:radial-gradient(circle at 90% 10%,rgba(56,189,248,.2),transparent 52%),linear-gradient(150deg,rgba(8,18,36,.97) 0%,rgba(16,40,78,.97) 100%)!important;
@@ -385,7 +385,7 @@ add_action('wp_footer', function () {
         #ts-tour-prompt .tstp-never{background:rgba(255,255,255,.08)!important;border:1px solid rgba(148,163,184,.3)!important;color:#cbd5e1!important;border-radius:10px!important;padding:9px 11px!important;font-size:11.6px!important;font-weight:700!important;cursor:pointer!important;white-space:nowrap!important;min-height:0!important;margin:0!important}
         #ts-tour-prompt .tstp-never:hover{background:rgba(255,255,255,.16)!important;color:#ffffff!important}
         @media(max-width:680px){
-            #ts-tour-prompt{left:12px!important;right:12px!important;width:auto!important;max-width:none!important;bottom:calc(68px + env(safe-area-inset-bottom, 0px))!important}
+            #ts-tour-prompt{left:12px!important;right:12px!important;width:auto!important;max-width:none!important;bottom:calc(72px + env(safe-area-inset-bottom, 0px))!important}
             #ts-tour-prompt::after{left:22px!important}
         }
     </style>
@@ -983,12 +983,12 @@ add_action('wp_footer', function () {
                 tourPrompt.style.setProperty('left', '12px', 'important');
                 tourPrompt.style.setProperty('right', '12px', 'important');
                 tourPrompt.style.setProperty('width', 'auto', 'important');
-                tourPrompt.style.setProperty('bottom', 'calc(68px + env(safe-area-inset-bottom, 0px))', 'important');
+                tourPrompt.style.setProperty('bottom', 'calc(72px + env(safe-area-inset-bottom, 0px))', 'important');
             } else {
                 tourPrompt.style.setProperty('left', '18px', 'important');
                 tourPrompt.style.setProperty('right', 'auto', 'important');
                 tourPrompt.style.setProperty('width', '332px', 'important');
-                tourPrompt.style.setProperty('bottom', 'calc(74px + env(safe-area-inset-bottom, 0px))', 'important');
+                tourPrompt.style.setProperty('bottom', 'calc(76px + env(safe-area-inset-bottom, 0px))', 'important');
             }
         }
         window.addEventListener('resize', function(){ if (tourPrompt && tourPrompt.classList.contains('show')) applyPromptPosition(); });
@@ -1062,13 +1062,13 @@ add_action('wp_footer', function () {
                     introVisible = (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.15);
                 }
                 if (introVisible && waited < 6000) {
-                    waited += 350;
-                    promptTimer = setTimeout(tryShow, 350);
+                    waited += 150;
+                    promptTimer = setTimeout(tryShow, 150);
                     return;
                 }
                 showTourPrompt();
             }
-            promptTimer = setTimeout(tryShow, 800);
+            promptTimer = setTimeout(tryShow, 400);
         })();
     })();
     </script>
