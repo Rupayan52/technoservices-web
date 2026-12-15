@@ -104,10 +104,10 @@ add_action('wp_footer', function () {
         var OEMS = [
             {slug:'grundfos',             name:'Grundfos',             url: BASE + '/grundfos/'},
             {slug:'ion-exchange',         name:'Ion Exchange',         url: BASE + '/ion-exchange/'},
-            {slug:'aqua-machineries',     name:'Aqua Machineries',     url: BASE + '/aqua-machineries/'},
-            {slug:'sam-turbo',            name:'SAM Turbo',            url: BASE + '/sam-turbo/'},
-            {slug:'premium-transmission', name:'Premium Transmission', url: BASE + '/premium-transmission/'},
-            {slug:'weg-marathon',         name:'WEG / Marathon',       url: BASE + '/marathon/'},
+            {slug:'aqua-machineries',     name:'Aqua Machineries',     url: BASE + '/aqua-machineries-pvt-ltd/'},
+            {slug:'sam-turbo',            name:'SAM Turbo',            url: BASE + '/sam-turbo-industry-pvt-ltd/'},
+            {slug:'premium-transmission', name:'Premium Transmission', url: BASE + '/premium/'},
+            {slug:'weg-marathon',         name:'WEG / Marathon',       url: BASE + '/marathon-motors/'},
             {slug:'bharat-bijlee',        name:'Bharat Bijlee',        url: BASE + '/bharat-bijlee/'}
         ];
 

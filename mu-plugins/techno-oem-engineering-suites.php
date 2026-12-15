@@ -164,6 +164,45 @@ function ts_render_oem_suite_html($slug) {
                 <div class="tsos-step"><strong>Step 2 · Duty-Point Efficiency Audit</strong><span>Compare actual wire-to-water efficiency against your plant&#8217;s variable flow load across CESC / WBSEDCL / APDCL tariffs.</span></div>
                 <div class="tsos-step"><strong>Step 3 · Case-Specific Engineering Proposal</strong><span>Receive an exact LCC payback dossier and Concept to Commissioning upgrade roadmap—no guesswork or self-selection.</span></div>
             </div>
+            <div class="tsos-grid-2" id="ts-gf-rep-bim" style="margin-top:20px;padding-top:20px;border-top:1px solid #e2e8f0;">
+                <div class="tsos-box">
+                    <div class="tsos-stat-lbl" style="color:var(--tso-acc);margin-bottom:6px;">Cross-Brand Pump Replacement Desk</div>
+                    <h3 style="margin:0 0 6px;font-size:17px;color:#0f172a;">Replacing Kirloskar, KSB, Wilo, CRI or Aging Grundfos?</h3>
+                    <p style="margin:0 0 12px;font-size:13px;color:#475569;line-height:1.5;">Share your existing model or duty point. Our engineers run a verified replacement and IE5 Lifecycle Cost check—no curve self-selection risk.</p>
+                    <div class="tsos-grid-2" style="gap:10px;margin-bottom:10px;">
+                        <select class="tsos-select" id="gfRepBrand">
+                            <option value="Kirloskar">Kirloskar</option>
+                            <option value="KSB">KSB</option>
+                            <option value="Wilo">Wilo</option>
+                            <option value="CRI">CRI Pumps</option>
+                            <option value="Legacy Grundfos">Aging Grundfos Unit</option>
+                            <option value="Other OEM">Other Pump Brand</option>
+                        </select>
+                        <input type="text" class="tsos-input" id="gfRepModel" placeholder="Model / kW / Flow-Head (e.g. KPD 65/26)">
+                    </div>
+                    <button type="button" class="tsos-cta" style="width:100%;" id="gfRepBtn">Request Case-Specific Replacement Brief →</button>
+                </div>
+                <div class="tsos-box">
+                    <div class="tsos-stat-lbl" style="color:var(--tso-acc);margin-bottom:6px;">MEP Consultants &amp; Architects</div>
+                    <h3 style="margin:0 0 6px;font-size:17px;color:#0f172a;">Certified Revit BIM, AutoCAD &amp; Tender Spec Pack</h3>
+                    <p style="margin:0 0 12px;font-size:13px;color:#475569;line-height:1.5;">Designing a hospital, hotel, high-rise, or plant utility? Request engineer-verified CAD/BIM files and Concept to Commissioning BOQ specs.</p>
+                    <div class="tsos-grid-2" style="gap:10px;margin-bottom:10px;">
+                        <select class="tsos-select" id="gfBimFamily">
+                            <option value="Hydro-MPC Boosters">Hydro-MPC Booster Skids</option>
+                            <option value="CR / CRN Multistage">CR / CRN Vertical Multistage</option>
+                            <option value="TPE / NBE HVAC Pumps">TPE / NBE Smart HVAC Pumps</option>
+                            <option value="SE / SL Wastewater">SE / SL Non-Clog Wastewater</option>
+                        </select>
+                        <select class="tsos-select" id="gfBimFormat">
+                            <option value="Revit BIM (.rfa) + Datasheet">Revit BIM (.rfa) + Datasheet</option>
+                            <option value="AutoCAD 2D/3D (.dwg/.step)">AutoCAD 2D/3D (.dwg/.step)</option>
+                            <option value="Tender BOQ &amp; Spec Pack">Tender BOQ &amp; Spec Pack</option>
+                            <option value="ISO 14414 LCC Audit Pack">ISO 14414 LCC Audit Pack</option>
+                        </select>
+                    </div>
+                    <button type="button" class="tsos-cta" style="width:100%;background:#0f294d!important;" id="gfBimBtn">Request Certified BIM / CAD Pack →</button>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -668,6 +707,22 @@ add_action('wp_footer', function () {
                 document.getElementById('gfCta').addEventListener('click', function(){
                     openRfq('Grundfos Ultrasonic Energy Check: ' + gfState.kw + ' kW, ' + gfState.hrs + 'h/day (Est. ' + gfState.saveInr + '/yr saving)', 'grundfos', gfState);
                 });
+                var gfRepBtn = document.getElementById('gfRepBtn');
+                if (gfRepBtn) {
+                    gfRepBtn.addEventListener('click', function(){
+                        var br = (document.getElementById('gfRepBrand') || {}).value || 'Competitor';
+                        var md = ((document.getElementById('gfRepModel') || {}).value || '').trim() || 'Duty point to be shared';
+                        openRfq('Grundfos Cross-Brand Replacement Brief: Replacing ' + br + ' (' + md + ')', 'grundfos', { tool: 'cross_brand_replacement', brand: br, model: md });
+                    });
+                }
+                var gfBimBtn = document.getElementById('gfBimBtn');
+                if (gfBimBtn) {
+                    gfBimBtn.addEventListener('click', function(){
+                        var fam = (document.getElementById('gfBimFamily') || {}).value || 'Hydro-MPC Boosters';
+                        var fmt = (document.getElementById('gfBimFormat') || {}).value || 'Revit BIM';
+                        openRfq('Grundfos Certified CAD/BIM & Spec Pack: ' + fam + ' — ' + fmt, 'grundfos', { tool: 'bim_cad_request', family: fam, format: fmt });
+                    });
+                }
             }
 
             /* 2. ION EXCHANGE CIRCULAR WATER LOOP */
