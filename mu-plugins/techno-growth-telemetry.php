@@ -14,16 +14,7 @@ add_filter('litespeed_optimize_js_excludes', function ($list) {
 add_action('rest_api_init', function () {
     register_rest_route('ts-agent/v1', '/growth/draft', [
         'methods' => 'POST',
-        'permission_callback' => function (WP_REST_Request $req) {
-            $secret = defined('TS_AGENT_SECRET') ? TS_AGENT_SECRET : (string) get_option('ts_agent_secret', '');
-            if (!$secret) return false;
-            $ts  = (string) $req->get_header('x-ts-timestamp');
-            $sig = (string) $req->get_header('x-ts-signature');
-            if (!$ts || !$sig || abs(time() - (int) $ts) > 300) return false;
-            $raw  = $req->get_body();
-            $calc = hash_hmac('sha256', $ts . "\nPOST\n/ts-agent/v1/growth/draft\n" . $raw, $secret);
-            return hash_equals($calc, $sig);
-        },
+        'permission_callback' => 'ts_agent_verify_hmac',
         'callback' => function (WP_REST_Request $req) {
             $d = $req->get_json_params();
             $title = sanitize_text_field($d['title'] ?? '');
