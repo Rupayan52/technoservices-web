@@ -55,9 +55,9 @@ add_action('wp_head', function () {
         .tslm-cli-card img{
             max-height:32px!important;max-width:132px!important;width:auto!important;height:auto!important;
             object-fit:contain;display:block;
-            filter:grayscale(100%) opacity(.76);transition:filter .22s ease,transform .22s ease;
+            filter:none;opacity:.96;transition:filter .22s ease,transform .22s ease;
         }
-        .tslm-cli-card:hover img{filter:grayscale(0%) opacity(1);transform:scale(1.04)}
+        .tslm-cli-card:hover img{filter:none;opacity:1;transform:scale(1.04)}
         .tslm-cli-fallback{font-size:12.5px;font-weight:800;color:#334155;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
 
         @keyframes tslmScrollLeft{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
@@ -84,7 +84,7 @@ add_action('wp_footer', function () {
     ?>
     <script id="ts-logo-marquee-js">
     document.addEventListener('DOMContentLoaded', function(){
-        var HAS_LOGO = new Set(["grundfos", "ion-exchange", "aqua-machineries", "sam-turbo", "bharat-bijlee", "tata-steel", "ntpc", "iocl", "itc", "infosys", "wipro", "larsen-toubro", "oil-india", "jindal", "dalmia-cement", "shapoorji-pallonji", "taj-bengal", "the-westin", "novotel", "hyatt-regency", "ambuja-realty", "ps-group", "primarc"]);
+        var HAS_LOGO = new Set(["grundfos", "aqua-machineries", "sam-turbo", "bharat-bijlee", "tata-steel", "ntpc", "iocl", "itc", "infosys", "wipro", "larsen-toubro", "oil-india", "jindal", "dalmia-cement", "shapoorji-pallonji", "taj-bengal", "the-westin", "novotel", "hyatt-regency", "ambuja-realty", "ps-group", "primarc"]);
         var BASE = '<?php echo esc_js($b); ?>';
         var U = '<?php echo esc_js($u); ?>';
 
@@ -135,14 +135,14 @@ add_action('wp_footer', function () {
 
         function oemCard(o){
             var inner = HAS_LOGO.has(o.slug)
-                ? '<img src="' + U + '/' + o.slug + '.png" alt="' + o.name + '" title="' + o.name + '" loading="eager">'
+                ? '<img src="' + U + '/' + o.slug + '.png?v=2" alt="' + o.name + '" title="' + o.name + '" loading="eager">'
                 : '<span class="tslm-oem-dot"></span><span class="tslm-oem-fallback">' + o.name + '</span>';
             return '<a class="tslm-oem-card" href="' + o.url + '" aria-label="' + o.name + '">' + inner + '</a>';
         }
 
         function cliCard(c){
             var inner = HAS_LOGO.has(c.slug)
-                ? '<img src="' + U + '/' + c.slug + '.png" alt="' + c.name + '" title="' + c.name + '" loading="eager">'
+                ? '<img src="' + U + '/' + c.slug + '.png?v=2" alt="' + c.name + '" title="' + c.name + '" loading="eager">'
                 : '<span class="tslm-cli-fallback">' + c.name + '</span>';
             return '<div class="tslm-cli-card" title="' + c.name + '">' + inner + '</div>';
         }
