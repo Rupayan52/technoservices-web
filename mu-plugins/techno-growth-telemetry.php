@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: Techno Services Zero-Lag Growth Telemetry & AI SEO Draft Bridge
- * Description: Non-blocking sendBeacon attribution collector (UTMs, gclid, audit inputs, OEM clicks, AI queries) + HMAC-signed WP draft endpoint for Techno AI Growth Swarm.
+ * Plugin Name: Techno Services Zero-Lag Growth Telemetry & Autonomous SEO Bridge
+ * Description: Non-blocking sendBeacon attribution collector + HMAC-signed WP draft & guarded auto-publish endpoint for Techno AI Growth Swarm.
  */
 if (!defined('ABSPATH')) exit;
 
@@ -10,37 +10,78 @@ add_filter('litespeed_optimize_js_excludes', function ($list) {
     return $list;
 });
 
-/* 1. HMAC-Authenticated WordPress Draft Endpoint for Agent #4 (Programmatic SEO) */
+/* 1. HMAC-Authenticated WordPress Draft & Guarded Auto-Publish Endpoint */
 add_action('rest_api_init', function () {
     register_rest_route('ts-agent/v1', '/growth/draft', [
         'methods' => 'POST',
         'permission_callback' => 'ts_agent_verify_hmac',
         'callback' => function (WP_REST_Request $req) {
             $d = $req->get_json_params();
-            $title = sanitize_text_field($d['title'] ?? '');
-            $content = wp_kses_post($d['content'] ?? '');
-            $slug = sanitize_title($d['slug'] ?? $title);
+            $title    = sanitize_text_field($d['title'] ?? '');
+            $content  = wp_kses_post($d['content'] ?? '');
+            $slug     = sanitize_title($d['slug'] ?? $title);
+            $status   = (($d['status'] ?? 'draft') === 'publish') ? 'publish' : 'draft';
+            $cat_name = sanitize_text_field($d['category'] ?? 'Engineering Insights');
+
             if (!$title || !$content) {
                 return new WP_REST_Response(['ok' => false, 'error' => 'Title and content required'], 400);
             }
-            // Enforce strict compliance server-side before saving draft
-            $title = preg_replace('/\bturnkey(\s+epc)?\b/i', 'Concept to Commissioning', $title);
-            $content = preg_replace('/\bturnkey(\s+epc)?\b/i', 'Concept to Commissioning', $content);
 
-            $post_id = wp_insert_post([
-                'post_title'   => $title,
-                'post_name'    => $slug,
-                'post_content' => $content,
-                'post_status'  => 'draft',
-                'post_type'    => 'post',
-            ], true);
+            // Server-side compliance enforcement
+            $clean = function ($txt) {
+                $txt = preg_replace('/\bturnkey(\s+epc)?\b/i', 'Concept to Commissioning', $txt);
+                $txt = preg_replace('/select\s+(your\s+)?pump\s+from\s+(the\s+)?curve/i', 'case-specific engineering sizing', $txt);
+                return $txt;
+            };
+            $title   = $clean($title);
+            $content = $clean($content);
 
+            // Prevent thin content from ever auto-publishing
+            if ($status === 'publish' && str_word_count(wp_strip_all_tags($content)) < 200) {
+                $status = 'draft';
+            }
+
+            // Resolve or create category
+            $cat_ids = [];
+            if ($cat_name) {
+                $term = term_exists($cat_name, 'category');
+                if (!$term) {
+                    $term = wp_insert_term($cat_name, 'category');
+                }
+                if (!is_wp_error($term) && !empty($term['term_id'])) {
+                    $cat_ids[] = (int) $term['term_id'];
+                }
+            }
+
+            $post_arr = [
+                'post_title'    => $title,
+                'post_name'     => $slug,
+                'post_content'  => $content,
+                'post_status'   => $status,
+                'post_type'     => 'post',
+            ];
+            if (!empty($cat_ids)) {
+                $post_arr['post_category'] = $cat_ids;
+            }
+
+            $post_id = wp_insert_post($post_arr, true);
             if (is_wp_error($post_id)) {
                 return new WP_REST_Response(['ok' => false, 'error' => $post_id->get_error_message()], 500);
             }
+
+            if ($status === 'publish') {
+                if (function_exists('ts_agent_purge_cache')) {
+                    ts_agent_purge_cache();
+                } else {
+                    do_action('litespeed_purge_all');
+                }
+            }
+
             return new WP_REST_Response([
-                'ok' => true,
-                'post_id' => $post_id,
+                'ok'       => true,
+                'status'   => $status,
+                'post_id'  => $post_id,
+                'post_url' => get_permalink($post_id),
                 'edit_url' => admin_url('post.php?post=' . $post_id . '&action=edit'),
             ], 200);
         },
@@ -108,10 +149,8 @@ add_action('wp_footer', function () {
             } catch(e){}
         }
 
-        // 1. Page view + attribution capture
         emit('page_view', {title: (document.title || '').slice(0, 90)});
 
-        // 2. High-intent interaction listeners (delegated — zero overhead)
         document.addEventListener('click', function(e){
             var t = e.target && e.target.closest ? e.target : null;
             if (!t) return;
@@ -131,7 +170,6 @@ add_action('wp_footer', function () {
             if (tel) { emit('phone_click', {href: tel.getAttribute('href')}); }
         }, {passive:true});
 
-        // 3. Energy Audit Simulator engagement capture
         var auditSent = false;
         document.addEventListener('input', function(e){
             if (auditSent) return;
