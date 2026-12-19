@@ -82,12 +82,13 @@ add_filter('the_content', function ($content) {
     if (is_page(2168) || is_page('contact-us')) {
         ob_start(); ?>
         <style id="ts-contact-lanes-css">
-            .tscl-wrap{max-width:1220px;margin:20px auto 12px;padding:0 20px;box-sizing:border-box}
-            .tscl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-            .tscl-card{background:#fff;border:1px solid #cbd5e1;border-top:4px solid var(--lc);border-radius:16px;padding:20px 22px;box-shadow:0 10px 24px rgba(15,23,42,.05);display:flex;flex-direction:column;justify-content:space-between}
-            .tscl-card h3{margin:0 0 6px;font-size:16.5px;font-weight:800;color:#0f172a}
-            .tscl-card p{margin:0 0 14px;font-size:13.5px;color:#475569;line-height:1.55}
-            .tscl-btn{display:inline-flex;align-items:center;gap:6px;width:fit-content;background:var(--lc);color:#fff!important;border:none;border-radius:9px;padding:9px 15px;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none!important}
+            .tscl-wrap{max-width:1220px;margin:22px auto 26px;padding:0 20px;box-sizing:border-box}
+            .tsc-root .tscl-wrap,.tsc-wrap .tscl-wrap{max-width:100%;padding:0;margin:22px 0 28px}
+            .tscl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+            .tscl-card{background:#fff;border:1px solid rgba(15,23,42,.08);border-top:3px solid var(--lc);border-radius:16px;padding:22px 24px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 22px -6px rgba(15,23,42,.06);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+            .tscl-card h3{margin:0 0 6px;font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:#0b1220}
+            .tscl-card p{margin:0;font-size:13.5px;color:#475569;line-height:1.6}
+            .tscl-btn{display:inline-flex;align-items:center;gap:6px;width:fit-content;background:var(--lc);color:#fff!important;border:none;border-radius:10px;padding:9.5px 16px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none!important;position:relative;z-index:2}
             @media(max-width:860px){.tscl-grid{grid-template-columns:1fr}}
         </style>
         <div class="tscl-wrap">
@@ -107,7 +108,18 @@ add_filter('the_content', function ($content) {
             </div>
         </div>
         <?php
-        return ob_get_clean() . $content;
+        $lanes = ob_get_clean();
+        if (preg_match('/<section\b[^>]*\btsc-hero\b[^>]*>[\s\S]*?<\/section>/i', $content)) {
+            return preg_replace_callback(
+                '/(<section\b[^>]*\btsc-hero\b[^>]*>[\s\S]*?<\/section>)/i',
+                function ($m) use ($lanes) {
+                    return $m[1] . "\n" . $lanes;
+                },
+                $content,
+                1
+            );
+        }
+        return $lanes . $content;
     }
 
     return $content;
