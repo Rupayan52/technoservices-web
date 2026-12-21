@@ -270,7 +270,7 @@ add_action('wp_body_open', function () {
             <div class="tsu-right">
                 <a class="tsu-audit-pill" href="<?php echo esc_url("$b/energy-audits/"); ?>"><span class="tsu-dot"></span> Pumping Energy Audits</a>
                 <span class="tsu-sep"></span>
-                <a class="tsu-link" href="<?php echo esc_url("$b/downloads/"); ?>">Corporate Profile</a>
+                <a class="tsu-link" href="<?php echo esc_url("$b/downloads/"); ?>">Brochures</a>
                 <span class="tsu-sep"></span>
                 <a class="tsu-link" href="<?php echo esc_url("$b/careers/"); ?>">Careers &amp; Team</a>
                 <span class="tsu-sep"></span>
@@ -292,7 +292,7 @@ add_action('wp_body_open', function () {
             <ul class="tsmn-list">
                 <!-- 1. SOLUTIONS & DIVISIONS -->
                 <li class="tsmn-item">
-                    <button type="button" class="tsmn-trig" aria-expanded="false">Solutions &amp; Divisions <?php echo $chev; ?></button>
+                    <button type="button" class="tsmn-trig" aria-expanded="false">Solutions <?php echo $chev; ?></button>
                     <div class="tsmn-panel-wrap">
                         <div class="tsmn-sheet">
                             <div class="tsmn-split-4">
@@ -305,11 +305,11 @@ add_action('wp_body_open', function () {
                                         <span style="font-size:12px;color:#21559B;font-weight:700;">&rarr;</span>
                                     </a>
                                     <ul class="tsmn-links">
-                                        <li><a href="<?php echo esc_url("$b/intake/"); ?>"><div><span class="tsmn-lt">River Water &amp; Barge Intake</span><span class="tsmn-ld">Variable monsoon-level raw water stations</span></div></a></li>
-                                        <li><a href="<?php echo esc_url("$b/slurry/"); ?>"><div><span class="tsmn-lt">Slurry &amp; Ash Handling</span><span class="tsmn-ld">High-chrome abrasive industrial pumping</span></div></a></li>
-                                        <li><a href="<?php echo esc_url("$b/mine-de-watering/"); ?>"><div><span class="tsmn-lt">Mine De-Watering (HT/LT)</span><span class="tsmn-ld">Pontoon &amp; high-head pit clearance</span></div></a></li>
-                                        <li><a href="<?php echo esc_url("$b/hydropneumatic-systems/"); ?>"><div><span class="tsmn-lt">Hydropneumatic Boosters</span><span class="tsmn-ld">IE5 pressure-managed commercial stations</span></div></a></li>
-                                        <li><a href="<?php echo esc_url("$b/hvac-pumps/"); ?>"><div><span class="tsmn-lt">HVAC &amp; Chilled Water</span><span class="tsmn-ld">Variable-flow building utility loops</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/intake/"); ?>"><div><span class="tsmn-lt">River Water &amp; Barge Intake</span><span class="tsmn-ld">River pumps built for changing seasonal water levels</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/slurry/"); ?>"><div><span class="tsmn-lt">Slurry &amp; Ash Handling</span><span class="tsmn-ld">Heavy-duty pumps for ash, slurry &amp; tough solids</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/mine-de-watering/"); ?>"><div><span class="tsmn-lt">Mine De-Watering (HT/LT)</span><span class="tsmn-ld">Fast, reliable water removal for mines &amp; deep pits</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/hydropneumatic-systems/"); ?>"><div><span class="tsmn-lt">Hydropneumatic Boosters</span><span class="tsmn-ld">Steady water pressure for high-rises, hotels &amp; campuses</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/hvac-pumps/"); ?>"><div><span class="tsmn-lt">HVAC &amp; Chilled Water</span><span class="tsmn-ld">Energy-saving cooling &amp; chilled-water circulation</span></div></a></li>
                                     </ul>
                                 </div>
 
@@ -322,10 +322,10 @@ add_action('wp_body_open', function () {
                                         <span style="font-size:12px;color:#0f766e;font-weight:700;">&rarr;</span>
                                     </a>
                                     <ul class="tsmn-links">
-                                        <li><a href="<?php echo esc_url("$b/wtp/"); ?>"><div><span class="tsmn-lt">Water Treatment Plants (WTP)</span><span class="tsmn-ld">Clarification, filtration &amp; process water</span></div></a></li>
-                                        <li><a href="<?php echo esc_url("$b/ro/"); ?>"><div><span class="tsmn-lt">Industrial High-Recovery RO</span><span class="tsmn-ld">Boiler feed &amp; demineralization plants</span></div></a></li>
-                                        <li><a href="<?php echo esc_url("$b/etp-stp/"); ?>"><div><span class="tsmn-lt">ETP &amp; STP Water Recycling</span><span class="tsmn-ld">CPCB/NGT compliant reuse up to 1,200+ KLD</span></div></a></li>
-                                        <li><a href="<?php echo esc_url("$b/renewable-energy-products/"); ?>"><div><span class="tsmn-lt">Smart Solar Potable Water</span><span class="tsmn-ld">Off-grid PV pumping &amp; mineral balancing</span></div><span class="tsmn-tag solar">Solar</span></a></li>
+                                        <li><a href="<?php echo esc_url("$b/wtp/"); ?>"><div><span class="tsmn-lt">Water Treatment Plants (WTP)</span><span class="tsmn-ld">Clean, iron-free water for factories &amp; townships</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/ro/"); ?>"><div><span class="tsmn-lt">Industrial &amp; Commercial RO</span><span class="tsmn-ld">High-purity RO water for boilers, pharma &amp; drinking</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/etp-stp/"); ?>"><div><span class="tsmn-lt">ETP &amp; STP Water Recycling</span><span class="tsmn-ld">Compliant wastewater recycling up to 1,200+ KLD</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/renewable-energy-products/"); ?>"><div><span class="tsmn-lt">Solar Drinking Water</span><span class="tsmn-ld">Clean solar water — no grid or batteries needed</span></div><span class="tsmn-tag solar">Solar</span></a></li>
                                     </ul>
                                 </div>
 
@@ -338,18 +338,18 @@ add_action('wp_body_open', function () {
                                         <span style="font-size:12px;color:#d97706;font-weight:700;">&rarr;</span>
                                     </a>
                                     <ul class="tsmn-links">
-                                        <li><a href="<?php echo esc_url("$b/ht-motor/"); ?>"><div><span class="tsmn-lt">HT Motors (Up to 11 kV)</span><span class="tsmn-ld">Heavy-duty drives for core sectors</span></div></a></li>
-                                        <li><a href="<?php echo esc_url("$b/lt-motor/"); ?>"><div><span class="tsmn-lt">LT, IE3/IE5 &amp; Slip Ring Motors</span><span class="tsmn-ld">High-efficiency &amp; hazardous-area builds</span></div></a></li>
-                                        <li><a href="<?php echo esc_url("$b/power-transmission/"); ?>"><div><span class="tsmn-lt">Gearboxes &amp; Fluid Couplings</span><span class="tsmn-ld">Helical, worm &amp; drop-in retrofits</span></div></a></li>
-                                        <li><a href="<?php echo esc_url("$b/automation/"); ?>"><div><span class="tsmn-lt">VFD Panels &amp; Automation</span><span class="tsmn-ld">PLC/SCADA &amp; energy-saving drive controls</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/ht-motor/"); ?>"><div><span class="tsmn-lt">HT Motors (Up to 11 kV)</span><span class="tsmn-ld">High-voltage motors for steel, power &amp; mining plants</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/lt-motor/"); ?>"><div><span class="tsmn-lt">LT, IE3/IE5 &amp; Slip Ring Motors</span><span class="tsmn-ld">Power-saving industrial motors for any site</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/power-transmission/"); ?>"><div><span class="tsmn-lt">Gearboxes &amp; Fluid Couplings</span><span class="tsmn-ld">Industrial gearboxes &amp; direct drop-in replacements</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/automation/"); ?>"><div><span class="tsmn-lt">VFD Panels &amp; Automation</span><span class="tsmn-ld">Smart speed controls &amp; panels that cut power bills</span></div></a></li>
                                     </ul>
                                 </div>
 
                                 <div class="tsmn-spot">
                                     <div>
-                                        <div class="tsmn-spot-k">Flagship Diagnostic Desk</div>
-                                        <h4>Non-Intrusive Pumping Energy Audits</h4>
-                                        <p>Clamp-on ultrasonic flow &amp; 3-phase power logging with zero plant shutdown.</p>
+                                        <div class="tsmn-spot-k">Cut Your Power Bills</div>
+                                        <h4>On-Site Pumping Energy Audits</h4>
+                                        <p>We measure pump efficiency right at your plant—with zero shutdown.</p>
                                     </div>
                                     <div class="tsmn-spot-stat">
                                         <strong>20% – 35% kWh Saved</strong>
@@ -359,11 +359,11 @@ add_action('wp_body_open', function () {
                                         <a href="<?php echo esc_url("$b/contact-us/"); ?>"><span>Maheshtala Works &amp; Assembly</span><span>&rarr;</span></a>
                                         <a href="<?php echo esc_url("$b/contact-us/"); ?>"><span>24&times;7 Field Service &amp; AMC Desk</span><span>&rarr;</span></a>
                                     </div>
-                                    <a class="tsmn-spot-btn" href="<?php echo esc_url("$b/energy-audits/"); ?>">Launch Regional ROI Estimator &rarr;</a>
+                                    <a class="tsmn-spot-btn" href="<?php echo esc_url("$b/energy-audits/"); ?>">Estimate Your Savings &rarr;</a>
                                 </div>
                             </div>
                             <div class="tsmn-sfoot">
-                                <span><strong>Case-Specific Engineering:</strong> Every system is sized individually to site duty—never self-selected from generic catalog curves.</span>
+                                <span><strong>Custom-Sized for Your Site:</strong> We match every pump and plant to your exact site needs—no generic guesswork.</span>
                                 <a href="<?php echo esc_url("$b/downloads/"); ?>">Company Brochures &amp; Official OEM Portals &rarr;</a>
                             </div>
                         </div>
@@ -372,7 +372,7 @@ add_action('wp_body_open', function () {
 
                 <!-- 2. AUTHORIZED OEMS -->
                 <li class="tsmn-item">
-                    <button type="button" class="tsmn-trig" aria-expanded="false">Authorized OEMs <?php echo $chev; ?></button>
+                    <button type="button" class="tsmn-trig" aria-expanded="false">Partner Brands <?php echo $chev; ?></button>
                     <div class="tsmn-panel-wrap">
                         <div class="tsmn-sheet">
                             <div class="tsmn-split-oem">
@@ -382,9 +382,9 @@ add_action('wp_body_open', function () {
                                         <a class="tsmn-oem" href="<?php echo esc_url("$b/grundfos/"); ?>"><div class="tsmn-oem-top"><strong>Grundfos</strong><em>Pumping</em></div><span>Intelligent commercial, HVAC, booster &amp; dosing pumps</span></a>
                                         <a class="tsmn-oem" href="<?php echo esc_url("$b/ion-exchange/"); ?>"><div class="tsmn-oem-top"><strong>Ion Exchange</strong><em>Water</em></div><span>WTP, high-recovery RO, ETP, STP &amp; recycling plants</span></a>
                                         <a class="tsmn-oem" href="<?php echo esc_url("$b/aqua-machineries/"); ?>"><div class="tsmn-oem-top"><strong>Aqua Machineries</strong><em>Heavy</em></div><span>River intake, submersible &amp; mine de-watering systems</span></a>
-                                        <a class="tsmn-oem" href="<?php echo esc_url("$b/sam-turbo/"); ?>"><div class="tsmn-oem-top"><strong>SAM Turbo</strong><em>Slurry</em></div><span>High-chrome abrasive slurry, chemical &amp; process pumps</span></a>
-                                        <a class="tsmn-oem" href="<?php echo esc_url("$b/premium-transmission/"); ?>"><div class="tsmn-oem-top"><strong>Premium Transmission</strong><em>Drives</em></div><span>Industrial helical/worm gearboxes &amp; fluid couplings</span></a>
-                                        <a class="tsmn-oem" href="<?php echo esc_url("$b/marathon/"); ?>"><div class="tsmn-oem-top"><strong>WEG / Marathon</strong><em>Motors</em></div><span>IE3/IE5 high-efficiency &amp; flameproof industrial motors</span></a>
+                                        <a class="tsmn-oem" href="<?php echo esc_url("$b/sam-turbo/"); ?>"><div class="tsmn-oem-top"><strong>SAM Turbo</strong><em>Slurry</em></div><span>Heavy-duty slurry, ash &amp; chemical process pumps</span></a>
+                                        <a class="tsmn-oem" href="<?php echo esc_url("$b/premium-transmission/"); ?>"><div class="tsmn-oem-top"><strong>Premium Transmission</strong><em>Drives</em></div><span>Industrial gearboxes &amp; smooth-start fluid couplings</span></a>
+                                        <a class="tsmn-oem" href="<?php echo esc_url("$b/marathon/"); ?>"><div class="tsmn-oem-top"><strong>WEG / Marathon</strong><em>Motors</em></div><span>Power-saving IE3/IE5 &amp; flameproof motors</span></a>
                                         <a class="tsmn-oem" href="<?php echo esc_url("$b/bharat-bijlee/"); ?>"><div class="tsmn-oem-top"><strong>Bharat Bijlee</strong><em>HT/LT</em></div><span>HT/LT motors, slip-ring drives &amp; variable automation</span></a>
                                     </div>
                                 </div>
@@ -407,14 +407,14 @@ add_action('wp_body_open', function () {
 
                 <!-- 3. PROJECTS & SECTORS -->
                 <li class="tsmn-item">
-                    <button type="button" class="tsmn-trig" aria-expanded="false">Projects &amp; Sectors <?php echo $chev; ?></button>
+                    <button type="button" class="tsmn-trig" aria-expanded="false">Projects <?php echo $chev; ?></button>
                     <div class="tsmn-panel-wrap">
                         <div class="tsmn-sheet">
                             <div class="tsmn-split-3">
                                 <div class="tsmn-col">
                                     <div class="tsmn-col-hd"><span class="tsmn-col-title">Execution Benchmarks</span></div>
                                     <ul class="tsmn-links">
-                                        <li><a href="<?php echo esc_url("$b/projects/"); ?>"><div><span class="tsmn-lt">All Executed Projects &amp; Scope Matrix</span><span class="tsmn-ld">Filter benchmarks by industry &amp; duty profile</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/projects/"); ?>"><div><span class="tsmn-lt">All Completed Projects</span><span class="tsmn-ld">Browse real installations by sector &amp; system type</span></div></a></li>
                                         <li><a href="<?php echo esc_url("$b/industrial/"); ?>"><div><span class="tsmn-lt">Heavy Industrial Installations</span><span class="tsmn-ld">Steel, thermal power, refineries &amp; mining</span></div></a></li>
                                         <li><a href="<?php echo esc_url("$b/infrastructure/"); ?>"><div><span class="tsmn-lt">Infrastructure &amp; Municipal</span><span class="tsmn-ld">IT parks, defence garrisons, hospitality &amp; townships</span></div></a></li>
                                     </ul>
@@ -424,7 +424,7 @@ add_action('wp_body_open', function () {
                                     <ul class="tsmn-links">
                                         <li><a href="<?php echo esc_url("$b/about-us/#ts-performance-credentials"); ?>"><div><span class="tsmn-lt">Anonymized Performance Snapshots</span><span class="tsmn-ld">Challenge &rarr; Approach &rarr; Verified Outcome</span></div></a></li>
                                         <li><a href="<?php echo esc_url("$b/projects/#ts-scope-matrix"); ?>"><div><span class="tsmn-lt">Power, Mining, Oil &amp; Gas Case Matrix</span><span class="tsmn-ld">650 HP HT de-watering &amp; 485 HP barge intakes</span></div></a></li>
-                                        <li><a href="<?php echo esc_url("$b/projects/#ts-scope-matrix"); ?>"><div><span class="tsmn-lt">Water Recycling &amp; Solar Systems</span><span class="tsmn-ld">1,200 KLD STP &amp; off-grid potable solar WTP</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/projects/#ts-scope-matrix"); ?>"><div><span class="tsmn-lt">Water Recycling &amp; Solar Systems</span><span class="tsmn-ld">1,200 KLD water recycling &amp; off-grid solar water plants</span></div></a></li>
                                     </ul>
                                 </div>
                                 <div class="tsmn-spot">
@@ -442,7 +442,7 @@ add_action('wp_body_open', function () {
 
                 <!-- 4. COMPANY & TALENT -->
                 <li class="tsmn-item">
-                    <button type="button" class="tsmn-trig" aria-expanded="false">Company &amp; Talent <?php echo $chev; ?></button>
+                    <button type="button" class="tsmn-trig" aria-expanded="false">About Us <?php echo $chev; ?></button>
                     <div class="tsmn-panel-wrap">
                         <div class="tsmn-sheet">
                             <div class="tsmn-split-3">
@@ -450,7 +450,7 @@ add_action('wp_body_open', function () {
                                     <div class="tsmn-col-hd"><span class="tsmn-col-title">Organization &amp; Downloads</span></div>
                                     <ul class="tsmn-links">
                                         <li><a href="<?php echo esc_url("$b/about-us/"); ?>"><div><span class="tsmn-lt">About Techno Services</span><span class="tsmn-ld">Regional footprint, credentials &amp; engineering ethos</span></div></a></li>
-                                        <li><a href="<?php echo esc_url("$b/downloads/"); ?>"><div><span class="tsmn-lt">Corporate Profile &amp; Brochures</span><span class="tsmn-ld">Official company docs &amp; OEM principal links</span></div></a></li>
+                                        <li><a href="<?php echo esc_url("$b/downloads/"); ?>"><div><span class="tsmn-lt">Company Profile &amp; Brochures</span><span class="tsmn-ld">Download brochures &amp; partner brand guides</span></div></a></li>
                                         <li><a href="<?php echo esc_url("$b/contact-us/"); ?>"><div><span class="tsmn-lt">3 Physical Operational Hubs</span><span class="tsmn-ld">Kolkata HQ, Guwahati Branch &amp; Maheshtala Works</span></div></a></li>
                                     </ul>
                                 </div>
@@ -475,13 +475,13 @@ add_action('wp_body_open', function () {
                 </li>
 
                 <li class="tsmn-item">
-                    <a class="tsmn-trig" href="<?php echo esc_url("$b/contact-us/"); ?>">Contact &amp; AMC</a>
+                    <a class="tsmn-trig" href="<?php echo esc_url("$b/contact-us/"); ?>">Contact</a>
                 </li>
             </ul>
 
             <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
                 <button type="button" class="tsmn-cta" onclick="if(typeof tsOpenModal==='function'){tsOpenModal('Case-Specific Engineering Consultation');}else{window.location.href='<?php echo esc_js("$b/contact-us/"); ?>';}">
-                    Submit Your Case <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    Get a Quote <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
                 </button>
                 <button type="button" class="tsmn-burger" id="tsMobBtn" aria-expanded="false" aria-label="Toggle Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span class="tsmn-burger-txt">Menu</span></button>
             </div>
@@ -490,20 +490,20 @@ add_action('wp_body_open', function () {
         <!-- Mobile Layered Accordion Drawer -->
         <div id="ts-mob-drawer" aria-label="Mobile Navigation">
             <div class="tsmd-grp open">
-                <button type="button" class="tsmd-hd">Solutions &amp; 4 Divisions <span>&#9662;</span></button>
+                <button type="button" class="tsmd-hd">Solutions <span>&#9662;</span></button>
                 <div class="tsmd-sub">
                     <a href="<?php echo esc_url("$b/pumping/"); ?>">Industrial &amp; Building Pumping</a>
                     <a href="<?php echo esc_url("$b/intake/"); ?>">&bull; River Water &amp; Barge Intake</a>
                     <a href="<?php echo esc_url("$b/slurry/"); ?>">&bull; Slurry &amp; Ash Handling</a>
                     <a href="<?php echo esc_url("$b/mine-de-watering/"); ?>">&bull; Mine De-Watering</a>
                     <a href="<?php echo esc_url("$b/treatment/"); ?>">Water, RO, ETP &amp; STP Recycling</a>
-                    <a href="<?php echo esc_url("$b/renewable-energy-products/"); ?>">Smart Solar Potable Water</a>
+                    <a href="<?php echo esc_url("$b/renewable-energy-products/"); ?>">Solar Drinking Water</a>
                     <a href="<?php echo esc_url("$b/power-transmission/"); ?>">HT/LT Motors, Gearboxes &amp; Drives</a>
                     <a href="<?php echo esc_url("$b/energy-audits/"); ?>">Pumping Energy Audits (ROI Simulator)</a>
                 </div>
             </div>
             <div class="tsmd-grp">
-                <button type="button" class="tsmd-hd">Authorized OEMs (7 Principals) <span>&#9662;</span></button>
+                <button type="button" class="tsmd-hd">Partner Brands (7 Principals) <span>&#9662;</span></button>
                 <div class="tsmd-sub">
                     <a href="<?php echo esc_url("$b/grundfos/"); ?>">Grundfos</a>
                     <a href="<?php echo esc_url("$b/ion-exchange/"); ?>">Ion Exchange</a>
@@ -515,15 +515,15 @@ add_action('wp_body_open', function () {
                 </div>
             </div>
             <div class="tsmd-grp">
-                <button type="button" class="tsmd-hd">Projects, Company &amp; Careers <span>&#9662;</span></button>
+                <button type="button" class="tsmd-hd">Projects, About &amp; Careers <span>&#9662;</span></button>
                 <div class="tsmd-sub">
-                    <a href="<?php echo esc_url("$b/projects/"); ?>">Executed Projects &amp; Scope Matrix</a>
+                    <a href="<?php echo esc_url("$b/projects/"); ?>">Completed Projects</a>
                     <a href="<?php echo esc_url("$b/industrial/"); ?>">Industrial Installations</a>
                     <a href="<?php echo esc_url("$b/infrastructure/"); ?>">Infrastructure Installations</a>
                     <a href="<?php echo esc_url("$b/about-us/"); ?>">About Us &amp; Performance Snapshots</a>
                     <a href="<?php echo esc_url("$b/careers/"); ?>">Careers &amp; Engineering Team</a>
-                    <a href="<?php echo esc_url("$b/downloads/"); ?>">Corporate Profile &amp; Brochures</a>
-                    <a href="<?php echo esc_url("$b/contact-us/"); ?>">Contact &amp; 24&times;7 AMC Desk</a>
+                    <a href="<?php echo esc_url("$b/downloads/"); ?>">Company Profile &amp; Brochures</a>
+                    <a href="<?php echo esc_url("$b/contact-us/"); ?>">Contact &amp; Service Desk</a>
                 </div>
             </div>
         </div>

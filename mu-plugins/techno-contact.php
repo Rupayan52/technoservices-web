@@ -139,7 +139,7 @@ add_filter('the_content', function ($content) {
             <section class="tsc-hero">
                 <div class="tsc-hero-inner">
                     <div class="tsc-kicker">Kolkata HQ • Guwahati Branch • Maheshtala Works</div>
-                    <h1>Connect With Our Engineering &amp; Service Desk</h1>
+                    <h1>Talk to Our Engineering &amp; Service Team</h1>
                     <p>Direct access to our hydraulic design engineers, OEM specialists, and OEM-trained after-sales service teams across Eastern and North-East India.</p>
                 </div>
             </section>
@@ -147,19 +147,19 @@ add_filter('the_content', function ($content) {
             <!-- DEPARTMENT FAST-TRACK -->
             <section class="tsc-depts">
                 <div class="tsc-dept" style="border-top-color:#0284c7;">
-                    <h3>Sales &amp; Engineered Solutions</h3>
+                    <h3>New Projects &amp; Sales</h3>
                     <p>New industrial pumping, WTP/RO/STP plants, HT/LT motors, and gearbox RFQs.</p>
                     <a href="tel:+919831690211">📞 +91 98316 90211</a>
                     <a href="mailto:enquiry@technoservicesengineering.com">✉️ Email RFQ</a>
                 </div>
                 <div class="tsc-dept" style="border-top-color:#d97706;">
-                    <h3>After-Sales Service &amp; AMC</h3>
+                    <h3>Service, Repairs &amp; AMC</h3>
                     <p>OEM-trained field technicians for commissioning, energy audits, and genuine spares.</p>
                     <a href="tel:+919674217718">📞 +91 96742 17718</a>
                     <a href="tel:03335101659">☎️ 033 3510 1659</a>
                 </div>
                 <div class="tsc-dept" style="border-top-color:#0f766e;">
-                    <h3>Corporate &amp; Renewable Desk</h3>
+                    <h3>Partnerships &amp; Solar Water</h3>
                     <p>Solar WTPs (1,500–2,000 LPD), green building compliance, and institutional tenders.</p>
                     <a href="mailto:technoservices@technoservicesinkol.com">✉️ technoservices@technoservicesinkol.com</a>
                 </div>
@@ -168,7 +168,7 @@ add_filter('the_content', function ($content) {
             <!-- FORM + LINKEDIN INTEGRATION -->
             <section class="tsc-main">
                 <div class="tsc-card tsc-cf7">
-                    <h2>Send an Engineering Enquiry</h2>
+                    <h2>Send Us a Message</h2>
                     <p class="tsc-sub">Share your duty point, plant capacity, or service requirement—our team responds within 1 business day.</p>
                     <?php echo $cf7_html; ?>
                 </div>
@@ -207,7 +207,7 @@ add_filter('the_content', function ($content) {
             <!-- INTERACTIVE 3-LOCATION MAP HUB -->
             <section>
                 <div class="ts-kicker">Our Footprint • Offices &amp; Manufacturing Works</div>
-                <h2 class="ts-h2">Locate Our Offices &amp; Works</h2>
+                <h2 class="ts-h2">Find Our Offices &amp; Workshop</h2>
                 <p class="ts-lead">Select any facility below to switch the interactive map view or launch turn-by-turn Google Maps directions.</p>
 
                 <div class="tsc-loc-grid">
@@ -258,7 +258,7 @@ add_filter('the_content', function ($content) {
         <div class="ts-wrap" style="margin-top:0;">
             <div class="ts-sec">
                 <div class="ts-kicker" style="color:#0f766e;">Brochure Technical Specifications • 100% Solar Autonomy</div>
-                <h2 class="ts-h2">Solar-Powered WTP Product Ranges</h2>
+                <h2 class="ts-h2">Solar Water Plant Capacities</h2>
                 <p class="ts-lead">Engineered for rural communities, institutions, and remote site offices with irregular grid power—featuring zero-chemical purification and automatic backwash.</p>
                 <div class="ts-grid-4">
                     <div class="ts-card"><span class="ts-badge ts-badge-green">Solar RO</span><h3>Up to 1,500 LPD</h3><p>High-recovery solar PV reverse osmosis with automated flush &amp; TDS control.</p></div>
@@ -285,7 +285,7 @@ add_filter('the_content', function ($content) {
         <div class="ts-wrap" style="margin-top:0;">
             <div class="ts-sec">
                 <div class="ts-kicker">Expanded Public Infrastructure, PSU &amp; Industrial Clientele</div>
-                <h2 class="ts-h2">Additional Major Clients &amp; Engineering Organizations Served</h2>
+                <h2 class="ts-h2">More Organizations That Trust Us</h2>
                 <div class="ts-clients">
                     <?php
                     $more = ['Airports Authority of India (AAI)', 'Kolkata Metro Rail Corp. (KMRCL)', 'Dept. of Irrigation', 'SAIL', 'DVC', 'NEEPCO', 'Star Cement', 'Rashmi Group', 'Tata Projects', 'GE', 'Thyssenkrupp', 'Kalpataru Power', 'Simplex Infrastructures', 'Alstom', 'Techno Electric', 'Macmet Engineering', 'BTL EPC Ltd.', 'Merlin Group', 'Mani Group', 'Urbana'];

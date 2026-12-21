@@ -42,7 +42,7 @@ function tsfg_render_card($key, $extra_class = '') {
         <div class="tsfg-media">
             <img src="<?php echo esc_url($url); ?>" alt="<?php echo esc_attr($it['title'] . ' — ' . $it['loc']); ?>" width="<?php echo (int)$it['w']; ?>" height="<?php echo (int)$it['h']; ?>" loading="lazy" decoding="async" />
             <span class="tsfg-badge"><?php echo esc_html($it['badge']); ?></span>
-            <span class="tsfg-zoom-hint" aria-hidden="true">Inspect &#8599;</span>
+            <span class="tsfg-zoom-hint" aria-hidden="true">Zoom &#8599;</span>
         </div>
         <div class="tsfg-body">
             <div class="tsfg-loc"><?php echo esc_html($it['loc']); ?></div>
@@ -241,7 +241,7 @@ add_filter('the_content', function ($content) {
         ob_start(); ?>
         <div class="tsfg-home-wrap" style="margin-top:26px;">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 16px;">
-                <div style="font-size:12px;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:#0f766e;">Commissioned Field Proof &bull; Tap Any Unit to Inspect</div>
+                <div style="font-size:12px;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:#0f766e;">Real Sites We&#8217;ve Built &bull; Click Any Photo to Zoom</div>
                 <a href="<?php echo esc_url(home_url('/renewable-energy-products/')); ?>" style="font-size:13.5px;font-weight:700;color:#0284c7;text-decoration:none;">View All Solar Water Systems &rarr;</a>
             </div>
             <div class="tsfg-grid-3">
@@ -276,9 +276,9 @@ add_filter('the_content', function ($content) {
         <div class="tsfg-sec">
             <div class="tsfg-hdr">
                 <div>
-                    <div class="tsfg-kicker tsfg-kicker-eco">Water Autonomy Instead of Battery Autonomy</div>
-                    <h2 class="tsfg-heading">Field-Proven Solar Water &amp; Canteen Systems</h2>
-                    <p class="tsfg-sub">Direct 24VDC Dawn-to-Dusk solar purification systems engineered in Kolkata—eliminating battery replacement cycles across rural communities, institutions, and commercial sites.</p>
+                    <div class="tsfg-kicker tsfg-kicker-eco">Solar Water — No Grid or Batteries Needed</div>
+                    <h2 class="tsfg-heading">Real Solar Water &amp; Canteen Systems</h2>
+                    <p class="tsfg-sub">Simple dawn-to-dusk solar water plants built in Kolkata—giving communities, schools, and workplaces clean drinking water without recurring battery costs.</p>
                 </div>
             </div>
             <div class="tsfg-matrix">
@@ -300,9 +300,9 @@ add_filter('the_content', function ($content) {
         <div class="tsfg-sec">
             <div class="tsfg-hdr">
                 <div>
-                    <div class="tsfg-kicker tsfg-kicker-eco">Verified Track Record (2019–2024)</div>
-                    <h2 class="tsfg-heading">Commissioned Solar Water Installations &amp; DST Handovers</h2>
-                    <p class="tsfg-sub">Click any site photograph to inspect filtration manifolds, chiller retrofits, and government-supervised community deployments.</p>
+                    <div class="tsfg-kicker tsfg-kicker-eco">Completed Sites (2019–2024)</div>
+                    <h2 class="tsfg-heading">Real Solar Water Plants &amp; Community Handovers</h2>
+                    <p class="tsfg-sub">Click any photo to zoom in on our real solar plants, water chillers, and community handovers.</p>
                 </div>
             </div>
             <div class="tsfg-grid-3">
@@ -325,7 +325,7 @@ add_filter('the_content', function ($content) {
             <div class="tsfg-hdr">
                 <div>
                     <div class="tsfg-kicker tsfg-kicker-eco">Canteen Retrofits &amp; Pre-Treatment Engineering</div>
-                    <h2 class="tsfg-heading">Chiller Integrations, Auto-Backwash IRF &amp; Field Training</h2>
+                    <h2 class="tsfg-heading">Water Chillers, Iron Filters &amp; On-Site Training</h2>
                 </div>
             </div>
             <div class="tsfg-grid-4">
@@ -352,9 +352,9 @@ add_filter('the_content', function ($content) {
         <section class="tsfg-sec" data-tsfg-scope="projects">
             <div class="tsfg-hdr">
                 <div>
-                    <div class="tsfg-kicker">Field-Verified Photography (2019–2024)</div>
-                    <h2 class="tsfg-heading">Commissioned Installations &amp; Site Evidence</h2>
-                    <p class="tsfg-sub">Actual site handovers, solar water skids, chiller retrofits, and auto-backwash filtration hardware deployed across Eastern &amp; North-East India.</p>
+                    <div class="tsfg-kicker">Real Site Photos (2019–2024)</div>
+                    <h2 class="tsfg-heading">Real Installations We&#8217;ve Built</h2>
+                    <p class="tsfg-sub">Real handovers, solar water units, canteen chillers, and automatic iron filters running across Eastern &amp; North-East India.</p>
                 </div>
                 <div class="tsfg-filters" data-tsfg-filters>
                     <button type="button" class="tsfg-pill active" data-filter="all">All Sites</button>
@@ -382,8 +382,8 @@ add_filter('the_content', function ($content) {
         <section class="tsfg-sec">
             <div class="tsfg-hdr">
                 <div>
-                    <div class="tsfg-kicker">Field-Commissioned RO Hardware</div>
-                    <h2 class="tsfg-heading">Actual Solar RO Skids &amp; Canteen Chiller Retrofits</h2>
+                    <div class="tsfg-kicker">Real RO Installations</div>
+                    <h2 class="tsfg-heading">Solar RO Plants &amp; Canteen Chiller Units</h2>
                     <p class="tsfg-sub">Engineered for high-TDS brackish &amp; borewell sources across West Bengal, Odisha, and North-East India—tap any unit to inspect assembly details.</p>
                 </div>
             </div>
@@ -406,8 +406,8 @@ add_filter('the_content', function ($content) {
         <section class="tsfg-sec">
             <div class="tsfg-hdr">
                 <div>
-                    <div class="tsfg-kicker">Field-Commissioned Treatment Skids</div>
-                    <h2 class="tsfg-heading">Auto-Backwash Iron Removal, Ultrafiltration &amp; Internal Assembly</h2>
+                    <div class="tsfg-kicker">Real Water Treatment Units</div>
+                    <h2 class="tsfg-heading">Iron Removal Filters, Ultrafiltration &amp; Inside Our Systems</h2>
                     <p class="tsfg-sub">Real hardware engineered for high-iron Eastern &amp; North-East India groundwater (Fe &gt; 1.5 ppm to &lt; 0.5 ppm)—click any photo to inspect closely.</p>
                 </div>
             </div>
@@ -444,7 +444,7 @@ add_action('wp_footer', function () {
                     <h4 id="tsfgLbTitle"></h4>
                     <p id="tsfgLbSpec"></p>
                 </div>
-                <button type="button" class="tsfg-lb-cta" id="tsfgLbRfq">Request Similar System &rarr;</button>
+                <button type="button" class="tsfg-lb-cta" id="tsfgLbRfq">Ask About This System &rarr;</button>
             </div>
         </div>
     </div>

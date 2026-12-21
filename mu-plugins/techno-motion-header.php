@@ -5,6 +5,14 @@
  */
 
 if (!defined('ABSPATH')) exit;
+/* 1B. SUPPRESS BARE 1-WORD ASTRA TITLES ON PAGES WITH CUSTOM HERO H1s */
+add_filter('astra_the_title_enabled', function ($enabled) {
+    if (is_page([6, 1659, 1765, 1895, 1897, 1899, 1904, 1906, 1908, 1910, 1912, 1919, 1921, 1923, 1925, 1931, 1933, 1935, 1937, 2166, 2168, 2708, 2740])) {
+        return false;
+    }
+    return $enabled;
+}, 20);
+
 
 /* 1. CANONICAL /contact/ -> /contact-us/ 301 REDIRECT (PRESERVES UTMS) */
 add_action('template_redirect', function () {

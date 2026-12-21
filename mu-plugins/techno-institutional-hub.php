@@ -94,16 +94,16 @@ add_filter('the_content', function ($content) {
         <div class="tscl-wrap">
             <div class="tscl-grid">
                 <div class="tscl-card" style="--lc:#21559B;">
-                    <div><h3>Case-Specific Plant Enquiry</h3><p>Share your flow, head, water quality, or energy audit challenge for a tailored engineering proposal.</p></div>
-                    <button type="button" class="tscl-btn" onclick="if(typeof tsOpenModal==='function'){tsOpenModal('Case-Specific Plant &amp; Engineering Enquiry');}">Open Technical RFQ &rarr;</button>
+                    <div><h3>Start a Project Enquiry</h3><p>Tell us your water, pumping, or power-saving goal and our engineers will suggest the right setup.</p></div>
+                    <button type="button" class="tscl-btn" onclick="if(typeof tsOpenModal==='function'){tsOpenModal('Case-Specific Plant &amp; Engineering Enquiry');}">Request a Quote &rarr;</button>
                 </div>
                 <div class="tscl-card" style="--lc:#0f766e;">
-                    <div><h3>Technology Providers &amp; Principals</h3><p>Exploring channel representation or technical partnerships in Eastern &amp; North-East India? Reach our management desk.</p></div>
-                    <button type="button" class="tscl-btn" onclick="if(typeof tsOpenModal==='function'){tsOpenModal('Technology Provider / OEM Principal Partnership');}">Explore Partnership &rarr;</button>
+                    <div><h3>Brand &amp; OEM Partnerships</h3><p>Looking for a trusted engineering partner across Eastern &amp; North-East India? Connect directly with our directors.</p></div>
+                    <button type="button" class="tscl-btn" onclick="if(typeof tsOpenModal==='function'){tsOpenModal('Technology Provider / OEM Principal Partnership');}">Partner With Us &rarr;</button>
                 </div>
                 <div class="tscl-card" style="--lc:#0284c7;">
-                    <div><h3>Engineering Careers &amp; Talent</h3><p>Join our application engineering, field commissioning, sales, or Maheshtala Works teams.</p></div>
-                    <a href="<?php echo esc_url(home_url('/careers/')); ?>" class="tscl-btn">Explore Team &amp; Roles &rarr;</a>
+                    <div><h3>Careers at Techno Services</h3><p>Join our engineering, field service, sales, or Maheshtala workshop teams in Kolkata &amp; Guwahati.</p></div>
+                    <a href="<?php echo esc_url(home_url('/careers/')); ?>" class="tscl-btn">View Open Roles &rarr;</a>
                 </div>
             </div>
         </div>

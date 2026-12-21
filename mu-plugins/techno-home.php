@@ -216,11 +216,11 @@ add_filter('the_content', function ($content) {
                 <div class="tsh-hero-grid">
                     <div>
                         <div class="tsh-live-pill"><span class="tsh-live-dot"></span> Concept to Commissioning • Est. 2007</div>
-                        <h1>Precision <span class="tsh-grad-txt">Pumping, Treatment &amp; Smart Automation</span> Built for Zero Downtime</h1>
+                        <h1>Reliable <span class="tsh-grad-txt">Pumping, Water Treatment &amp; Solar Water</span> Built to Last</h1>
                         <p class="tsh-hero-p">Multidisciplinary system integrator serving India's flagship Power, Mining, Oil &amp; Gas, Luxury Hospitality, IT, and Defence infrastructure—backed by 40+ years of collective engineering mastery.</p>
                         <div class="tsh-cta-row">
-                            <a href="#tsh-finder" class="tsh-btn-glow">Launch 2-Step Solution Finder ↓</a>
-                            <button type="button" class="tsh-btn-glass" onclick="tsOpenModal('Homepage Tailored Engineering Enquiry')">Request Engineering Proposal →</button>
+                            <a href="#tsh-finder" class="tsh-btn-glow">Find Your Right System ↓</a>
+                            <button type="button" class="tsh-btn-glass" onclick="tsOpenModal('Homepage Tailored Engineering Enquiry')">Get a Free Quote →</button>
                         </div>
                         <div style="display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:#94a3b8;font-weight:600;">
                             <span>✓ Kolkata HQ &amp; Guwahati Branch</span>
@@ -280,9 +280,9 @@ add_filter('the_content', function ($content) {
         <!-- 3. INTERACTIVE 2-STEP ENGINEERING SOLUTION FINDER -->
         <section class="tsh-sec" id="tsh-finder">
             <div class="tsh-container">
-                <div class="tsh-kicker">Case-Specific Engineering Desk</div>
-                <h2 class="tsh-h2">Tailored Solutions — Engineered Case-by-Case</h2>
-                <p class="tsh-lead">No two industrial or commercial plants share identical hydraulic conditions. Select your sector and operational need below to explore our aligned OEM ecosystem and route your specific case directly to our engineering team.</p>
+                <div class="tsh-kicker">Quick System Finder</div>
+                <h2 class="tsh-h2">Right-Sized Solutions for Your Site</h2>
+                <p class="tsh-lead">Every factory, building, and site has different water and pumping needs. Pick your sector and requirement below to see the right setup and connect directly with our engineers.</p>
 
                 <div class="tsh-finder">
                     <div>
@@ -315,8 +315,8 @@ add_filter('the_content', function ($content) {
                             </div>
                         </div>
                         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                            <a id="tshFLink" href="<?php echo esc_url("$base/industrial/"); ?>" class="tsh-btn-glow" style="padding:11px 18px;font-size:13.5px;">Explore Application Details →</a>
-                            <button type="button" class="tsh-btn-glass" style="padding:11px 16px;font-size:13.5px;" onclick="tsOpenModal('Solution Finder RFQ: ' + document.getElementById('tshFTitle').textContent)">Submit Your Specific Case</button>
+                            <a id="tshFLink" href="<?php echo esc_url("$base/industrial/"); ?>" class="tsh-btn-glow" style="padding:11px 18px;font-size:13.5px;">See Solution Details →</a>
+                            <button type="button" class="tsh-btn-glass" style="padding:11px 16px;font-size:13.5px;" onclick="tsOpenModal('Solution Finder RFQ: ' + document.getElementById('tshFTitle').textContent)">Ask an Engineer</button>
                         </div>
                     </div>
                 </div>
@@ -326,9 +326,9 @@ add_filter('the_content', function ($content) {
         <!-- 4. INDUSTRIES WE SERVE (BENTO GRID — REPLACING BROKEN FLIP BOXES) -->
         <section class="tsh-sec" style="padding-top:16px;">
             <div class="tsh-container">
-                <div class="tsh-kicker">Domain Mastery Across 6 Core Sectors</div>
-                <h2 class="tsh-h2">Industries We Engineer &amp; Support</h2>
-                <p class="tsh-lead">Every vertical is backed by dedicated hydraulic consultancy, authorized OEM hardware, and rapid field commissioning from our Kolkata HQ and Guwahati branch.</p>
+                <div class="tsh-kicker">Industries We Serve</div>
+                <h2 class="tsh-h2">Built for Factories, Buildings &amp; Communities</h2>
+                <p class="tsh-lead">Every project is backed by honest technical advice, genuine partner-brand equipment, and on-site support from our Kolkata HQ and Guwahati branch.</p>
 
                 <div class="tsh-bento">
                     <article class="tsh-bento-card" style="--bc:#d97706;">
@@ -403,9 +403,9 @@ add_filter('the_content', function ($content) {
         <!-- 5. INTERACTIVE LEGACY VS SMART PLANT COMPARISON -->
         <section class="tsh-comp-wrap">
             <div class="tsh-container">
-                <div class="tsh-kicker" style="color:#38bdf8;">Field Diagnostics • Pumping Energy Audits</div>
-                <h2 class="tsh-h2" style="color:#fff;">Before vs. After: Pumping Energy Audit &amp; Optimization</h2>
-                <p class="tsh-lead" style="color:#cbd5e1;">We conduct on-site pumping energy audits to measure actual flow, head, and power waste—then engineer targeted retrofits. Toggle below to compare an unaudited system against a post-audit optimized plant.</p>
+                <div class="tsh-kicker" style="color:#38bdf8;">Save on Electricity • Pumping Energy Audits</div>
+                <h2 class="tsh-h2" style="color:#fff;">See How Much Power a Pump Audit Can Save</h2>
+                <p class="tsh-lead" style="color:#cbd5e1;">We test your pumps on-site to spot hidden electricity waste—with zero plant shutdown—and show exact payback before you spend a rupee. Toggle below to see the difference.</p>
 
                 <div class="tsh-toggle-bar" role="tablist">
                     <button type="button" class="tsh-tbtn active-eco" id="tshBtnSmart" onclick="tshSetComp('smart')">⚡ Post-Audit Optimized System</button>
@@ -420,8 +420,8 @@ add_filter('the_content', function ($content) {
                 </div>
 
                 <div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;">
-                    <a href="<?php echo esc_url("$base/energy-audits/"); ?>" class="tsh-btn-glow">Book a Non-Intrusive Energy Audit →</a>
-                    <a href="<?php echo esc_url("$base/about-us/"); ?>" class="tsh-btn-glass">View 2007–2024 Growth &amp; Milestones</a>
+                    <a href="<?php echo esc_url("$base/energy-audits/"); ?>" class="tsh-btn-glow">Book an On-Site Energy Audit →</a>
+                    <a href="<?php echo esc_url("$base/about-us/"); ?>" class="tsh-btn-glass">Our Story Since 2007</a>
                 </div>
             </div>
         </section>
@@ -431,8 +431,8 @@ add_filter('the_content', function ($content) {
             <div class="tsh-container">
                 <div class="tsh-eco-banner">
                     <div>
-                        <div class="tsh-kicker" style="color:#6ee7b7;">Future-Ready Division • Zero-Emission Water</div>
-                        <h2 class="tsh-h2" style="color:#fff;">Smart Solar Water &amp; Carbon Credit Ecosystem</h2>
+                        <div class="tsh-kicker" style="color:#6ee7b7;">Solar Water Division • Clean, Off-Grid Water</div>
+                        <h2 class="tsh-h2" style="color:#fff;">Solar Drinking Water — No Grid Needed</h2>
                         <p style="color:#d1fae5;font-size:16px;line-height:1.7;margin:0 0 22px;">Guided by the 5 R's of Sustainability (Respect, Reduce, Reuse, Recycle, Replenish), our renewable manufacturing facility engineers decentralized solar water systems for green buildings, defence, and communities.</p>
                         <div class="tsh-eco-pills">
                             <span class="tsh-eco-pill">Solar PV Pumping</span>
@@ -440,7 +440,7 @@ add_filter('the_content', function ($content) {
                             <span class="tsh-eco-pill">Carbon Credit Ready</span>
                             <span class="tsh-eco-pill">Green Building ESG</span>
                         </div>
-                        <a href="<?php echo esc_url("$base/renewable-energy-products/"); ?>" class="tsh-btn-glass" style="background:#fff;color:#064e3b !important;font-weight:800;">Explore Smart Water &amp; Solar Division →</a>
+                        <a href="<?php echo esc_url("$base/renewable-energy-products/"); ?>" class="tsh-btn-glass" style="background:#fff;color:#064e3b !important;font-weight:800;">Explore Solar Water Systems →</a>
                     </div>
                     <div class="tsh-eco-cards">
                         <div class="tsh-eco-mini">
@@ -465,10 +465,10 @@ add_filter('the_content', function ($content) {
         <section class="tsh-sec" style="padding-top:0;">
             <div class="tsh-container">
                 <div class="tsh-final-cta">
-                    <h2>Ready to Engineer a Higher-Efficiency Plant?</h2>
+                    <h2>Ready to Upgrade Your Pumping or Water System?</h2>
                     <p>Whether you need a 650 HP industrial de-watering station, a 1,200 KLD STP, an IE5 hotel booster upgrade, or an on-site pumping energy audit—our engineering desk responds directly.</p>
                     <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
-                        <button type="button" class="tsh-btn-glow" onclick="tsOpenModal('Direct Engineering Consultation')">Start a Project Enquiry →</button>
+                        <button type="button" class="tsh-btn-glow" onclick="tsOpenModal('Direct Engineering Consultation')">Get a Quote →</button>
                         <a href="tel:+919831690211" class="tsh-btn-glass">📞 Call +91 98316 90211</a>
                         <a href="<?php echo esc_url("$base/contact-us/"); ?>" class="tsh-btn-glass">📍 Kolkata HQ &amp; Guwahati Office</a>
                     </div>

@@ -214,7 +214,7 @@ add_filter('the_content', function ($content) {
             <section class="tsp-hero">
                 <div class="tsp-hero-inner">
                     <div class="tsp-kicker">Executed Engineering Portfolio • 2007 – Present</div>
-                    <h1>Engineered Installations Across Heavy Industry, Infrastructure &amp; Smart Water</h1>
+                    <h1>Proven Installations Across Industry, Buildings &amp; Solar Water</h1>
                     <p>Explore 14 flagship references across Power, Mining, Oil &amp; Gas, Luxury Hospitality, IT Campuses, Defence, and Solar Water—engineered from concept to commissioning across Eastern and North-East India.</p>
                     <div class="tsp-hbadges">
                         <span class="tsp-hbadge">650 HP HT Mine De-Watering</span>
@@ -308,7 +308,7 @@ add_filter('the_content', function ($content) {
         <section class="tsp-hero tsp-hero-ind">
             <div class="tsp-hero-inner">
                 <div class="tsp-kicker">Heavy Industry Division • Power • Mining • Oil &amp; Gas • Steel</div>
-                <h1>Mission-Critical Industrial Pumping, Slurry &amp; Drive Systems</h1>
+                <h1>Heavy-Duty Pumping, Slurry &amp; Motor Systems for Industry</h1>
                 <p>Engineered for India's toughest process environments—from 650 HP HT mine de-watering pontoons at Tata Steel and 485 HP barge intakes at IOCL to high-chrome ash slurry trains at NTPC and Jindal Power.</p>
                 <div class="tsp-hbadges">
                     <span class="tsp-hbadge">Up to 650 HP HT Submersibles</span>

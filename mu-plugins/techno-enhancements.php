@@ -354,7 +354,7 @@ add_filter('the_content', function ($content) {
                         <span class="ts-hero-pill">WTP / RO / 1,200+ KLD STP</span>
                         <span class="ts-hero-pill">Concept to Commissioning &amp; O&amp;M</span>
                     </div>
-                    <h1>Intelligent Water &amp; Pumping Infrastructure for Modern Buildings</h1>
+                    <h1>Reliable Water &amp; Pumping Systems for Modern Buildings</h1>
                     <p>From 5-star hotels and IT campuses to defence garrisons and green townships, Techno Services engineers high-efficiency pumping, water treatment, and automation systems that slash OPEX and guarantee 24×7 uptime.</p>
                     <div style="display:flex;flex-wrap:wrap;gap:12px;">
                         <a href="#ts-infra-portfolio" class="ts-btn">Explore Executed Projects ↓</a>
@@ -367,7 +367,7 @@ add_filter('the_content', function ($content) {
             <!-- 2. INTERACTIVE PROJECT PORTFOLIO (ALL "CLICK HERE" BUTTONS FIXED) -->
             <section class="ts-sec" id="ts-infra-portfolio">
                 <div class="ts-kicker">Proven Track Record • Eastern &amp; North-East India</div>
-                <h2 class="ts-h2">Flagship Infrastructure Installations</h2>
+                <h2 class="ts-h2">Featured Building &amp; Township Projects</h2>
                 <p class="ts-lead">Filter by sector or search by client, OEM, or application. Click any installation to inspect full engineering specifications and request a tailored system proposal.</p>
 
                 <div class="ts-toolbar">
@@ -389,7 +389,7 @@ add_filter('the_content', function ($content) {
                     <article class="ts-card ts-proj-card" data-cat="<?php echo esc_attr($p['cat']); ?>" data-search="<?php echo esc_attr(strtolower($p['client'].' '.$p['location'].' '.$p['app'].' '.$p['oem'].' '.$p['sector'])); ?>">
                         <div class="ts-proj-media">
                             <?php if (!empty($p['img'])): ?>
-                                <img src="<?php echo esc_url($p['img']); ?>" alt="<?php echo esc_attr($p['client']); ?>" loading="lazy" />
+                                <img src="<?php echo esc_url($p['img']); ?>" alt="<?php echo esc_attr($p['client']); ?>" width="640" height="420" loading="lazy" decoding="async" />
                             <?php endif; ?>
                             <span class="ts-proj-tag"><?php echo esc_html($p['sector']); ?></span>
                         </div>
@@ -413,7 +413,7 @@ add_filter('the_content', function ($content) {
             <!-- 3. INTERACTIVE BUILDING SYSTEMS ARCHITECTURE -->
             <section class="ts-sec">
                 <div class="ts-kicker">End-to-End MEP Capabilities</div>
-                <h2 class="ts-h2">How We Engineer Commercial &amp; Government Infrastructure</h2>
+                <h2 class="ts-h2">How We Deliver Building Water Systems</h2>
                 <div class="ts-tabs" data-ts-tab-group="infra-arch">
                     <button type="button" class="ts-tab active" data-tab="hydro">IE5 Hydro-Pneumatic Pumping</button>
                     <button type="button" class="ts-tab" data-tab="treat">WTP / RO / STP / ETP</button>
@@ -503,7 +503,7 @@ add_filter('the_content', function ($content) {
             <section class="ts-sec ts-calc-box" id="ts-energy-calc">
                 <div>
                     <div class="ts-kicker" style="color:#38bdf8;">Interactive ROI Estimator</div>
-                    <h2 class="ts-h2" style="color:#fff;">Estimate Your Building's Annual Pumping Savings</h2>
+                    <h2 class="ts-h2" style="color:#fff;">Estimate Your Building's Power Savings</h2>
                     <p style="color:#cbd5e1;font-size:15px;line-height:1.65;margin-bottom:24px;">Adjust your facility's installed pump load and daily runtime to estimate savings from upgrading legacy fixed-speed pumps to IE5 Hydro-pneumatic VFD automation.</p>
 
                     <div class="ts-slider-row">
@@ -534,12 +534,12 @@ add_filter('the_content', function ($content) {
             <?php if (!empty($site_imgs)): ?>
             <section class="ts-sec">
                 <div class="ts-kicker">Actual Field Execution</div>
-                <h2 class="ts-h2">On-Site Installation Gallery</h2>
+                <h2 class="ts-h2">Real Building Installations</h2>
                 <p class="ts-lead">Click any site photograph to inspect full resolution.</p>
                 <div class="ts-gallery">
                     <?php foreach (array_slice($site_imgs, 0, 8) as $idx => $url): ?>
                         <div class="ts-gal-item" onclick="tsOpenLightbox('<?php echo esc_url($url); ?>')">
-                            <img src="<?php echo esc_url($url); ?>" alt="Techno Services Infrastructure Installation <?php echo $idx + 1; ?>" loading="lazy" />
+                            <img src="<?php echo esc_url($url); ?>" alt="Techno Services Building Installation <?php echo $idx + 1; ?>" width="640" height="420" loading="lazy" decoding="async" />
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -549,7 +549,7 @@ add_filter('the_content', function ($content) {
             <!-- 6. TRUSTED INFRASTRUCTURE CLIENTELE -->
             <section class="ts-sec">
                 <div class="ts-kicker">Developers, Hospitality &amp; Institutions</div>
-                <h2 class="ts-h2">Trusted by Leading Infrastructure Brands</h2>
+                <h2 class="ts-h2">Trusted by Leading Developers &amp; Institutions</h2>
                 <div class="ts-clients">
                     <?php
                     $infra_clients = ['ITC Sonar', 'Infosys', 'Wipro', 'Taj Bengal', 'The Westin', 'Novotel', 'Radisson', 'Hyatt Regency', 'Ambuja Realty', 'PS Group', 'Forum Group', 'Alcove Realty', 'Primarc', 'Hiland Greens', 'Olympia Real Estate', 'Sterling Group', 'Uniworld City', 'RPSG K12', 'MES Panagarh', 'Govt. of West Bengal'];
@@ -617,9 +617,14 @@ add_filter('the_content', function ($content) {
     if (is_page(2166)) {
         ob_start(); ?>
         <div class="ts-wrap">
+            <div class="ts-eco-hero" style="background:linear-gradient(130deg,#0b1220 0%,#0f2942 58%,#0284c7 135%);">
+                <div class="ts-kicker" style="color:#7dd3fc;">Est. 2007 • Kolkata HQ, Guwahati &amp; Maheshtala Works</div>
+                <h1 class="ts-h2" style="color:#fff;margin:0 0 12px;">Trusted Pumping &amp; Water Engineering Across Eastern &amp; North-East India</h1>
+                <p class="ts-lead" style="color:#e2e8f0;margin:0;">For nearly two decades, Techno Services has helped factories, power plants, buildings, and communities run reliable, energy-saving pumping and water systems—from initial design to commissioning and ongoing care.</p>
+            </div>
             <div class="ts-sec">
                 <div class="ts-kicker">Our Journey • 40+ Years Collective Expertise</div>
-                <h2 class="ts-h2">Corporate Milestones (2007 – 2024)</h2>
+                <h2 class="ts-h2">Our Journey (2007 – 2024)</h2>
                 <p class="ts-lead">From a focused engineering venture to a ₹30+ Crore multidisciplinary solution provider across Pumping, Water Treatment, Automation, and Renewable Energy.</p>
                 <div class="ts-timeline">
                     <div class="ts-mile"><div class="ts-mile-yr">2007</div><div class="ts-mile-txt">Founded by Mr. Nilanjan Das as a specialized engineering solution provider.</div></div>
@@ -634,7 +639,7 @@ add_filter('the_content', function ($content) {
 
             <div class="ts-sec ts-chart-box">
                 <div class="ts-kicker" style="color:#38bdf8;">Financial Performance (Hover Bars for YoY Growth)</div>
-                <h2 class="ts-h2">Consistent Revenue Growth (INR Lacs)</h2>
+                <h2 class="ts-h2">Steady Growth Over the Years (INR Lacs)</h2>
                 <p class="ts-lead">2.45× revenue expansion over 5 years backed by industrial, infrastructure, and sustainable water projects.</p>
                 <div class="ts-bars">
                     <div class="ts-bar-col"><span class="ts-bar-tip">Baseline Year</span><div class="ts-bar-val">1,250.91</div><div class="ts-bar" style="height:41%;"></div><div class="ts-bar-lbl">2019–20</div></div>
@@ -647,7 +652,7 @@ add_filter('the_content', function ($content) {
 
             <div class="ts-sec">
                 <div class="ts-kicker">Trusted Across Sectors</div>
-                <h2 class="ts-h2">Key Clientele</h2>
+                <h2 class="ts-h2">Organizations We Work With</h2>
                 <div class="ts-clients">
                     <?php
                     $clients = ['Tata Steel', 'ITC Limited', 'IndianOil (IOCL)', 'Oil India', 'NTPC', 'Larsen & Toubro (L&T)', 'Shapoorji Pallonji', 'Dalmia Bharat Cement', 'Wipro', 'Infosys', 'Novotel', 'The Westin', 'Taj Bengal', 'Radisson', 'Hyatt Regency', 'Ambuja Realty', 'PS Group', 'Forum Group', 'Alcove Realty', 'Primarc', 'Sterling Group', 'Uniworld City', 'Govt. of West Bengal (Dept. of Education)'];
@@ -666,8 +671,8 @@ add_filter('the_content', function ($content) {
         <div class="ts-wrap">
             <div class="ts-eco-hero">
                 <div class="ts-kicker">Smart Water &amp; Sustainability Division</div>
-                <h2 class="ts-h2">Solar-Powered Water Systems &amp; Carbon Credit Ecosystem</h2>
-                <p class="ts-lead">Engineering decentralized, zero-emission water infrastructure built around solar PV pumping, rainwater harvesting, and green building compliance.</p>
+                <h1 class="ts-h2" style="color:#fff;">Solar Drinking Water Systems — Clean Water Without Grid Power</h1>
+                <p class="ts-lead">Simple, solar-powered drinking water plants built for rural communities, green buildings, schools, and remote sites—with zero grid power or battery hassles.</p>
             </div>
             <div class="ts-sec">
                 <div class="ts-kicker">Core Philosophy</div>
@@ -689,8 +694,8 @@ add_filter('the_content', function ($content) {
                 </div>
             </div>
             <div class="ts-sec">
-                <div class="ts-kicker">Interactive Stakeholder Value</div>
-                <h2 class="ts-h2">How Smart Water Delivers ROI</h2>
+                <div class="ts-kicker">Built for Everyone Involved</div>
+                <h2 class="ts-h2">Why Choose Solar Water Systems?</h2>
                 <div class="ts-tabs" data-ts-tab-group="stakeholders">
                     <button type="button" class="ts-tab ts-tab-eco active" data-tab="users">For End Users</button>
                     <button type="button" class="ts-tab ts-tab-eco" data-tab="builders">For Builders &amp; Developers</button>
@@ -704,7 +709,7 @@ add_filter('the_content', function ($content) {
             </div>
             <div class="ts-sec">
                 <div class="ts-kicker">R&amp;D Pipeline</div>
-                <h2 class="ts-h2">Upcoming Product: Portable Solar Water Purifier</h2>
+                <h2 class="ts-h2">Coming Soon: Portable Solar Water Purifier</h2>
                 <div class="ts-card" style="border-left:4px solid #0f766e;">
                     <h3>Sustainable Off-Grid Purification</h3>
                     <p style="margin-bottom:14px;">A compact, solar-powered portable water purifier engineered with reusable and biodegradable modular filters—eliminating single-use plastic waste in field environments.</p>
