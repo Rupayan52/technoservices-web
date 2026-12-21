@@ -1,0 +1,525 @@
+<?php
+/**
+ * Plugin Name: Techno Services Field-Commissioned Visual Proof & Lightbox Suite
+ * Description: Seamlessly integrates verified, WebP-optimized Solar Water (SWTP), RO, Auto-Backwash IRF, Chiller, and DST/Visva-Bharati field photography across /, /renewable-energy-products/, /projects/, /ro/, /wtp/, and /treatment/ with Fluid UI v2.4 cards and an accessible inspection lightbox.
+ */
+
+if (!defined('ABSPATH')) exit;
+
+function tsfg_catalog() {
+    return [
+        'paruldanga-p2' => ['file'=>'paruldanga-phase2-uf-irf.webp','w'=>1200,'h'=>900,'badge'=>'DST Govt. of India • 2024','title'=>'Paruldanga Phase II — 650 LPD Solar UF + 200 LPH Auto-Backwash IRF','loc'=>'Bolpur, Birbhum (WB)','spec'=>'650 LPD UF + UV • 200 LPH Auto-Backwash IRF • Supervised by Visva-Bharati & NBIRT','cat'=>'community'],
+        'paruldanga-training-main' => ['file'=>'paruldanga-dst-handover-training.webp','w'=>1200,'h'=>900,'badge'=>'Community Handover • May 2024','title'=>'DST / Visva-Bharati Community Water Handover & Operator Training','loc'=>'Paruldanga, Birbhum (WB)','spec'=>'Village operator training & commissioning under DST / Visva-Bharati / NBIRT','cat'=>'community'],
+        'paruldanga-training-1' => ['file'=>'paruldanga-training-field-session.webp','w'=>1200,'h'=>900,'badge'=>'Field Commissioning • May 2024','title'=>'On-Site Village Water Operator Training Session','loc'=>'Paruldanga, Bolpur (WB)','spec'=>'Live operation & maintenance walkthrough for decentralized solar potable water','cat'=>'community'],
+        'paruldanga-p1' => ['file'=>'paruldanga-phase1-rwh-uf.webp','w'=>720,'h'=>1280,'badge'=>'DST Phase I • Rainwater + UF','title'=>'Paruldanga Phase I — 100 LPH UF + MMF with Rainwater Harvesting','loc'=>'Paruldanga, Bolpur (WB)','spec'=>'100 LPH Ultrafiltration + Multi-Media Filter integrated with rooftop rainwater recharge','cat'=>'community'],
+        'solar-ro-1000' => ['file'=>'solar-ro-1000-lpd-skid.webp','w'=>1200,'h'=>900,'badge'=>'Water Autonomy • 24VDC','title'=>'1,000 LPD (120 LPH) Dawn-to-Dusk Solar RO Skid','loc'=>'Eastern & NE India Deployments','spec'=>'Battery-free 24VDC solar RO architecture engineered for zero-grid potable water','cat'=>'ro'],
+        'inside-1250-swtp' => ['file'=>'inside-1250-lpd-swtp-manifold.webp','w'=>1200,'h'=>1600,'badge'=>'Engineering Cutaway','title'=>'Inside a 1,250 LPD Solar Water Treatment Plant (SWTP)','loc'=>'Maheshtala Works Assembly','spec'=>'Pre-filtration vessels, cartridge housings, pressure manifold & 24VDC hydraulic train','cat'=>'irf'],
+        'ro-150-lph' => ['file'=>'ps-group-150-lph-solar-ro.webp','w'=>1200,'h'=>1600,'badge'=>'Commercial Site • 2024','title'=>'150 LPH Solar RO System + 1,000 Ltr Permeate Tank','loc'=>'Rajarhat, Kolkata (P S Group)','spec'=>'Dawn-to-Dusk solar borewell purification delivering safe drinking water for site teams','cat'=>'ro'],
+        'the-volt' => ['file'=>'the-volt-cabinet-ro-chiller.webp','w'=>576,'h'=>1280,'badge'=>'600+ ppm → 25 ppm TDS','title'=>'Plug-and-Play 50 LPH Cabinet RO + Water Chiller Retrofit','loc'=>'The Volt, Kolkata (2024)','spec'=>'Enclosed institutional RO + chiller cutting 600+ ppm raw TDS down to 25 ppm permeate','cat'=>'ro'],
+        'chiller-swtp' => ['file'=>'canteen-swtp-chiller-unit.webp','w'=>1200,'h'=>540,'badge'=>'Canteen & Institutional','title'=>'50–100 LPH Canteen RO Coupled with Drinking Water Chiller','loc'=>'Kolkata Commercial Installation','spec'=>'Compact footprint retrofit for offices, schools, hospitals & industrial canteens','cat'=>'ro'],
+        'small-wtp-chiller' => ['file'=>'compact-wtp-chiller-skid.webp','w'=>1200,'h'=>540,'badge'=>'Plug & Play Skid','title'=>'Compact Packaged WTP Integrated with Chiller','loc'=>'Institutional Utility Retrofit','spec'=>'Pre-plumbed skid with automated level interlock for chilled potable water supply','cat'=>'ro'],
+        'floaty-chiller' => ['file'=>'chiller-float-level-assembly.webp','w'=>1200,'h'=>900,'badge'=>'Automated Controls','title'=>'Permeate Tank Float-Valve Level Control Assembly','loc'=>'Canteen RO + Chiller Systems','spec'=>'Automatic dry-run protection and overflow cutoff inside integrated chiller reservoirs','cat'=>'ro'],
+        'irf-200-auto' => ['file'=>'auto-backwash-irf-200lph.webp','w'=>1200,'h'=>1600,'badge'=>'Fe > 1.5 ppm → < 0.5 ppm','title'=>'200 LPH Auto-Backwash Iron Removal Filter (IRF)','loc'=>'Bengal & Assam High-Iron Zones','spec'=>'Self-cleaning multiport auto-backwash media vessel removing groundwater iron & turbidity','cat'=>'irf'],
+        'irf-auto-2' => ['file'=>'auto-backwash-irf-vessel.webp','w'=>1200,'h'=>2134,'badge'=>'Zero-Manual Backwash','title'=>'Automated Backwash IRF & Pre-Treatment Vessel','loc'=>'High-Iron Groundwater Treatment','spec'=>'Scheduled backwash & rinse cycles extending downstream UF and RO membrane life','cat'=>'irf'],
+        'irf-uf-skid' => ['file'=>'coupled-irf-uf-filtration-skid.webp','w'=>907,'h'=>576,'badge'=>'Dual-Stage Treatment','title'=>'Coupled Iron Removal Filter (IRF) + Ultrafiltration (UF) Skid','loc'=>'Rural & Institutional Schemes','spec'=>'Retains natural minerals while eliminating iron, suspended solids & microbial turbidity','cat'=>'irf'],
+        'solar-uf-500' => ['file'=>'solar-uf-250-500-lph.webp','w'=>1040,'h'=>780,'badge'=>'Off-Grid Hilly Terrain','title'=>'250–500 LPH Solar-Powered Ultrafiltration (UF) System','loc'=>'Tripura & NE India (NBIRT)','spec'=>'Low-pressure hollow-fiber UF membrane skid engineered for hilly off-grid pipelines','cat'=>'irf'],
+        'spv-array' => ['file'=>'solar-pv-water-autonomy-array.webp','w'=>1200,'h'=>534,'badge'=>'Zero-Emission Power','title'=>'Dedicated Solar PV Array for 24VDC Water Autonomy','loc'=>'Eastern & NE India Sites','spec'=>'Direct solar-to-storage architecture eliminating recurring battery bank replacement costs','cat'=>'community']
+    ];
+}
+
+function tsfg_render_card($key, $extra_class = '') {
+    $cat = tsfg_catalog();
+    if (empty($cat[$key])) return '';
+    $it = $cat[$key];
+    $url = home_url('/wp-content/uploads/ts-field-gallery/' . $it['file']);
+    ob_start(); ?>
+    <article class="tsfg-card ts-fluent-surface <?php echo esc_attr($extra_class); ?>" data-tsfg-cat="<?php echo esc_attr($it['cat']); ?>" tabindex="0" role="button" aria-label="Inspect <?php echo esc_attr($it['title']); ?>"
+        data-tsfg-src="<?php echo esc_url($url); ?>"
+        data-tsfg-title="<?php echo esc_attr($it['title']); ?>"
+        data-tsfg-loc="<?php echo esc_attr($it['loc']); ?>"
+        data-tsfg-spec="<?php echo esc_attr($it['spec']); ?>"
+        data-tsfg-badge="<?php echo esc_attr($it['badge']); ?>">
+        <div class="tsfg-media">
+            <img src="<?php echo esc_url($url); ?>" alt="<?php echo esc_attr($it['title'] . ' — ' . $it['loc']); ?>" width="<?php echo (int)$it['w']; ?>" height="<?php echo (int)$it['h']; ?>" loading="lazy" decoding="async" />
+            <span class="tsfg-badge"><?php echo esc_html($it['badge']); ?></span>
+            <span class="tsfg-zoom-hint" aria-hidden="true">Inspect &#8599;</span>
+        </div>
+        <div class="tsfg-body">
+            <div class="tsfg-loc"><?php echo esc_html($it['loc']); ?></div>
+            <h3 class="tsfg-title"><?php echo esc_html($it['title']); ?></h3>
+            <p class="tsfg-spec"><?php echo esc_html($it['spec']); ?></p>
+        </div>
+    </article>
+    <?php
+    return ob_get_clean();
+}
+
+function tsfg_is_target_page() {
+    return is_front_page() || is_page([6, 1925, 1659, 1919, 1921, 1897]) || is_page(['renewable-energy-products', 'projects', 'wtp', 'ro', 'treatment']);
+}
+
+add_action('wp_head', function () {
+    if (is_admin() || !tsfg_is_target_page()) return;
+    ?>
+    <style id="ts-field-gallery-css">
+        .tsfg-sec { margin: 44px 0 48px; }
+        .tsfg-home-wrap { margin-top: 22px; }
+        .tsfg-hdr { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+        .tsfg-kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 11.5px; font-weight: 700; color: #0284c7; margin-bottom: 6px; }
+        .tsfg-kicker-eco { color: #0f766e; }
+        .tsfg-heading { font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif); font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; letter-spacing: -0.025em; color: #0b1220; margin: 0 0 6px; line-height: 1.18; }
+        .tsfg-sub { margin: 0; font-size: 14.5px; color: #475569; max-width: 680px; line-height: 1.6; }
+
+        .tsfg-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tsfg-pill { background: #f1f5f9; color: #334155; border: 1px solid rgba(15,23,42,0.09); border-radius: 999px; padding: 7.5px 15px; font-size: 12.75px; font-weight: 600; cursor: pointer; transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+        .tsfg-pill:hover { border-color: rgba(2,132,199,0.35); color: #0284c7; }
+        .tsfg-pill.active { background: #0b1220; color: #fff; border-color: #0b1220; }
+
+        .tsfg-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+        .tsfg-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+        .tsfg-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+        .tsfg-card {
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 6px 18px -6px rgba(15,23,42,0.07);
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+        }
+        .tsfg-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(2, 132, 199, 0.32);
+            box-shadow: 0 4px 12px rgba(15,23,42,0.06), 0 22px 44px -14px rgba(15,23,42,0.16);
+        }
+        .tsfg-card.tsfg-hidden { display: none !important; }
+
+        .tsfg-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0f172a; }
+        .tsfg-media img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .tsfg-card:hover .tsfg-media img { transform: scale(1.045); }
+
+        .tsfg-badge {
+            position: absolute; top: 11px; left: 11px; z-index: 2;
+            background: rgba(11, 18, 32, 0.78); color: #e0f2fe;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+            padding: 4.5px 10px; border-radius: 999px;
+        }
+        .tsfg-zoom-hint {
+            position: absolute; right: 11px; bottom: 11px; z-index: 2;
+            background: rgba(255, 255, 255, 0.90); color: #0b1220;
+            backdrop-filter: blur(8px);
+            font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+            opacity: 0; transform: translateY(4px);
+            transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .tsfg-card:hover .tsfg-zoom-hint { opacity: 1; transform: translateY(0); }
+
+        .tsfg-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 5px; flex: 1; position: relative; z-index: 2; }
+        .tsfg-loc { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0284c7; }
+        .tsfg-title { font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif); font-size: 15.5px; font-weight: 700; color: #0b1220; margin: 0; line-height: 1.32; letter-spacing: -0.015em; }
+        .tsfg-spec { font-size: 13px; color: #475569; margin: 2px 0 0; line-height: 1.55; }
+
+        /* Dark-Glass Variant inside Homepage Eco Section */
+        .tsfg-card-dark {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(12px);
+        }
+        .tsfg-card-dark:hover { border-color: rgba(110, 231, 183, 0.55); background: rgba(255, 255, 255, 0.12); }
+        .tsfg-card-dark .tsfg-loc { color: #6ee7b7; }
+        .tsfg-card-dark .tsfg-title { color: #ffffff; }
+        .tsfg-card-dark .tsfg-spec { color: #d1fae5; }
+
+        /* Compact Verified Specs Bar on /renewable-energy-products/ */
+        .tsfg-matrix {
+            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 22px 0 34px;
+        }
+        .tsfg-metric {
+            background: #ffffff; border: 1px solid rgba(15,23,42,0.08); border-top: 3px solid #0f766e;
+            border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+        }
+        .tsfg-metric strong { display: block; font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif); font-size: 20px; font-weight: 800; color: #0b1220; font-variant-numeric: tabular-nums; margin-bottom: 3px; }
+        .tsfg-metric span { font-size: 12.5px; color: #475569; line-height: 1.45; display: block; }
+
+        /* Glassmorphic Engineering Lightbox */
+        #tsfgLightbox {
+            position: fixed; inset: 0; z-index: 1000000;
+            background: rgba(9, 14, 26, 0.84);
+            backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+            display: none; align-items: center; justify-content: center; padding: 20px;
+        }
+        #tsfgLightbox.open { display: flex; animation: tsfgFade 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        @keyframes tsfgFade { from { opacity: 0; } to { opacity: 1; } }
+        .tsfg-lb-box {
+            max-width: 980px; width: 100%; max-height: 92vh;
+            background: #0f172a; border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+            animation: tsfgPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes tsfgPop { from { opacity: 0; transform: scale(0.96) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .tsfg-lb-stage {
+            position: relative; background: #020617; display: flex; align-items: center; justify-content: center;
+            max-height: 68vh; min-height: 260px; overflow: hidden;
+        }
+        .tsfg-lb-stage img { max-width: 100%; max-height: 68vh; width: auto; height: auto; object-fit: contain; display: block; }
+        .tsfg-lb-close, .tsfg-lb-nav {
+            position: absolute; background: rgba(15, 23, 42, 0.78); color: #fff;
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 999px;
+            width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 18px; backdrop-filter: blur(8px);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .tsfg-lb-close:hover, .tsfg-lb-nav:hover { background: #0284c7; transform: scale(1.06); }
+        .tsfg-lb-close { top: 14px; right: 14px; }
+        .tsfg-lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+        .tsfg-lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
+        .tsfg-lb-prev:hover { transform: translateY(-50%) scale(1.06); }
+        .tsfg-lb-next:hover { transform: translateY(-50%) scale(1.06); }
+        .tsfg-lb-meta { padding: 18px 22px; color: #f8fafc; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+        .tsfg-lb-meta h4 { margin: 4px 0 4px; font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif); font-size: 17px; font-weight: 700; color: #fff; }
+        .tsfg-lb-meta p { margin: 0; font-size: 13.5px; color: #cbd5e1; line-height: 1.5; }
+        .tsfg-lb-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.1em; }
+        .tsfg-lb-cta {
+            background: #0284c7; color: #fff !important; text-decoration: none !important; border: none;
+            border-radius: 10px; padding: 10px 16px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+        }
+
+        @media (max-width: 1024px) {
+            .tsfg-grid-4, .tsfg-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .tsfg-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 680px) {
+            .tsfg-grid-4, .tsfg-grid-3, .tsfg-grid-2, .tsfg-matrix { grid-template-columns: 1fr; }
+            .tsfg-lb-nav { width: 34px; height: 34px; font-size: 15px; }
+        }
+    </style>
+    <?php
+}, 92);
+
+add_filter('the_content', function ($content) {
+    if (is_admin() || !is_main_query() || !in_the_loop()) return $content;
+
+    // 1. HOMEPAGE (ID 6): 3-Card Live Field Proof Strip nested directly inside the Sustainability Banner section
+    if (is_front_page() || is_page(6)) {
+        ob_start(); ?>
+        <div class="tsfg-home-wrap">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:24px 0 14px;">
+                <div style="font-size:12px;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:#6ee7b7;">Commissioned Field Proof &bull; Tap Any Unit to Inspect</div>
+                <a href="<?php echo esc_url(home_url('/renewable-energy-products/')); ?>" style="font-size:13px;font-weight:700;color:#ffffff;text-decoration:none;">View All Solar Water Systems &rarr;</a>
+            </div>
+            <div class="tsfg-grid-3">
+                <?php
+                echo tsfg_render_card('paruldanga-training-main', 'tsfg-card-dark');
+                echo tsfg_render_card('solar-ro-1000', 'tsfg-card-dark');
+                echo tsfg_render_card('irf-200-auto', 'tsfg-card-dark');
+                ?>
+            </div>
+        </div>
+        <?php
+        $home_strip = ob_get_clean();
+        if (strpos($content, '<!-- TS_BRAND_GROWTH_SLOT -->') !== false) {
+            // Insert neatly right before the closing of the eco-banner section or before TS_BRAND_GROWTH_SLOT
+            $pos = strpos($content, '<!-- TS_BRAND_GROWTH_SLOT -->');
+            $banner_end = strrpos(substr($content, 0, $pos), '</div>');
+            if ($banner_end !== false && strpos($content, 'tsh-eco-banner') !== false) {
+                $eco_pos = strpos($content, '<div class="tsh-eco-banner">');
+                $sec_end = strpos($content, '</section>', $eco_pos);
+                if ($sec_end !== false) {
+                    $container_end = strrpos(substr($content, 0, $sec_end), '</div>');
+                    if ($container_end !== false) {
+                        return substr($content, 0, $container_end) . "
+" . $home_strip . "
+" . substr($content, $container_end);
+                    }
+                }
+            }
+        }
+        return $content;
+    }
+
+    // 2. RENEWABLE ENERGY / SMART WATER (ID 1925): Replace text-only Flagship block with full Visual Equipment + 8-Client Proof Showcase
+    if (is_page(1925) || is_page('renewable-energy-products')) {
+        ob_start(); ?>
+        <div class="tsfg-sec">
+            <div class="tsfg-hdr">
+                <div>
+                    <div class="tsfg-kicker tsfg-kicker-eco">Water Autonomy Instead of Battery Autonomy</div>
+                    <h2 class="tsfg-heading">Field-Proven Solar Water &amp; Canteen Systems</h2>
+                    <p class="tsfg-sub">Direct 24VDC Dawn-to-Dusk solar purification systems engineered in Kolkata—eliminating battery replacement cycles across rural communities, institutions, and commercial sites.</p>
+                </div>
+            </div>
+            <div class="tsfg-matrix">
+                <div class="tsfg-metric"><strong>250–1,250 LPD</strong><span>Modular Solar RO, UF+UV &amp; SWTP skid capacities (50–300 LPH)</span></div>
+                <div class="tsfg-metric"><strong>600+ &rarr; 25 ppm</strong><span>Verified TDS reduction commissioned at The Volt, Kolkata</span></div>
+                <div class="tsfg-metric"><strong>Fe &lt; 0.5 ppm</strong><span>Auto-Backwash Iron Removal (200–300 LPH) for Bengal &amp; NE water</span></div>
+                <div class="tsfg-metric"><strong>2019–2024</strong><span>8+ commissioned plants across WB, Tripura &amp; Manipur</span></div>
+            </div>
+            <div class="tsfg-grid-4">
+                <?php
+                echo tsfg_render_card('solar-ro-1000');
+                echo tsfg_render_card('inside-1250-swtp');
+                echo tsfg_render_card('irf-200-auto');
+                echo tsfg_render_card('the-volt');
+                ?>
+            </div>
+        </div>
+
+        <div class="tsfg-sec">
+            <div class="tsfg-hdr">
+                <div>
+                    <div class="tsfg-kicker tsfg-kicker-eco">Verified Track Record (2019–2024)</div>
+                    <h2 class="tsfg-heading">Commissioned Solar Water Installations &amp; DST Handovers</h2>
+                    <p class="tsfg-sub">Click any site photograph to inspect filtration manifolds, chiller retrofits, and government-supervised community deployments.</p>
+                </div>
+            </div>
+            <div class="tsfg-grid-3">
+                <?php
+                echo tsfg_render_card('paruldanga-p2');
+                echo tsfg_render_card('paruldanga-training-main');
+                echo tsfg_render_card('ro-150-lph');
+                echo tsfg_render_card('paruldanga-p1');
+                echo tsfg_render_card('solar-uf-500');
+                echo tsfg_render_card('spv-array');
+                ?>
+            </div>
+            <div class="ts-grid-2" style="margin-top:18px;">
+                <div class="ts-card"><span class="ts-badge ts-badge-green">India&#8217;s First • Tripura</span><h3>Ambassa Seasonal TDS-Controlled Solar System</h3><p>Pioneering off-grid IRF + RO + UF + UV station with manual seasonal TDS control balancing extreme dry/monsoon raw-water swings.</p></div>
+                <div class="ts-card"><span class="ts-badge ts-badge-green">Institutional • WB &amp; Manipur</span><h3>Purulia, Bolpur &amp; Kangpokpi Off-Grid Sites</h3><p>Commissioned 300 LPD RO at Shree Lokeswarananda Eye Foundation (Purulia), 500 LPD UF+UV at Sikshaniketan Ashram (Bolpur), and 80 LPH battery-free Solar RO at Feeds Group (Manipur).</p></div>
+            </div>
+        </div>
+
+        <div class="tsfg-sec">
+            <div class="tsfg-hdr">
+                <div>
+                    <div class="tsfg-kicker tsfg-kicker-eco">Canteen Retrofits &amp; Pre-Treatment Engineering</div>
+                    <h2 class="tsfg-heading">Chiller Integrations, Auto-Backwash IRF &amp; Field Training</h2>
+                </div>
+            </div>
+            <div class="tsfg-grid-4">
+                <?php
+                echo tsfg_render_card('chiller-swtp');
+                echo tsfg_render_card('floaty-chiller');
+                echo tsfg_render_card('irf-auto-2');
+                echo tsfg_render_card('paruldanga-training-1');
+                ?>
+            </div>
+        </div>
+        <?php
+        $eco_visuals = ob_get_clean();
+        $pattern = '/<div class="ts-sec">s*<div class="ts-kicker">Flagship Installations</div>[sS]*?</div>s*</div>/i';
+        if (preg_match($pattern, $content)) {
+            return preg_replace_callback($pattern, function () use ($eco_visuals) { return $eco_visuals; }, $content, 1);
+        }
+        return $content . $eco_visuals;
+    }
+
+    // 3. PROJECTS HUB (ID 1659): Filterable Field-Commissioned Photo Gallery inside .tsp-wrap
+    if (is_page(1659) || is_page('projects')) {
+        ob_start(); ?>
+        <section class="tsfg-sec" data-tsfg-scope="projects">
+            <div class="tsfg-hdr">
+                <div>
+                    <div class="tsfg-kicker">Field-Verified Photography (2019–2024)</div>
+                    <h2 class="tsfg-heading">Commissioned Installations &amp; Site Evidence</h2>
+                    <p class="tsfg-sub">Actual site handovers, solar water skids, chiller retrofits, and auto-backwash filtration hardware deployed across Eastern &amp; North-East India.</p>
+                </div>
+                <div class="tsfg-filters" data-tsfg-filters>
+                    <button type="button" class="tsfg-pill active" data-filter="all">All Sites</button>
+                    <button type="button" class="tsfg-pill" data-filter="community">DST &amp; Community</button>
+                    <button type="button" class="tsfg-pill" data-filter="ro">Solar RO &amp; Chiller</button>
+                    <button type="button" class="tsfg-pill" data-filter="irf">Auto-Backwash IRF &amp; UF</button>
+                </div>
+            </div>
+            <div class="tsfg-grid-3">
+                <?php
+                foreach (['paruldanga-p2', 'paruldanga-training-main', 'ro-150-lph', 'the-volt', 'solar-ro-1000', 'inside-1250-swtp', 'irf-200-auto', 'solar-uf-500', 'spv-array'] as $k) {
+                    echo tsfg_render_card($k);
+                }
+                ?>
+            </div>
+        </section>
+        <?php
+        $proj_gallery = ob_get_clean();
+        $last_div = strrpos($content, '</div>');
+        if ($last_div !== false && strpos($content, 'tsp-wrap') !== false) {
+            return substr($content, 0, $last_div) . "
+" . $proj_gallery . "
+" . substr($content, $last_div);
+        }
+        return $content . $proj_gallery;
+    }
+
+    // 4. RO PAGE (ID 1921): Field-Commissioned RO & Chiller Hardware Strip inside .tsa-wrap
+    if (is_page(1921) || is_page('ro')) {
+        ob_start(); ?>
+        <section class="tsfg-sec">
+            <div class="tsfg-hdr">
+                <div>
+                    <div class="tsfg-kicker">Field-Commissioned RO Hardware</div>
+                    <h2 class="tsfg-heading">Actual Solar RO Skids &amp; Canteen Chiller Retrofits</h2>
+                    <p class="tsfg-sub">Engineered for high-TDS brackish &amp; borewell sources across West Bengal, Odisha, and North-East India—tap any unit to inspect assembly details.</p>
+                </div>
+            </div>
+            <div class="tsfg-grid-3">
+                <?php
+                echo tsfg_render_card('solar-ro-1000');
+                echo tsfg_render_card('ro-150-lph');
+                echo tsfg_render_card('the-volt');
+                ?>
+            </div>
+        </section>
+        <?php
+        $ro_strip = ob_get_clean();
+        $last_div = strrpos($content, '</div>');
+        if ($last_div !== false && strpos($content, 'tsa-wrap') !== false) {
+            return substr($content, 0, $last_div) . "
+" . $ro_strip . "
+" . substr($content, $last_div);
+        }
+        return $content . $ro_strip;
+    }
+
+    // 5. WTP (ID 1919) & TREATMENT OVERVIEW (ID 1897): Auto-Backwash IRF, UF & Internal SWTP Strip
+    if (is_page([1919, 1897]) || is_page(['wtp', 'treatment'])) {
+        ob_start(); ?>
+        <section class="tsfg-sec">
+            <div class="tsfg-hdr">
+                <div>
+                    <div class="tsfg-kicker">Field-Commissioned Treatment Skids</div>
+                    <h2 class="tsfg-heading">Auto-Backwash Iron Removal, Ultrafiltration &amp; Internal Assembly</h2>
+                    <p class="tsfg-sub">Real hardware engineered for high-iron Eastern &amp; North-East India groundwater (Fe &gt; 1.5 ppm to &lt; 0.5 ppm)—click any photo to inspect closely.</p>
+                </div>
+            </div>
+            <div class="tsfg-grid-3">
+                <?php
+                echo tsfg_render_card('inside-1250-swtp');
+                echo tsfg_render_card('irf-200-auto');
+                echo tsfg_render_card('irf-uf-skid');
+                ?>
+            </div>
+        </section>
+        <?php
+        $wtp_strip = ob_get_clean();
+        $last_div = strrpos($content, '</div>');
+        if ($last_div !== false && strpos($content, 'tsa-wrap') !== false) {
+            return substr($content, 0, $last_div) . "
+" . $wtp_strip . "
+" . substr($content, $last_div);
+        }
+        return $content . $wtp_strip;
+    }
+
+    return $content;
+}, 125);
+
+add_action('wp_footer', function () {
+    if (is_admin() || !tsfg_is_target_page()) return;
+    ?>
+    <div id="tsfgLightbox" role="dialog" aria-modal="true" aria-label="Engineering photo inspection">
+        <div class="tsfg-lb-box">
+            <div class="tsfg-lb-stage">
+                <img id="tsfgLbImg" src="" alt="" />
+                <button type="button" class="tsfg-lb-close" id="tsfgLbClose" aria-label="Close">&times;</button>
+                <button type="button" class="tsfg-lb-nav tsfg-lb-prev" id="tsfgLbPrev" aria-label="Previous">&#8249;</button>
+                <button type="button" class="tsfg-lb-nav tsfg-lb-next" id="tsfgLbNext" aria-label="Next">&#8250;</button>
+            </div>
+            <div class="tsfg-lb-meta">
+                <div>
+                    <span class="tsfg-lb-tag" id="tsfgLbBadge"></span>
+                    <h4 id="tsfgLbTitle"></h4>
+                    <p id="tsfgLbSpec"></p>
+                </div>
+                <button type="button" class="tsfg-lb-cta" id="tsfgLbRfq">Request Similar System &rarr;</button>
+            </div>
+        </div>
+    </div>
+    <script>
+    (function(){
+        // Filter pills on /projects/
+        document.querySelectorAll('[data-tsfg-filters]').forEach(function(bar){
+            var scope = bar.closest('[data-tsfg-scope]') || document;
+            bar.querySelectorAll('.tsfg-pill').forEach(function(btn){
+                btn.addEventListener('click', function(){
+                    bar.querySelectorAll('.tsfg-pill').forEach(function(b){ b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    var f = btn.dataset.filter;
+                    scope.querySelectorAll('.tsfg-card').forEach(function(c){
+                        c.classList.toggle('tsfg-hidden', f !== 'all' && c.dataset.tsfgCat !== f);
+                    });
+                });
+            });
+        });
+
+        // Accessible Lightbox with Keyboard Arrow + Escape Support
+        var lb = document.getElementById('tsfgLightbox');
+        if (!lb) return;
+        var img = document.getElementById('tsfgLbImg');
+        var badge = document.getElementById('tsfgLbBadge');
+        var title = document.getElementById('tsfgLbTitle');
+        var spec = document.getElementById('tsfgLbSpec');
+        var rfq = document.getElementById('tsfgLbRfq');
+        var cards = [], idx = 0;
+
+        function visibleCards(){
+            return Array.prototype.slice.call(document.querySelectorAll('.tsfg-card:not(.tsfg-hidden)'));
+        }
+        function show(i){
+            if (!cards.length) return;
+            idx = (i + cards.length) % cards.length;
+            var c = cards[idx];
+            img.src = c.dataset.tsfgSrc || '';
+            img.alt = c.dataset.tsfgTitle || '';
+            badge.textContent = (c.dataset.tsfgBadge || '') + (c.dataset.tsfgLoc ? '  •  ' + c.dataset.tsfgLoc : '');
+            title.textContent = c.dataset.tsfgTitle || '';
+            spec.textContent = c.dataset.tsfgSpec || '';
+            lb.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function close(){
+            lb.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('click', function(e){
+            var card = e.target && e.target.closest ? e.target.closest('.tsfg-card') : null;
+            if (!card) return;
+            cards = visibleCards();
+            var found = cards.indexOf(card);
+            show(found >= 0 ? found : 0);
+        });
+        document.addEventListener('keydown', function(e){
+            if (lb.classList.contains('open')) {
+                if (e.key === 'Escape') close();
+                if (e.key === 'ArrowRight') show(idx + 1);
+                if (e.key === 'ArrowLeft') show(idx - 1);
+                return;
+            }
+            if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.classList.contains('tsfg-card')) {
+                e.preventDefault();
+                cards = visibleCards();
+                show(Math.max(0, cards.indexOf(document.activeElement)));
+            }
+        });
+        lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+        document.getElementById('tsfgLbClose').addEventListener('click', close);
+        document.getElementById('tsfgLbPrev').addEventListener('click', function(){ show(idx - 1); });
+        document.getElementById('tsfgLbNext').addEventListener('click', function(){ show(idx + 1); });
+        rfq.addEventListener('click', function(){
+            var subject = 'Technical RFQ: ' + (title.textContent || 'Solar Water / Treatment System');
+            close();
+            if (typeof tsOpenModal === 'function') { tsOpenModal(subject); }
+            else { window.location.href = '/contact-us/'; }
+        });
+    })();
+    </script>
+    <?php
+}, 96);

@@ -375,7 +375,7 @@ add_action('wp_footer', function () {
 
         // 3. Microsoft Fluent 2 Pointer-Aware Surface Sheen (Desktop Fine Pointer)
         if (finePointer && !prefersReduced) {
-            var surfaceSel = '.tsh-bento-card, .ts-card, .tsa-hub-card, .tsc-dept, .tsh-comp-card, .tsh-hud-tile, .tso-panel, .tsp-reg, .ts-quick-item, .tscl-card';
+            var surfaceSel = '.tsh-bento-card, .ts-card, .tsa-hub-card, .tsc-dept, .tsh-comp-card, .tsh-hud-tile, .tso-panel, .tsp-reg, .ts-quick-item, .tscl-card, .tsfg-card';
             document.querySelectorAll(surfaceSel).forEach(function(el){ el.classList.add('ts-fluent-surface'); });
             var activeCard = null, ptrX = 0, ptrY = 0, ptrRaf = false;
             document.addEventListener('pointermove', function(e){
@@ -397,7 +397,7 @@ add_action('wp_footer', function () {
 
         // 4. Below-the-Fold Scroll Reveals (Zero Above-the-Fold Flash)
         if (!prefersReduced && 'IntersectionObserver' in window) {
-            var revealSel = '.tsh-bento-card, .tsh-finder, .tsh-comp-card, .tsh-eco-banner, .tsh-final-cta, .ts-card, .ts-mile, .ts-calc-box, .tsc-dept, .tscl-card, .tsa-kpi, .tsa-step, .tsa-panel, .tsa-calc, .tsp-kpi, .tsp-reg, .tso-kpi, .tso-panel, .tso-line-panel';
+            var revealSel = '.tsh-bento-card, .tsh-finder, .tsh-comp-card, .tsh-eco-banner, .tsh-final-cta, .ts-card, .ts-mile, .ts-calc-box, .tsc-dept, .tscl-card, .tsfg-card, .tsa-kpi, .tsa-step, .tsa-panel, .tsa-calc, .tsp-kpi, .tsp-reg, .tso-kpi, .tso-panel, .tso-line-panel';
             var vh = window.innerHeight || 800, toObserve = [];
             Array.prototype.slice.call(document.querySelectorAll(revealSel)).forEach(function(el, i){
                 if (el.getBoundingClientRect().top > vh * 0.94) {
