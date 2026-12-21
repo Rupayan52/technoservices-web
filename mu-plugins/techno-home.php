@@ -217,7 +217,7 @@ add_filter('the_content', function ($content) {
                     <div>
                         <div class="tsh-live-pill"><span class="tsh-live-dot"></span> Concept to Commissioning • Est. 2007</div>
                         <h1>Reliable <span class="tsh-grad-txt">Pumping, Water Treatment &amp; Solar Water</span> Built to Last</h1>
-                        <p class="tsh-hero-p">Multidisciplinary system integrator serving India's flagship Power, Mining, Oil &amp; Gas, Luxury Hospitality, IT, and Defence infrastructure—backed by 40+ years of collective engineering mastery.</p>
+                        <p class="tsh-hero-p">We design, build, and maintain reliable pumping, water treatment, and solar water plants for factories, high-rises, and communities across Eastern &amp; North-East India—backed by 40+ years of engineering expertise.</p>
                         <div class="tsh-cta-row">
                             <a href="#tsh-finder" class="tsh-btn-glow">Find Your Right System ↓</a>
                             <button type="button" class="tsh-btn-glass" onclick="tsOpenModal('Homepage Tailored Engineering Enquiry')">Get a Free Quote →</button>

@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: Techno Services Flagship Interactive Visual Experience
- * Description: Above-the-fold Live Hardware Stage Hero, Draggable X-Ray Cutaway & Blueprint Hotspot Explorer, Animated SVG Water Transformation Simulator, Interactive Eastern & NE India Deployment Map, and Real Builds Filmstrip using verified WebP field photography.
+ * Plugin Name: Techno Services Flagship Interactive Visual Experience v2.0
+ * Description: Micro-polished Live Hardware Stage Hero (3D tilt, specular glare, Ken Burns zoom), Hero Typography lock, Auto-Sweep X-Ray Cutaway & Blueprint Hotspots, Animated Droplet Water Lab, Interactive East/NE India Radar Map, Magnetic CTA Physics, and Real Builds Filmstrip.
  */
 
 if (!defined('ABSPATH')) exit;
@@ -21,33 +21,110 @@ add_action('wp_head', function () {
     echo '<link rel="preload" as="image" href="' . esc_url($hero_img) . '" fetchpriority="high">' . "\n";
 }, 3);
 
-/* 2. FLAGSHIP INTERACTIVE STYLES (ASTRA-PROOF, GPU-ACCELERATED, MOBILE-READY) */
+/* 2. FLAGSHIP MICRO-POLISH & FLUIDITY STYLES */
 add_action('wp_head', function () {
     if (is_admin() || !tsfx_is_active_page()) return;
     ?>
     <style id="ts-flagship-experience-css">
+        /* ---------- 0. HERO TYPOGRAPHY LOCK & FLOATING CHROME BREATHING ROOM ---------- */
+        .tsh-hero {
+            padding-bottom: 92px !important;
+        }
+        .tsh-hero h1 {
+            font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important;
+            font-weight: 800 !important;
+            text-transform: none !important;
+            letter-spacing: -0.034em !important;
+            line-height: 1.08 !important;
+            font-size: clamp(34px, 4.05vw, 54px) !important;
+            color: #ffffff !important;
+        }
+        .tsh-hero .tsh-grad-txt {
+            background: linear-gradient(105deg, #38bdf8 0%, #34d399 48%, #7dd3fc 100%) !important;
+            background-size: 200% auto !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            animation: tsfxShimmer 7s ease-in-out infinite alternate;
+        }
+        @keyframes tsfxShimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        .tsh-hero-p {
+            font-family: var(--ts-font-body, 'Inter', sans-serif) !important;
+            font-size: 16.5px !important;
+            line-height: 1.68 !important;
+            color: #cbd5e1 !important;
+            max-width: 560px !important;
+        }
+
+        /* Sleeker, less intrusive floating chrome at rest so gauges & hero text breathe */
+        #ts-guide-fab {
+            bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+            left: 14px !important;
+            opacity: 0.86;
+            backdrop-filter: blur(14px) saturate(160%) !important;
+            -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+        }
+        #ts-guide-fab:hover, #ts-guide-fab:focus-visible { opacity: 1 !important; }
+        .ts-dock-btn {
+            bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+            right: 14px !important;
+            opacity: 0.90;
+        }
+        .ts-dock-btn:hover, .ts-dock-btn:focus-visible { opacity: 1 !important; }
+
+        /* Shared silky swap animation for dynamic panels */
+        .tsfx-swap-in {
+            animation: tsfxSwapIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes tsfxSwapIn {
+            from { opacity: 0; transform: translateY(7px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tsfx-img-fade {
+            animation: tsfxImgFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes tsfxImgFade {
+            from { opacity: 0.25; transform: scale(1.03); filter: blur(3px); }
+            to { opacity: 1; transform: scale(1); filter: blur(0); }
+        }
+
         /* ---------- A. ABOVE-THE-FOLD LIVE HARDWARE STAGE (HERO RIGHT) ---------- */
         .tsfx-stage {
             position: relative;
             border-radius: 22px;
-            background: linear-gradient(160deg, rgba(15, 23, 42, 0.88) 0%, rgba(11, 18, 32, 0.96) 100%);
+            background: linear-gradient(160deg, rgba(15, 23, 42, 0.90) 0%, rgba(11, 18, 32, 0.97) 100%);
             border: 1px solid rgba(148, 163, 184, 0.22);
-            box-shadow: 0 28px 70px -18px rgba(2, 6, 23, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+            box-shadow: 0 30px 76px -18px rgba(2, 6, 23, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
             overflow: hidden;
             transform-style: preserve-3d;
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
             will-change: transform;
         }
-        .tsfx-stage:hover { border-color: rgba(56, 189, 248, 0.45); }
+        .tsfx-stage::before {
+            content: "";
+            position: absolute; inset: 0; z-index: 6; pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 35%), rgba(255, 255, 255, 0.13), transparent 62%);
+            transition: opacity 0.35s ease;
+        }
+        .tsfx-stage:hover {
+            border-color: rgba(56, 189, 248, 0.48);
+            box-shadow: 0 36px 84px -18px rgba(2, 6, 23, 0.85), 0 0 32px -8px rgba(56, 189, 248, 0.22);
+        }
+        .tsfx-stage:hover::before { opacity: 1; }
+
         .tsfx-stage-top {
             display: flex; align-items: center; justify-content: space-between; gap: 10px;
             padding: 12px 16px;
-            background: rgba(2, 6, 23, 0.55);
+            background: rgba(2, 6, 23, 0.62);
             border-bottom: 1px solid rgba(148, 163, 184, 0.14);
         }
         .tsfx-stage-tag {
             display: inline-flex; align-items: center; gap: 7px;
-            font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.11em;
+            font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.10em;
             text-transform: uppercase; color: #e2e8f0 !important;
         }
         .tsfx-pulse {
@@ -61,75 +138,86 @@ add_action('wp_head', function () {
             100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
         }
         .tsfx-stage-viewport {
-            position: relative; aspect-ratio: 16 / 10.5; overflow: hidden; background: #020617; cursor: pointer;
+            position: relative; aspect-ratio: 16 / 10.4; overflow: hidden; background: #020617; cursor: pointer;
         }
         .tsfx-slide {
             position: absolute; inset: 0; opacity: 0; pointer-events: none;
-            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-            transform: scale(1.03);
+            transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .tsfx-slide.active { opacity: 1; pointer-events: auto; transform: scale(1); }
+        .tsfx-slide.active { opacity: 1; pointer-events: auto; }
         .tsfx-slide img {
             width: 100% !important; height: 100% !important; object-fit: cover !important;
-            object-position: center 40% !important; display: block !important; margin: 0 !important;
+            object-position: center 42% !important; display: block !important; margin: 0 !important;
+            transform: scale(1.0);
+            transition: transform 5.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
+        .tsfx-slide.active img { transform: scale(1.055); }
         .tsfx-slide::after {
             content: ""; position: absolute; inset: 0;
-            background: linear-gradient(180deg, rgba(2, 6, 23, 0.12) 0%, rgba(2, 6, 23, 0.08) 45%, rgba(2, 6, 23, 0.88) 100%);
+            background: linear-gradient(180deg, rgba(2, 6, 23, 0.20) 0%, rgba(2, 6, 23, 0.06) 40%, rgba(2, 6, 23, 0.90) 100%);
             pointer-events: none;
         }
         .tsfx-float-pill {
             position: absolute; top: 12px; left: 12px; z-index: 3;
-            background: rgba(2, 6, 23, 0.74); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc !important;
+            background: rgba(2, 6, 23, 0.76); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.38); color: #7dd3fc !important;
             font-size: 11px !important; font-weight: 700 !important; padding: 5px 11px; border-radius: 999px;
-            letter-spacing: 0.03em;
+            letter-spacing: 0.03em; box-shadow: 0 4px 14px rgba(2, 6, 23, 0.35);
         }
         .tsfx-slide-cap {
             position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 3;
             display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+            opacity: 0; transform: translateY(8px);
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
         }
+        .tsfx-slide.active .tsfx-slide-cap { opacity: 1; transform: translateY(0); }
         .tsfx-slide-cap strong {
             display: block; font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important;
-            font-size: 16px !important; font-weight: 800 !important; color: #ffffff !important;
-            line-height: 1.25 !important; margin: 0 0 3px !important;
+            font-size: 16.25px !important; font-weight: 800 !important; color: #ffffff !important;
+            line-height: 1.24 !important; margin: 0 0 3px !important; letter-spacing: -0.015em;
         }
         .tsfx-slide-cap span {
             display: block; font-size: 12.5px !important; color: #cbd5e1 !important; line-height: 1.4 !important;
         }
         .tsfx-slide-zoom {
-            flex-shrink: 0; background: rgba(255, 255, 255, 0.14); color: #fff !important;
-            border: 1px solid rgba(255, 255, 255, 0.25); backdrop-filter: blur(8px);
-            font-size: 11.5px !important; font-weight: 700 !important; padding: 6px 11px; border-radius: 999px;
+            flex-shrink: 0; background: rgba(255, 255, 255, 0.15); color: #fff !important;
+            border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(10px);
+            font-size: 11.5px !important; font-weight: 700 !important; padding: 6px 12px; border-radius: 999px;
             text-decoration: none !important; white-space: nowrap;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
+        .tsfx-slide:hover .tsfx-slide-zoom { background: rgba(2, 132, 199, 0.90); border-color: #7dd3fc; transform: translateY(-1px); }
+
         .tsfx-stage-tabs {
             display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-            background: rgba(2, 6, 23, 0.72); border-top: 1px solid rgba(148, 163, 184, 0.14);
+            background: rgba(2, 6, 23, 0.78); border-top: 1px solid rgba(148, 163, 184, 0.14);
         }
         .tsfx-stab {
             position: relative; background: transparent !important; border: none !important;
             border-right: 1px solid rgba(148, 163, 184, 0.10) !important;
-            padding: 10px 8px !important; text-align: left; cursor: pointer;
-            transition: background 0.2s ease !important;
+            padding: 10px 9px !important; text-align: left; cursor: pointer;
+            transition: background 0.22s ease !important;
         }
         .tsfx-stab:last-child { border-right: none !important; }
-        .tsfx-stab:hover { background: rgba(56, 189, 248, 0.08) !important; }
-        .tsfx-stab.active { background: rgba(56, 189, 248, 0.14) !important; }
+        .tsfx-stab:hover { background: rgba(56, 189, 248, 0.09) !important; }
+        .tsfx-stab.active { background: rgba(56, 189, 248, 0.15) !important; }
         .tsfx-stab-n { display: block; font-size: 10px !important; font-weight: 800 !important; color: #38bdf8 !important; letter-spacing: 0.08em; margin-bottom: 2px; }
         .tsfx-stab-t { display: block; font-size: 11.5px !important; font-weight: 600 !important; color: #e2e8f0 !important; line-height: 1.25 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .tsfx-stab-bar {
-            position: absolute; left: 0; top: 0; height: 2px; width: 0; background: #38bdf8;
+            position: absolute; left: 0; top: 0; height: 2.5px; width: 0;
+            background: linear-gradient(90deg, #38bdf8, #34d399);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
         }
-        .tsfx-stab.active .tsfx-stab-bar { width: 100%; transition: width 4.8s linear; }
 
         .tsfx-hud-strip {
             display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
             background: rgba(148, 163, 184, 0.14); border-top: 1px solid rgba(148, 163, 184, 0.14);
         }
         .tsfx-hud-stat {
-            background: rgba(11, 18, 32, 0.94); padding: 11px 10px; text-align: center;
+            background: rgba(11, 18, 32, 0.96); padding: 11px 10px; text-align: center;
+            transition: background 0.22s ease;
         }
+        .tsfx-hud-stat:hover { background: rgba(15, 28, 52, 0.98); }
         .tsfx-hud-stat strong {
             display: block; font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important;
             font-size: 15.5px !important; font-weight: 800 !important; color: #ffffff !important;
@@ -141,12 +229,12 @@ add_action('wp_head', function () {
 
         /* ---------- B. SHARED INTERACTIVE SECTION SHELL ---------- */
         .tsfx-band {
-            padding: 64px 0 !important; width: 100%; overflow-x: clip; box-sizing: border-box;
+            padding: 68px 0 74px !important; width: 100%; overflow-x: clip; box-sizing: border-box;
         }
         .tsfx-band * { box-sizing: border-box; }
         .tsfx-band-dark {
-            background: radial-gradient(900px circle at 15% 10%, rgba(14, 165, 233, 0.14), transparent 55%),
-                        radial-gradient(800px circle at 88% 85%, rgba(16, 185, 129, 0.12), transparent 55%),
+            background: radial-gradient(950px circle at 14% 8%, rgba(14, 165, 233, 0.15), transparent 55%),
+                        radial-gradient(820px circle at 88% 85%, rgba(16, 185, 129, 0.13), transparent 55%),
                         #060d1b !important;
             color: #f8fafc !important;
         }
@@ -186,9 +274,10 @@ add_action('wp_head', function () {
         .tsfx-mbtn {
             border: none !important; background: transparent !important; color: #334155 !important;
             font-size: 13px !important; font-weight: 700 !important; padding: 8px 16px !important;
-            border-radius: 999px !important; cursor: pointer; transition: all 0.22s ease !important;
+            border-radius: 999px !important; cursor: pointer;
+            transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
         }
-        .tsfx-mbtn.active { background: #0b1220 !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(11, 18, 32, 0.20); }
+        .tsfx-mbtn.active { background: #0b1220 !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(11, 18, 32, 0.22); }
 
         .tsfx-xray-grid {
             display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); gap: 24px; align-items: stretch;
@@ -196,7 +285,7 @@ add_action('wp_head', function () {
         .tsfx-xray-stage {
             position: relative; border-radius: 20px; overflow: hidden;
             background: #020617; border: 1px solid rgba(15, 23, 42, 0.14);
-            box-shadow: 0 22px 54px -18px rgba(15, 23, 42, 0.25);
+            box-shadow: 0 24px 58px -18px rgba(15, 23, 42, 0.26);
             aspect-ratio: 4 / 3; user-select: none; touch-action: none;
         }
         .tsfx-xray-stage img {
@@ -204,21 +293,32 @@ add_action('wp_head', function () {
             object-fit: cover !important; display: block !important; margin: 0 !important; pointer-events: none;
         }
         .tsfx-xray-inside {
-            position: absolute; inset: 0; clip-path: inset(0 0 0 50%); will-change: clip-path;
+            position: absolute; inset: 0; clip-path: inset(0 0 0 48%); will-change: clip-path;
         }
         .tsfx-xray-divider {
-            position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; z-index: 6;
-            background: #38bdf8; box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
+            position: absolute; top: 0; bottom: 0; left: 48%; width: 2.5px; z-index: 6;
+            background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 50%, #34d399 100%);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
             transform: translateX(-1px); pointer-events: none;
+            transition: box-shadow 0.2s ease;
+        }
+        .tsfx-xray-stage.is-dragging .tsfx-xray-divider {
+            box-shadow: 0 0 28px rgba(56, 189, 248, 1), 0 0 8px #ffffff;
         }
         .tsfx-xray-handle {
-            position: absolute; top: 50%; left: 50%; z-index: 7;
+            position: absolute; top: 50%; left: 48%; z-index: 7;
             transform: translate(-50%, -50%);
             width: 48px; height: 48px; border-radius: 50%;
-            background: rgba(11, 18, 32, 0.90); border: 2px solid #38bdf8; color: #fff;
+            background: rgba(11, 18, 32, 0.92); border: 2px solid #38bdf8; color: #fff;
             display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800;
             box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.22), 0 12px 26px rgba(2, 6, 23, 0.55);
             cursor: ew-resize;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .tsfx-xray-handle:hover, .tsfx-xray-stage.is-dragging .tsfx-xray-handle {
+            transform: translate(-50%, -50%) scale(1.12);
+            background: #0284c7; border-color: #ffffff;
+            box-shadow: 0 0 0 10px rgba(56, 189, 248, 0.28), 0 14px 30px rgba(2, 6, 23, 0.65);
         }
         .tsfx-xray-lbl {
             position: absolute; top: 14px; z-index: 5;
@@ -231,10 +331,12 @@ add_action('wp_head', function () {
         .tsfx-xray-lbl-r { right: 14px; border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc !important; }
         .tsfx-xray-hint {
             position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 5;
-            background: rgba(2, 6, 23, 0.78); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(2, 6, 23, 0.80); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.18);
             font-size: 11.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px;
-            backdrop-filter: blur(8px); white-space: nowrap; pointer-events: none;
+            backdrop-filter: blur(10px); white-space: nowrap; pointer-events: none;
+            transition: opacity 0.45s ease, transform 0.45s ease;
         }
+        .tsfx-xray-stage.has-interacted .tsfx-xray-hint { opacity: 0; transform: translateX(-50%) translateY(6px); }
 
         /* Pin Mode Layer */
         .tsfx-pins-layer { position: absolute; inset: 0; z-index: 8; display: none; }
@@ -248,17 +350,17 @@ add_action('wp_head', function () {
         .tsfx-pin {
             position: absolute; transform: translate(-50%, -50%);
             width: 34px; height: 34px; border-radius: 50%;
-            background: rgba(11, 18, 32, 0.88) !important; color: #fff !important;
+            background: rgba(11, 18, 32, 0.90) !important; color: #fff !important;
             border: 2px solid #38bdf8 !important; font-size: 11.5px !important; font-weight: 800 !important;
             display: inline-flex; align-items: center; justify-content: center;
             cursor: pointer; padding: 0 !important;
             box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75);
             animation: tsfxPinPulse 2.4s infinite;
-            transition: transform 0.2s ease, background 0.2s ease !important;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease !important;
         }
         .tsfx-pin:hover, .tsfx-pin.active {
             background: #0284c7 !important; border-color: #ffffff !important;
-            transform: translate(-50%, -50%) scale(1.16) !important;
+            transform: translate(-50%, -50%) scale(1.18) !important;
         }
         @keyframes tsfxPinPulse {
             0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75); }
@@ -269,15 +371,18 @@ add_action('wp_head', function () {
         .tsfx-inspector {
             background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.09); border-radius: 20px;
             padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
-            box-shadow: 0 10px 34px -12px rgba(15, 23, 42, 0.10);
+            box-shadow: 0 10px 36px -12px rgba(15, 23, 42, 0.10);
         }
         .tsfx-insp-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
         .tsfx-ipill {
             background: #f1f5f9 !important; color: #334155 !important; border: 1px solid rgba(15, 23, 42, 0.09) !important;
-            border-radius: 999px !important; padding: 6px 12px !important; font-size: 12px !important; font-weight: 700 !important;
-            cursor: pointer; transition: all 0.2s ease !important;
+            border-radius: 999px !important; padding: 6.5px 12.5px !important; font-size: 12px !important; font-weight: 700 !important;
+            cursor: pointer; transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
         }
-        .tsfx-ipill.active, .tsfx-ipill:hover { background: #0284c7 !important; color: #fff !important; border-color: #0284c7 !important; }
+        .tsfx-ipill.active, .tsfx-ipill:hover {
+            background: #0284c7 !important; color: #fff !important; border-color: #0284c7 !important;
+            transform: translateY(-1px);
+        }
         .tsfx-insp-badge {
             display: inline-block; font-size: 11px !important; font-weight: 800 !important; text-transform: uppercase;
             letter-spacing: 0.09em; color: #0f766e !important; background: rgba(15, 118, 110, 0.10);
@@ -294,85 +399,106 @@ add_action('wp_head', function () {
         .tsfx-insp-thumb {
             display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 14px;
             background: #f8fafc; border: 1px solid rgba(15, 23, 42, 0.08);
+            transition: border-color 0.22s ease, background 0.22s ease; cursor: pointer;
         }
+        .tsfx-insp-thumb:hover { border-color: rgba(2, 132, 199, 0.35); background: #f0f9ff; }
         .tsfx-insp-thumb img {
-            width: 78px !important; height: 60px !important; border-radius: 10px; object-fit: cover !important;
-            flex-shrink: 0; margin: 0 !important; cursor: pointer;
+            width: 82px !important; height: 62px !important; border-radius: 10px; object-fit: cover !important;
+            flex-shrink: 0; margin: 0 !important;
         }
         .tsfx-insp-thumb strong { display: block; font-size: 13.5px !important; color: #0b1220 !important; font-weight: 700 !important; }
         .tsfx-insp-thumb span { display: block; font-size: 12.25px !important; color: #64748b !important; margin-top: 2px; }
         .tsfx-insp-actions { display: flex; flex-wrap: wrap; gap: 10px; }
         .tsfx-btn-primary {
-            background: #0284c7 !important; color: #ffffff !important; border: none !important;
+            background: linear-gradient(135deg, #0284c7, #0369a1) !important; color: #ffffff !important; border: none !important;
             border-radius: 11px !important; padding: 11px 18px !important; font-size: 13.5px !important;
-            font-weight: 700 !important; cursor: pointer; text-decoration: none !important; display: inline-flex; align-items: center; gap: 6px;
+            font-weight: 700 !important; cursor: pointer; text-decoration: none !important;
+            display: inline-flex; align-items: center; gap: 6px;
+            box-shadow: 0 6px 18px -6px rgba(2, 132, 199, 0.55);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
         }
-        .tsfx-btn-primary:hover { background: #0369a1 !important; }
+        .tsfx-btn-primary:hover { box-shadow: 0 12px 26px -6px rgba(2, 132, 199, 0.65); }
         .tsfx-btn-ghost {
             background: #f1f5f9 !important; color: #0b1220 !important; border: 1px solid rgba(15, 23, 42, 0.12) !important;
             border-radius: 11px !important; padding: 11px 16px !important; font-size: 13.5px !important;
             font-weight: 700 !important; cursor: pointer; text-decoration: none !important; display: inline-flex; align-items: center; gap: 6px;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
         }
+        .tsfx-btn-ghost:hover { border-color: rgba(2, 132, 199, 0.35) !important; transform: translateY(-1px); }
 
         /* ---------- D. ANIMATED WATER TRANSFORMATION SIMULATOR ---------- */
         .tsfx-sim-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
         .tsfx-sim-tab {
-            background: rgba(255, 255, 255, 0.06) !important; color: #cbd5e1 !important;
+            background: rgba(255, 255, 255, 0.05) !important; color: #cbd5e1 !important;
             border: 1px solid rgba(148, 163, 184, 0.22) !important; border-radius: 12px !important;
             padding: 11px 17px !important; font-size: 13.5px !important; font-weight: 700 !important;
-            cursor: pointer; transition: all 0.22s ease !important;
+            cursor: pointer; transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
         }
-        .tsfx-sim-tab:hover { border-color: rgba(56, 189, 248, 0.55) !important; color: #fff !important; }
+        .tsfx-sim-tab:hover { border-color: rgba(56, 189, 248, 0.55) !important; color: #fff !important; transform: translateY(-1px); }
         .tsfx-sim-tab.active {
             background: linear-gradient(135deg, #0284c7, #0f766e) !important;
-            border-color: rgba(125, 211, 252, 0.65) !important; color: #ffffff !important;
-            box-shadow: 0 10px 26px -6px rgba(2, 132, 199, 0.5);
+            border-color: rgba(125, 211, 252, 0.68) !important; color: #ffffff !important;
+            box-shadow: 0 10px 28px -6px rgba(2, 132, 199, 0.52);
         }
 
         .tsfx-sim-board {
-            display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr); gap: 22px; align-items: stretch;
+            display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.94fr); gap: 22px; align-items: stretch;
         }
         .tsfx-sim-left {
-            background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.18);
-            border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+            background: rgba(15, 23, 42, 0.74); border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 20px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
         }
         .tsfx-pipe-wrap {
-            background: rgba(2, 6, 23, 0.62); border: 1px solid rgba(56, 189, 248, 0.16);
-            border-radius: 16px; padding: 18px 14px; overflow: hidden;
+            background: radial-gradient(circle at 86% 45%, rgba(52, 211, 153, 0.09), rgba(2, 6, 23, 0.70) 60%);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            border-radius: 16px; padding: 18px 12px 14px; overflow: hidden;
         }
         .tsfx-pipe-svg { width: 100%; height: auto; display: block; }
-        .tsfx-flow-raw {
-            stroke-dasharray: 9 9; animation: tsfxFlow 1.15s linear infinite;
-        }
-        .tsfx-flow-mid {
-            stroke-dasharray: 9 9; animation: tsfxFlow 0.95s linear infinite;
-        }
-        .tsfx-flow-clean {
-            stroke-dasharray: 9 9; animation: tsfxFlow 0.78s linear infinite;
-        }
+        .tsfx-flow-raw { stroke-dasharray: 8 10; animation: tsfxFlow 1.15s linear infinite; }
+        .tsfx-flow-mid { stroke-dasharray: 8 10; animation: tsfxFlow 0.92s linear infinite; }
+        .tsfx-flow-clean { stroke-dasharray: 8 10; animation: tsfxFlow 0.75s linear infinite; }
         @keyframes tsfxFlow { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
 
         .tsfx-gauges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
         .tsfx-gauge {
-            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(148, 163, 184, 0.14);
-            border-radius: 14px; padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 14px; padding: 15px 14px;
+            transition: border-color 0.25s ease, background 0.25s ease;
         }
-        .tsfx-gauge-lbl { font-size: 11px !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 0.09em; color: #94a3b8 !important; }
+        .tsfx-gauge:hover { border-color: rgba(56, 189, 248, 0.35); background: rgba(255, 255, 255, 0.065); }
+        .tsfx-gauge-lbl { font-size: 10.5px !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 0.09em; color: #94a3b8 !important; }
         .tsfx-gauge-val {
             font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important;
-            font-size: 21px !important; font-weight: 800 !important; color: #38bdf8 !important;
-            font-variant-numeric: tabular-nums; margin: 5px 0 3px; line-height: 1.15 !important;
+            font-size: clamp(16.5px, 1.55vw, 19.5px) !important; font-weight: 800 !important; color: #38bdf8 !important;
+            font-variant-numeric: tabular-nums; margin: 6px 0 4px; line-height: 1.15 !important; white-space: nowrap;
         }
-        .tsfx-gauge-sub { font-size: 12px !important; color: #cbd5e1 !important; line-height: 1.35 !important; }
+        .tsfx-gauge-sub { font-size: 12px !important; color: #cbd5e1 !important; line-height: 1.4 !important; }
 
         .tsfx-sim-card {
-            background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.24);
+            background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(56, 189, 248, 0.24);
             border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
+            box-shadow: 0 22px 52px -18px rgba(2, 6, 23, 0.65);
         }
         .tsfx-sim-photo { position: relative; aspect-ratio: 16 / 10; background: #020617; overflow: hidden; cursor: pointer; }
-        .tsfx-sim-photo img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; margin: 0 !important; transition: transform 0.5s ease; }
-        .tsfx-sim-photo:hover img { transform: scale(1.04); }
-        .tsfx-sim-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; }
+        .tsfx-sim-photo img {
+            width: 100% !important; height: 100% !important; object-fit: cover !important;
+            object-position: center 46% !important; display: block !important; margin: 0 !important;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .tsfx-sim-photo::after {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(circle at 50% 45%, transparent 52%, rgba(2, 6, 23, 0.52) 100%);
+        }
+        .tsfx-sim-photo:hover img { transform: scale(1.045); }
+        .tsfx-sim-zoom-chip {
+            position: absolute; right: 12px; bottom: 12px; z-index: 3;
+            background: rgba(2, 6, 23, 0.78); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(8px); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+            opacity: 0; transform: translateY(4px); transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+        .tsfx-sim-photo:hover .tsfx-sim-zoom-chip { opacity: 1; transform: translateY(0); }
+
+        .tsfx-sim-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-between; }
         .tsfx-sim-body h3 {
             font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important;
             font-size: 19px !important; font-weight: 800 !important; color: #ffffff !important; margin: 0 !important; line-height: 1.25 !important;
@@ -384,8 +510,8 @@ add_action('wp_head', function () {
             display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr); gap: 24px; align-items: stretch;
         }
         .tsfx-map-box {
-            position: relative; background: radial-gradient(circle at 46% 58%, rgba(14, 165, 233, 0.14), rgba(2, 6, 23, 0.96) 72%);
-            border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 22px; padding: 16px; overflow: hidden;
+            position: relative; background: radial-gradient(circle at 46% 58%, rgba(14, 165, 233, 0.15), rgba(2, 6, 23, 0.97) 72%);
+            border: 1px solid rgba(56, 189, 248, 0.24); border-radius: 22px; padding: 16px; overflow: hidden;
             box-shadow: 0 24px 60px -18px rgba(2, 6, 23, 0.65);
         }
         .tsfx-map-svg { width: 100%; height: auto; display: block; }
@@ -395,20 +521,22 @@ add_action('wp_head', function () {
         }
         @keyframes tsfxArc { from { stroke-dashoffset: 44; } to { stroke-dashoffset: 0; } }
         .tsfx-mpin { cursor: pointer; transition: opacity 0.25s ease; }
-        .tsfx-mpin.dim { opacity: 0.22; }
+        .tsfx-mpin.dim { opacity: 0.20; }
         .tsfx-mpin-ring { animation: tsfxMapRing 2.5s ease-out infinite; transform-box: fill-box; transform-origin: center; }
         @keyframes tsfxMapRing { 0% { transform: scale(0.9); opacity: 0.85; } 100% { transform: scale(2.35); opacity: 0; } }
+        #tsfxActiveHalo { transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
 
         .tsfx-map-detail {
             background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.09); border-radius: 22px;
             overflow: hidden; display: flex; flex-direction: column;
             box-shadow: 0 14px 38px -12px rgba(15, 23, 42, 0.12);
         }
-        .tsfx-md-media { position: relative; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #0b1220, #0c4a6e); overflow: hidden; }
-        .tsfx-md-media img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; margin: 0 !important; }
+        .tsfx-md-media { position: relative; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #0b1220, #0c4a6e); overflow: hidden; cursor: pointer; }
+        .tsfx-md-media img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; margin: 0 !important; transition: transform 0.5s ease; }
+        .tsfx-md-media:hover img { transform: scale(1.04); }
         .tsfx-md-fallback {
             position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
-            padding: 22px; background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.30), rgba(11, 18, 32, 0.92) 70%);
+            padding: 22px; background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.32), rgba(11, 18, 32, 0.94) 70%);
             color: #fff;
         }
         .tsfx-md-body { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; flex: 1; }
@@ -421,57 +549,54 @@ add_action('wp_head', function () {
         .tsfx-md-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid rgba(15, 23, 42, 0.07); }
         .tsfx-md-meta small { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; }
         .tsfx-md-meta strong { display: block; font-size: 13.5px; color: #0b1220; font-weight: 700; margin-top: 2px; }
-
         .tsfx-map-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 
         /* ---------- F. REAL BUILDS INFINITE HARDWARE FILMSTRIP ---------- */
-        .tsfx-film-band {
-            padding: 36px 0 54px; background: #f8fafc; overflow: hidden;
-        }
+        .tsfx-film-band { padding: 38px 0 56px; background: #f8fafc; overflow: hidden; }
         .tsfx-film-mask {
             position: relative; overflow: hidden;
             -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
             mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
         }
-        .tsfx-film-track {
-            display: flex; gap: 16px; width: max-content;
-            animation: tsfxFilm 46s linear infinite;
-        }
+        .tsfx-film-track { display: flex; gap: 16px; width: max-content; animation: tsfxFilm 48s linear infinite; }
         .tsfx-film-mask:hover .tsfx-film-track { animation-play-state: paused; }
         @keyframes tsfxFilm { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         .tsfx-film-item {
             width: 270px; flex-shrink: 0; border-radius: 16px; overflow: hidden; background: #ffffff;
             border: 1px solid rgba(15, 23, 42, 0.08); cursor: pointer;
             box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.09);
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.32s ease;
         }
-        .tsfx-film-item:hover { transform: translateY(-4px); border-color: rgba(2, 132, 199, 0.40); }
+        .tsfx-film-item:hover {
+            transform: translateY(-4px); border-color: rgba(2, 132, 199, 0.42);
+            box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.16);
+        }
         .tsfx-film-img { aspect-ratio: 4 / 3; overflow: hidden; background: #0f172a; }
-        .tsfx-film-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; margin: 0 !important; }
+        .tsfx-film-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; margin: 0 !important; transition: transform 0.5s ease; }
+        .tsfx-film-item:hover .tsfx-film-img img { transform: scale(1.05); }
         .tsfx-film-cap { padding: 11px 13px; }
         .tsfx-film-cap strong { display: block; font-size: 13px !important; font-weight: 700 !important; color: #0b1220 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .tsfx-film-cap span { display: block; font-size: 11.5px !important; color: #0284c7 !important; font-weight: 600; margin-top: 2px; }
 
-        /* ---------- RESPONSIVE ---------- */
         @media (max-width: 980px) {
             .tsfx-xray-grid, .tsfx-sim-board, .tsfx-map-grid { grid-template-columns: 1fr; }
-            .tsfx-stage-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .tsfx-hud-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .tsfx-stage-tabs, .tsfx-hud-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 640px) {
-            .tsfx-band { padding: 44px 0 !important; }
+            .tsfx-band { padding: 44px 0 54px !important; }
             .tsfx-gauges { grid-template-columns: 1fr; }
             .tsfx-film-item { width: 225px; }
             .tsfx-slide-cap { flex-direction: column; align-items: flex-start; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .tsfx-film-track, .tsfx-flow-raw, .tsfx-flow-mid, .tsfx-flow-clean, .tsfx-map-arc, .tsfx-pulse, .tsfx-pin, .tsfx-mpin-ring {
+            .tsh-hero .tsh-grad-txt, .tsfx-film-track, .tsfx-flow-raw, .tsfx-flow-mid, .tsfx-flow-clean, .tsfx-map-arc, .tsfx-pulse, .tsfx-pin, .tsfx-mpin-ring {
                 animation: none !important;
             }
+            .tsfx-slide.active img { transform: none !important; }
         }
     </style>
     <?php
-}, 94);
+}, 96);
 
 /* 3. REUSABLE RENDERERS */
 function tsfx_render_hero_stage() {
@@ -578,7 +703,7 @@ function tsfx_render_xray_section() {
                     <span class="tsfx-xray-lbl tsfx-xray-lbl-l">Field Installed Unit</span>
                     <span class="tsfx-xray-lbl tsfx-xray-lbl-r">Inside Our Skid (X-Ray)</span>
                     <div class="tsfx-xray-divider" id="tsfxXrayDiv"></div>
-                    <div class="tsfx-xray-handle" id="tsfxXrayHandle" role="slider" tabindex="0" aria-label="Drag to reveal internal skid engineering" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50">&#8596;</div>
+                    <div class="tsfx-xray-handle" id="tsfxXrayHandle" role="slider" tabindex="0" aria-label="Drag to reveal internal skid engineering" aria-valuemin="8" aria-valuemax="92" aria-valuenow="48">&#8596;</div>
                     <div class="tsfx-xray-hint">&#8592; Drag handle to look inside &#8594;</div>
 
                     <div class="tsfx-pins-layer" aria-label="Engineering hotspots">
@@ -599,19 +724,21 @@ function tsfx_render_xray_section() {
                             <button type="button" class="tsfx-ipill" data-tsfx-pin="3">4. Float Protection</button>
                             <button type="button" class="tsfx-ipill" data-tsfx-pin="4">5. Maheshtala Skid</button>
                         </div>
-                        <span class="tsfx-insp-badge" id="tsfxInspBadge">Stage 01 • High-Iron Groundwater</span>
-                        <h3 class="tsfx-insp-title" id="tsfxInspTitle">Auto-Backwash Iron Removal Vessel</h3>
-                        <p class="tsfx-insp-desc" id="tsfxInspDesc">Groundwater in West Bengal and Assam often carries heavy iron (&gt;1.5 ppm) that clogs ordinary filters fast. Our self-cleaning multiport vessel flushes itself automatically, dropping iron below 0.5 ppm and doubling membrane life.</p>
-                        <div class="tsfx-insp-thumb">
-                            <img id="tsfxInspImg" src="<?php echo esc_url($img . 'auto-backwash-irf-200lph.webp'); ?>" alt="Detail view" width="1200" height="1600" loading="lazy" decoding="async" />
-                            <div>
-                                <strong id="tsfxInspStat">Fe &gt;1.5 ppm &rarr; &lt;0.5 ppm</strong>
-                                <span id="tsfxInspSub">200–300 LPH scheduled auto-backwash &amp; rinse</span>
+                        <div id="tsfxInspContent">
+                            <span class="tsfx-insp-badge" id="tsfxInspBadge">Stage 01 • High-Iron Groundwater</span>
+                            <h3 class="tsfx-insp-title" id="tsfxInspTitle">Auto-Backwash Iron Removal Vessel</h3>
+                            <p class="tsfx-insp-desc" id="tsfxInspDesc">Groundwater in West Bengal and Assam often carries heavy iron (&gt;1.5 ppm) that clogs ordinary filters fast. Our self-cleaning multiport vessel flushes itself automatically, dropping iron below 0.5 ppm and doubling membrane life.</p>
+                            <div class="tsfx-insp-thumb" id="tsfxInspThumb">
+                                <img id="tsfxInspImg" src="<?php echo esc_url($img . 'auto-backwash-irf-200lph.webp'); ?>" alt="Detail view" width="1200" height="1600" loading="lazy" decoding="async" />
+                                <div>
+                                    <strong id="tsfxInspStat">Fe &gt;1.5 ppm &rarr; &lt;0.5 ppm</strong>
+                                    <span id="tsfxInspSub">200–300 LPH scheduled auto-backwash &amp; rinse &bull; Click to zoom</span>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <div class="tsfx-insp-actions">
-                        <button type="button" class="tsfx-btn-primary" id="tsfxInspQuote">Ask About This Setup &rarr;</button>
+                        <button type="button" class="tsfx-btn-primary tsfx-mag" id="tsfxInspQuote">Ask About This Setup &rarr;</button>
                         <a href="<?php echo esc_url(home_url('/renewable-energy-products/')); ?>" class="tsfx-btn-ghost">All Solar Specs</a>
                     </div>
                 </div>
@@ -659,49 +786,54 @@ function tsfx_render_full_homepage_suite() {
             <div class="tsfx-sim-board">
                 <div class="tsfx-sim-left">
                     <div class="tsfx-pipe-wrap">
-                        <svg class="tsfx-pipe-svg" viewBox="0 0 680 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated water treatment flow schematic">
+                        <svg class="tsfx-pipe-svg" viewBox="0 0 760 182" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated water treatment flow schematic">
                             <defs>
                                 <linearGradient id="tsfxPipe1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
                                 <linearGradient id="tsfxPipe2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
+                                <filter id="tsfxGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
                             </defs>
                             <!-- Base pipes -->
-                            <line x1="95" y1="76" x2="255" y2="76" stroke="rgba(245,158,11,0.22)" stroke-width="10" stroke-linecap="round"/>
-                            <line x1="255" y1="76" x2="430" y2="76" stroke="rgba(56,189,248,0.22)" stroke-width="10" stroke-linecap="round"/>
-                            <line x1="430" y1="76" x2="585" y2="76" stroke="rgba(52,211,153,0.24)" stroke-width="10" stroke-linecap="round"/>
+                            <line x1="168" y1="76" x2="210" y2="76" stroke="rgba(245,158,11,0.22)" stroke-width="10" stroke-linecap="round"/>
+                            <line x1="364" y1="76" x2="404" y2="76" stroke="rgba(56,189,248,0.22)" stroke-width="10" stroke-linecap="round"/>
+                            <line x1="558" y1="76" x2="598" y2="76" stroke="rgba(52,211,153,0.24)" stroke-width="10" stroke-linecap="round"/>
                             <!-- Animated liquid flows -->
-                            <line x1="95" y1="76" x2="255" y2="76" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" class="tsfx-flow-raw"/>
-                            <line x1="255" y1="76" x2="430" y2="76" stroke="url(#tsfxPipe1)" stroke-width="4" stroke-linecap="round" class="tsfx-flow-mid"/>
-                            <line x1="430" y1="76" x2="585" y2="76" stroke="url(#tsfxPipe2)" stroke-width="4" stroke-linecap="round" class="tsfx-flow-clean"/>
+                            <line x1="168" y1="76" x2="210" y2="76" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" class="tsfx-flow-raw"/>
+                            <line x1="364" y1="76" x2="404" y2="76" stroke="url(#tsfxPipe1)" stroke-width="4" stroke-linecap="round" class="tsfx-flow-mid"/>
+                            <line x1="558" y1="76" x2="598" y2="76" stroke="url(#tsfxPipe2)" stroke-width="4" stroke-linecap="round" class="tsfx-flow-clean"/>
+                            <!-- Flowing droplet orbs -->
+                            <circle r="4" fill="#fbbf24" filter="url(#tsfxGlow)"><animateMotion dur="1.6s" repeatCount="indefinite" path="M168,76 L210,76"/></circle>
+                            <circle r="4" fill="#38bdf8" filter="url(#tsfxGlow)"><animateMotion dur="1.4s" repeatCount="indefinite" path="M364,76 L404,76"/></circle>
+                            <circle r="4.5" fill="#34d399" filter="url(#tsfxGlow)"><animateMotion dur="1.2s" repeatCount="indefinite" path="M558,76 L598,76"/></circle>
 
-                            <!-- Node 1: Raw Input -->
-                            <g transform="translate(20, 38)">
-                                <rect width="122" height="76" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="1.6"/>
-                                <text x="61" y="29" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="800" font-family="Inter,sans-serif">RAW INPUT</text>
-                                <text id="tsfxNode1" x="61" y="51" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Fe &gt; 2.4 ppm</text>
+                            <!-- Node 1: Raw Input (Generous 154px width) -->
+                            <g transform="translate(14, 34)">
+                                <rect width="154" height="84" rx="16" fill="#0f172a" stroke="#f59e0b" stroke-width="1.6"/>
+                                <text x="77" y="31" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">RAW INPUT</text>
+                                <text id="tsfxNode1" x="77" y="56" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Fe &gt; 2.4 ppm</text>
                             </g>
                             <!-- Node 2: Stage 1 -->
-                            <g transform="translate(194, 38)">
-                                <rect width="126" height="76" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
-                                <text x="63" y="29" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="800" font-family="Inter,sans-serif">STAGE 01</text>
-                                <text id="tsfxNode2" x="63" y="51" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Auto-Backwash IRF</text>
+                            <g transform="translate(210, 34)">
+                                <rect width="154" height="84" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+                                <text x="77" y="31" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">STAGE 01</text>
+                                <text id="tsfxNode2" x="77" y="56" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Auto-Backwash IRF</text>
                             </g>
                             <!-- Node 3: Stage 2 -->
-                            <g transform="translate(368, 38)">
-                                <rect width="126" height="76" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
-                                <text x="63" y="29" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="800" font-family="Inter,sans-serif">STAGE 02</text>
-                                <text id="tsfxNode3" x="63" y="51" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Hollow-Fiber UF</text>
+                            <g transform="translate(404, 34)">
+                                <rect width="154" height="84" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+                                <text x="77" y="31" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">STAGE 02</text>
+                                <text id="tsfxNode3" x="77" y="56" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Hollow-Fiber UF</text>
                             </g>
                             <!-- Node 4: Clean Output -->
-                            <g transform="translate(538, 38)">
-                                <rect width="124" height="76" rx="14" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
-                                <text x="62" y="29" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="800" font-family="Inter,sans-serif">CLEAN OUTPUT</text>
-                                <text id="tsfxNode4" x="62" y="51" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Fe &lt; 0.2 ppm</text>
+                            <g transform="translate(598, 34)">
+                                <rect width="148" height="84" rx="16" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+                                <text x="74" y="31" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">CLEAN OUTPUT</text>
+                                <text id="tsfxNode4" x="74" y="56" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Fe &lt; 0.2 ppm</text>
                             </g>
-                            <text id="tsfxPipeFoot" x="340" y="150" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="600" font-family="Inter,sans-serif">Automated self-backwash removes dissolved iron without manual valve labor</text>
+                            <text id="tsfxPipeFoot" x="380" y="156" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="600" font-family="Inter,sans-serif">Automated self-backwash removes dissolved iron without manual valve labor</text>
                         </svg>
                     </div>
 
-                    <div class="tsfx-gauges">
+                    <div class="tsfx-gauges" id="tsfxGaugesWrap">
                         <div class="tsfx-gauge">
                             <div class="tsfx-gauge-lbl" id="tsfxG1L">Raw vs. Clean Water</div>
                             <div class="tsfx-gauge-val" id="tsfxG1V">2.4 &rarr; &lt;0.2 ppm</div>
@@ -713,9 +845,9 @@ function tsfx_render_full_homepage_suite() {
                             <div class="tsfx-gauge-sub" id="tsfxG2S">Modular FRP / stainless skid footprint</div>
                         </div>
                         <div class="tsfx-gauge">
-                            <div class="tsfx-gauge-lbl" id="tsfxG3L">Power &amp; Maintenance</div>
-                            <div class="tsfx-gauge-val" style="color:#fbbf24 !important;" id="tsfxG3V">Auto-Backwash</div>
-                            <div class="tsfx-gauge-sub" id="tsfxG3S">Scheduled self-rinse extends membrane life</div>
+                            <div class="tsfx-gauge-lbl" id="tsfxG3L">Power &amp; Care</div>
+                            <div class="tsfx-gauge-val" style="color:#fbbf24 !important;" id="tsfxG3V">Auto-Rinse</div>
+                            <div class="tsfx-gauge-sub" id="tsfxG3S">Scheduled self-backwash extends filter life</div>
                         </div>
                     </div>
                 </div>
@@ -723,15 +855,16 @@ function tsfx_render_full_homepage_suite() {
                 <div class="tsfx-sim-card">
                     <div class="tsfx-sim-photo" id="tsfxSimPhoto">
                         <img id="tsfxSimImg" src="<?php echo esc_url($img . 'auto-backwash-irf-200lph.webp'); ?>" alt="Recommended commissioned system" width="1200" height="1600" loading="lazy" decoding="async" />
-                        <span class="tsfx-float-pill" id="tsfxSimPill">Commissioned Proof</span>
+                        <span class="tsfx-float-pill" id="tsfxSimPill">Bengal &amp; Assam Proof</span>
+                        <span class="tsfx-sim-zoom-chip">Click to Zoom &#8599;</span>
                     </div>
                     <div class="tsfx-sim-body">
-                        <div>
+                        <div id="tsfxSimCopy">
                             <h3 id="tsfxSimTitle">200 LPH Auto-Backwash IRF + UF Train</h3>
                             <p id="tsfxSimDesc">Built specifically for high-iron West Bengal &amp; Assam groundwater belts. Eliminates yellow rust staining, metallic odor, and downstream RO/UF fouling automatically.</p>
                         </div>
                         <div class="tsfx-insp-actions">
-                            <button type="button" class="tsfx-btn-primary" id="tsfxSimQuote">Quote This System &rarr;</button>
+                            <button type="button" class="tsfx-btn-primary tsfx-mag" id="tsfxSimQuote">Quote This System &rarr;</button>
                             <a id="tsfxSimLink" href="<?php echo esc_url(home_url('/wtp/')); ?>" class="tsfx-btn-ghost" style="background:rgba(255,255,255,0.08)!important;color:#fff!important;border-color:rgba(255,255,255,0.18)!important;">See Specs</a>
                         </div>
                     </div>
@@ -771,27 +904,17 @@ function tsfx_render_full_homepage_suite() {
                         </defs>
                         <rect width="620" height="420" fill="url(#tsfxGridPat)"/>
 
-                        <!-- Stylized Geographic Regions: Bihar, Jharkhand, Odisha, West Bengal, Assam, Meghalaya, Tripura, Manipur -->
                         <g fill="rgba(30, 58, 95, 0.42)" stroke="rgba(125, 211, 252, 0.28)" stroke-width="1.2">
-                            <!-- Bihar -->
                             <path d="M90,115 L220,108 L242,148 L215,192 L105,192 L84,154 Z"/>
-                            <!-- Jharkhand -->
                             <path d="M105,192 L215,192 L238,225 L224,282 L132,282 L98,242 Z"/>
-                            <!-- Odisha -->
                             <path d="M98,282 L224,282 L248,332 L185,392 L95,382 L76,328 Z"/>
-                            <!-- West Bengal + North Bengal Corridor -->
                             <path d="M242,148 L272,118 L296,124 L298,158 L276,178 L302,240 L294,328 L248,332 L224,282 L238,225 L215,192 Z" fill="rgba(2, 132, 199, 0.22)" stroke="rgba(56, 189, 248, 0.45)"/>
-                            <!-- Assam -->
                             <path d="M298,142 L352,135 L465,105 L548,88 L560,126 L496,162 L448,176 L432,208 L398,214 L344,180 L298,172 Z" fill="rgba(15, 118, 110, 0.24)" stroke="rgba(52, 211, 153, 0.45)"/>
-                            <!-- Meghalaya -->
                             <path d="M338,180 L424,184 L424,214 L342,212 Z"/>
-                            <!-- Tripura -->
                             <path d="M372,248 L408,244 L412,306 L378,318 L364,284 Z" fill="rgba(15, 118, 110, 0.24)" stroke="rgba(52, 211, 153, 0.45)"/>
-                            <!-- Manipur -->
                             <path d="M468,212 L518,210 L526,282 L476,292 L462,252 Z" fill="rgba(15, 118, 110, 0.24)" stroke="rgba(52, 211, 153, 0.45)"/>
                         </g>
 
-                        <!-- Subtle State Labels -->
                         <g fill="rgba(148,163,184,0.55)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.12em">
                             <text x="135" y="150">BIHAR</text>
                             <text x="128" y="242">JHARKHAND</text>
@@ -802,7 +925,6 @@ function tsfx_render_full_homepage_suite() {
                             <text x="470" y="308">MANIPUR</text>
                         </g>
 
-                        <!-- Live Connection Arcs from Kolkata HQ (272, 302) & Guwahati Branch (392, 166) -->
                         <path class="tsfx-map-arc" d="M272,302 Q210,275 178,242"/>
                         <path class="tsfx-map-arc" d="M272,302 Q200,220 165,158"/>
                         <path class="tsfx-map-arc" d="M272,302 Q258,274 252,244"/>
@@ -812,57 +934,51 @@ function tsfx_render_full_homepage_suite() {
                         <path class="tsfx-map-arc" d="M392,166 Q390,225 388,282"/>
                         <path class="tsfx-map-arc" d="M392,166 Q448,195 492,248"/>
 
-                        <!-- Interactive Clickable Pins -->
+                        <!-- Dynamic Active Target Reticle -->
+                        <g id="tsfxActiveHalo" style="transform:translate(252px,244px);">
+                            <circle r="15" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.85"/>
+                        </g>
+
                         <g id="tsfxMapPins">
-                            <!-- 0: Paruldanga DST (Default Active) -->
-                            <g class="tsfx-mpin" data-tsfx-mid="0" data-tsfx-mcat="solar" transform="translate(252,244)">
+                            <g class="tsfx-mpin" data-tsfx-mid="0" data-tsfx-mcat="solar" data-x="252" data-y="244" transform="translate(252,244)">
                                 <circle r="11" fill="none" stroke="#34d399" stroke-width="1.6" class="tsfx-mpin-ring"/>
                                 <circle r="6.5" fill="#34d399" stroke="#ffffff" stroke-width="2"/>
-                                <text x="11" y="4" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">Bolpur (DST)</text>
+                                <text x="12" y="4" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">Bolpur (DST)</text>
                             </g>
-                            <!-- 1: Kolkata HQ & The Volt -->
-                            <g class="tsfx-mpin" data-tsfx-mid="1" data-tsfx-mcat="hub" transform="translate(272,302)">
+                            <g class="tsfx-mpin" data-tsfx-mid="1" data-tsfx-mcat="hub" data-x="272" data-y="302" transform="translate(272,302)">
                                 <circle r="13" fill="none" stroke="#38bdf8" stroke-width="1.8" class="tsfx-mpin-ring"/>
                                 <circle r="7.5" fill="#0284c7" stroke="#ffffff" stroke-width="2.2"/>
                                 <text x="12" y="4" fill="#7dd3fc" font-size="11" font-weight="800" font-family="Inter,sans-serif">Kolkata HQ &amp; Works</text>
                             </g>
-                            <!-- 2: Rajarhat P S Group -->
-                            <g class="tsfx-mpin" data-tsfx-mid="2" data-tsfx-mcat="solar" transform="translate(286,284)">
+                            <g class="tsfx-mpin" data-tsfx-mid="2" data-tsfx-mcat="solar" data-x="286" data-y="284" transform="translate(286,284)">
                                 <circle r="5.5" fill="#34d399" stroke="#ffffff" stroke-width="1.8"/>
                             </g>
-                            <!-- 3: MES Panagarh -->
-                            <g class="tsfx-mpin" data-tsfx-mid="3" data-tsfx-mcat="industry" transform="translate(234,256)">
+                            <g class="tsfx-mpin" data-tsfx-mid="3" data-tsfx-mcat="industry" data-x="234" data-y="256" transform="translate(234,256)">
                                 <circle r="5.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.8"/>
                             </g>
-                            <!-- 4: Tata Steel West Bokaro -->
-                            <g class="tsfx-mpin" data-tsfx-mid="4" data-tsfx-mcat="industry" transform="translate(178,242)">
+                            <g class="tsfx-mpin" data-tsfx-mid="4" data-tsfx-mcat="industry" data-x="178" data-y="242" transform="translate(178,242)">
                                 <circle r="6" fill="#fbbf24" stroke="#ffffff" stroke-width="1.8"/>
-                                <text x="-12" y="-10" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700" font-family="Inter,sans-serif">Tata Steel</text>
+                                <text x="-12" y="-11" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700" font-family="Inter,sans-serif">Tata Steel</text>
                             </g>
-                            <!-- 5: NTPC Barh -->
-                            <g class="tsfx-mpin" data-tsfx-mid="5" data-tsfx-mcat="industry" transform="translate(165,158)">
+                            <g class="tsfx-mpin" data-tsfx-mid="5" data-tsfx-mcat="industry" data-x="165" data-y="158" transform="translate(165,158)">
                                 <circle r="6" fill="#fbbf24" stroke="#ffffff" stroke-width="1.8"/>
-                                <text x="0" y="-10" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700" font-family="Inter,sans-serif">NTPC Barh</text>
+                                <text x="0" y="-11" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700" font-family="Inter,sans-serif">NTPC Barh</text>
                             </g>
-                            <!-- 6: Guwahati Branch + IOCL -->
-                            <g class="tsfx-mpin" data-tsfx-mid="6" data-tsfx-mcat="hub" transform="translate(392,166)">
+                            <g class="tsfx-mpin" data-tsfx-mid="6" data-tsfx-mcat="hub" data-x="392" data-y="166" transform="translate(392,166)">
                                 <circle r="12" fill="none" stroke="#38bdf8" stroke-width="1.6" class="tsfx-mpin-ring"/>
                                 <circle r="7" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
                                 <text x="12" y="-4" fill="#7dd3fc" font-size="11" font-weight="800" font-family="Inter,sans-serif">Guwahati • IOCL</text>
                             </g>
-                            <!-- 7: NTPC Bongaigaon -->
-                            <g class="tsfx-mpin" data-tsfx-mid="7" data-tsfx-mcat="industry" transform="translate(345,160)">
+                            <g class="tsfx-mpin" data-tsfx-mid="7" data-tsfx-mcat="industry" data-x="345" data-y="160" transform="translate(345,160)">
                                 <circle r="5.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.8"/>
                             </g>
-                            <!-- 8: Ambassa & Agartala Tripura -->
-                            <g class="tsfx-mpin" data-tsfx-mid="8" data-tsfx-mcat="solar" transform="translate(388,282)">
+                            <g class="tsfx-mpin" data-tsfx-mid="8" data-tsfx-mcat="solar" data-x="388" data-y="282" transform="translate(388,282)">
                                 <circle r="6" fill="#34d399" stroke="#ffffff" stroke-width="1.8"/>
-                                <text x="11" y="4" fill="#a7f3d0" font-size="10" font-weight="700" font-family="Inter,sans-serif">Tripura</text>
+                                <text x="12" y="4" fill="#a7f3d0" font-size="10" font-weight="700" font-family="Inter,sans-serif">Tripura</text>
                             </g>
-                            <!-- 9: Kangpokpi Manipur -->
-                            <g class="tsfx-mpin" data-tsfx-mid="9" data-tsfx-mcat="solar" transform="translate(492,248)">
+                            <g class="tsfx-mpin" data-tsfx-mid="9" data-tsfx-mcat="solar" data-x="492" data-y="248" transform="translate(492,248)">
                                 <circle r="6" fill="#34d399" stroke="#ffffff" stroke-width="1.8"/>
-                                <text x="0" y="-10" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="700" font-family="Inter,sans-serif">Manipur</text>
+                                <text x="0" y="-11" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="700" font-family="Inter,sans-serif">Manipur</text>
                             </g>
                         </g>
                     </svg>
@@ -874,7 +990,7 @@ function tsfx_render_full_homepage_suite() {
                 </div>
 
                 <div class="tsfx-map-detail" id="tsfxMapDetail">
-                    <div class="tsfx-md-media">
+                    <div class="tsfx-md-media" id="tsfxMdMedia">
                         <img id="tsfxMdImg" src="<?php echo esc_url($img . 'paruldanga-phase2-uf-irf.webp'); ?>" alt="Selected deployment site" width="1200" height="900" loading="lazy" decoding="async" />
                         <div class="tsfx-md-fallback" id="tsfxMdFallback" style="display:none;">
                             <span class="tsfx-float-pill" style="position:static;margin-bottom:10px;" id="tsfxMdFallTag">Heavy Industry</span>
@@ -883,7 +999,7 @@ function tsfx_render_full_homepage_suite() {
                         </div>
                     </div>
                     <div class="tsfx-md-body">
-                        <div>
+                        <div id="tsfxMdCopy">
                             <div class="tsfx-md-loc" id="tsfxMdLoc">Paruldanga, Bolpur • West Bengal</div>
                             <h3 class="tsfx-md-title" id="tsfxMdTitle">DST Govt. of India / Visva-Bharati Community Water Scheme</h3>
                             <p class="tsfx-md-desc" id="tsfxMdDesc">Phase I (100 LPH UF + Rainwater Harvesting) and Phase II (650 LPD Solar UF + 200 LPH Auto-Backwash IRF), commissioned and handed over with full village operator training in May 2024.</p>
@@ -893,7 +1009,7 @@ function tsfx_render_full_homepage_suite() {
                             <div><small>OEM / Division</small><strong id="tsfxMdOem">Techno Services Solar</strong></div>
                         </div>
                         <div class="tsfx-insp-actions">
-                            <button type="button" class="tsfx-btn-primary" id="tsfxMdQuote">Plan a Similar Site &rarr;</button>
+                            <button type="button" class="tsfx-btn-primary tsfx-mag" id="tsfxMdQuote">Plan a Similar Site &rarr;</button>
                             <a id="tsfxMdLink" href="<?php echo esc_url(home_url('/projects/')); ?>" class="tsfx-btn-ghost">All Projects</a>
                         </div>
                     </div>
@@ -936,7 +1052,6 @@ function tsfx_render_full_homepage_suite() {
 add_filter('the_content', function ($content) {
     if (is_admin() || !is_main_query() || !in_the_loop()) return $content;
 
-    // A. HOMEPAGE: Upgrade Hero Right HUD -> Live Hardware Stage + Inject Flagship Interactive Suite below Marquee
     if (is_front_page() || is_page(6)) {
         $hero_stage = tsfx_render_hero_stage();
         $hud_re = '/<!-- Glassmorphic Telemetry HUD -->[\s\S]*?(?=\s*<\/div>\s*<\/div>\s*<\/section>)/i';
@@ -954,7 +1069,6 @@ add_filter('the_content', function ($content) {
         return $content;
     }
 
-    // B. /renewable-energy-products/: Inject X-Ray Hardware Explorer right beneath the Eco Hero
     if (is_page(1925) || is_page('renewable-energy-products')) {
         $xray = tsfx_render_xray_section();
         $eco_re = '/<div class="ts-eco-hero">[\s\S]*?<\/div>/i';
@@ -968,7 +1082,7 @@ add_filter('the_content', function ($content) {
     return $content;
 }, 995);
 
-/* 5. INTERACTIVE ENGINE (HERO STAGE + 3D TILT + X-RAY SLIDER + PINS + SIMULATOR + MAP + LIGHTBOX BRIDGE) */
+/* 5. INTERACTIVE ENGINE v2.0 (SPECULAR 3D STAGE + AUTO-SWEEP X-RAY + FLUID SWAPS + MAGNETIC CTAS) */
 add_action('wp_footer', function () {
     if (is_admin() || !tsfx_is_active_page()) return;
     $img = esc_js(tsfx_img_base());
@@ -981,10 +1095,15 @@ add_action('wp_footer', function () {
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-        // Helper: trigger existing #tsfgLightbox on any photo element with data-tsfg-*
+        function replayAnim(el, cls){
+            if (!el || reduced) return;
+            el.classList.remove(cls);
+            void el.offsetWidth;
+            el.classList.add(cls);
+        }
         function openZoom(src, title, loc, spec, badge){
             var lb = document.getElementById('tsfgLightbox');
-            if (!lb) return;
+            if (!lb || !src) return;
             var lbImg = document.getElementById('tsfgLbImg');
             var lbBadge = document.getElementById('tsfgLbBadge');
             var lbTitle = document.getElementById('tsfgLbTitle');
@@ -1001,7 +1120,7 @@ add_action('wp_footer', function () {
             else window.location.href = BASE + 'contact-us/';
         }
 
-        // 1. ABOVE-THE-FOLD LIVE HARDWARE STAGE + SUBTLE 3D TILT
+        // 1. LIVE HARDWARE STAGE + 3D TILT + SPECULAR GLASS GLARE
         var stage = document.getElementById('tsfxHeroStage');
         if (stage) {
             var slides = Array.prototype.slice.call(stage.querySelectorAll('.tsfx-slide'));
@@ -1046,22 +1165,26 @@ add_action('wp_footer', function () {
             if (fine && !reduced) {
                 stage.addEventListener('pointermove', function(e){
                     var r = stage.getBoundingClientRect();
-                    var rx = ((e.clientY - r.top) / r.height - 0.5) * -4.2;
-                    var ry = ((e.clientX - r.left) / r.width - 0.5) * 4.8;
+                    var px = (e.clientX - r.left) / r.width;
+                    var py = (e.clientY - r.top) / r.height;
+                    var rx = (py - 0.5) * -4.2;
+                    var ry = (px - 0.5) * 4.8;
                     stage.style.transform = 'perspective(1100px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+                    stage.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+                    stage.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
                 });
             }
             setSlide(0);
             restartAuto();
         }
 
-        // 2. X-RAY CURTAIN SLIDER + BLUEPRINT HOTSPOTS
+        // 2. X-RAY CURTAIN SLIDER + FIRST-SCROLL AUTO-DEMO SWEEP + FLUID BLUEPRINT HOTSPOTS
         var xStage = document.getElementById('tsfxXrayStage');
         if (xStage) {
             var xInside = document.getElementById('tsfxXrayInside');
             var xDiv = document.getElementById('tsfxXrayDiv');
             var xHandle = document.getElementById('tsfxXrayHandle');
-            var pct = 50, dragging = false;
+            var pct = 48, dragging = false, userTouched = false;
 
             function setXray(p){
                 pct = Math.max(8, Math.min(92, p));
@@ -1077,19 +1200,41 @@ add_action('wp_footer', function () {
             }
             xStage.addEventListener('pointerdown', function(e){
                 if (xStage.classList.contains('is-pins') || e.target.closest('.tsfx-pin')) return;
-                dragging = true;
+                dragging = true; userTouched = true;
+                xStage.classList.add('is-dragging', 'has-interacted');
                 if (xStage.setPointerCapture) xStage.setPointerCapture(e.pointerId);
                 moveFromEvent(e);
             });
             xStage.addEventListener('pointermove', function(e){ if (dragging) moveFromEvent(e); });
-            xStage.addEventListener('pointerup', function(){ dragging = false; });
+            xStage.addEventListener('pointerup', function(){ dragging = false; xStage.classList.remove('is-dragging'); });
+            xStage.addEventListener('pointercancel', function(){ dragging = false; xStage.classList.remove('is-dragging'); });
             xHandle.addEventListener('keydown', function(e){
-                if (e.key === 'ArrowLeft') setXray(pct - 5);
-                if (e.key === 'ArrowRight') setXray(pct + 5);
+                if (e.key === 'ArrowLeft') { userTouched = true; xStage.classList.add('has-interacted'); setXray(pct - 5); }
+                if (e.key === 'ArrowRight') { userTouched = true; xStage.classList.add('has-interacted'); setXray(pct + 5); }
             });
             setXray(48);
 
-            // Mode switcher (Slider vs Blueprint Pins)
+            // Auto-sweep demo on first scroll into view so visitors immediately feel it's interactive
+            if (!reduced && 'IntersectionObserver' in window) {
+                var sweepDone = false;
+                var xio = new IntersectionObserver(function(entries){
+                    if (sweepDone || userTouched || !entries[0].isIntersecting) return;
+                    sweepDone = true;
+                    xio.disconnect();
+                    var start = performance.now(), dur = 1150;
+                    function animSweep(now){
+                        if (userTouched || xStage.classList.contains('is-pins')) return;
+                        var t = Math.min(1, (now - start) / dur);
+                        var wave = Math.sin(t * Math.PI * 2) * 16 * (1 - t * 0.45);
+                        setXray(48 + wave);
+                        if (t < 1) requestAnimationFrame(animSweep);
+                        else setXray(48);
+                    }
+                    setTimeout(function(){ requestAnimationFrame(animSweep); }, 260);
+                }, { threshold: 0.45 });
+                xio.observe(xStage);
+            }
+
             var mbtns = document.querySelectorAll('[data-tsfx-xmode]');
             mbtns.forEach(function(b){
                 b.addEventListener('click', function(){
@@ -1099,7 +1244,6 @@ add_action('wp_footer', function () {
                 });
             });
 
-            // 5 Verified Engineering Hotspots
             var pinsData = [
                 {
                     badge: 'Stage 01 • High-Iron Groundwater',
@@ -1107,7 +1251,7 @@ add_action('wp_footer', function () {
                     desc: 'Groundwater in West Bengal and Assam often carries heavy iron (>1.5 ppm) that clogs ordinary filters fast. Our self-cleaning multiport vessel flushes itself automatically, dropping iron below 0.5 ppm and doubling membrane life.',
                     img: IMG + 'auto-backwash-irf-200lph.webp',
                     stat: 'Fe >1.5 ppm → <0.5 ppm',
-                    sub: '200–300 LPH scheduled auto-backwash & rinse'
+                    sub: '200–300 LPH scheduled auto-backwash & rinse • Click to zoom'
                 },
                 {
                     badge: 'Stage 02 • Membrane Purification',
@@ -1115,7 +1259,7 @@ add_action('wp_footer', function () {
                     desc: 'Engineered to cut tough borewell TDS (600+ ppm down to 25 ppm) or deliver mineral-retaining Ultrafiltration—sized accurately to raw water quality so recovery stays high and scaling stays low.',
                     img: IMG + 'solar-ro-1000-lpd-skid.webp',
                     stat: '600+ ppm → 25 ppm TDS',
-                    sub: 'Modular 50–300 LPH (250–1,250 LPD) trains'
+                    sub: 'Modular 50–300 LPH (250–1,250 LPD) trains • Click to zoom'
                 },
                 {
                     badge: 'Stage 03 • Water Autonomy Architecture',
@@ -1123,7 +1267,7 @@ add_action('wp_footer', function () {
                     desc: 'Instead of expensive battery banks that die every 2–3 years, we store clean water in elevated tanks from sunrise to sunset—slashing lifecycle cost for rural communities, schools, and remote sites.',
                     img: IMG + 'solar-pv-water-autonomy-array.webp',
                     stat: '0 Batteries • 0 Grid Power',
-                    sub: 'Direct solar-to-storage clean water reliability'
+                    sub: 'Direct solar-to-storage clean water reliability • Click to zoom'
                 },
                 {
                     badge: 'Stage 04 • Automated Safety',
@@ -1131,7 +1275,7 @@ add_action('wp_footer', function () {
                     desc: 'Integrated tank float switches automatically shut off feed pumps when permeate or chiller reservoirs are full—preventing overflow waste and protecting pumps from dry-run burnout.',
                     img: IMG + 'chiller-float-level-assembly.webp',
                     stat: '100% Automated Cutoff',
-                    sub: 'Built into canteen chiller & solar storage tanks'
+                    sub: 'Built into canteen chiller & solar storage tanks • Click to zoom'
                 },
                 {
                     badge: 'Stage 05 • Built in Kolkata',
@@ -1139,12 +1283,14 @@ add_action('wp_footer', function () {
                     desc: 'Every cabinet and skid is fabricated, manifolded, wired, and hydro-tested at our Maheshtala facility near Kolkata before dispatch—cutting site installation time to days, not weeks.',
                     img: IMG + 'inside-1250-lpd-swtp-manifold.webp',
                     stat: 'Factory Pressure-Tested',
-                    sub: 'Serviceable layout with local spare parts support'
+                    sub: 'Serviceable layout with local spare parts support • Click to zoom'
                 }
             ];
 
             var pinNodes = document.querySelectorAll('[data-tsfx-pin]');
+            var inspContent = document.getElementById('tsfxInspContent');
             var inspImg = document.getElementById('tsfxInspImg');
+            var inspThumb = document.getElementById('tsfxInspThumb');
             var inspTitle = document.getElementById('tsfxInspTitle');
             var inspBadge = document.getElementById('tsfxInspBadge');
             var inspDesc = document.getElementById('tsfxInspDesc');
@@ -1161,14 +1307,13 @@ add_action('wp_footer', function () {
                 inspImg.src = d.img;
                 inspStat.textContent = d.stat;
                 inspSub.textContent = d.sub;
+                replayAnim(inspContent, 'tsfx-swap-in');
             }
             pinNodes.forEach(function(n){
-                n.addEventListener('click', function(){
-                    selectPin(parseInt(n.dataset.tsfxPin, 10) || 0);
-                });
+                n.addEventListener('click', function(){ selectPin(parseInt(n.dataset.tsfxPin, 10) || 0); });
             });
-            if (inspImg) {
-                inspImg.addEventListener('click', function(){
+            if (inspThumb) {
+                inspThumb.addEventListener('click', function(){
                     openZoom(inspImg.src, inspTitle.textContent, inspBadge.textContent, inspDesc.textContent, inspStat.textContent);
                 });
             }
@@ -1179,7 +1324,7 @@ add_action('wp_footer', function () {
             }
         }
 
-        // 3. LIVE ANIMATED WATER TRANSFORMATION SIMULATOR
+        // 3. LIVE ANIMATED WATER TRANSFORMATION SIMULATOR WITH FLUID STATE SWAPS
         var simTabs = document.querySelectorAll('[data-tsfx-sim]');
         if (simTabs.length) {
             var sims = {
@@ -1188,7 +1333,7 @@ add_action('wp_footer', function () {
                     foot: 'Automated self-backwash removes dissolved iron without manual valve labor',
                     g1v: '2.4 → <0.2 ppm', g1s: 'Clear, stain-free IS 10500 potable water',
                     g2v: '200–500 LPH', g2s: 'Modular FRP / stainless skid footprint',
-                    g3v: 'Auto-Backwash', g3s: 'Scheduled self-rinse extends membrane life',
+                    g3v: 'Auto-Rinse', g3s: 'Scheduled self-backwash extends filter life',
                     img: IMG + 'auto-backwash-irf-200lph.webp', pill: 'Bengal & Assam Proof',
                     title: '200 LPH Auto-Backwash IRF + UF Train',
                     desc: 'Built specifically for high-iron West Bengal & Assam groundwater belts. Eliminates yellow rust staining, metallic odor, and downstream RO/UF fouling automatically.',
@@ -1198,7 +1343,7 @@ add_action('wp_footer', function () {
                     n1: 'TDS 650+ ppm', n2: 'Media + Micron', n3: '150 LPH Solar RO', n4: 'TDS ~25 ppm',
                     foot: 'High-recovery solar or grid RO drops salty borewell water down to crisp drinking purity',
                     g1v: '650 → 25 ppm', g1s: 'Verified 96%+ dissolved-salt reduction',
-                    g2v: '150–1,000+ LPH', g2s: 'Paired with 1,000 Ltr permeate storage',
+                    g2v: '150–1,000 LPH', g2s: 'Paired with 1,000 Ltr permeate storage',
                     g3v: 'Dawn-to-Dusk', g3s: 'Low power bill with optional solar PV drive',
                     img: IMG + 'ps-group-150-lph-solar-ro.webp', pill: 'P S Group Rajarhat • 2024',
                     title: '150 LPH Solar RO + 1,000 Ltr Permeate Tank',
@@ -1206,7 +1351,7 @@ add_action('wp_footer', function () {
                     link: BASE + 'ro/'
                 },
                 offgrid: {
-                    n1: 'Off-Grid Source', n2: 'Solar PV + 24VDC', n3: 'UF + UV + RWH', n4: 'Safe Village Water',
+                    n1: 'Off-Grid Source', n2: 'Solar PV + 24VDC', n3: 'UF + UV + RWH', n4: 'Safe Water',
                     foot: 'Water Autonomy architecture stores clean water in tanks—zero recurring battery replacement costs',
                     g1v: '0 kWh Grid', g1s: '100% solar-powered with rainwater recharge',
                     g2v: '100–650 LPD+', g2s: 'Scales from schools to village schemes',
@@ -1243,11 +1388,15 @@ add_action('wp_footer', function () {
                 document.getElementById('tsfxG2S').textContent = s.g2s;
                 document.getElementById('tsfxG3V').textContent = s.g3v;
                 document.getElementById('tsfxG3S').textContent = s.g3s;
-                document.getElementById('tsfxSimImg').src = s.img;
+                var simImg = document.getElementById('tsfxSimImg');
+                simImg.src = s.img;
                 document.getElementById('tsfxSimPill').textContent = s.pill;
                 document.getElementById('tsfxSimTitle').textContent = s.title;
                 document.getElementById('tsfxSimDesc').textContent = s.desc;
                 document.getElementById('tsfxSimLink').href = s.link;
+                replayAnim(document.getElementById('tsfxGaugesWrap'), 'tsfx-swap-in');
+                replayAnim(document.getElementById('tsfxSimCopy'), 'tsfx-swap-in');
+                replayAnim(simImg, 'tsfx-img-fade');
             }
             simTabs.forEach(function(b){ b.addEventListener('click', function(){ loadSim(b.dataset.tsfxSim); }); });
             document.getElementById('tsfxSimPhoto').addEventListener('click', function(){
@@ -1258,7 +1407,7 @@ add_action('wp_footer', function () {
             });
         }
 
-        // 4. INTERACTIVE EASTERN & NE INDIA DEPLOYMENT MAP
+        // 4. INTERACTIVE EASTERN & NE INDIA DEPLOYMENT MAP + DYNAMIC RETICLE HALO
         var mapPins = document.querySelectorAll('.tsfx-mpin');
         if (mapPins.length) {
             var sites = [
@@ -1316,7 +1465,13 @@ add_action('wp_footer', function () {
 
             var mdImg = document.getElementById('tsfxMdImg');
             var mdFall = document.getElementById('tsfxMdFallback');
-            function showSite(id){
+            var mdCopy = document.getElementById('tsfxMdCopy');
+            var halo = document.getElementById('tsfxActiveHalo');
+            var activeSiteId = 0;
+
+            function showSite(id, pinEl){
+                if (id === activeSiteId && pinEl) return;
+                activeSiteId = id;
                 var s = sites[id] || sites[0];
                 document.getElementById('tsfxMdLoc').textContent = s.loc;
                 document.getElementById('tsfxMdTitle').textContent = s.title;
@@ -1324,31 +1479,42 @@ add_action('wp_footer', function () {
                 document.getElementById('tsfxMdCap').textContent = s.cap;
                 document.getElementById('tsfxMdOem').textContent = s.oem;
                 document.getElementById('tsfxMdLink').href = s.link;
+                if (halo) {
+                    var targetPin = pinEl || document.querySelector('.tsfx-mpin[data-tsfx-mid="' + id + '"]');
+                    if (targetPin) halo.style.transform = 'translate(' + targetPin.dataset.x + 'px,' + targetPin.dataset.y + 'px)';
+                }
                 if (s.img) {
                     mdImg.src = s.img; mdImg.style.display = 'block'; mdFall.style.display = 'none';
+                    replayAnim(mdImg, 'tsfx-img-fade');
                 } else {
                     mdImg.style.display = 'none'; mdFall.style.display = 'flex';
                     document.getElementById('tsfxMdFallTag').textContent = s.tag || 'Commissioned';
                     document.getElementById('tsfxMdFallMetric').textContent = s.metric || s.cap;
                     document.getElementById('tsfxMdFallSub').textContent = s.loc;
+                    replayAnim(mdFall, 'tsfx-swap-in');
                 }
+                replayAnim(mdCopy, 'tsfx-swap-in');
             }
             mapPins.forEach(function(p){
-                p.addEventListener('click', function(){ showSite(parseInt(p.dataset.tsfxMid, 10) || 0); });
-                p.addEventListener('mouseenter', function(){ if (fine) showSite(parseInt(p.dataset.tsfxMid, 10) || 0); });
+                p.addEventListener('click', function(){ showSite(parseInt(p.dataset.tsfxMid, 10) || 0, p); });
+                p.addEventListener('mouseenter', function(){ if (fine) showSite(parseInt(p.dataset.tsfxMid, 10) || 0, p); });
+            });
+            document.getElementById('tsfxMdMedia').addEventListener('click', function(){
+                var s = sites[activeSiteId];
+                if (s && s.img) openZoom(s.img, s.title, s.loc, s.desc, s.cap);
             });
             document.querySelectorAll('[data-tsfx-mcat]').forEach(function(btn){
                 btn.addEventListener('click', function(){
                     document.querySelectorAll('[data-tsfx-mcat]').forEach(function(x){ x.classList.remove('active'); });
                     btn.classList.add('active');
                     var f = btn.dataset.tsfxMcat;
-                    var firstMatch = null;
+                    var firstPin = null;
                     mapPins.forEach(function(p){
                         var show = f === 'all' || p.dataset.tsfxMcat === f;
                         p.classList.toggle('dim', !show);
-                        if (show && firstMatch === null) firstMatch = parseInt(p.dataset.tsfxMid, 10);
+                        if (show && !firstPin) firstPin = p;
                     });
-                    if (firstMatch !== null) showSite(firstMatch);
+                    if (firstPin) showSite(parseInt(firstPin.dataset.tsfxMid, 10) || 0, firstPin);
                 });
             });
             document.getElementById('tsfxMdQuote').addEventListener('click', function(){
@@ -1362,6 +1528,21 @@ add_action('wp_footer', function () {
                 openZoom(item.dataset.tsfgSrc, item.dataset.tsfgTitle, item.dataset.tsfgLoc, item.dataset.tsfgSpec, item.dataset.tsfgBadge);
             });
         });
+
+        // 6. SUBTLE MAGNETIC CURSOR PHYSICS ON PRIMARY CTAS (DESKTOP FINE POINTER)
+        if (fine && !reduced) {
+            document.querySelectorAll('.tsh-btn-glow, .tsmn-cta, .tsfx-mag').forEach(function(btn){
+                btn.addEventListener('pointermove', function(e){
+                    var r = btn.getBoundingClientRect();
+                    var dx = ((e.clientX - r.left) / r.width - 0.5) * 7;
+                    var dy = ((e.clientY - r.top) / r.height - 0.5) * 5;
+                    btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+                });
+                btn.addEventListener('pointerleave', function(){
+                    btn.style.transform = '';
+                });
+            });
+        }
     })();
     </script>
     <?php
