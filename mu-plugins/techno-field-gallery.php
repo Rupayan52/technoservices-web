@@ -208,43 +208,39 @@ add_action('wp_head', function () {
 add_filter('the_content', function ($content) {
     if (is_admin() || !is_main_query() || !in_the_loop()) return $content;
 
-    // 1. HOMEPAGE (ID 6): 3-Card Live Field Proof Strip nested directly inside the Sustainability Banner section
+    // 1. HOMEPAGE (ID 6): 3-Card Live Field Proof Strip cleanly beneath the Sustainability Banner
     if (is_front_page() || is_page(6)) {
         ob_start(); ?>
-        <div class="tsfg-home-wrap">
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:24px 0 14px;">
-                <div style="font-size:12px;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:#6ee7b7;">Commissioned Field Proof &bull; Tap Any Unit to Inspect</div>
-                <a href="<?php echo esc_url(home_url('/renewable-energy-products/')); ?>" style="font-size:13px;font-weight:700;color:#ffffff;text-decoration:none;">View All Solar Water Systems &rarr;</a>
+        <div class="tsfg-home-wrap" style="margin-top:26px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 16px;">
+                <div style="font-size:12px;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:#0f766e;">Commissioned Field Proof &bull; Tap Any Unit to Inspect</div>
+                <a href="<?php echo esc_url(home_url('/renewable-energy-products/')); ?>" style="font-size:13.5px;font-weight:700;color:#0284c7;text-decoration:none;">View All Solar Water Systems &rarr;</a>
             </div>
             <div class="tsfg-grid-3">
                 <?php
-                echo tsfg_render_card('paruldanga-training-main', 'tsfg-card-dark');
-                echo tsfg_render_card('solar-ro-1000', 'tsfg-card-dark');
-                echo tsfg_render_card('irf-200-auto', 'tsfg-card-dark');
+                echo tsfg_render_card('paruldanga-training-main');
+                echo tsfg_render_card('solar-ro-1000');
+                echo tsfg_render_card('irf-200-auto');
                 ?>
             </div>
         </div>
         <?php
         $home_strip = ob_get_clean();
-        if (strpos($content, '<!-- TS_BRAND_GROWTH_SLOT -->') !== false) {
-            // Insert neatly right before the closing of the eco-banner section or before TS_BRAND_GROWTH_SLOT
-            $pos = strpos($content, '<!-- TS_BRAND_GROWTH_SLOT -->');
-            $banner_end = strrpos(substr($content, 0, $pos), '</div>');
-            if ($banner_end !== false && strpos($content, 'tsh-eco-banner') !== false) {
-                $eco_pos = strpos($content, '<div class="tsh-eco-banner">');
-                $sec_end = strpos($content, '</section>', $eco_pos);
-                if ($sec_end !== false) {
-                    $container_end = strrpos(substr($content, 0, $sec_end), '</div>');
-                    if ($container_end !== false) {
-                        return substr($content, 0, $container_end) . "
+        $eco_pos = strpos($content, 'tsh-eco-banner');
+        if ($eco_pos !== false) {
+            $sec_end = strpos($content, '</section>', $eco_pos);
+            if ($sec_end !== false) {
+                $container_end = strrpos(substr($content, 0, $sec_end), '</div>');
+                if ($container_end !== false) {
+                    return substr($content, 0, $container_end) . "
 " . $home_strip . "
 " . substr($content, $container_end);
-                    }
                 }
             }
         }
-        return $content;
+        return $content . '<section class="tsh-sec" style="padding-top:0;"><div class="tsh-container">' . $home_strip . '</div></section>';
     }
+
 
     // 2. RENEWABLE ENERGY / SMART WATER (ID 1925): Replace text-only Flagship block with full Visual Equipment + 8-Client Proof Showcase
     if (is_page(1925) || is_page('renewable-energy-products')) {
@@ -419,7 +415,7 @@ add_filter('the_content', function ($content) {
     }
 
     return $content;
-}, 125);
+}, 999);
 
 add_action('wp_footer', function () {
     if (is_admin() || !tsfg_is_target_page()) return;
