@@ -30,11 +30,11 @@ add_filter('the_content', function ($content) {
             .tsih-case h3{margin:0;font-size:16.5px;font-weight:800;color:#1E262D}
             .tsih-row{font-size:13.3px;line-height:1.55;color:#515355;margin:0}
             .tsih-out{background:#F9F6F0;border-left:3px solid #2E5775;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:700;color:#243442;margin-top:auto}
-            .tsih-princ{border-radius:22px;padding:34px 32px;background:linear-gradient(135deg,#0b1120 0%,#243442 58%,#2E5775 130%);color:#fff;display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:center}
+            .tsih-princ{border-radius:22px;padding:34px 32px;background:linear-gradient(135deg,#1B2228 0%,#243442 58%,#2E5775 130%);color:#fff;display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:center}
             .tsih-princ h2{margin:0 0 10px;font-size:clamp(22px,2.8vw,30px);font-weight:800;color:#fff!important}
             .tsih-princ p{margin:0 0 18px;font-size:14.5px;color:#F4EFE6!important;line-height:1.65}
             .tsih-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-            .tsih-m{background:rgba(255,255,255,.09);border:1px solid rgba(147,197,253,.24);border-radius:14px;padding:16px}
+            .tsih-m{background:rgba(255,255,255,.09);border:1px solid rgba(201,164,114,.24);border-radius:14px;padding:16px}
             .tsih-m strong{display:block;font-size:20px;font-weight:800;color:#C9A472;margin-bottom:4px}
             .tsih-m span{font-size:12.5px;color:#E5DFD5;line-height:1.4;display:block}
             .tsih-btn-w{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#243442!important;border:none;border-radius:10px;padding:12px 20px;font-size:14px;font-weight:800;text-decoration:none!important;cursor:pointer}
@@ -58,7 +58,7 @@ add_filter('the_content', function ($content) {
 
             <div class="tsih-princ">
                 <div>
-                    <div class="tsih-kicker" style="color:#93c5fd;background:rgba(147,197,253,.14);border-color:rgba(147,197,253,.3);">For Global &amp; Domestic Technology Providers</div>
+                    <div class="tsih-kicker" style="color:#C9A472;background:rgba(201,164,114,.14);border-color:rgba(201,164,114,.3);">For Global &amp; Domestic Technology Providers</div>
                     <h2>Partner With an Established Eastern &amp; North-East India Engineering Organization</h2>
                     <p>Backed by a dedicated multidisciplinary team—not a single-person brokerage—Techno Services brings OEM principals immediate access to PSU, Defence, Heavy Industry, and Infrastructure buyers backed by Maheshtala Works and local field service.</p>
                     <div style="display:flex;flex-wrap:wrap;gap:10px;">
