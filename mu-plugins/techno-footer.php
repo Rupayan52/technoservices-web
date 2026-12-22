@@ -21,10 +21,10 @@ add_action('wp_head', function () {
         #ts-footer {
             position: relative;
             background:
-                radial-gradient(circle at 12% 15%, rgba(14, 165, 233, 0.12) 0%, transparent 40%),
-                radial-gradient(circle at 88% 80%, rgba(16, 185, 129, 0.10) 0%, transparent 42%),
+                radial-gradient(circle at 12% 15%, rgba(74, 121, 150, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 88% 80%, rgba(72, 130, 110, 0.10) 0%, transparent 42%),
                 linear-gradient(180deg, #091224 0%, #050a14 100%);
-            color: #cbd5e1;
+            color: #D2C9BC;
             font-family: inherit;
             overflow: hidden;
             margin-top: 0;
@@ -37,7 +37,7 @@ add_action('wp_head', function () {
             display: block;
             height: 3.5px;
             width: 100%;
-            background: linear-gradient(90deg, #0284c7, #0ea5e9, #10b981, #f59e0b, #0284c7);
+            background: linear-gradient(90deg, #31607D, #4A7996, #48826E, #C48A47, #31607D);
             background-size: 220% 100%;
             animation: tsFootSpectrum 8s linear infinite;
         }
@@ -77,7 +77,7 @@ add_action('wp_head', function () {
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            box-shadow: 0 4px 16px rgba(14, 165, 233, 0.25);
+            box-shadow: 0 4px 16px rgba(74, 121, 150, 0.25);
             overflow: hidden;
         }
         .tsf-logo-wrap img {
@@ -96,13 +96,13 @@ add_action('wp_head', function () {
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: #38bdf8;
+            color: #7EA4BC;
             margin-top: 2px;
         }
         .tsf-desc {
             font-size: 13.5px;
             line-height: 1.65;
-            color: #94a3b8;
+            color: #8B857C;
             margin: 0 0 18px;
         }
         .tsf-offices {
@@ -110,10 +110,10 @@ add_action('wp_head', function () {
             gap: 10px;
             font-size: 12.8px;
             line-height: 1.55;
-            color: #cbd5e1;
+            color: #D2C9BC;
         }
         .tsf-office strong {
-            color: #38bdf8;
+            color: #7EA4BC;
             font-weight: 700;
         }
         .tsf-contact-links {
@@ -130,15 +130,15 @@ add_action('wp_head', function () {
             border-radius: 8px;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(148, 163, 184, 0.18);
-            color: #f8fafc !important;
+            color: #FAF8F4 !important;
             text-decoration: none !important;
             font-size: 12.5px;
             font-weight: 600;
             transition: all .2s ease;
         }
         .tsf-contact-pill:hover {
-            background: rgba(14, 165, 233, 0.2);
-            border-color: #38bdf8;
+            background: rgba(74, 121, 150, 0.2);
+            border-color: #7EA4BC;
         }
 
         /* Headings & Lists */
@@ -157,7 +157,7 @@ add_action('wp_head', function () {
             content: "";
             width: 14px;
             height: 2px;
-            background: #38bdf8;
+            background: #7EA4BC;
             border-radius: 2px;
         }
         .tsf-list {
@@ -172,18 +172,18 @@ add_action('wp_head', function () {
             gap: 8px 14px;
         }
         .tsf-list a {
-            color: #cbd5e1 !important;
+            color: #D2C9BC !important;
             text-decoration: none !important;
             font-size: 13.5px;
             transition: color .18s ease, padding-left .18s ease;
             display: inline-block;
         }
         .tsf-list a:hover {
-            color: #38bdf8 !important;
+            color: #7EA4BC !important;
             padding-left: 4px;
         }
         .tsf-list a.tsf-eco-link {
-            color: #34d399 !important;
+            color: #5E9A84 !important;
             font-weight: 700;
         }
 
@@ -199,15 +199,15 @@ add_action('wp_head', function () {
             border-radius: 6px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(148, 163, 184, 0.18);
-            color: #e2e8f0 !important;
+            color: #E5DFD5 !important;
             text-decoration: none !important;
             font-size: 12px;
             font-weight: 600;
             transition: all .2s ease;
         }
         .tsf-oem-chip:hover {
-            background: #0284c7;
-            border-color: #0284c7;
+            background: #31607D;
+            border-color: #31607D;
             color: #ffffff !important;
         }
 
@@ -221,7 +221,7 @@ add_action('wp_head', function () {
             align-items: center;
             gap: 12px;
             font-size: 12.8px;
-            color: #64748b;
+            color: #69665F;
         }
         .tsf-bottom-links {
             display: flex;
@@ -229,12 +229,12 @@ add_action('wp_head', function () {
             gap: 18px;
         }
         .tsf-bottom-links a {
-            color: #94a3b8 !important;
+            color: #8B857C !important;
             text-decoration: none !important;
             font-weight: 600;
         }
         .tsf-bottom-links a:hover {
-            color: #38bdf8 !important;
+            color: #7EA4BC !important;
         }
 
         @media (max-width: 1024px) {
@@ -248,7 +248,7 @@ add_action('wp_head', function () {
         }
     
         /* FOOTER CONTRAST FIX */
-        #ts-footer, #ts-footer p, #ts-footer div{color:#cbd5e1}
+        #ts-footer, #ts-footer p, #ts-footer div{color:#D2C9BC}
     </style>
     <?php
 }, 92);
@@ -285,7 +285,7 @@ add_action('wp_footer', function () {
                     </div>
                     <div class="tsf-contact-links">
                         <a class="tsf-contact-pill" href="tel:+919831690211">📞 +91 98316 90211 / 96742 17718</a>
-                        <a class="tsf-contact-pill" href="https://www.linkedin.com/company/techno-services-engineering-systems-private-limited/home/" target="_blank" rel="noopener noreferrer" style="background:rgba(10,102,194,0.28);border-color:#38bdf8;">in LinkedIn</a>
+                        <a class="tsf-contact-pill" href="https://www.linkedin.com/company/techno-services-engineering-systems-private-limited/home/" target="_blank" rel="noopener noreferrer" style="background:rgba(10,102,194,0.28);border-color:#7EA4BC;">in LinkedIn</a>
                         <a class="tsf-contact-pill" href="tel:03335101659">☎️ 033 3510 1659</a>
                         <a class="tsf-contact-pill" href="mailto:enquiry@technoservicesengineering.com">✉️ enquiry@technoservicesengineering.com</a>
                     </div>
@@ -355,7 +355,7 @@ add_action('wp_footer', function () {
                         <li><a href="<?php echo esc_url("$base/product/sewage-treatment-plant-2/"); ?>">STP Plants</a></li>
                         <li><a href="<?php echo esc_url("$base/product/effluent-treatment-plant-2/"); ?>">ETP Plants</a></li>
                         <li><a href="<?php echo esc_url("$base/product/solar-power-wtp/"); ?>">Solar Power WTP</a></li>
-                        <li><a href="<?php echo esc_url("$base/all-products/"); ?>" style="color:#38bdf8 !important;font-weight:700;">All Products →</a></li>
+                        <li><a href="<?php echo esc_url("$base/all-products/"); ?>" style="color:#7EA4BC !important;font-weight:700;">All Products →</a></li>
                     </ul>
                 </div>
             </div>

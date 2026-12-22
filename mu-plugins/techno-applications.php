@@ -10,7 +10,7 @@ function ts_get_application_pages() {
     return [
         // ================= PUMPING VERTICAL =================
         1895 => [
-            'group' => 'pumping', 'is_hub' => true, 'accent' => '#0284c7', 'accent_dark' => '#0c4a6e',
+            'group' => 'pumping', 'is_hub' => true, 'accent' => '#31607D', 'accent_dark' => '#0c4a6e',
             'kicker' => 'Core Engineering Vertical • Pumping Systems',
             'title' => 'Industrial & Commercial Pumping Solutions',
             'subtitle' => 'From 650 HP HT mine de-watering and 485 HP barge-mounted river intakes to whisper-quiet IE5 hydro-pneumatic boosters—engineered end-to-end for zero-cavitation reliability.',
@@ -33,7 +33,7 @@ function ts_get_application_pages() {
             'oems' => ['Grundfos' => '/grundfos/', 'SAM Turbo' => '/sam-turbo-industry-pvt-ltd/', 'Aqua Machineries' => '/aqua-machineries-pvt-ltd/']
         ],
         1904 => [
-            'group' => 'pumping', 'accent' => '#0284c7', 'accent_dark' => '#0c4a6e',
+            'group' => 'pumping', 'accent' => '#31607D', 'accent_dark' => '#0c4a6e',
             'kicker' => 'Pumping Applications • Raw Water Intake',
             'title' => 'River & Raw Water Intake Pumping Systems',
             'subtitle' => 'Heavy-duty vertical turbine, pontoon, and barge-mounted intake stations engineered to handle seasonal water-level swings, silt loads, and continuous 24×7 plant feed.',
@@ -56,7 +56,7 @@ function ts_get_application_pages() {
             'oems' => ['SAM Turbo' => '/sam-turbo-industry-pvt-ltd/', 'Aqua Machineries' => '/aqua-machineries-pvt-ltd/']
         ],
         1906 => [
-            'group' => 'pumping', 'accent' => '#0369a1', 'accent_dark' => '#0f172a',
+            'group' => 'pumping', 'accent' => '#264D66', 'accent_dark' => '#1E262D',
             'kicker' => 'Pumping Applications • Abrasive Media',
             'title' => 'Heavy-Duty Slurry & Ash Handling Pumps',
             'subtitle' => 'Built for power plants, steel mills, and mineral processing—delivering maximum wear life against high-density, abrasive, and corrosive slurries.',
@@ -79,7 +79,7 @@ function ts_get_application_pages() {
             'oems' => ['SAM Turbo' => '/sam-turbo-industry-pvt-ltd/', 'Premium Transmission' => '/premium/']
         ],
         1908 => [
-            'group' => 'pumping', 'accent' => '#0284c7', 'accent_dark' => '#0f172a',
+            'group' => 'pumping', 'accent' => '#31607D', 'accent_dark' => '#1E262D',
             'kicker' => 'Pumping Applications • Mining & Quarries',
             'title' => 'High-Head Mine De-Watering Systems',
             'subtitle' => 'Engineered to keep open-cast and underground mines dry during peak monsoon surges—featuring pontoon-mounted HT submersibles and corrosion-resistant multistage units.',
@@ -102,7 +102,7 @@ function ts_get_application_pages() {
             'oems' => ['Aqua Machineries' => '/aqua-machineries-pvt-ltd/', 'Bharat Bijlee' => '/bharat-bijlee/']
         ],
         1910 => [
-            'group' => 'pumping', 'accent' => '#0284c7', 'accent_dark' => '#0c4a6e',
+            'group' => 'pumping', 'accent' => '#31607D', 'accent_dark' => '#0c4a6e',
             'kicker' => 'Pumping Applications • Commercial & High-Rise',
             'title' => 'IE5 Smart Hydropneumatic Booster Systems',
             'subtitle' => 'Constant-pressure, VFD-controlled multi-pump booster skids for luxury hotels, high-rise townships, hospitals, and IT parks—eliminating overhead tank loads and pressure drops.',
@@ -125,7 +125,7 @@ function ts_get_application_pages() {
             'oems' => ['Grundfos' => '/grundfos/']
         ],
         1912 => [
-            'group' => 'pumping', 'accent' => '#0284c7', 'accent_dark' => '#0c4a6e',
+            'group' => 'pumping', 'accent' => '#31607D', 'accent_dark' => '#0c4a6e',
             'kicker' => 'Pumping Applications • Commercial MEP',
             'title' => 'HVAC Chilled & Condenser Water Pumps',
             'subtitle' => 'Precision hydraulic circulation for primary/secondary chilled-water loops, cooling towers, and district cooling—engineered to prevent low Delta-T syndrome and cut chiller plant kW/TR.',
@@ -150,7 +150,7 @@ function ts_get_application_pages() {
 
         // ================= TREATMENT VERTICAL =================
         1897 => [
-            'group' => 'treatment', 'is_hub' => true, 'accent' => '#0f766e', 'accent_dark' => '#064e3b',
+            'group' => 'treatment', 'is_hub' => true, 'accent' => '#356B65', 'accent_dark' => '#064e3b',
             'kicker' => 'Core Engineering Vertical • Water & Wastewater',
             'title' => 'Customized Water & Wastewater Treatment Plants',
             'subtitle' => 'Closing the water loop for townships, industries, and defence garrisons—from 10 m³/hr potable WTPs and high-recovery RO plants to 1,200 KLD STPs and solar-powered systems.',
@@ -173,7 +173,7 @@ function ts_get_application_pages() {
             'oems' => ['Ion Exchange' => '/ion-exchange/', 'Smart Water & Solar' => '/renewable-energy-products/']
         ],
         1919 => [
-            'group' => 'treatment', 'accent' => '#0f766e', 'accent_dark' => '#064e3b',
+            'group' => 'treatment', 'accent' => '#356B65', 'accent_dark' => '#064e3b',
             'kicker' => 'Treatment Applications • Potable & Process Water',
             'title' => 'Water Treatment Plants (WTP)',
             'subtitle' => 'Multi-stage clarification, iron removal, softening, and ultrafiltration plants engineered to convert borewell, river, or municipal raw water into crystal-clear IS 10500 potable water.',
@@ -219,7 +219,7 @@ function ts_get_application_pages() {
             'oems' => ['Ion Exchange' => '/ion-exchange/', 'Grundfos' => '/grundfos/', 'Smart Water' => '/renewable-energy-products/']
         ],
         1923 => [
-            'group' => 'treatment', 'accent' => '#0f766e', 'accent_dark' => '#064e3b',
+            'group' => 'treatment', 'accent' => '#356B65', 'accent_dark' => '#064e3b',
             'kicker' => 'Treatment Applications • Circular Water',
             'title' => 'Sewage (STP) & Effluent Treatment Plants (ETP)',
             'subtitle' => 'Odor-free biological and physico-chemical treatment plants engineered to meet strict CPCB/NGT norms and turn 100% of wastewater into reusable water for HVAC, flushing, and green belts.',
@@ -244,7 +244,7 @@ function ts_get_application_pages() {
 
         // ================= POWER TRANSMISSION VERTICAL =================
         1899 => [
-            'group' => 'power', 'is_hub' => true, 'accent' => '#b45309', 'accent_dark' => '#0f172a',
+            'group' => 'power', 'is_hub' => true, 'accent' => '#b45309', 'accent_dark' => '#1E262D',
             'kicker' => 'Core Engineering Vertical • Drives & Efficiency',
             'title' => 'Power Transmission, Motors & Automation',
             'subtitle' => 'Complete electro-mechanical drive trains—from 11kV HT motors and heavy-duty planetary gearboxes to PLC/SCADA automation and ultrasonic pumping energy audits.',
@@ -267,7 +267,7 @@ function ts_get_application_pages() {
             'oems' => ['Bharat Bijlee' => '/bharat-bijlee/', 'Marathon Electric' => '/marathon-motors/', 'Premium Transmission' => '/premium/']
         ],
         1931 => [
-            'group' => 'power', 'accent' => '#b45309', 'accent_dark' => '#0f172a',
+            'group' => 'power', 'accent' => '#b45309', 'accent_dark' => '#1E262D',
             'kicker' => 'Power Transmission • High Voltage Drives',
             'title' => 'High Tension (HT) Electric Motors',
             'subtitle' => '3.3 kV, 6.6 kV, and 11 kV squirrel-cage and slip-ring HT motors engineered for cement mills, steel plants, power-station auxiliaries, and high-head mine de-watering.',
@@ -290,7 +290,7 @@ function ts_get_application_pages() {
             'oems' => ['Marathon Electric' => '/marathon-motors/', 'Bharat Bijlee' => '/bharat-bijlee/']
         ],
         1933 => [
-            'group' => 'power', 'accent' => '#b45309', 'accent_dark' => '#0f172a',
+            'group' => 'power', 'accent' => '#b45309', 'accent_dark' => '#1E262D',
             'kicker' => 'Power Transmission • Low Voltage Drives',
             'title' => 'Low Tension (LT) & IE3/IE4 Efficiency Motors',
             'subtitle' => 'High-efficiency safe-area, flameproof (Ex d), and inverter-duty LT motors engineered to slash industrial electricity costs with drop-in IEC frame compatibility.',
@@ -313,7 +313,7 @@ function ts_get_application_pages() {
             'oems' => ['Bharat Bijlee' => '/bharat-bijlee/', 'Marathon Electric' => '/marathon-motors/']
         ],
         1935 => [
-            'group' => 'power', 'accent' => '#2563eb', 'accent_dark' => '#0f172a',
+            'group' => 'power', 'accent' => '#31607D', 'accent_dark' => '#1E262D',
             'kicker' => 'Power Transmission • Smart Controls',
             'title' => 'Pumping & Water Plant Automation (PLC / SCADA / VFD)',
             'subtitle' => 'Transform manual pump rooms and water plants into autonomous, remotely monitored smart assets—reducing operator error, energy waste, and unplanned breakdowns.',
@@ -336,7 +336,7 @@ function ts_get_application_pages() {
             'oems' => ['Grundfos' => '/grundfos/', 'Bharat Bijlee' => '/bharat-bijlee/']
         ],
         1937 => [
-            'group' => 'power', 'accent' => '#059669', 'accent_dark' => '#064e3b',
+            'group' => 'power', 'accent' => '#3B705E', 'accent_dark' => '#064e3b',
             'kicker' => 'Advisory & Retention • Guaranteed ROI',
             'title' => 'Pumping & Plant Energy Audits',
             'subtitle' => 'Pumping systems consume up to 25% of industrial & commercial electricity—and most run 20%–40% below peak efficiency. Our non-intrusive ultrasonic audits pinpoint exact kWh waste and payback.',
@@ -359,7 +359,7 @@ function ts_get_application_pages() {
             'oems' => ['Grundfos' => '/grundfos/', 'Bharat Bijlee' => '/bharat-bijlee/']
         ],
         1765 => [
-            'group' => 'power', 'accent' => '#b45309', 'accent_dark' => '#0f172a',
+            'group' => 'power', 'accent' => '#b45309', 'accent_dark' => '#1E262D',
             'kicker' => 'Power Transmission • Mechanical Drives',
             'title' => 'Industrial Gearboxes & Fluid Couplings',
             'subtitle' => 'High-torque Helical, Bevel-Helical, Planetary, and Worm gearboxes paired with shock-absorbing Fluid Couplings—engineered for conveyors, crushers, cooling towers, and ash slurry drives.',
@@ -397,32 +397,32 @@ add_action('wp_head', function () {
         /* Fix Astra transparent header overlap & white-on-light-blue tagline across all Application pages */
         .site-header, .ast-primary-header-bar {
             background: rgba(255,255,255,0.98) !important;
-            box-shadow: 0 2px 16px rgba(15,23,42,0.07) !important;
+            box-shadow: 0 2px 16px rgba(30, 38, 45,0.07) !important;
             position: relative !important;
             z-index: 60 !important;
         }
-        .site-header *, .ast-primary-header-bar * { color: #0f172a !important; }
-        .ts-nav-highlight > a { color: #0f766e !important; }
+        .site-header *, .ast-primary-header-bar * { color: #1E262D !important; }
+        .ts-nav-highlight > a { color: #356B65 !important; }
         /* Hide redundant plain Astra title box & expand container cleanly */
         .entry-header, .ast-single-post-title { display: none !important; }
         .ast-separate-container .ast-article-single,
         .ast-separate-container #primary { background: transparent !important; padding: 0 !important; margin: 0 auto !important; box-shadow: none !important; }
 
         /* Application Suite Variables */
-        .tsa-wrap { --tsa-acc: <?php echo esc_attr($acc); ?>; --tsa-dark: <?php echo esc_attr($accd); ?>; max-width: 1220px; margin: 26px auto 64px; padding: 0 20px; font-family: inherit; color: #1e293b; box-sizing: border-box; }
+        .tsa-wrap { --tsa-acc: <?php echo esc_attr($acc); ?>; --tsa-dark: <?php echo esc_attr($accd); ?>; max-width: 1220px; margin: 26px auto 64px; padding: 0 20px; font-family: inherit; color: #2A333B; box-sizing: border-box; }
         .tsa-wrap * { box-sizing: border-box; }
 
         /* Sibling Quick-Switch Navigation Bar */
-        .tsa-subnav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
-        .tsa-subnav-lbl { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #64748b; margin-right: 6px; padding: 0 6px; }
-        .tsa-pill { font-size: 13px; font-weight: 600; color: #334155 !important; text-decoration: none !important; padding: 7px 14px; border-radius: 999px; background: #f8fafc; border: 1px solid #e2e8f0; transition: all .2s; }
+        .tsa-subnav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fff; border: 1px solid #E5DFD5; border-radius: 14px; padding: 10px 14px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(30, 38, 45,0.04); }
+        .tsa-subnav-lbl { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #69665F; margin-right: 6px; padding: 0 6px; }
+        .tsa-pill { font-size: 13px; font-weight: 600; color: #3A3F44 !important; text-decoration: none !important; padding: 7px 14px; border-radius: 999px; background: #FAF8F4; border: 1px solid #E5DFD5; transition: all .2s; }
         .tsa-pill:hover, .tsa-pill.active { background: var(--tsa-acc); color: #fff !important; border-color: var(--tsa-acc); }
 
         /* Architectural Blueprint Hero */
         .tsa-hero {
             position: relative; overflow: hidden; border-radius: 22px; padding: 58px 44px; margin-bottom: 44px; color: #fff;
-            background: linear-gradient(128deg, #0f172a 0%, var(--tsa-dark) 58%, var(--tsa-acc) 135%);
-            box-shadow: 0 24px 60px rgba(15,23,42,0.18);
+            background: linear-gradient(128deg, #1E262D 0%, var(--tsa-dark) 58%, var(--tsa-acc) 135%);
+            box-shadow: 0 24px 60px rgba(30, 38, 45,0.18);
         }
         .tsa-hero::before {
             content: ""; position: absolute; inset: 0; opacity: 0.14; pointer-events: none;
@@ -430,68 +430,68 @@ add_action('wp_head', function () {
             background-size: 36px 36px;
         }
         .tsa-hero-inner { position: relative; z-index: 2; max-width: 880px; }
-        .tsa-kicker { text-transform: uppercase; letter-spacing: 0.15em; font-size: 12px; font-weight: 800; color: #7dd3fc; margin-bottom: 12px; }
+        .tsa-kicker { text-transform: uppercase; letter-spacing: 0.15em; font-size: 12px; font-weight: 800; color: #C9A472; margin-bottom: 12px; }
         .tsa-hero h1 { font-size: clamp(30px, 4.2vw, 48px); font-weight: 800; line-height: 1.12; margin: 0 0 16px; color: #fff; letter-spacing: -0.025em; }
-        .tsa-hero p { font-size: 16.5px; line-height: 1.7; color: #e2e8f0; margin: 0 0 26px; max-width: 740px; }
+        .tsa-hero p { font-size: 16.5px; line-height: 1.7; color: #E5DFD5; margin: 0 0 26px; max-width: 740px; }
         .tsa-badges { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 28px; }
-        .tsa-hbadge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px); color: #f8fafc; font-size: 12.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; }
+        .tsa-hbadge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px); color: #FAF8F4; font-size: 12.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; }
 
         /* KPI Strip */
         .tsa-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 52px; }
-        .tsa-kpi { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid var(--tsa-acc); border-radius: 14px; padding: 22px; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
-        .tsa-kpi-val { font-size: 28px; font-weight: 800; color: #0f172a; line-height: 1.15; margin-bottom: 6px; }
-        .tsa-kpi-lbl { font-size: 13px; color: #64748b; font-weight: 600; }
+        .tsa-kpi { background: #fff; border: 1px solid #E5DFD5; border-top: 4px solid var(--tsa-acc); border-radius: 14px; padding: 22px; box-shadow: 0 6px 18px rgba(30, 38, 45,0.04); }
+        .tsa-kpi-val { font-size: 28px; font-weight: 800; color: #1E262D; line-height: 1.15; margin-bottom: 6px; }
+        .tsa-kpi-lbl { font-size: 13px; color: #69665F; font-weight: 600; }
 
         /* Section Titles */
         .tsa-sec { margin-bottom: 56px; }
         .tsa-sec-kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; font-weight: 800; color: var(--tsa-acc); margin-bottom: 6px; }
-        .tsa-h2 { font-size: 30px; font-weight: 800; color: #0f172a; margin: 0 0 12px; letter-spacing: -0.02em; }
-        .tsa-lead { font-size: 15.5px; color: #475569; line-height: 1.7; max-width: 780px; margin: 0 0 26px; }
+        .tsa-h2 { font-size: 30px; font-weight: 800; color: #1E262D; margin: 0 0 12px; letter-spacing: -0.02em; }
+        .tsa-lead { font-size: 15.5px; color: #515355; line-height: 1.7; max-width: 780px; margin: 0 0 26px; }
 
         /* Interactive Process Schematic */
         .tsa-flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
-        .tsa-step { text-align: left; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 20px; cursor: pointer; transition: all .22s ease; position: relative; }
-        .tsa-step:hover, .tsa-step.active { border-color: var(--tsa-acc); background: #f8fafc; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,23,42,0.07); }
-        .tsa-step.active { background: linear-gradient(135deg, #0f172a 0%, var(--tsa-dark) 100%); color: #fff; }
+        .tsa-step { text-align: left; background: #fff; border: 1.5px solid #E5DFD5; border-radius: 14px; padding: 20px; cursor: pointer; transition: all .22s ease; position: relative; }
+        .tsa-step:hover, .tsa-step.active { border-color: var(--tsa-acc); background: #FAF8F4; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(30, 38, 45,0.07); }
+        .tsa-step.active { background: linear-gradient(135deg, #1E262D 0%, var(--tsa-dark) 100%); color: #fff; }
         .tsa-step-num { font-size: 12px; font-weight: 800; color: var(--tsa-acc); margin-bottom: 6px; letter-spacing: 0.1em; }
-        .tsa-step.active .tsa-step-num { color: #7dd3fc; }
+        .tsa-step.active .tsa-step-num { color: #C9A472; }
         .tsa-step-ttl { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
         .tsa-step-desc { font-size: 13.5px; line-height: 1.55; opacity: 0.85; }
 
         /* Interactive Engineering Calculator Card */
-        .tsa-calc { background: linear-gradient(135deg, #0f172a 0%, #17253b 100%); color: #fff; border-radius: 18px; padding: 36px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 32px; align-items: center; }
+        .tsa-calc { background: linear-gradient(135deg, #1E262D 0%, #17253b 100%); color: #fff; border-radius: 18px; padding: 36px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 32px; align-items: center; }
         .tsa-sl-row { margin-bottom: 18px; }
-        .tsa-sl-hdr { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: #e2e8f0; margin-bottom: 8px; }
-        .tsa-sl-hdr span { color: #38bdf8; font-weight: 800; }
+        .tsa-sl-hdr { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: #E5DFD5; margin-bottom: 8px; }
+        .tsa-sl-hdr span { color: #7EA4BC; font-weight: 800; }
         .tsa-range { width: 100%; accent-color: var(--tsa-acc); cursor: pointer; }
         .tsa-calc-res { background: rgba(255,255,255,0.06); border: 1px solid rgba(125,211,252,0.28); border-radius: 14px; padding: 26px; }
         .tsa-res-big { font-size: 34px; font-weight: 800; color: #4ade80; line-height: 1.15; margin: 6px 0 8px; }
-        .tsa-res-sub { font-size: 14px; color: #cbd5e1; line-height: 1.6; margin-bottom: 18px; }
+        .tsa-res-sub { font-size: 14px; color: #D2C9BC; line-height: 1.6; margin-bottom: 18px; }
 
         /* Spec Matrix + Reference Split */
         .tsa-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
-        .tsa-panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+        .tsa-panel { background: #fff; border: 1px solid #E5DFD5; border-radius: 16px; padding: 28px; box-shadow: 0 4px 16px rgba(30, 38, 45,0.04); }
         .tsa-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-        .tsa-table td { padding: 12px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
-        .tsa-table td:first-child { font-weight: 700; color: #0f172a; width: 38%; }
-        .tsa-table td:last-child { color: #475569; }
-        .tsa-ref-box { background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 100%); border: 1px solid #bae6fd; border-left: 5px solid var(--tsa-acc); border-radius: 14px; padding: 24px; margin-bottom: 20px; }
+        .tsa-table td { padding: 12px 10px; border-bottom: 1px solid #F3EFE8; vertical-align: top; }
+        .tsa-table td:first-child { font-weight: 700; color: #1E262D; width: 38%; }
+        .tsa-table td:last-child { color: #515355; }
+        .tsa-ref-box { background: linear-gradient(135deg, #FAF8F4 0%, #F9F6F0 100%); border: 1px solid #DDD4C6; border-left: 5px solid var(--tsa-acc); border-radius: 14px; padding: 24px; margin-bottom: 20px; }
 
         /* Hub Child Directory Cards */
         .tsa-hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-        .tsa-hub-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; text-decoration: none !important; color: inherit !important; transition: all .22s ease; display: flex; flex-direction: column; }
-        .tsa-hub-card:hover { transform: translateY(-5px); border-color: var(--tsa-acc); box-shadow: 0 14px 28px rgba(15,23,42,0.08); }
-        .tsa-hub-card h3 { font-size: 18px; font-weight: 700; color: #0f172a; margin: 0 0 8px; }
-        .tsa-hub-card p { font-size: 14px; color: #475569; line-height: 1.6; margin: 0 0 16px; }
+        .tsa-hub-card { background: #fff; border: 1px solid #E5DFD5; border-radius: 14px; padding: 24px; text-decoration: none !important; color: inherit !important; transition: all .22s ease; display: flex; flex-direction: column; }
+        .tsa-hub-card:hover { transform: translateY(-5px); border-color: var(--tsa-acc); box-shadow: 0 14px 28px rgba(30, 38, 45,0.08); }
+        .tsa-hub-card h3 { font-size: 18px; font-weight: 700; color: #1E262D; margin: 0 0 8px; }
+        .tsa-hub-card p { font-size: 14px; color: #515355; line-height: 1.6; margin: 0 0 16px; }
         .tsa-hub-link { margin-top: auto; font-size: 13.5px; font-weight: 700; color: var(--tsa-acc); }
     
         /* SITE-WIDE VISIBILITY FIX: Override Astra global white button text on inactive Stage cards */
-        button.tsa-step, .tsa-step{color:#0f172a!important}
-        button.tsa-step .tsa-step-ttl, .tsa-step .tsa-step-ttl{color:#0f172a!important;opacity:1!important}
-        button.tsa-step .tsa-step-desc, .tsa-step .tsa-step-desc{color:#475569!important;opacity:1!important}
+        button.tsa-step, .tsa-step{color:#1E262D!important}
+        button.tsa-step .tsa-step-ttl, .tsa-step .tsa-step-ttl{color:#1E262D!important;opacity:1!important}
+        button.tsa-step .tsa-step-desc, .tsa-step .tsa-step-desc{color:#515355!important;opacity:1!important}
         button.tsa-step.active, .tsa-step.active, button.tsa-step.is-active, .tsa-step.is-active{color:#ffffff!important}
         button.tsa-step.active .tsa-step-ttl, .tsa-step.active .tsa-step-ttl, button.tsa-step.is-active .tsa-step-ttl{color:#ffffff!important}
-        button.tsa-step.active .tsa-step-desc, .tsa-step.active .tsa-step-desc, button.tsa-step.is-active .tsa-step-desc{color:#e2e8f0!important}
+        button.tsa-step.active .tsa-step-desc, .tsa-step.active .tsa-step-desc, button.tsa-step.is-active .tsa-step-desc{color:#E5DFD5!important}
         .tsa-step-num{opacity:1!important}
     </style>
     <?php
@@ -624,15 +624,15 @@ add_filter('the_content', function ($content) {
         <section class="tsa-sec tsa-calc" id="tsa-calculator" data-tsa-calc="<?php echo esc_attr($group); ?>">
             <?php if ($group === 'pumping'): ?>
                 <div>
-                    <div class="tsa-sec-kicker" style="color:#38bdf8;">Interactive Hydraulic Estimator</div>
+                    <div class="tsa-sec-kicker" style="color:#7EA4BC;">Interactive Hydraulic Estimator</div>
                     <h2 class="tsa-h2" style="color:#fff;">Preliminary Duty-Point Estimator (Indicative Only)</h2>
-                    <p style="color:#cbd5e1;font-size:14.5px;line-height:1.65;margin-bottom:22px;">Share your approximate flow rate, head, and fluid specific gravity for an indicative power reference. Every enquiry is addressed as a specific case—final equipment is always engineered by our technical team, never self-selected from generic curves.</p>
+                    <p style="color:#D2C9BC;font-size:14.5px;line-height:1.65;margin-bottom:22px;">Share your approximate flow rate, head, and fluid specific gravity for an indicative power reference. Every enquiry is addressed as a specific case—final equipment is always engineered by our technical team, never self-selected from generic curves.</p>
                     <div class="tsa-sl-row"><div class="tsa-sl-hdr"><label for="tsaP1">Flow Rate (m³/hr)</label><span id="tsaP1v">120 m³/hr</span></div><input type="range" id="tsaP1" class="tsa-range" min="10" max="1500" step="10" value="120" /></div>
                     <div class="tsa-sl-row"><div class="tsa-sl-hdr"><label for="tsaP2">Total Dynamic Head (m)</label><span id="tsaP2v">45 m</span></div><input type="range" id="tsaP2" class="tsa-range" min="10" max="250" step="5" value="45" /></div>
                     <div class="tsa-sl-row" style="margin-bottom:0;"><div class="tsa-sl-hdr"><label for="tsaP3">Fluid Specific Gravity (SG)</label><span id="tsaP3v">1.00 (Water)</span></div><input type="range" id="tsaP3" class="tsa-range" min="1.0" max="1.6" step="0.05" value="1.0" /></div>
                 </div>
                 <div class="tsa-calc-res">
-                    <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:#94a3b8;font-weight:700;">Recommended Motor Rating (at ~75% Pump Eff.)</div>
+                    <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:#8B857C;font-weight:700;">Recommended Motor Rating (at ~75% Pump Eff.)</div>
                     <div class="tsa-res-big" id="tsaOutMain">30 HP</div>
                     <div class="tsa-res-sub" id="tsaOutSub">Shaft Power: 19.6 kW • Hydraulic Power: 14.7 kW</div>
                     <button type="button" class="ts-btn" style="width:100%;" onclick="tsOpenModal('Pump Sizing RFQ: ' + document.getElementById('tsaOutMain').textContent + ' (' + document.getElementById('tsaP1v').textContent + ' @ ' + document.getElementById('tsaP2v').textContent + ')')">Send Duty Point to Engineer →</button>
@@ -641,28 +641,28 @@ add_filter('the_content', function ($content) {
                 <div>
                     <div class="tsa-sec-kicker" style="color:#6ee7b7;">Preliminary Plant Requirement Estimator</div>
                     <h2 class="tsa-h2" style="color:#fff;">Plant Capacity &amp; Water Reuse Estimator</h2>
-                    <p style="color:#cbd5e1;font-size:14.5px;line-height:1.65;margin-bottom:22px;">Estimate hourly treatment throughput, annual recycled water volume, and tanker/municipal water cost savings.</p>
+                    <p style="color:#D2C9BC;font-size:14.5px;line-height:1.65;margin-bottom:22px;">Estimate hourly treatment throughput, annual recycled water volume, and tanker/municipal water cost savings.</p>
                     <div class="tsa-sl-row"><div class="tsa-sl-hdr"><label for="tsaT1">Daily Plant Capacity (KLD)</label><span id="tsaT1v">200 KLD</span></div><input type="range" id="tsaT1" class="tsa-range" min="10" max="1500" step="10" value="200" /></div>
                     <div class="tsa-sl-row"><div class="tsa-sl-hdr"><label for="tsaT2">Target Water Recovery (%)</label><span id="tsaT2v">80%</span></div><input type="range" id="tsaT2" class="tsa-range" min="55" max="92" step="1" value="80" /></div>
                     <div class="tsa-sl-row" style="margin-bottom:0;"><div class="tsa-sl-hdr"><label for="tsaT3">Fresh Water Cost (₹ / KL)</label><span id="tsaT3v">₹45 / KL</span></div><input type="range" id="tsaT3" class="tsa-range" min="20" max="120" step="5" value="45" /></div>
                 </div>
                 <div class="tsa-calc-res">
-                    <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:#94a3b8;font-weight:700;">Estimated Annual Fresh-Water Savings</div>
+                    <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:#8B857C;font-weight:700;">Estimated Annual Fresh-Water Savings</div>
                     <div class="tsa-res-big" id="tsaOutMain">₹26,28,000 / yr</div>
                     <div class="tsa-res-sub" id="tsaOutSub">Design Throughput: 10.0 m³/hr (20 hr duty) • 58.4 Million Litres/yr Recycled</div>
                     <button type="button" class="ts-btn ts-btn-eco" style="width:100%;" onclick="tsOpenModal('Treatment Plant RFQ: ' + document.getElementById('tsaT1v').textContent + ' (' + '<?php echo esc_js($p['title']); ?>' + ')')">Request Process Proposal &amp; BOQ →</button>
                 </div>
             <?php else: ?>
                 <div>
-                    <div class="tsa-sec-kicker" style="color:#fbbf24;">Interactive Efficiency &amp; Payback Tool</div>
+                    <div class="tsa-sec-kicker" style="color:#CFA063;">Interactive Efficiency &amp; Payback Tool</div>
                     <h2 class="tsa-h2" style="color:#fff;">Pumping Energy Audit &amp; VFD Savings Estimator</h2>
-                    <p style="color:#cbd5e1;font-size:14.5px;line-height:1.65;margin-bottom:22px;">Calculate annual energy savings from upgrading legacy drives to IE3/IE4/IE5 motors or adding VFD automation.</p>
+                    <p style="color:#D2C9BC;font-size:14.5px;line-height:1.65;margin-bottom:22px;">Calculate annual energy savings from upgrading legacy drives to IE3/IE4/IE5 motors or adding VFD automation.</p>
                     <div class="tsa-sl-row"><div class="tsa-sl-hdr"><label for="tsaE1">Installed Motor Load (kW)</label><span id="tsaE1v">75 kW</span></div><input type="range" id="tsaE1" class="tsa-range" min="5" max="500" step="5" value="75" /></div>
                     <div class="tsa-sl-row"><div class="tsa-sl-hdr"><label for="tsaE2">Annual Operating Hours</label><span id="tsaE2v">5,500 hrs/yr</span></div><input type="range" id="tsaE2" class="tsa-range" min="1500" max="8400" step="100" value="5500" /></div>
                     <div class="tsa-sl-row" style="margin-bottom:0;"><div class="tsa-sl-hdr"><label for="tsaE3">Expected Efficiency / VFD Gain (%)</label><span id="tsaE3v">18%</span></div><input type="range" id="tsaE3" class="tsa-range" min="4" max="35" step="1" value="18" /></div>
                 </div>
                 <div class="tsa-calc-res">
-                    <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:#94a3b8;font-weight:700;">Estimated Annual Electricity Savings (at ₹9/kWh)</div>
+                    <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:#8B857C;font-weight:700;">Estimated Annual Electricity Savings (at ₹9/kWh)</div>
                     <div class="tsa-res-big" id="tsaOutMain">₹6,68,250 / yr</div>
                     <div class="tsa-res-sub" id="tsaOutSub">74,250 kWh/yr saved • 60.9 Tonnes CO₂ avoided annually</div>
                     <button type="button" class="ts-btn" style="width:100%;background:#b45309;" onclick="tsOpenModal('Drive & Audit RFQ: ' + document.getElementById('tsaE1v').textContent + ' (' + document.getElementById('tsaOutMain').textContent + ' est. savings)')">Schedule On-Site Power Audit →</button>
@@ -687,11 +687,11 @@ add_filter('the_content', function ($content) {
                 <h2 class="tsa-h2" style="font-size:24px;">Reference Installation &amp; OEMs</h2>
                 <div class="tsa-ref-box">
                     <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:var(--tsa-acc);margin-bottom:6px;">Verified Client Reference</div>
-                    <h3 style="margin:0 0 8px;font-size:19px;color:#0f172a;"><?php echo esc_html($p['ref']['client']); ?></h3>
-                    <p style="margin:0;font-size:14.5px;color:#334155;line-height:1.6;"><?php echo esc_html($p['ref']['detail']); ?></p>
+                    <h3 style="margin:0 0 8px;font-size:19px;color:#1E262D;"><?php echo esc_html($p['ref']['client']); ?></h3>
+                    <p style="margin:0;font-size:14.5px;color:#3A3F44;line-height:1.6;"><?php echo esc_html($p['ref']['detail']); ?></p>
                 </div>
                 <div style="margin-bottom:20px;">
-                    <div style="font-size:12.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">Authorized OEM Partners</div>
+                    <div style="font-size:12.5px;font-weight:700;color:#69665F;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">Authorized OEM Partners</div>
                     <div style="display:flex;flex-wrap:wrap;gap:8px;">
                         <?php foreach ($p['oems'] as $oname => $ourl): ?>
                             <a href="<?php echo esc_url($base . $ourl); ?>" class="tsa-pill"><?php echo esc_html($oname); ?> →</a>

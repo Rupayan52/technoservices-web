@@ -77,32 +77,32 @@ add_action('wp_head', function () {
         .tsfg-home-wrap { margin-top: 26px !important; width: 100% !important; }
 
         .tsfg-hdr { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
-        .tsfg-kicker { text-transform: uppercase !important; letter-spacing: 0.14em !important; font-size: 11.5px !important; font-weight: 700 !important; color: #0284c7 !important; margin: 0 0 6px !important; line-height: 1.3 !important; }
-        .tsfg-kicker-eco { color: #0f766e !important; }
+        .tsfg-kicker { text-transform: uppercase !important; letter-spacing: 0.14em !important; font-size: 11.5px !important; font-weight: 700 !important; color: #31607D !important; margin: 0 0 6px !important; line-height: 1.3 !important; }
+        .tsfg-kicker-eco { color: #356B65 !important; }
         .tsfg-sec h2.tsfg-heading, .tsfg-heading {
             font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important;
             font-size: clamp(22px, 2.5vw, 30px) !important;
             font-weight: 800 !important;
             letter-spacing: -0.025em !important;
-            color: #0b1220 !important;
+            color: #1B2228 !important;
             margin: 0 0 6px !important;
             line-height: 1.18 !important;
         }
         .tsfg-sec p.tsfg-sub, .tsfg-sub {
             margin: 0 !important; font-size: 14.5px !important; font-weight: 400 !important;
-            color: #475569 !important; max-width: 680px !important; line-height: 1.6 !important;
+            color: #515355 !important; max-width: 680px !important; line-height: 1.6 !important;
         }
 
         .tsfg-filters { display: flex; flex-wrap: wrap; gap: 8px; }
         .tsfg-pill {
-            background: #f1f5f9 !important; color: #334155 !important;
-            border: 1px solid rgba(15,23,42,0.10) !important; border-radius: 999px !important;
+            background: #F3EFE8 !important; color: #3A3F44 !important;
+            border: 1px solid rgba(30, 38, 45,0.10) !important; border-radius: 999px !important;
             padding: 7.5px 15px !important; font-size: 12.75px !important; font-weight: 600 !important;
             line-height: 1.2 !important; cursor: pointer;
             transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
         }
-        .tsfg-pill:hover { border-color: rgba(2,132,199,0.38) !important; color: #0284c7 !important; }
-        .tsfg-pill.active { background: #0b1220 !important; color: #ffffff !important; border-color: #0b1220 !important; }
+        .tsfg-pill:hover { border-color: rgba(49, 96, 125,0.38) !important; color: #31607D !important; }
+        .tsfg-pill.active { background: #1B2228 !important; color: #ffffff !important; border-color: #1B2228 !important; }
 
         .tsfg-grid-3 { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)) !important; gap: 20px !important; width: 100% !important; }
         .tsfg-grid-4 { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)) !important; gap: 18px !important; width: 100% !important; }
@@ -110,24 +110,24 @@ add_action('wp_head', function () {
 
         .tsfg-card {
             background: #ffffff !important;
-            border: 1px solid rgba(15, 23, 42, 0.08) !important;
+            border: 1px solid rgba(30, 38, 45, 0.08) !important;
             border-radius: 16px !important;
             overflow: hidden !important;
             display: flex !important;
             flex-direction: column !important;
             cursor: pointer;
             min-width: 0 !important;
-            box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 6px 18px -6px rgba(15,23,42,0.07) !important;
+            box-shadow: 0 1px 2px rgba(30, 38, 45,0.04), 0 6px 18px -6px rgba(30, 38, 45,0.07) !important;
             transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease !important;
         }
         .tsfg-card:hover {
             transform: translateY(-3px) !important;
-            border-color: rgba(2, 132, 199, 0.32) !important;
-            box-shadow: 0 4px 12px rgba(15,23,42,0.06), 0 22px 44px -14px rgba(15,23,42,0.16) !important;
+            border-color: rgba(49, 96, 125, 0.32) !important;
+            box-shadow: 0 4px 12px rgba(30, 38, 45,0.06), 0 22px 44px -14px rgba(30, 38, 45,0.16) !important;
         }
         .tsfg-card.tsfg-hidden { display: none !important; }
 
-        .tsfg-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0f172a; width: 100%; }
+        .tsfg-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #1E262D; width: 100%; }
         .tsfg-media img {
             width: 100% !important; height: 100% !important; object-fit: cover !important;
             object-position: center 38% !important; display: block !important; margin: 0 !important;
@@ -138,7 +138,7 @@ add_action('wp_head', function () {
         .tsfg-badge {
             position: absolute; top: 10px; left: 10px; z-index: 2;
             max-width: calc(100% - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            background: rgba(11, 18, 32, 0.80); color: #e0f2fe;
+            background: rgba(27, 34, 40, 0.80); color: #F4EFE6;
             border: 1px solid rgba(255, 255, 255, 0.16);
             backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
             font-size: 10.75px !important; font-weight: 700 !important; letter-spacing: 0.02em;
@@ -146,7 +146,7 @@ add_action('wp_head', function () {
         }
         .tsfg-zoom-hint {
             position: absolute; right: 10px; bottom: 10px; z-index: 2;
-            background: rgba(255, 255, 255, 0.92); color: #0b1220;
+            background: rgba(255, 255, 255, 0.92); color: #1B2228;
             backdrop-filter: blur(8px);
             font-size: 11px !important; font-weight: 700 !important; line-height: 1.2 !important;
             padding: 4.5px 10px; border-radius: 999px;
@@ -158,17 +158,17 @@ add_action('wp_head', function () {
         .tsfg-body { padding: 16px 18px 18px !important; display: flex; flex-direction: column; gap: 6px; flex: 1; position: relative; z-index: 2; }
         .tsfg-loc {
             font-size: 11px !important; font-weight: 700 !important; text-transform: uppercase !important;
-            letter-spacing: 0.08em !important; color: #0284c7 !important; line-height: 1.35 !important; margin: 0 !important;
+            letter-spacing: 0.08em !important; color: #31607D !important; line-height: 1.35 !important; margin: 0 !important;
         }
         .tsfg-body h3.tsfg-title, .tsfg-title {
             font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important;
-            font-size: 15.75px !important; font-weight: 700 !important; color: #0b1220 !important;
+            font-size: 15.75px !important; font-weight: 700 !important; color: #1B2228 !important;
             margin: 0 !important; line-height: 1.34 !important; letter-spacing: -0.018em !important;
             word-break: normal !important; overflow-wrap: break-word !important;
         }
         .tsfg-body p.tsfg-spec, .tsfg-spec {
             font-family: var(--ts-font-body, 'Inter', sans-serif) !important;
-            font-size: 13px !important; font-weight: 400 !important; color: #475569 !important;
+            font-size: 13px !important; font-weight: 400 !important; color: #515355 !important;
             margin: 2px 0 0 !important; line-height: 1.55 !important;
         }
 
@@ -177,11 +177,11 @@ add_action('wp_head', function () {
             gap: 14px !important; margin: 22px 0 32px !important;
         }
         .tsfg-metric {
-            background: #ffffff; border: 1px solid rgba(15,23,42,0.08); border-top: 3px solid #0f766e;
-            border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+            background: #ffffff; border: 1px solid rgba(30, 38, 45,0.08); border-top: 3px solid #356B65;
+            border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(30, 38, 45,0.04);
         }
-        .tsfg-metric strong { display: block; font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important; font-size: 20px !important; font-weight: 800 !important; color: #0b1220 !important; font-variant-numeric: tabular-nums; margin-bottom: 4px; line-height: 1.2 !important; }
-        .tsfg-metric span { font-size: 12.75px !important; color: #475569 !important; line-height: 1.48 !important; display: block; }
+        .tsfg-metric strong { display: block; font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important; font-size: 20px !important; font-weight: 800 !important; color: #1B2228 !important; font-variant-numeric: tabular-nums; margin-bottom: 4px; line-height: 1.2 !important; }
+        .tsfg-metric span { font-size: 12.75px !important; color: #515355 !important; line-height: 1.48 !important; display: block; }
 
         /* Glassmorphic Engineering Lightbox */
         #tsfgLightbox {
@@ -194,7 +194,7 @@ add_action('wp_head', function () {
         @keyframes tsfgFade { from { opacity: 0; } to { opacity: 1; } }
         .tsfg-lb-box {
             max-width: 980px; width: 100%; max-height: 92vh;
-            background: #0f172a; border: 1px solid rgba(255,255,255,0.14);
+            background: #1E262D; border: 1px solid rgba(255,255,255,0.14);
             border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
             box-shadow: 0 30px 80px rgba(0,0,0,0.55);
             animation: tsfgPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -206,24 +206,24 @@ add_action('wp_head', function () {
         }
         .tsfg-lb-stage img { max-width: 100%; max-height: 68vh; width: auto; height: auto; object-fit: contain; display: block; }
         .tsfg-lb-close, .tsfg-lb-nav {
-            position: absolute; background: rgba(15, 23, 42, 0.80); color: #fff;
+            position: absolute; background: rgba(30, 38, 45, 0.80); color: #fff;
             border: 1px solid rgba(255,255,255,0.22); border-radius: 999px;
             width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
             cursor: pointer; font-size: 18px; backdrop-filter: blur(8px);
             transition: background 0.2s ease, transform 0.2s ease;
         }
-        .tsfg-lb-close:hover, .tsfg-lb-nav:hover { background: #0284c7; transform: scale(1.06); }
+        .tsfg-lb-close:hover, .tsfg-lb-nav:hover { background: #31607D; transform: scale(1.06); }
         .tsfg-lb-close { top: 14px; right: 14px; }
         .tsfg-lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
         .tsfg-lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
         .tsfg-lb-prev:hover { transform: translateY(-50%) scale(1.06); }
         .tsfg-lb-next:hover { transform: translateY(-50%) scale(1.06); }
-        .tsfg-lb-meta { padding: 18px 22px; color: #f8fafc; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+        .tsfg-lb-meta { padding: 18px 22px; color: #FAF8F4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
         .tsfg-lb-meta h4 { margin: 4px 0 4px !important; font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important; font-size: 17px !important; font-weight: 700 !important; color: #fff !important; }
-        .tsfg-lb-meta p { margin: 0 !important; font-size: 13.5px !important; color: #cbd5e1 !important; line-height: 1.5 !important; }
-        .tsfg-lb-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.1em; }
+        .tsfg-lb-meta p { margin: 0 !important; font-size: 13.5px !important; color: #D2C9BC !important; line-height: 1.5 !important; }
+        .tsfg-lb-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #7EA4BC; text-transform: uppercase; letter-spacing: 0.1em; }
         .tsfg-lb-cta {
-            background: #0284c7; color: #fff !important; text-decoration: none !important; border: none;
+            background: #31607D; color: #fff !important; text-decoration: none !important; border: none;
             border-radius: 10px; padding: 10px 16px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
         }
         @media (max-width: 680px) {
@@ -241,8 +241,8 @@ add_filter('the_content', function ($content) {
         ob_start(); ?>
         <div class="tsfg-home-wrap" style="margin-top:26px;">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 16px;">
-                <div style="font-size:12px;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:#0f766e;">Real Sites We&#8217;ve Built &bull; Click Any Photo to Zoom</div>
-                <a href="<?php echo esc_url(home_url('/renewable-energy-products/')); ?>" style="font-size:13.5px;font-weight:700;color:#0284c7;text-decoration:none;">View All Solar Water Systems &rarr;</a>
+                <div style="font-size:12px;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:#356B65;">Real Sites We&#8217;ve Built &bull; Click Any Photo to Zoom</div>
+                <a href="<?php echo esc_url(home_url('/renewable-energy-products/')); ?>" style="font-size:13.5px;font-weight:700;color:#31607D;text-decoration:none;">View All Solar Water Systems &rarr;</a>
             </div>
             <div class="tsfg-grid-3">
                 <?php

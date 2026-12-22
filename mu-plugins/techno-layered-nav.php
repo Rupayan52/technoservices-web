@@ -26,7 +26,7 @@ add_action('wp_head', function () {
 
         /* 1. Slim Architectural Utility Strip */
         #ts-util-bar{
-            background:#070e1c!important;color:#94a3b8!important;border-bottom:1px solid rgba(148,163,184,.14)!important;
+            background:#070e1c!important;color:#8B857C!important;border-bottom:1px solid rgba(148,163,184,.14)!important;
             position:relative;z-index:900;font-size:11.8px!important;line-height:1.2!important;
         }
         .tsu-in{
@@ -37,23 +37,23 @@ add_action('wp_head', function () {
         .tsu-loc{color:#93c5fd!important;font-weight:600!important;display:inline-flex!important;align-items:center!important;gap:6px!important}
         .tsu-sep{width:1px;height:12px;background:rgba(148,163,184,.25);display:inline-block}
         .tsu-link{
-            color:#cbd5e1!important;text-decoration:none!important;font-weight:500!important;font-size:11.8px!important;
+            color:#D2C9BC!important;text-decoration:none!important;font-weight:500!important;font-size:11.8px!important;
             display:inline-flex!important;align-items:center!important;gap:5px!important;padding:0!important;line-height:1.2!important;transition:color .15s ease;
         }
         .tsu-link:hover{color:#ffffff!important}
         .tsu-audit-pill{
             display:inline-flex!important;align-items:center!important;gap:6px!important;
-            background:rgba(33,85,155,.35)!important;border:1px solid rgba(96,165,250,.38)!important;
-            color:#e0f2fe!important;padding:4px 10px!important;border-radius:999px!important;
+            background:rgba(46, 87, 117,.35)!important;border:1px solid rgba(96,165,250,.38)!important;
+            color:#F4EFE6!important;padding:4px 10px!important;border-radius:999px!important;
             font-size:11px!important;font-weight:700!important;line-height:1!important;text-decoration:none!important;transition:all .18s ease;
         }
-        .tsu-audit-pill:hover{background:#21559B!important;border-color:#60a5fa!important;color:#fff!important}
-        .tsu-dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px rgba(52,211,153,.8);display:inline-block}
+        .tsu-audit-pill:hover{background:#2E5775!important;border-color:#60a5fa!important;color:#fff!important}
+        .tsu-dot{width:6px;height:6px;border-radius:50%;background:#5E9A84;box-shadow:0 0 8px rgba(94, 154, 132,.8);display:inline-block}
 
         /* 2. Sticky Glass-White Main Navigation Bar */
         #ts-mega-nav{
             background:rgba(255,255,255,.96)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-            border-bottom:1px solid rgba(15,23,42,.08)!important;box-shadow:0 4px 24px rgba(15,23,42,.04)!important;
+            border-bottom:1px solid rgba(30, 38, 45,.08)!important;box-shadow:0 4px 24px rgba(30, 38, 45,.04)!important;
             position:sticky;top:0;z-index:899;
         }
         body.admin-bar #ts-mega-nav{top:32px}
@@ -65,12 +65,12 @@ add_action('wp_head', function () {
         /* Brand Lockup */
         .tsmn-brand{display:inline-flex!important;align-items:center!important;gap:12px!important;text-decoration:none!important;flex-shrink:0!important}
         .tsmn-logo-box{
-            width:40px;height:40px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;
+            width:40px;height:40px;border-radius:10px;background:#FAF8F4;border:1px solid #E5DFD5;
             display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden;flex-shrink:0;
         }
         .tsmn-logo-box img{max-height:30px!important;max-width:30px!important;width:auto!important;display:block!important}
         .tsmn-btxt strong{display:block!important;font-size:16px!important;font-weight:800!important;color:#0b172a!important;line-height:1.1!important;letter-spacing:-0.02em!important}
-        .tsmn-btxt span{display:block!important;font-size:9.5px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#21559B!important;margin-top:3px!important;line-height:1!important}
+        .tsmn-btxt span{display:block!important;font-size:9.5px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#2E5775!important;margin-top:3px!important;line-height:1!important}
 
         /* Single-Line Precision Nav Triggers */
         .tsmn-list{display:flex!important;align-items:center!important;gap:4px!important;height:100%!important}
@@ -79,20 +79,20 @@ add_action('wp_head', function () {
             position:relative!important;background:transparent!important;border:none!important;
             padding:10px 14px!important;border-radius:9px!important;
             font-size:13.5px!important;font-weight:600!important;line-height:1!important;
-            color:#1e293b!important;cursor:pointer!important;white-space:nowrap!important;
+            color:#2A333B!important;cursor:pointer!important;white-space:nowrap!important;
             display:inline-flex!important;align-items:center!important;gap:6px!important;
             text-decoration:none!important;transition:color .16s ease,background .16s ease;
         }
         .tsmn-trig::after{
             content:'';position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:2px;
-            background:#21559B;transform:scaleX(0);transform-origin:center;transition:transform .2s cubic-bezier(.16,1,.3,1);
+            background:#2E5775;transform:scaleX(0);transform-origin:center;transition:transform .2s cubic-bezier(.16,1,.3,1);
         }
         .tsmn-item:hover .tsmn-trig,.tsmn-item.ts-open .tsmn-trig,.tsmn-trig:hover{
-            color:#21559B!important;background:rgba(33,85,155,.05)!important;
+            color:#2E5775!important;background:rgba(46, 87, 117,.05)!important;
         }
         .tsmn-item:hover .tsmn-trig::after,.tsmn-item.ts-open .tsmn-trig::after{transform:scaleX(1)}
         .tsmn-chev{width:13px;height:13px;opacity:.55;transition:transform .2s ease,opacity .2s ease;flex-shrink:0}
-        .tsmn-item:hover .tsmn-chev,.tsmn-item.ts-open .tsmn-chev{transform:rotate(180deg);opacity:1;color:#21559B}
+        .tsmn-item:hover .tsmn-chev,.tsmn-item.ts-open .tsmn-chev{transform:rotate(180deg);opacity:1;color:#2E5775}
 
         /* Floating Elevated Mega-Panel with Seamless Hover Bridge */
         .tsmn-panel-wrap{
@@ -107,8 +107,8 @@ add_action('wp_head', function () {
         }
         .tsmn-sheet{
             max-width:1232px;margin:0 auto!important;background:#ffffff!important;
-            border:1px solid rgba(15,23,42,.09)!important;border-radius:18px!important;
-            box-shadow:0 28px 60px -12px rgba(11,17,32,.22),0 4px 16px rgba(15,23,42,.06)!important;
+            border:1px solid rgba(30, 38, 45,.09)!important;border-radius:18px!important;
+            box-shadow:0 28px 60px -12px rgba(11,17,32,.22),0 4px 16px rgba(30, 38, 45,.06)!important;
             overflow:hidden!important;
         }
 
@@ -117,20 +117,20 @@ add_action('wp_head', function () {
         .tsmn-split-3{display:grid!important;grid-template-columns:1fr 1fr 330px!important}
         .tsmn-split-oem{display:grid!important;grid-template-columns:1fr 310px!important}
 
-        .tsmn-col{padding:24px 22px!important;border-right:1px solid #f1f5f9!important}
+        .tsmn-col{padding:24px 22px!important;border-right:1px solid #F3EFE8!important}
         .tsmn-col-hd{
             display:flex!important;align-items:center!important;justify-content:space-between!important;
-            padding-bottom:12px!important;margin-bottom:10px!important;border-bottom:1px solid #f1f5f9!important;
+            padding-bottom:12px!important;margin-bottom:10px!important;border-bottom:1px solid #F3EFE8!important;
             text-decoration:none!important;
         }
-        .tsmn-col-title{display:inline-flex!important;align-items:center!important;gap:8px!important;font-size:12.5px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.06em!important;color:#0f294d!important}
+        .tsmn-col-title{display:inline-flex!important;align-items:center!important;gap:8px!important;font-size:12.5px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.06em!important;color:#243442!important}
         .tsmn-ico{
-            width:26px;height:26px;border-radius:7px;background:#eff6ff;color:#21559B;
+            width:26px;height:26px;border-radius:7px;background:#eff6ff;color:#2E5775;
             display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0;
         }
-        .tsmn-ico.teal{background:#f0fdfa;color:#0f766e}
+        .tsmn-ico.teal{background:#f0fdfa;color:#356B65}
         .tsmn-ico.amber{background:#fffbeb;color:#d97706}
-        .tsmn-col-hd:hover .tsmn-col-title{color:#21559B!important}
+        .tsmn-col-hd:hover .tsmn-col-title{color:#2E5775!important}
 
         /* Crisp Compact Links */
         .tsmn-links{display:flex!important;flex-direction:column!important;gap:2px!important}
@@ -139,90 +139,90 @@ add_action('wp_head', function () {
             padding:8px 10px!important;margin:0 -10px!important;border-radius:9px!important;
             text-decoration:none!important;transition:background .15s ease;
         }
-        .tsmn-links a:hover{background:#f1f5f9!important}
-        .tsmn-lt{display:block!important;font-size:13.3px!important;font-weight:600!important;color:#0f172a!important;line-height:1.25!important}
-        .tsmn-links a:hover .tsmn-lt{color:#21559B!important}
-        .tsmn-ld{display:block!important;font-size:11.5px!important;font-weight:400!important;color:#64748b!important;margin-top:2px!important;line-height:1.3!important}
+        .tsmn-links a:hover{background:#F3EFE8!important}
+        .tsmn-lt{display:block!important;font-size:13.3px!important;font-weight:600!important;color:#1E262D!important;line-height:1.25!important}
+        .tsmn-links a:hover .tsmn-lt{color:#2E5775!important}
+        .tsmn-ld{display:block!important;font-size:11.5px!important;font-weight:400!important;color:#69665F!important;margin-top:2px!important;line-height:1.3!important}
         .tsmn-tag{
             font-size:9.5px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.06em!important;
             padding:3px 7px!important;border-radius:6px!important;line-height:1!important;white-space:nowrap!important;flex-shrink:0;
         }
         .tsmn-tag.solar{background:#dcfce7!important;color:#15803d!important}
-        .tsmn-tag.roi{background:#dbeafe!important;color:#1d4ed8!important}
+        .tsmn-tag.roi{background:#dbeafe!important;color:#264D66!important}
 
         /* Dark Executive Spotlight Column */
         .tsmn-spot{
             background:linear-gradient(155deg,#091428 0%,#122b54 60%,#1c4480 100%)!important;
             padding:24px!important;color:#fff!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:14px!important;
         }
-        .tsmn-spot-k{font-size:10px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.12em!important;color:#7dd3fc!important;margin-bottom:6px!important}
+        .tsmn-spot-k{font-size:10px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.12em!important;color:#C9A472!important;margin-bottom:6px!important}
         .tsmn-spot h4{margin:0 0 8px!important;font-size:16.5px!important;font-weight:800!important;color:#fff!important;line-height:1.3!important}
-        .tsmn-spot p{margin:0!important;font-size:12.4px!important;color:#cbd5e1!important;line-height:1.55!important}
+        .tsmn-spot p{margin:0!important;font-size:12.4px!important;color:#D2C9BC!important;line-height:1.55!important}
         .tsmn-spot-stat{
             background:rgba(255,255,255,.07)!important;border:1px solid rgba(147,197,253,.2)!important;
             border-radius:11px!important;padding:11px 13px!important;margin:4px 0!important;
         }
-        .tsmn-spot-stat strong{display:block!important;font-size:18px!important;font-weight:800!important;color:#34d399!important;line-height:1.15!important}
+        .tsmn-spot-stat strong{display:block!important;font-size:18px!important;font-weight:800!important;color:#5E9A84!important;line-height:1.15!important}
         .tsmn-spot-stat span{display:block!important;font-size:11px!important;color:#bfdbfe!important;margin-top:2px!important}
         .tsmn-spot-links{display:flex!important;flex-direction:column!important;gap:6px!important;padding-top:10px!important;border-top:1px solid rgba(148,163,184,.18)!important}
         .tsmn-spot-links a{
-            font-size:12.3px!important;font-weight:600!important;color:#e2e8f0!important;text-decoration:none!important;
+            font-size:12.3px!important;font-weight:600!important;color:#E5DFD5!important;text-decoration:none!important;
             display:flex!important;align-items:center!important;justify-content:space-between!important;padding:4px 0!important;
         }
-        .tsmn-spot-links a:hover{color:#7dd3fc!important}
+        .tsmn-spot-links a:hover{color:#C9A472!important}
         .tsmn-spot-btn{
             display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
             background:#ffffff!important;color:#0b1c39!important;padding:10px 14px!important;border-radius:9px!important;
             font-size:12.6px!important;font-weight:800!important;text-decoration:none!important;line-height:1!important;transition:transform .15s ease;
         }
-        .tsmn-spot-btn:hover{transform:translateY(-1px);background:#f0f9ff!important}
+        .tsmn-spot-btn:hover{transform:translateY(-1px);background:#F9F6F0!important}
 
         /* OEM Grid Inside Sheet */
         .tsmn-oem-wrap{padding:22px 24px!important}
         .tsmn-oem-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
         .tsmn-oem{
             display:block!important;padding:12px 14px!important;border-radius:11px!important;
-            background:#f8fafc!important;border:1px solid #e2e8f0!important;text-decoration:none!important;
+            background:#FAF8F4!important;border:1px solid #E5DFD5!important;text-decoration:none!important;
             transition:all .16s ease;
         }
         .tsmn-oem:hover{background:#eff6ff!important;border-color:#93c5fd!important;transform:translateY(-1px)}
         .tsmn-oem-top{display:flex!important;align-items:center!important;justify-content:space-between!important;margin-bottom:4px!important}
-        .tsmn-oem strong{font-size:13.5px!important;font-weight:800!important;color:#0f294d!important;line-height:1.2!important}
-        .tsmn-oem em{font-style:normal!important;font-size:9.5px!important;font-weight:700!important;text-transform:uppercase!important;color:#21559B!important;background:#dbeafe!important;padding:2px 6px!important;border-radius:5px!important;line-height:1!important}
-        .tsmn-oem span{display:block!important;font-size:11.6px!important;color:#475569!important;line-height:1.38!important}
+        .tsmn-oem strong{font-size:13.5px!important;font-weight:800!important;color:#243442!important;line-height:1.2!important}
+        .tsmn-oem em{font-style:normal!important;font-size:9.5px!important;font-weight:700!important;text-transform:uppercase!important;color:#2E5775!important;background:#dbeafe!important;padding:2px 6px!important;border-radius:5px!important;line-height:1!important}
+        .tsmn-oem span{display:block!important;font-size:11.6px!important;color:#515355!important;line-height:1.38!important}
 
         /* Bottom Micro-Strip Inside Sheet */
         .tsmn-sfoot{
-            background:#f8fafc!important;border-top:1px solid #e2e8f0!important;padding:11px 24px!important;
+            background:#FAF8F4!important;border-top:1px solid #E5DFD5!important;padding:11px 24px!important;
             display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
-            font-size:12px!important;color:#475569!important;
+            font-size:12px!important;color:#515355!important;
         }
-        .tsmn-sfoot a{font-weight:700!important;color:#21559B!important;text-decoration:none!important;white-space:nowrap!important}
+        .tsmn-sfoot a{font-weight:700!important;color:#2E5775!important;text-decoration:none!important;white-space:nowrap!important}
         .tsmn-sfoot a:hover{text-decoration:underline!important}
 
         /* Designer Primary CTA Button */
         .tsmn-cta{
-            background:linear-gradient(135deg,#21559B 0%,#153b73 100%)!important;
+            background:linear-gradient(135deg,#2E5775 0%,#153b73 100%)!important;
             color:#ffffff!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:10px!important;
             padding:10px 18px!important;font-size:13px!important;font-weight:700!important;line-height:1!important;
             cursor:pointer!important;white-space:nowrap!important;flex-shrink:0!important;
             display:inline-flex!important;align-items:center!important;gap:7px!important;
-            box-shadow:0 4px 12px rgba(33,85,155,.26)!important;transition:transform .16s ease,box-shadow .16s ease;
+            box-shadow:0 4px 12px rgba(46, 87, 117,.26)!important;transition:transform .16s ease,box-shadow .16s ease;
         }
-        .tsmn-cta:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(33,85,155,.35)!important;background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%)!important}
+        .tsmn-cta:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(46, 87, 117,.35)!important;background:linear-gradient(135deg,#31607D 0%,#264D66 100%)!important}
 
         /* Mobile Drawer */
         .tsmn-burger{
-            display:none!important;background:#f1f5f9!important;border:1px solid #cbd5e1!important;border-radius:9px!important;
-            padding:9px 13px!important;font-size:13px!important;font-weight:700!important;color:#0f294d!important;cursor:pointer!important;line-height:1!important;
+            display:none!important;background:#F3EFE8!important;border:1px solid #D2C9BC!important;border-radius:9px!important;
+            padding:9px 13px!important;font-size:13px!important;font-weight:700!important;color:#243442!important;cursor:pointer!important;line-height:1!important;
         }
-        #ts-mob-drawer{display:none;background:#ffffff;border-bottom:2px solid #21559B;padding:12px 20px 22px!important;max-height:80vh;overflow-y:auto;box-shadow:0 20px 40px rgba(15,23,42,.15)}
+        #ts-mob-drawer{display:none;background:#ffffff;border-bottom:2px solid #2E5775;padding:12px 20px 22px!important;max-height:80vh;overflow-y:auto;box-shadow:0 20px 40px rgba(30, 38, 45,.15)}
         #ts-mob-drawer.open{display:block!important}
-        .tsmd-grp{border-bottom:1px solid #e2e8f0!important;padding:10px 0!important}
-        .tsmd-hd{width:100%!important;background:none!important;border:none!important;padding:6px 0!important;display:flex!important;justify-content:space-between!important;align-items:center!important;font-size:14px!important;font-weight:800!important;color:#0f294d!important;cursor:pointer!important;text-align:left!important}
+        .tsmd-grp{border-bottom:1px solid #E5DFD5!important;padding:10px 0!important}
+        .tsmd-hd{width:100%!important;background:none!important;border:none!important;padding:6px 0!important;display:flex!important;justify-content:space-between!important;align-items:center!important;font-size:14px!important;font-weight:800!important;color:#243442!important;cursor:pointer!important;text-align:left!important}
         .tsmd-sub{display:none;padding:8px 0 4px 12px!important;flex-direction:column!important;gap:9px!important}
         .tsmd-grp.open .tsmd-sub{display:flex!important}
-        .tsmd-sub a{font-size:13.2px!important;font-weight:600!important;color:#334155!important;text-decoration:none!important}
+        .tsmd-sub a{font-size:13.2px!important;font-weight:600!important;color:#3A3F44!important;text-decoration:none!important}
 
         @media(max-width:1120px){
             .tsmn-list{display:none!important}
@@ -302,7 +302,7 @@ add_action('wp_body_open', function () {
                                             <span class="tsmn-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><path d="M12 5V2M19 12h3M12 22v-3M2 12h3"/></svg></span>
                                             Pumping Systems
                                         </span>
-                                        <span style="font-size:12px;color:#21559B;font-weight:700;">&rarr;</span>
+                                        <span style="font-size:12px;color:#2E5775;font-weight:700;">&rarr;</span>
                                     </a>
                                     <ul class="tsmn-links">
                                         <li><a href="<?php echo esc_url("$b/intake/"); ?>"><div><span class="tsmn-lt">River Water &amp; Barge Intake</span><span class="tsmn-ld">River pumps built for changing seasonal water levels</span></div></a></li>
@@ -319,7 +319,7 @@ add_action('wp_body_open', function () {
                                             <span class="tsmn-ico teal"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
                                             Water &amp; Solar
                                         </span>
-                                        <span style="font-size:12px;color:#0f766e;font-weight:700;">&rarr;</span>
+                                        <span style="font-size:12px;color:#356B65;font-weight:700;">&rarr;</span>
                                     </a>
                                     <ul class="tsmn-links">
                                         <li><a href="<?php echo esc_url("$b/wtp/"); ?>"><div><span class="tsmn-lt">Water Treatment Plants (WTP)</span><span class="tsmn-ld">Clean, iron-free water for factories &amp; townships</span></div></a></li>
@@ -377,7 +377,7 @@ add_action('wp_body_open', function () {
                         <div class="tsmn-sheet">
                             <div class="tsmn-split-oem">
                                 <div class="tsmn-oem-wrap">
-                                    <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#64748b;margin-bottom:12px;">7 Authorized Global &amp; Indian Principals</div>
+                                    <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#69665F;margin-bottom:12px;">7 Authorized Global &amp; Indian Principals</div>
                                     <div class="tsmn-oem-grid">
                                         <a class="tsmn-oem" href="<?php echo esc_url("$b/grundfos/"); ?>"><div class="tsmn-oem-top"><strong>Grundfos</strong><em>Pumping</em></div><span>Intelligent commercial, HVAC, booster &amp; dosing pumps</span></a>
                                         <a class="tsmn-oem" href="<?php echo esc_url("$b/ion-exchange/"); ?>"><div class="tsmn-oem-top"><strong>Ion Exchange</strong><em>Water</em></div><span>WTP, high-recovery RO, ETP, STP &amp; recycling plants</span></a>

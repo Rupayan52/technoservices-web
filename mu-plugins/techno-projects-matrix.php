@@ -20,22 +20,22 @@ add_filter('the_content', function ($content) {
 
     ob_start(); ?>
     <style id="ts-proj-mx-css">
-        .tspm-wrap{max-width:1220px;margin:40px auto 68px;padding:0 20px;box-sizing:border-box;color:#0f172a}
+        .tspm-wrap{max-width:1220px;margin:40px auto 68px;padding:0 20px;box-sizing:border-box;color:#1E262D}
         .tspm-wrap *{box-sizing:border-box}
-        .tspm-k{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#21559B;background:rgba(33,85,155,.08);border:1px solid rgba(33,85,155,.22);padding:6px 14px;border-radius:999px;margin-bottom:10px}
-        .tspm-h2{margin:0 0 8px;font-size:clamp(24px,3vw,34px);font-weight:800;color:#0f172a}
-        .tspm-sub{margin:0 0 22px;font-size:15px;color:#475569;max-width:780px;line-height:1.6}
+        .tspm-k{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#2E5775;background:rgba(46, 87, 117,.08);border:1px solid rgba(46, 87, 117,.22);padding:6px 14px;border-radius:999px;margin-bottom:10px}
+        .tspm-h2{margin:0 0 8px;font-size:clamp(24px,3vw,34px);font-weight:800;color:#1E262D}
+        .tspm-sub{margin:0 0 22px;font-size:15px;color:#515355;max-width:780px;line-height:1.6}
         .tspm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-        .tspm-tab{padding:9px 16px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:13px;font-weight:800;cursor:pointer;transition:all .18s}
-        .tspm-tab.active,.tspm-tab:hover{background:#21559B;color:#fff;border-color:#21559B}
+        .tspm-tab{padding:9px 16px;border-radius:999px;border:1px solid #D2C9BC;background:#fff;color:#3A3F44;font-size:13px;font-weight:800;cursor:pointer;transition:all .18s}
+        .tspm-tab.active,.tspm-tab:hover{background:#2E5775;color:#fff;border-color:#2E5775}
         .tspm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
-        .tspm-card{background:#fff;border:1px solid #cbd5e1;border-top:4px solid #21559B;border-radius:16px;padding:22px;box-shadow:0 12px 26px rgba(15,23,42,.05);display:flex;flex-direction:column;gap:10px}
+        .tspm-card{background:#fff;border:1px solid #D2C9BC;border-top:4px solid #2E5775;border-radius:16px;padding:22px;box-shadow:0 12px 26px rgba(30, 38, 45,.05);display:flex;flex-direction:column;gap:10px}
         .tspm-card.ts-hide{display:none}
-        .tspm-tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#0284c7}
-        .tspm-card h3{margin:0;font-size:17.5px;font-weight:800;color:#0f172a;line-height:1.3}
-        .tspm-meta{font-size:13.3px;color:#475569;line-height:1.5;margin:0}
-        .tspm-out{background:#f0f9ff;border-left:3px solid #21559B;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:700;color:#0f294d;margin-top:auto}
-        .tspm-cta{margin-top:10px;background:none;border:none;padding:0;text-align:left;color:#21559B;font-size:13px;font-weight:800;cursor:pointer}
+        .tspm-tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#31607D}
+        .tspm-card h3{margin:0;font-size:17.5px;font-weight:800;color:#1E262D;line-height:1.3}
+        .tspm-meta{font-size:13.3px;color:#515355;line-height:1.5;margin:0}
+        .tspm-out{background:#F9F6F0;border-left:3px solid #2E5775;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:700;color:#243442;margin-top:auto}
+        .tspm-cta{margin-top:10px;background:none;border:none;padding:0;text-align:left;color:#2E5775;font-size:13px;font-weight:800;cursor:pointer}
     </style>
     <section class="tspm-wrap" id="ts-scope-matrix">
         <div class="tspm-k">Concept to Commissioning • Confidentiality Respected</div>

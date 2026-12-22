@@ -28,64 +28,64 @@ add_action('wp_head', function () {
     <style id="ts-oem-suites-css">
         .tsos-card {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-top: 4px solid var(--tso-acc, #0284c7);
+            border: 1px solid #E5DFD5;
+            border-top: 4px solid var(--tso-acc, #31607D);
             border-radius: 18px;
             padding: 28px;
-            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+            box-shadow: 0 12px 32px rgba(30, 38, 45, 0.06);
         }
         .tsos-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
         .tsos-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
         .tsos-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-        .tsos-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; }
-        .tsos-dark { background: linear-gradient(135deg, #0b1120 0%, var(--tso-dark, #0f172a) 100%); color: #f8fafc; border-radius: 14px; padding: 20px; }
+        .tsos-box { background: #FAF8F4; border: 1px solid #E5DFD5; border-radius: 14px; padding: 18px; }
+        .tsos-dark { background: linear-gradient(135deg, #0b1120 0%, var(--tso-dark, #1E262D) 100%); color: #FAF8F4; border-radius: 14px; padding: 20px; }
         .tsos-field { margin-bottom: 14px; }
-        .tsos-field label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
-        .tsos-field label span { color: var(--tso-acc, #0284c7); font-weight: 800; }
+        .tsos-field label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: #2A333B; margin-bottom: 6px; }
+        .tsos-field label span { color: var(--tso-acc, #31607D); font-weight: 800; }
         .tsos-input, .tsos-select {
-            width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 9px;
-            font-size: 13.5px; color: #0f172a; background: #fff; box-sizing: border-box;
+            width: 100%; padding: 9px 12px; border: 1px solid #D2C9BC; border-radius: 9px;
+            font-size: 13.5px; color: #1E262D; background: #fff; box-sizing: border-box;
         }
-        .tsos-range { width: 100%; accent-color: var(--tso-acc, #0284c7); cursor: pointer; }
-        .tsos-stat { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; }
-        .tsos-stat-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin-bottom: 4px; }
-        .tsos-stat-val { font-size: 22px; font-weight: 800; color: #0f172a; line-height: 1.15; }
-        .tsos-stat-sub { font-size: 12px; color: #475569; margin-top: 4px; }
-        .tsos-bar-track { display: flex; height: 22px; border-radius: 999px; overflow: hidden; background: #e2e8f0; margin: 12px 0 8px; }
+        .tsos-range { width: 100%; accent-color: var(--tso-acc, #31607D); cursor: pointer; }
+        .tsos-stat { background: #fff; border: 1px solid #E5DFD5; border-radius: 12px; padding: 14px; }
+        .tsos-stat-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #69665F; margin-bottom: 4px; }
+        .tsos-stat-val { font-size: 22px; font-weight: 800; color: #1E262D; line-height: 1.15; }
+        .tsos-stat-sub { font-size: 12px; color: #515355; margin-top: 4px; }
+        .tsos-bar-track { display: flex; height: 22px; border-radius: 999px; overflow: hidden; background: #E5DFD5; margin: 12px 0 8px; }
         .tsos-bar-seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; white-space: nowrap; }
         .tsos-pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
         .tsos-pill {
-            border: 1px solid #cbd5e1; background: #ffffff; color: #1e293b !important;
+            border: 1px solid #D2C9BC; background: #ffffff; color: #2A333B !important;
             padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
             transition: all .18s ease;
         }
-        .tsos-pill:hover { border-color: var(--tso-acc, #0284c7); color: var(--tso-acc, #0284c7) !important; }
-        .tsos-pill.active { background: var(--tso-acc, #0284c7) !important; color: #ffffff !important; border-color: var(--tso-acc, #0284c7) !important; }
+        .tsos-pill:hover { border-color: var(--tso-acc, #31607D); color: var(--tso-acc, #31607D) !important; }
+        .tsos-pill.active { background: var(--tso-acc, #31607D) !important; color: #ffffff !important; border-color: var(--tso-acc, #31607D) !important; }
         .tsos-cta {
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            background: var(--tso-acc, #0284c7) !important; color: #ffffff !important;
+            background: var(--tso-acc, #31607D) !important; color: #ffffff !important;
             border: none; border-radius: 10px; padding: 11px 18px; font-size: 13.5px; font-weight: 700;
             cursor: pointer; text-decoration: none !important; transition: transform .15s ease, opacity .15s ease;
         }
         .tsos-cta:hover { opacity: 0.94; transform: translateY(-1px); color: #ffffff !important; }
         .tsos-cta-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
-        .tsos-note { font-size: 12px; color: #64748b; line-height: 1.55; margin-top: 10px; }
-        .tsos-step { background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid var(--tso-acc, #0284c7); border-radius: 10px; padding: 12px 14px; }
-        .tsos-step strong { display: block; font-size: 13.5px; color: #0f172a; margin-bottom: 3px; }
-        .tsos-step span { font-size: 12.5px; color: #475569; line-height: 1.45; }
-        .tsos-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; }
+        .tsos-note { font-size: 12px; color: #69665F; line-height: 1.55; margin-top: 10px; }
+        .tsos-step { background: #fff; border: 1px solid #E5DFD5; border-left: 4px solid var(--tso-acc, #31607D); border-radius: 10px; padding: 12px 14px; }
+        .tsos-step strong { display: block; font-size: 13.5px; color: #1E262D; margin-bottom: 3px; }
+        .tsos-step span { font-size: 12.5px; color: #515355; line-height: 1.45; }
+        .tsos-table-wrap { overflow-x: auto; border: 1px solid #E5DFD5; border-radius: 12px; }
         .tsos-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; margin: 0; }
-        .tsos-table th { background: #f1f5f9; color: #0f172a; font-weight: 800; text-align: left; padding: 11px 12px; border-bottom: 1px solid #cbd5e1; white-space: nowrap; }
-        .tsos-table td { padding: 11px 12px; border-bottom: 1px solid #e2e8f0; color: #334155; vertical-align: middle; }
+        .tsos-table th { background: #F3EFE8; color: #1E262D; font-weight: 800; text-align: left; padding: 11px 12px; border-bottom: 1px solid #D2C9BC; white-space: nowrap; }
+        .tsos-table td { padding: 11px 12px; border-bottom: 1px solid #E5DFD5; color: #3A3F44; vertical-align: middle; }
         .tsos-table tr:last-child td { border-bottom: none; }
-        .tsos-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #e0f2fe; color: #0369a1; }
+        .tsos-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #F4EFE6; color: #264D66; }
         .tsos-badge-warn { background: #fef3c7; color: #92400e; }
         .tsos-badge-ok { background: #dcfce7; color: #166534; }
         .tsos-svg-node { cursor: pointer; transition: transform .18s ease, opacity .18s ease; }
         .tsos-svg-node:hover { opacity: 0.9; }
-        .tsos-svg-node.active rect { stroke: #0f172a; stroke-width: 3; }
-        .tsos-meter { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
-        .tsos-meter > div { height: 100%; background: var(--tso-acc, #0284c7); transition: width .25s ease; }
+        .tsos-svg-node.active rect { stroke: #1E262D; stroke-width: 3; }
+        .tsos-meter { height: 10px; background: #E5DFD5; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+        .tsos-meter > div { height: 100%; background: var(--tso-acc, #31607D); transition: width .25s ease; }
         @media (max-width: 860px) {
             .tsos-grid-2, .tsos-grid-3, .tsos-grid-4 { grid-template-columns: 1fr; }
             .tsos-card { padding: 20px; }
@@ -132,15 +132,15 @@ function ts_render_oem_suite_html($slug) {
                 </div>
                 <div>
                     <div class="tsos-dark" style="margin-bottom:14px;">
-                        <div class="tsos-stat-lbl" style="color:#7dd3fc;">10-Year Lifecycle Cost Breakdown (85 / 10 / 5 Rule)</div>
+                        <div class="tsos-stat-lbl" style="color:#C9A472;">10-Year Lifecycle Cost Breakdown (85 / 10 / 5 Rule)</div>
                         <div style="font-size:28px;font-weight:800;margin:4px 0;" id="gfTenYr">₹1.91 Cr</div>
-                        <div style="font-size:12.5px;color:#cbd5e1;">Estimated 10-year electricity spend alone on this duty point</div>
+                        <div style="font-size:12.5px;color:#D2C9BC;">Estimated 10-year electricity spend alone on this duty point</div>
                         <div class="tsos-bar-track">
-                            <div class="tsos-bar-seg" style="width:85%;background:#0284c7;">85% Energy</div>
-                            <div class="tsos-bar-seg" style="width:10%;background:#475569;">10%</div>
-                            <div class="tsos-bar-seg" style="width:5%;background:#94a3b8;">5%</div>
+                            <div class="tsos-bar-seg" style="width:85%;background:#31607D;">85% Energy</div>
+                            <div class="tsos-bar-seg" style="width:10%;background:#515355;">10%</div>
+                            <div class="tsos-bar-seg" style="width:5%;background:#8B857C;">5%</div>
                         </div>
-                        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#cbd5e1;">
+                        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#D2C9BC;">
                             <span>Electricity (85%)</span><span>Maintenance (10%)</span><span>CapEx (5%)</span>
                         </div>
                     </div>
@@ -164,11 +164,11 @@ function ts_render_oem_suite_html($slug) {
                 <div class="tsos-step"><strong>Step 2 · Duty-Point Efficiency Audit</strong><span>Compare actual wire-to-water efficiency against your plant&#8217;s variable flow load across CESC / WBSEDCL / APDCL tariffs.</span></div>
                 <div class="tsos-step"><strong>Step 3 · Case-Specific Engineering Proposal</strong><span>Receive an exact LCC payback dossier and Concept to Commissioning upgrade roadmap—no guesswork or self-selection.</span></div>
             </div>
-            <div class="tsos-grid-2" id="ts-gf-rep-bim" style="margin-top:20px;padding-top:20px;border-top:1px solid #e2e8f0;">
+            <div class="tsos-grid-2" id="ts-gf-rep-bim" style="margin-top:20px;padding-top:20px;border-top:1px solid #E5DFD5;">
                 <div class="tsos-box">
                     <div class="tsos-stat-lbl" style="color:var(--tso-acc);margin-bottom:6px;">Cross-Brand Pump Replacement Desk</div>
-                    <h3 style="margin:0 0 6px;font-size:17px;color:#0f172a;">Replacing Kirloskar, KSB, Wilo, CRI or Aging Grundfos?</h3>
-                    <p style="margin:0 0 12px;font-size:13px;color:#475569;line-height:1.5;">Share your existing model or duty point. Our engineers run a verified replacement and IE5 Lifecycle Cost check—no curve self-selection risk.</p>
+                    <h3 style="margin:0 0 6px;font-size:17px;color:#1E262D;">Replacing Kirloskar, KSB, Wilo, CRI or Aging Grundfos?</h3>
+                    <p style="margin:0 0 12px;font-size:13px;color:#515355;line-height:1.5;">Share your existing model or duty point. Our engineers run a verified replacement and IE5 Lifecycle Cost check—no curve self-selection risk.</p>
                     <div class="tsos-grid-2" style="gap:10px;margin-bottom:10px;">
                         <select class="tsos-select" id="gfRepBrand">
                             <option value="Kirloskar">Kirloskar</option>
@@ -184,8 +184,8 @@ function ts_render_oem_suite_html($slug) {
                 </div>
                 <div class="tsos-box">
                     <div class="tsos-stat-lbl" style="color:var(--tso-acc);margin-bottom:6px;">MEP Consultants &amp; Architects</div>
-                    <h3 style="margin:0 0 6px;font-size:17px;color:#0f172a;">Certified Revit BIM, AutoCAD &amp; Tender Spec Pack</h3>
-                    <p style="margin:0 0 12px;font-size:13px;color:#475569;line-height:1.5;">Designing a hospital, hotel, high-rise, or plant utility? Request engineer-verified CAD/BIM files and Concept to Commissioning BOQ specs.</p>
+                    <h3 style="margin:0 0 6px;font-size:17px;color:#1E262D;">Certified Revit BIM, AutoCAD &amp; Tender Spec Pack</h3>
+                    <p style="margin:0 0 12px;font-size:13px;color:#515355;line-height:1.5;">Designing a hospital, hotel, high-rise, or plant utility? Request engineer-verified CAD/BIM files and Concept to Commissioning BOQ specs.</p>
                     <div class="tsos-grid-2" style="gap:10px;margin-bottom:10px;">
                         <select class="tsos-select" id="gfBimFamily">
                             <option value="Hydro-MPC Boosters">Hydro-MPC Booster Skids</option>
@@ -200,7 +200,7 @@ function ts_render_oem_suite_html($slug) {
                             <option value="ISO 14414 LCC Audit Pack">ISO 14414 LCC Audit Pack</option>
                         </select>
                     </div>
-                    <button type="button" class="tsos-cta" style="width:100%;background:#0f294d!important;" id="gfBimBtn">Request Certified BIM / CAD Pack →</button>
+                    <button type="button" class="tsos-cta" style="width:100%;background:#243442!important;" id="gfBimBtn">Request Certified BIM / CAD Pack →</button>
                 </div>
             </div>
         </div>
@@ -217,18 +217,18 @@ function ts_render_oem_suite_html($slug) {
                     <svg viewBox="0 0 520 310" width="100%" height="auto" role="img" aria-label="Total Water Management Circular Loop" style="display:block;">
                         <defs>
                             <marker id="ieArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#356B65"/>
                             </marker>
                         </defs>
-                        <path d="M 225 65 L 295 65" stroke="#0f766e" stroke-width="3" fill="none" marker-end="url(#ieArrow)"/>
-                        <path d="M 405 110 L 405 185" stroke="#0f766e" stroke-width="3" fill="none" marker-end="url(#ieArrow)"/>
-                        <path d="M 295 235 L 225 235" stroke="#0f766e" stroke-width="3" fill="none" marker-end="url(#ieArrow)"/>
-                        <path d="M 115 185 L 115 112" stroke="#0f766e" stroke-width="3" stroke-dasharray="6 4" fill="none" marker-end="url(#ieArrow)"/>
-                        <text x="260" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">UP TO 90–95%</text>
-                        <text x="260" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">WATER REUSE LOOP</text>
+                        <path d="M 225 65 L 295 65" stroke="#356B65" stroke-width="3" fill="none" marker-end="url(#ieArrow)"/>
+                        <path d="M 405 110 L 405 185" stroke="#356B65" stroke-width="3" fill="none" marker-end="url(#ieArrow)"/>
+                        <path d="M 295 235 L 225 235" stroke="#356B65" stroke-width="3" fill="none" marker-end="url(#ieArrow)"/>
+                        <path d="M 115 185 L 115 112" stroke="#356B65" stroke-width="3" stroke-dasharray="6 4" fill="none" marker-end="url(#ieArrow)"/>
+                        <text x="260" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="#356B65">UP TO 90–95%</text>
+                        <text x="260" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#515355">WATER REUSE LOOP</text>
 
                         <g class="tsos-svg-node active" data-ie-stage="wtp">
-                            <rect x="20" y="25" width="200" height="82" rx="12" fill="#0f766e"/>
+                            <rect x="20" y="25" width="200" height="82" rx="12" fill="#356B65"/>
                             <text x="120" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">1. Raw Intake &amp; WTP</text>
                             <text x="120" y="76" text-anchor="middle" font-size="11" fill="#ccfbf1">Clarification • DMF • Softening</text>
                         </g>
@@ -240,7 +240,7 @@ function ts_render_oem_suite_html($slug) {
                         <g class="tsos-svg-node" data-ie-stage="etp">
                             <rect x="300" y="192" width="200" height="82" rx="12" fill="#065f46"/>
                             <text x="400" y="223" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">3. ETP &amp; 1,200+ KLD STP</text>
-                            <text x="400" y="243" text-anchor="middle" font-size="11" fill="#d1fae5">MBBR / SBR / MBR • CPCB Norms</text>
+                            <text x="400" y="243" text-anchor="middle" font-size="11" fill="#E8F0EC">MBBR / SBR / MBR • CPCB Norms</text>
                         </g>
                         <g class="tsos-svg-node" data-ie-stage="zld">
                             <rect x="20" y="192" width="200" height="82" rx="12" fill="#115e59"/>
@@ -248,10 +248,10 @@ function ts_render_oem_suite_html($slug) {
                             <text x="120" y="243" text-anchor="middle" font-size="11" fill="#ccfbf1">UF + Reject RO • Cooling Makeup</text>
                         </g>
                     </svg>
-                    <div id="ieStageDetail" style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #0f766e;border-radius:10px;padding:14px;margin-top:12px;">
-                        <strong id="ieStTitle" style="display:block;color:#0f172a;font-size:15px;margin-bottom:4px;">1. Raw Water Intake &amp; Potable / Utility WTP</strong>
-                        <p id="ieStDesc" style="margin:0 0 8px;font-size:13px;color:#475569;line-height:1.55;">High-rate tube settlers, dual-media &amp; activated carbon filters, and INDION® ion-exchange softeners conditioned for silt-heavy Eastern India river and borewell sources.</p>
-                        <div id="ieStKpi" style="font-size:12px;font-weight:700;color:#0f766e;">Target KPIs: Outlet Turbidity &lt; 1 NTU • Total Hardness &lt; 5 ppm • FRP / MSRL / SS316 Skids</div>
+                    <div id="ieStageDetail" style="background:#fff;border:1px solid #E5DFD5;border-left:4px solid #356B65;border-radius:10px;padding:14px;margin-top:12px;">
+                        <strong id="ieStTitle" style="display:block;color:#1E262D;font-size:15px;margin-bottom:4px;">1. Raw Water Intake &amp; Potable / Utility WTP</strong>
+                        <p id="ieStDesc" style="margin:0 0 8px;font-size:13px;color:#515355;line-height:1.55;">High-rate tube settlers, dual-media &amp; activated carbon filters, and INDION® ion-exchange softeners conditioned for silt-heavy Eastern India river and borewell sources.</p>
+                        <div id="ieStKpi" style="font-size:12px;font-weight:700;color:#356B65;">Target KPIs: Outlet Turbidity &lt; 1 NTU • Total Hardness &lt; 5 ppm • FRP / MSRL / SS316 Skids</div>
                     </div>
                 </div>
                 <div>
@@ -268,7 +268,7 @@ function ts_render_oem_suite_html($slug) {
                     <div class="tsos-grid-2" style="gap:12px;margin-bottom:14px;">
                         <div class="tsos-stat">
                             <div class="tsos-stat-lbl">Daily Reclaimed Water</div>
-                            <div class="tsos-stat-val" style="color:#0f766e;" id="ieDaily">170 KLD</div>
+                            <div class="tsos-stat-val" style="color:#356B65;" id="ieDaily">170 KLD</div>
                             <div class="tsos-stat-sub">Returned to cooling, flushing &amp; utility</div>
                         </div>
                         <div class="tsos-stat">
@@ -278,7 +278,7 @@ function ts_render_oem_suite_html($slug) {
                         </div>
                     </div>
                     <div class="tsos-stat" style="margin-bottom:14px;background:#f0fdfa;border-color:#99f6e4;">
-                        <div class="tsos-stat-lbl" style="color:#0f766e;">Concept to Commissioning Delivery</div>
+                        <div class="tsos-stat-lbl" style="color:#356B65;">Concept to Commissioning Delivery</div>
                         <div style="font-size:13px;color:#134e4a;line-height:1.5;">Includes raw-water lab profiling, civil/mechanical sizing, INDION® chemical dosing, CPCB/NGT audit documentation, and AMC membrane care.</div>
                     </div>
                     <button type="button" class="tsos-cta" style="width:100%;" id="ieCta">Request Water-Balance &amp; ZLD Engineering Proposal →</button>
@@ -304,26 +304,26 @@ function ts_render_oem_suite_html($slug) {
                     <svg viewBox="0 0 500 250" width="100%" height="auto" role="img" aria-label="Conventional VT vs Submerged VT Architecture" style="display:block;">
                         <rect x="8" y="8" width="232" height="234" rx="12" fill="#fff1f2" stroke="#fecdd3"/>
                         <text x="124" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">CONVENTIONAL LONG-SHAFT VT</text>
-                        <rect x="92" y="42" width="64" height="30" rx="5" fill="#64748b"/>
+                        <rect x="92" y="42" width="64" height="30" rx="5" fill="#69665F"/>
                         <text x="124" y="61" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Top Motor</text>
                         <line x1="124" y1="72" x2="124" y2="188" stroke="#be123c" stroke-width="5" stroke-dasharray="6 3"/>
                         <circle cx="124" cy="106" r="5" fill="#e11d48"/><circle cx="124" cy="138" r="5" fill="#e11d48"/><circle cx="124" cy="168" r="5" fill="#e11d48"/>
                         <text x="190" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9f1239">Exposed</text>
                         <text x="190" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9f1239">Line-Shaft</text>
                         <text x="190" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9f1239">Bearings</text>
-                        <rect x="96" y="188" width="56" height="28" rx="6" fill="#475569"/>
+                        <rect x="96" y="188" width="56" height="28" rx="6" fill="#515355"/>
                         <text x="124" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Bowl Unit</text>
                         <text x="124" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="#881337">High Whipping • Silt Wear • Flood Risk</text>
 
-                        <rect x="260" y="8" width="232" height="234" rx="12" fill="#f0f9ff" stroke="#bae6fd"/>
-                        <text x="376" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">AQUA SUBMERGED VT / HT UNIT</text>
-                        <rect x="280" y="76" width="192" height="12" rx="4" fill="#0284c7" opacity="0.25"/>
-                        <text x="376" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">No Heavy Overhead Motor House</text>
-                        <line x1="376" y1="88" x2="376" y2="144" stroke="#0369a1" stroke-width="7"/>
-                        <rect x="336" y="144" width="80" height="68" rx="10" fill="#0369a1"/>
+                        <rect x="260" y="8" width="232" height="234" rx="12" fill="#F9F6F0" stroke="#DDD4C6"/>
+                        <text x="376" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#264D66">AQUA SUBMERGED VT / HT UNIT</text>
+                        <rect x="280" y="76" width="192" height="12" rx="4" fill="#31607D" opacity="0.25"/>
+                        <text x="376" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#264D66">No Heavy Overhead Motor House</text>
+                        <line x1="376" y1="88" x2="376" y2="144" stroke="#264D66" stroke-width="7"/>
+                        <rect x="336" y="144" width="80" height="68" rx="10" fill="#264D66"/>
                         <text x="376" y="170" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Short-Shaft</text>
-                        <text x="376" y="185" text-anchor="middle" font-size="10" fill="#e0f2fe">IP68 Sealed</text>
-                        <text x="376" y="199" text-anchor="middle" font-size="9.5" fill="#bae6fd">HT / Submerged</text>
+                        <text x="376" y="185" text-anchor="middle" font-size="10" fill="#F4EFE6">IP68 Sealed</text>
+                        <text x="376" y="199" text-anchor="middle" font-size="9.5" fill="#DDD4C6">HT / Submerged</text>
                         <text x="376" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">Zero Shaft Whip • VFD Safe • Floodproof</text>
                     </svg>
                     <p class="tsos-note" id="aqSummary"><strong>Mine De-Watering Verdict:</strong> Pontoon-mounted 3.3 kV / 6.6 kV HT submersibles eliminate deep civil pump-houses and survive monsoon pit flooding with zero line-shaft alignment downtime.</p>
@@ -404,7 +404,7 @@ function ts_render_oem_suite_html($slug) {
                     <div class="tsos-dark" style="margin-bottom:14px;">
                         <div class="tsos-stat-lbl" style="color:#fcd34d;">Preliminary Metallurgy &amp; Hydraulic Envelope</div>
                         <div style="font-size:21px;font-weight:800;margin:6px 0;" id="smAlloy">27% High-Chrome White Iron (ASTM A532 IIIA)</div>
-                        <div style="font-size:13px;color:#e2e8f0;line-height:1.55;" id="smConfig">Thick-section abrasion-resistant slurry casing with recessed/open impeller, expeller or flushed mechanical seal, and heavy-duty bearing frame.</div>
+                        <div style="font-size:13px;color:#E5DFD5;line-height:1.55;" id="smConfig">Thick-section abrasion-resistant slurry casing with recessed/open impeller, expeller or flushed mechanical seal, and heavy-duty bearing frame.</div>
                     </div>
                     <div class="tsos-grid-2" style="gap:12px;margin-bottom:14px;">
                         <div class="tsos-stat">
@@ -442,11 +442,11 @@ function ts_render_oem_suite_html($slug) {
                 <div class="tsos-dark">
                     <div class="tsos-stat-lbl" style="color:#fcd34d;">Recommended Drive-Train Architecture</div>
                     <div style="font-size:21px;font-weight:800;margin:6px 0;" id="prArch">Bevel-Helical Gearbox + Delay-Fill Constant Fluid Coupling</div>
-                    <p style="font-size:13.5px;color:#e2e8f0;line-height:1.6;margin:0 0 14px;" id="prDesc">Smooths high-inertia belt acceleration, protects the belt splice from tearing, and isolates the drive motor from jam-induced stall spikes.</p>
+                    <p style="font-size:13.5px;color:#E5DFD5;line-height:1.6;margin:0 0 14px;" id="prDesc">Smooths high-inertia belt acceleration, protects the belt splice from tearing, and isolates the drive motor from jam-induced stall spikes.</p>
                     <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#fde68a;">
                         <span>Shock-Load &amp; Stall Risk Severity</span><span id="prRiskLbl">High (85/100)</span>
                     </div>
-                    <div class="tsos-meter"><div id="prRiskBar" style="width:85%;background:#f59e0b;"></div></div>
+                    <div class="tsos-meter"><div id="prRiskBar" style="width:85%;background:#C48A47;"></div></div>
                 </div>
                 <div>
                     <div class="tsos-grid-2" style="gap:12px;margin-bottom:14px;">
@@ -462,8 +462,8 @@ function ts_render_oem_suite_html($slug) {
                         </div>
                     </div>
                     <div class="tsos-box" style="margin-bottom:14px;padding:14px;">
-                        <strong style="display:block;font-size:13px;color:#0f172a;margin-bottom:4px;">Cross-Division Alignment Advantage</strong>
-                        <span style="font-size:12.5px;color:#475569;line-height:1.5;" id="prCross">Techno Services pairs Premium Transmission couplings &amp; gearboxes directly with WEG/Marathon or Bharat Bijlee HT/LT motors on one precision-aligned baseplate.</span>
+                        <strong style="display:block;font-size:13px;color:#1E262D;margin-bottom:4px;">Cross-Division Alignment Advantage</strong>
+                        <span style="font-size:12.5px;color:#515355;line-height:1.5;" id="prCross">Techno Services pairs Premium Transmission couplings &amp; gearboxes directly with WEG/Marathon or Bharat Bijlee HT/LT motors on one precision-aligned baseplate.</span>
                     </div>
                     <button type="button" class="tsos-cta" style="width:100%;" id="prCta">Request Case-Specific Gearbox &amp; Coupling Sizing →</button>
                 </div>
@@ -479,7 +479,7 @@ function ts_render_oem_suite_html($slug) {
         <div class="tsos-card">
             <div class="tsos-grid-3" style="margin-bottom:16px;">
                 <div>
-                    <label style="display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;color:#64748b;margin-bottom:5px;">Voltage Class</label>
+                    <label style="display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;color:#69665F;margin-bottom:5px;">Voltage Class</label>
                     <select class="tsos-select" id="wmVolt">
                         <option value="all">All Voltages (415V – 11 kV)</option>
                         <option value="lt">LT Motors (415V – 690V)</option>
@@ -487,7 +487,7 @@ function ts_render_oem_suite_html($slug) {
                     </select>
                 </div>
                 <div>
-                    <label style="display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;color:#64748b;margin-bottom:5px;">Area Classification</label>
+                    <label style="display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;color:#69665F;margin-bottom:5px;">Area Classification</label>
                     <select class="tsos-select" id="wmArea">
                         <option value="all">All Area Classifications</option>
                         <option value="safe">Safe Area (IP55 / IP56)</option>
@@ -496,7 +496,7 @@ function ts_render_oem_suite_html($slug) {
                     </select>
                 </div>
                 <div>
-                    <label style="display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;color:#64748b;margin-bottom:5px;">Cooling / Duty Envelope</label>
+                    <label style="display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;color:#69665F;margin-bottom:5px;">Cooling / Duty Envelope</label>
                     <select class="tsos-select" id="wmCool">
                         <option value="all">All Enclosures &amp; Duties</option>
                         <option value="tefc">TEFC (IC411)</option>
@@ -505,7 +505,7 @@ function ts_render_oem_suite_html($slug) {
                     </select>
                 </div>
             </div>
-            <div style="font-size:12.5px;font-weight:700;color:#475569;margin-bottom:10px;" id="wmCount">Showing 8 certified motor series</div>
+            <div style="font-size:12.5px;font-weight:700;color:#515355;margin-bottom:10px;" id="wmCount">Showing 8 certified motor series</div>
             <div class="tsos-table-wrap">
                 <table class="tsos-table">
                     <thead>
@@ -576,9 +576,9 @@ function ts_render_oem_suite_html($slug) {
                 </div>
                 <div>
                     <div class="tsos-dark" style="margin-bottom:14px;">
-                        <div class="tsos-stat-lbl" style="color:#7dd3fc;">Estimated Annual Electricity Savings</div>
+                        <div class="tsos-stat-lbl" style="color:#C9A472;">Estimated Annual Electricity Savings</div>
                         <div style="font-size:30px;font-weight:800;margin:4px 0;" id="bbSaveInr">₹1.82 L / yr</div>
-                        <div style="font-size:12.5px;color:#cbd5e1;" id="bbEffLine">Efficiency step: 92.7% → 96.3% (+3.6 pts) • Pure motor-efficiency basis</div>
+                        <div style="font-size:12.5px;color:#D2C9BC;" id="bbEffLine">Efficiency step: 92.7% → 96.3% (+3.6 pts) • Pure motor-efficiency basis</div>
                     </div>
                     <div class="tsos-grid-3" style="margin-bottom:14px;">
                         <div class="tsos-stat">
@@ -594,7 +594,7 @@ function ts_render_oem_suite_html($slug) {
                             <div class="tsos-stat-val" style="font-size:18px;" id="bbCo2">15.3 t/yr</div>
                         </div>
                     </div>
-                    <div class="tsos-box" style="padding:12px 14px;margin-bottom:14px;font-size:12.5px;color:#334155;" id="bbDriveNote">
+                    <div class="tsos-box" style="padding:12px 14px;margin-bottom:14px;font-size:12.5px;color:#3A3F44;" id="bbDriveNote">
                         <strong>Drive Architecture Note:</strong> SynchroVERT® IE5 SynRM + KEB VFD adds extra variable-torque savings on pumps, fans &amp; compressors operating below 100% flow.
                     </div>
                     <button type="button" class="tsos-cta" style="width:100%;" id="bbCta">Request On-Site Power Audit &amp; SynchroVERT® Proposal →</button>
@@ -993,7 +993,7 @@ add_action('wp_footer', function () {
                     document.getElementById('wmCount').textContent = 'Showing ' + list.length + ' of ' + wmItems.length + ' certified motor envelopes';
                     var tbody = document.getElementById('wmRows');
                     if (!list.length) {
-                        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:18px;">No exact matrix row matches this combination—reset a filter or contact our HT/LT specialist for custom frame builds.</td></tr>';
+                        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#69665F;padding:18px;">No exact matrix row matches this combination—reset a filter or contact our HT/LT specialist for custom frame builds.</td></tr>';
                     } else {
                         tbody.innerHTML = list.map(function(it, idx){
                             return '<tr>' +

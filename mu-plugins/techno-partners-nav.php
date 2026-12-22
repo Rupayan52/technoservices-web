@@ -18,7 +18,7 @@ add_action('wp_footer', function () {
             background: rgba(255, 255, 255, 0.98) !important;
             backdrop-filter: blur(14px) !important;
             border: 1px solid rgba(148, 163, 184, 0.25) !important;
-            box-shadow: 0 22px 50px rgba(15, 23, 42, 0.14) !important;
+            box-shadow: 0 22px 50px rgba(30, 38, 45, 0.14) !important;
         }
         .site-header .main-header-menu li.ts-partners-menu > .sub-menu > li,
         .site-header .ast-nav-menu li.ts-partners-menu > .sub-menu > li {
@@ -37,23 +37,23 @@ add_action('wp_footer', function () {
         }
         .site-header .main-header-menu li.ts-partners-menu > .sub-menu > li > a:hover,
         .site-header .ast-nav-menu li.ts-partners-menu > .sub-menu > li > a:hover {
-            background: #f0f9ff !important;
-            border-left-color: #0284c7 !important;
+            background: #F9F6F0 !important;
+            border-left-color: #31607D !important;
             transform: translateX(3px);
         }
         .ts-oem-title {
             font-size: 14px;
             font-weight: 800;
-            color: #0f172a;
+            color: #1E262D;
         }
         .ts-oem-sub {
             font-size: 11.5px;
             font-weight: 600;
-            color: #64748b;
+            color: #69665F;
         }
         .site-header .main-header-menu li.ts-partners-menu > .sub-menu > li > a:hover .ts-oem-title,
         .site-header .ast-nav-menu li.ts-partners-menu > .sub-menu > li > a:hover .ts-oem-title {
-            color: #0284c7;
+            color: #31607D;
         }
         .site-header .main-header-menu li.ts-partners-menu.ts-dropdown-open > .sub-menu,
         .site-header .ast-nav-menu li.ts-partners-menu.ts-dropdown-open > .sub-menu {
@@ -129,28 +129,28 @@ add_filter('the_content', function ($content) {
 
     $base = 'https://www.technoservicesengineering.com';
     $oems = [
-        ['Grundfos', 'HVAC, Fire, Plumbing, Hydro-pneumatic & Smart Pumps', "$base/grundfos/", '#0284c7'],
-        ['Ion Exchange', 'Total Water Treatment: WTP, RO, STP, ETP & ZLD Plants', "$base/ion-exchange/", '#0f766e'],
-        ['Aqua Machineries', 'Supersized Submersible Monoshaft, Raw Water Intake & Mine De-watering', "$base/aqua-machineries-pvt-ltd/", '#0369a1'],
+        ['Grundfos', 'HVAC, Fire, Plumbing, Hydro-pneumatic & Smart Pumps', "$base/grundfos/", '#31607D'],
+        ['Ion Exchange', 'Total Water Treatment: WTP, RO, STP, ETP & ZLD Plants', "$base/ion-exchange/", '#356B65'],
+        ['Aqua Machineries', 'Supersized Submersible Monoshaft, Raw Water Intake & Mine De-watering', "$base/aqua-machineries-pvt-ltd/", '#264D66'],
         ['SAM Turbo', 'Special Metallurgy Horizontal/Vertical & Armoured Slurry Pumps', "$base/sam-turbo-industry-pvt-ltd/", '#16a34a'],
         ['Premium Transmission', 'Helical/Worm Gearboxes, Geared Motors & Fluid Couplings', "$base/premium/", '#d97706'],
-        ['WEG / Marathon Motors', 'Heavy-Duty HT & LT Motors for Mines, Power & Steel Plants', "$base/marathon-motors/", '#2563eb'],
+        ['WEG / Marathon Motors', 'Heavy-Duty HT & LT Motors for Mines, Power & Steel Plants', "$base/marathon-motors/", '#31607D'],
         ['Bharat Bijlee', 'Industrial Electric Motors & Power Transmission Drives', "$base/bharat-bijlee/", '#dc2626'],
     ];
 
     ob_start(); ?>
     <div class="ts-wrap" style="max-width:1220px;margin:28px auto 72px;padding:0 20px;">
-        <div style="border-radius:22px;padding:52px 38px;margin-bottom:40px;color:#fff;background:linear-gradient(128deg,#0b1120 0%,#0c4a6e 60%,#0f766e 130%);">
-            <div style="text-transform:uppercase;letter-spacing:0.15em;font-size:12px;font-weight:800;color:#7dd3fc;margin-bottom:10px;">Authorized OEM Ecosystem</div>
+        <div style="border-radius:22px;padding:52px 38px;margin-bottom:40px;color:#fff;background:linear-gradient(128deg,#0b1120 0%,#0c4a6e 60%,#356B65 130%);">
+            <div style="text-transform:uppercase;letter-spacing:0.15em;font-size:12px;font-weight:800;color:#C9A472;margin-bottom:10px;">Authorized OEM Ecosystem</div>
             <h1 style="font-size:clamp(28px,4vw,42px);font-weight:800;margin:0 0 12px;color:#fff;">Our 7 Authorized Principal Partners</h1>
-            <p style="font-size:16px;color:#e2e8f0;margin:0;max-width:720px;line-height:1.65;">Genuine OEM equipment backed by manufacturer-trained after-sales service teams across Kolkata, Guwahati, and Maheshtala Works.</p>
+            <p style="font-size:16px;color:#E5DFD5;margin:0;max-width:720px;line-height:1.65;">Genuine OEM equipment backed by manufacturer-trained after-sales service teams across Kolkata, Guwahati, and Maheshtala Works.</p>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;">
             <?php foreach ($oems as $o): ?>
-                <a href="<?php echo esc_url($o[2]); ?>" style="text-decoration:none;background:#fff;border:1px solid #e2e8f0;border-top:4px solid <?php echo esc_attr($o[3]); ?>;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(15,23,42,0.05);display:block;">
-                    <h3 style="margin:0 0 8px;font-size:19px;font-weight:800;color:#0f172a;"><?php echo esc_html($o[0]); ?></h3>
-                    <p style="margin:0 0 14px;font-size:14px;color:#64748b;line-height:1.55;"><?php echo esc_html($o[1]); ?></p>
-                    <span style="font-size:13px;font-weight:800;color:#0284c7;">View OEM Solutions &rarr;</span>
+                <a href="<?php echo esc_url($o[2]); ?>" style="text-decoration:none;background:#fff;border:1px solid #E5DFD5;border-top:4px solid <?php echo esc_attr($o[3]); ?>;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(30, 38, 45,0.05);display:block;">
+                    <h3 style="margin:0 0 8px;font-size:19px;font-weight:800;color:#1E262D;"><?php echo esc_html($o[0]); ?></h3>
+                    <p style="margin:0 0 14px;font-size:14px;color:#69665F;line-height:1.55;"><?php echo esc_html($o[1]); ?></p>
+                    <span style="font-size:13px;font-weight:800;color:#31607D;">View OEM Solutions &rarr;</span>
                 </a>
             <?php endforeach; ?>
         </div>

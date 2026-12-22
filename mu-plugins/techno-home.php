@@ -16,13 +16,13 @@ add_action('wp_head', function () {
         .home .ast-primary-header-bar, .page-id-6 .ast-primary-header-bar {
             background: rgba(255, 255, 255, 0.96) !important;
             backdrop-filter: blur(12px) !important;
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08) !important;
+            box-shadow: 0 4px 20px rgba(30, 38, 45, 0.08) !important;
             position: sticky !important;
             top: 0 !important;
             z-index: 999 !important;
         }
-        .home .site-header *, .page-id-6 .site-header * { color: #0f172a !important; }
-        .home .ts-nav-highlight > a, .page-id-6 .ts-nav-highlight > a { color: #0f766e !important; }
+        .home .site-header *, .page-id-6 .site-header * { color: #1E262D !important; }
+        .home .ts-nav-highlight > a, .page-id-6 .ts-nav-highlight > a { color: #356B65 !important; }
         .home .entry-header, .page-id-6 .entry-header { display: none !important; }
         .home .ast-separate-container #primary, .page-id-6 .ast-separate-container #primary,
         .home .ast-separate-container .ast-article-single, .page-id-6 .ast-separate-container .ast-article-single {
@@ -33,14 +33,14 @@ add_action('wp_head', function () {
         .home .site-footer .ast-container, .page-id-6 .site-footer .ast-container { max-width: 1240px !important; padding: 0 20px !important; }
 
         /* Core Home Canvas & Typography */
-        .tsh-root { font-family: inherit; color: #0f172a; background: #f8fafc; overflow-x: hidden; }
+        .tsh-root { font-family: inherit; color: #1E262D; background: #FAF8F4; overflow-x: hidden; }
         .tsh-root * { box-sizing: border-box; }
         .tsh-container { max-width: 1240px; margin: 0 auto; padding: 0 22px; }
         .tsh-sec { padding: 84px 0; }
-        .tsh-kicker { display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 0.16em; font-size: 12px; font-weight: 800; color: #0284c7; margin-bottom: 12px; }
+        .tsh-kicker { display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 0.16em; font-size: 12px; font-weight: 800; color: #31607D; margin-bottom: 12px; }
         .tsh-kicker::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
-        .tsh-h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; color: #0f172a; margin: 0 0 14px; }
-        .tsh-lead { font-size: 16.5px; line-height: 1.72; color: #475569; max-width: 740px; margin: 0 0 34px; }
+        .tsh-h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; color: #1E262D; margin: 0 0 14px; }
+        .tsh-lead { font-size: 16.5px; line-height: 1.72; color: #515355; max-width: 740px; margin: 0 0 34px; }
 
         /* 1. KINETIC FLUID HERO */
         .tsh-hero {
@@ -51,7 +51,7 @@ add_action('wp_head', function () {
         #tshCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
         .tsh-hero-glow {
             position: absolute; width: 640px; height: 640px; border-radius: 50%;
-            background: radial-gradient(circle, rgba(14,165,233,0.22) 0%, rgba(15,118,110,0.08) 45%, transparent 70%);
+            background: radial-gradient(circle, rgba(74, 121, 150,0.22) 0%, rgba(15,118,110,0.08) 45%, transparent 70%);
             top: -180px; right: -120px; z-index: 1; pointer-events: none; animation: tshPulse 8s ease-in-out infinite alternate;
         }
         @keyframes tshPulse { from { transform: scale(1) translate(0,0); opacity: 0.75; } to { transform: scale(1.12) translate(-24px, 18px); opacity: 1; } }
@@ -59,116 +59,116 @@ add_action('wp_head', function () {
         .tsh-hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.2fr 0.85fr; gap: 48px; align-items: center; }
         .tsh-live-pill {
             display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 999px;
-            background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35);
-            color: #7dd3fc; font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 22px;
+            background: rgba(198, 144, 77,0.12); border: 1px solid rgba(198, 144, 77,0.35);
+            color: #C9A472; font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 22px;
         }
-        .tsh-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52,211,153,0.25); animation: tshBlink 2s infinite; }
+        .tsh-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #5E9A84; box-shadow: 0 0 0 4px rgba(94, 154, 132,0.25); animation: tshBlink 2s infinite; }
         @keyframes tshBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
 
         .tsh-hero h1 { font-size: clamp(34px, 5vw, 60px); font-weight: 800; line-height: 1.07; letter-spacing: -0.03em; margin: 0 0 20px; color: #fff; }
-        .tsh-grad-txt { background: linear-gradient(90deg, #38bdf8 0%, #34d399 55%, #fbbf24 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .tsh-hero-p { font-size: 17.5px; line-height: 1.7; color: #cbd5e1; margin: 0 0 32px; max-width: 600px; }
+        .tsh-grad-txt { background: linear-gradient(90deg, #7EA4BC 0%, #5E9A84 55%, #CFA063 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .tsh-hero-p { font-size: 17.5px; line-height: 1.7; color: #D2C9BC; margin: 0 0 32px; max-width: 600px; }
         .tsh-cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
         .tsh-btn-glow {
             display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 10px;
-            background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%); color: #fff !important; text-decoration: none !important;
+            background: linear-gradient(135deg, #31607D 0%, #4A7996 100%); color: #fff !important; text-decoration: none !important;
             font-weight: 700; font-size: 14.5px; border: none; cursor: pointer;
-            box-shadow: 0 10px 28px rgba(14,165,233,0.38); transition: transform .2s, box-shadow .2s;
+            box-shadow: 0 10px 28px rgba(74, 121, 150,0.38); transition: transform .2s, box-shadow .2s;
         }
-        .tsh-btn-glow:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(14,165,233,0.52); }
+        .tsh-btn-glow:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(74, 121, 150,0.52); }
         .tsh-btn-glass {
             display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 10px;
             background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px);
             color: #fff !important; text-decoration: none !important; font-weight: 600; font-size: 14.5px; cursor: pointer; transition: all .2s;
         }
-        .tsh-btn-glass:hover { background: rgba(255,255,255,0.16); border-color: #38bdf8; }
+        .tsh-btn-glass:hover { background: rgba(255,255,255,0.16); border-color: #7EA4BC; }
 
         /* Hero Telemetry HUD Card */
         .tsh-hud {
-            background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.22);
+            background: rgba(30, 38, 45, 0.72); border: 1px solid rgba(148, 163, 184, 0.22);
             backdrop-filter: blur(16px); border-radius: 20px; padding: 28px;
             box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
         }
-        .tsh-hud-hdr { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid rgba(148,163,184,0.18); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #94a3b8; }
+        .tsh-hud-hdr { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid rgba(148,163,184,0.18); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8B857C; }
         .tsh-hud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
         .tsh-hud-tile { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; transition: border-color .2s; }
-        .tsh-hud-tile:hover { border-color: rgba(56,189,248,0.45); }
-        .tsh-hud-val { font-size: 26px; font-weight: 800; color: #38bdf8; line-height: 1.1; margin-bottom: 4px; }
-        .tsh-hud-lbl { font-size: 12px; color: #cbd5e1; line-height: 1.4; }
-        .tsh-hud-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #94a3b8; padding-top: 14px; border-top: 1px solid rgba(148,163,184,0.16); }
+        .tsh-hud-tile:hover { border-color: rgba(198, 144, 77,0.45); }
+        .tsh-hud-val { font-size: 26px; font-weight: 800; color: #7EA4BC; line-height: 1.1; margin-bottom: 4px; }
+        .tsh-hud-lbl { font-size: 12px; color: #D2C9BC; line-height: 1.4; }
+        .tsh-hud-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #8B857C; padding-top: 14px; border-top: 1px solid rgba(148,163,184,0.16); }
 
         /* 2. SEAMLESS MARQUEE BAND */
-        .tsh-marquee-band { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 26px 0; overflow: hidden; }
-        .tsh-mq-label { text-align: center; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.16em; color: #64748b; margin-bottom: 16px; }
+        .tsh-marquee-band { background: #ffffff; border-bottom: 1px solid #E5DFD5; padding: 26px 0; overflow: hidden; }
+        .tsh-mq-label { text-align: center; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.16em; color: #69665F; margin-bottom: 16px; }
         .tsh-mq-track { display: flex; gap: 16px; width: max-content; animation: tshScroll 34s linear infinite; }
         .tsh-mq-track:hover { animation-play-state: paused; }
         @keyframes tshScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        .tsh-mq-chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 13.5px; font-weight: 700; color: #1e293b !important; text-decoration: none !important; white-space: nowrap; transition: all .2s; }
-        .tsh-mq-chip:hover { border-color: #0284c7; color: #0284c7 !important; background: #f0f9ff; }
-        .tsh-mq-oem { background: #0f172a; color: #f8fafc !important; border-color: #1e293b; }
-        .tsh-mq-oem:hover { background: #0284c7; color: #fff !important; }
+        .tsh-mq-chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; background: #FAF8F4; border: 1px solid #E5DFD5; font-size: 13.5px; font-weight: 700; color: #2A333B !important; text-decoration: none !important; white-space: nowrap; transition: all .2s; }
+        .tsh-mq-chip:hover { border-color: #31607D; color: #31607D !important; background: #F9F6F0; }
+        .tsh-mq-oem { background: #1E262D; color: #FAF8F4 !important; border-color: #2A333B; }
+        .tsh-mq-oem:hover { background: #31607D; color: #fff !important; }
 
         /* 3. INTERACTIVE 2-STEP SOLUTION FINDER */
-        .tsh-finder { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 22px; padding: 38px; box-shadow: 0 18px 50px rgba(15,23,42,0.06); display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: stretch; }
-        .tsh-step-lbl { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: #0284c7; margin-bottom: 10px; }
+        .tsh-finder { background: #ffffff; border: 1px solid #E5DFD5; border-radius: 22px; padding: 38px; box-shadow: 0 18px 50px rgba(30, 38, 45,0.06); display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: stretch; }
+        .tsh-step-lbl { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: #31607D; margin-bottom: 10px; }
         .tsh-opt-grid { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 24px; }
-        .tsh-opt { padding: 10px 16px; border-radius: 10px; border: 1.5px solid #e2e8f0; background: #f8fafc; color: #334155; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all .18s; }
-        .tsh-opt:hover { border-color: #38bdf8; background: #f0f9ff; }
-        .tsh-opt.active { background: #0f172a; color: #fff; border-color: #0f172a; box-shadow: 0 6px 16px rgba(15,23,42,0.18); }
+        .tsh-opt { padding: 10px 16px; border-radius: 10px; border: 1.5px solid #E5DFD5; background: #FAF8F4; color: #3A3F44; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all .18s; }
+        .tsh-opt:hover { border-color: #7EA4BC; background: #F9F6F0; }
+        .tsh-opt.active { background: #1E262D; color: #fff; border-color: #1E262D; box-shadow: 0 6px 16px rgba(30, 38, 45,0.18); }
 
-        .tsh-result-card { background: linear-gradient(140deg, #0f172a 0%, #0c4a6e 100%); color: #fff; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
-        .tsh-res-badge { display: inline-block; align-self: flex-start; background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+        .tsh-result-card { background: linear-gradient(140deg, #1E262D 0%, #0c4a6e 100%); color: #fff; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
+        .tsh-res-badge { display: inline-block; align-self: flex-start; background: rgba(198, 144, 77,0.18); color: #C9A472; border: 1px solid rgba(198, 144, 77,0.35); font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
         .tsh-result-card h3 { font-size: 24px; font-weight: 800; color: #fff; margin: 0 0 10px; line-height: 1.25; }
-        .tsh-result-card p { font-size: 14.5px; line-height: 1.65; color: #cbd5e1; margin: 0 0 18px; }
-        .tsh-res-meta { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: #e2e8f0; margin-bottom: 22px; display: grid; gap: 6px; }
+        .tsh-result-card p { font-size: 14.5px; line-height: 1.65; color: #D2C9BC; margin: 0 0 18px; }
+        .tsh-res-meta { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: #E5DFD5; margin-bottom: 22px; display: grid; gap: 6px; }
 
         /* 4. INDUSTRIES BENTO GRID */
         .tsh-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
         .tsh-bento-card {
-            background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 28px;
+            background: #fff; border: 1px solid #E5DFD5; border-radius: 18px; padding: 28px;
             display: flex; flex-direction: column; position: relative; overflow: hidden;
             transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
         }
-        .tsh-bento-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--bc, #0284c7); }
-        .tsh-bento-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(15,23,42,0.09); border-color: #bae6fd; }
-        .tsh-bento-ico { width: 46px; height: 46px; border-radius: 12px; background: #f0f9ff; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 16px; }
-        .tsh-bento-card h3 { font-size: 20px; font-weight: 800; color: #0f172a; margin: 0 0 10px; }
-        .tsh-bento-card ul { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 7px; font-size: 14px; color: #475569; }
+        .tsh-bento-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--bc, #31607D); }
+        .tsh-bento-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(30, 38, 45,0.09); border-color: #DDD4C6; }
+        .tsh-bento-ico { width: 46px; height: 46px; border-radius: 12px; background: #F9F6F0; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 16px; }
+        .tsh-bento-card h3 { font-size: 20px; font-weight: 800; color: #1E262D; margin: 0 0 10px; }
+        .tsh-bento-card ul { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 7px; font-size: 14px; color: #515355; }
         .tsh-bento-card li { padding-left: 18px; position: relative; line-height: 1.5; }
-        .tsh-bento-card li::before { content: "▸"; position: absolute; left: 0; color: var(--bc, #0284c7); font-weight: 800; }
-        .tsh-bento-lnk { margin-top: auto; font-size: 13.5px; font-weight: 700; color: var(--bc, #0284c7) !important; text-decoration: none !important; }
+        .tsh-bento-card li::before { content: "▸"; position: absolute; left: 0; color: var(--bc, #31607D); font-weight: 800; }
+        .tsh-bento-lnk { margin-top: auto; font-size: 13.5px; font-weight: 700; color: var(--bc, #31607D) !important; text-decoration: none !important; }
 
         /* 5. LEGACY VS SMART PLANT INTERACTIVE SWITCHER */
-        .tsh-comp-wrap { background: #0f172a; color: #fff; padding: 84px 0; }
+        .tsh-comp-wrap { background: #1E262D; color: #fff; padding: 84px 0; }
         .tsh-toggle-bar { display: inline-flex; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 5px; margin-bottom: 32px; }
-        .tsh-tbtn { padding: 10px 22px; border-radius: 999px; border: none; background: transparent; color: #cbd5e1; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s; }
-        .tsh-tbtn.active { background: #0ea5e9; color: #fff; box-shadow: 0 6px 18px rgba(14,165,233,0.35); }
-        .tsh-tbtn.active-eco { background: #10b981; color: #fff; box-shadow: 0 6px 18px rgba(16,185,129,0.35); }
+        .tsh-tbtn { padding: 10px 22px; border-radius: 999px; border: none; background: transparent; color: #D2C9BC; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s; }
+        .tsh-tbtn.active { background: #4A7996; color: #fff; box-shadow: 0 6px 18px rgba(74, 121, 150,0.35); }
+        .tsh-tbtn.active-eco { background: #48826E; color: #fff; box-shadow: 0 6px 18px rgba(72, 130, 110,0.35); }
         .tsh-comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
         .tsh-comp-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; transition: all .25s; }
         .tsh-comp-val { font-size: 28px; font-weight: 800; margin: 8px 0 6px; }
 
         /* 6. SMART WATER & SUSTAINABILITY SPOTLIGHT */
         .tsh-eco-banner {
-            background: linear-gradient(130deg, #064e3b 0%, #0f766e 55%, #047857 100%);
+            background: linear-gradient(130deg, #064e3b 0%, #356B65 55%, #047857 100%);
             border-radius: 24px; padding: 52px 44px; color: #fff;
             display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center;
             box-shadow: 0 24px 60px rgba(6,78,59,0.22);
         }
         .tsh-eco-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-        .tsh-eco-pill { background: rgba(255,255,255,0.14); border: 1px solid rgba(110,231,183,0.35); color: #ecfdf5; font-size: 12.5px; font-weight: 700; padding: 6px 13px; border-radius: 999px; }
+        .tsh-eco-pill { background: rgba(255,255,255,0.14); border: 1px solid rgba(110,231,183,0.35); color: #F2F6F3; font-size: 12.5px; font-weight: 700; padding: 6px 13px; border-radius: 999px; }
         .tsh-eco-cards { display: grid; gap: 14px; }
         .tsh-eco-mini { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(8px); border-radius: 14px; padding: 18px 20px; }
         .tsh-eco-mini strong { display: block; font-size: 16px; color: #fff; margin-bottom: 4px; }
-        .tsh-eco-mini span { font-size: 13.5px; color: #d1fae5; line-height: 1.5; }
+        .tsh-eco-mini span { font-size: 13.5px; color: #E8F0EC; line-height: 1.5; }
 
         /* 7. FINAL CONVERSION BANNER */
         .tsh-final-cta {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); border-radius: 24px;
+            background: linear-gradient(135deg, #1E262D 0%, #1e3a5f 100%); border-radius: 24px;
             padding: 54px 40px; text-align: center; color: #fff;
         }
         .tsh-final-cta h2 { color: #fff; font-size: clamp(26px, 3.6vw, 40px); font-weight: 800; margin: 0 0 14px; }
-        .tsh-final-cta p { color: #cbd5e1; font-size: 16px; max-width: 660px; margin: 0 auto 28px; line-height: 1.7; }
+        .tsh-final-cta p { color: #D2C9BC; font-size: 16px; max-width: 660px; margin: 0 auto 28px; line-height: 1.7; }
 
         /* Responsive Mobile Polish */
         @media (max-width: 960px) {
@@ -222,7 +222,7 @@ add_filter('the_content', function ($content) {
                             <a href="#tsh-finder" class="tsh-btn-glow">Find Your Right System ↓</a>
                             <button type="button" class="tsh-btn-glass" onclick="tsOpenModal('Homepage Tailored Engineering Enquiry')">Get a Free Quote →</button>
                         </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:#94a3b8;font-weight:600;">
+                        <div style="display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:#8B857C;font-weight:600;">
                             <span>✓ Kolkata HQ &amp; Guwahati Branch</span>
                             <span>✓ 7 Tier-1 Global OEMs</span>
                             <span>✓ Concept to Commissioning &amp; O&amp;M</span>
@@ -233,7 +233,7 @@ add_filter('the_content', function ($content) {
                     <div class="tsh-hud">
                         <div class="tsh-hud-hdr">
                             <span>Verified Execution Telemetry</span>
-                            <span style="color:#34d399;">● ACTIVE</span>
+                            <span style="color:#5E9A84;">● ACTIVE</span>
                         </div>
                         <div class="tsh-hud-grid">
                             <div class="tsh-hud-tile">
@@ -241,11 +241,11 @@ add_filter('the_content', function ($content) {
                                 <div class="tsh-hud-lbl">Years Collective Engineering Expertise</div>
                             </div>
                             <div class="tsh-hud-tile">
-                                <div class="tsh-hud-val" style="color:#34d399;" data-tsh-count="30.6" data-tsh-pre="₹" data-tsh-suf=" Cr">₹30.6 Cr</div>
+                                <div class="tsh-hud-val" style="color:#5E9A84;" data-tsh-count="30.6" data-tsh-pre="₹" data-tsh-suf=" Cr">₹30.6 Cr</div>
                                 <div class="tsh-hud-lbl">FY 2023–24 Revenue (2.45× 5-Yr Growth)</div>
                             </div>
                             <div class="tsh-hud-tile">
-                                <div class="tsh-hud-val" style="color:#fbbf24;">650 HP</div>
+                                <div class="tsh-hud-val" style="color:#CFA063;">650 HP</div>
                                 <div class="tsh-hud-lbl">Tata Steel HT Submersible De-Watering</div>
                             </div>
                             <div class="tsh-hud-tile">
@@ -255,7 +255,7 @@ add_filter('the_content', function ($content) {
                         </div>
                         <div class="tsh-hud-foot">
                             <span>Serving 6 States across East &amp; NE India</span>
-                            <a href="<?php echo esc_url("$base/projects/"); ?>" style="color:#38bdf8;font-weight:700;text-decoration:none;">All 14 Projects →</a>
+                            <a href="<?php echo esc_url("$base/projects/"); ?>" style="color:#7EA4BC;font-weight:700;text-decoration:none;">All 14 Projects →</a>
                         </div>
                     </div>
                 </div>
@@ -342,7 +342,7 @@ add_filter('the_content', function ($content) {
                         <a href="<?php echo esc_url("$base/slurry/"); ?>" class="tsh-bento-lnk">Explore Power &amp; Slurry Solutions →</a>
                     </article>
 
-                    <article class="tsh-bento-card" style="--bc:#0284c7;">
+                    <article class="tsh-bento-card" style="--bc:#31607D;">
                         <div class="tsh-bento-ico">⛏️</div>
                         <h3>Mining (Coal &amp; Mineral)</h3>
                         <ul>
@@ -364,7 +364,7 @@ add_filter('the_content', function ($content) {
                         <a href="<?php echo esc_url("$base/intake/"); ?>" class="tsh-bento-lnk">Explore Oil &amp; Gas Intake →</a>
                     </article>
 
-                    <article class="tsh-bento-card" style="--bc:#475569;">
+                    <article class="tsh-bento-card" style="--bc:#515355;">
                         <div class="tsh-bento-ico">🏭</div>
                         <h3>Iron &amp; Steel</h3>
                         <ul>
@@ -375,7 +375,7 @@ add_filter('the_content', function ($content) {
                         <a href="<?php echo esc_url("$base/industrial/"); ?>" class="tsh-bento-lnk">Explore Industrial Portfolio →</a>
                     </article>
 
-                    <article class="tsh-bento-card" style="--bc:#0ea5e9;">
+                    <article class="tsh-bento-card" style="--bc:#4A7996;">
                         <div class="tsh-bento-ico">🏢</div>
                         <h3>Commercial Buildings &amp; IT</h3>
                         <ul>
@@ -386,7 +386,7 @@ add_filter('the_content', function ($content) {
                         <a href="<?php echo esc_url("$base/infrastructure/"); ?>" class="tsh-bento-lnk">Explore Infrastructure Suite →</a>
                     </article>
 
-                    <article class="tsh-bento-card" style="--bc:#0f766e;">
+                    <article class="tsh-bento-card" style="--bc:#356B65;">
                         <div class="tsh-bento-ico">🏛️</div>
                         <h3>Govt. &amp; Defence Infrastructure</h3>
                         <ul>
@@ -403,9 +403,9 @@ add_filter('the_content', function ($content) {
         <!-- 5. INTERACTIVE LEGACY VS SMART PLANT COMPARISON -->
         <section class="tsh-comp-wrap">
             <div class="tsh-container">
-                <div class="tsh-kicker" style="color:#38bdf8;">Save on Electricity • Pumping Energy Audits</div>
+                <div class="tsh-kicker" style="color:#7EA4BC;">Save on Electricity • Pumping Energy Audits</div>
                 <h2 class="tsh-h2" style="color:#fff;">See How Much Power a Pump Audit Can Save</h2>
-                <p class="tsh-lead" style="color:#cbd5e1;">We test your pumps on-site to spot hidden electricity waste—with zero plant shutdown—and show exact payback before you spend a rupee. Toggle below to see the difference.</p>
+                <p class="tsh-lead" style="color:#D2C9BC;">We test your pumps on-site to spot hidden electricity waste—with zero plant shutdown—and show exact payback before you spend a rupee. Toggle below to see the difference.</p>
 
                 <div class="tsh-toggle-bar" role="tablist">
                     <button type="button" class="tsh-tbtn active-eco" id="tshBtnSmart" onclick="tshSetComp('smart')">⚡ Post-Audit Optimized System</button>
@@ -413,10 +413,10 @@ add_filter('the_content', function ($content) {
                 </div>
 
                 <div class="tsh-comp-grid" id="tshCompCards">
-                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Measured Power Draw</div><div class="tsh-comp-val" id="tshC1" style="color:#34d399;">-20% to 35%</div><div style="font-size:14px;color:#cbd5e1;" id="tshD1">Audit-verified impeller trimming, hydraulic matching &amp; VFD/IE5 upgrades cut kWh waste.</div></div>
-                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Hydraulic Duty Match</div><div class="tsh-comp-val" id="tshC2" style="color:#38bdf8;">Peak BEP</div><div style="font-size:14px;color:#cbd5e1;" id="tshD2">Pumps operate near Best Efficiency Point without throttled discharge valves.</div></div>
-                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Equipment Reliability</div><div class="tsh-comp-val" id="tshC3" style="color:#a78bfa;">Low Vibration</div><div style="font-size:14px;color:#cbd5e1;" id="tshD3">Eliminating cavitation and overload extends seal, bearing, and motor service life.</div></div>
-                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Audit-Backed Payback</div><div class="tsh-comp-val" id="tshC4" style="color:#fbbf24;">12–18 Mo</div><div style="font-size:14px;color:#cbd5e1;" id="tshD4">Pre- and post-retrofit ultrasonic flow &amp; power logs validate actual ROI.</div></div>
+                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#8B857C;font-weight:700;text-transform:uppercase;">Measured Power Draw</div><div class="tsh-comp-val" id="tshC1" style="color:#5E9A84;">-20% to 35%</div><div style="font-size:14px;color:#D2C9BC;" id="tshD1">Audit-verified impeller trimming, hydraulic matching &amp; VFD/IE5 upgrades cut kWh waste.</div></div>
+                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#8B857C;font-weight:700;text-transform:uppercase;">Hydraulic Duty Match</div><div class="tsh-comp-val" id="tshC2" style="color:#7EA4BC;">Peak BEP</div><div style="font-size:14px;color:#D2C9BC;" id="tshD2">Pumps operate near Best Efficiency Point without throttled discharge valves.</div></div>
+                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#8B857C;font-weight:700;text-transform:uppercase;">Equipment Reliability</div><div class="tsh-comp-val" id="tshC3" style="color:#a78bfa;">Low Vibration</div><div style="font-size:14px;color:#D2C9BC;" id="tshD3">Eliminating cavitation and overload extends seal, bearing, and motor service life.</div></div>
+                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#8B857C;font-weight:700;text-transform:uppercase;">Audit-Backed Payback</div><div class="tsh-comp-val" id="tshC4" style="color:#CFA063;">12–18 Mo</div><div style="font-size:14px;color:#D2C9BC;" id="tshD4">Pre- and post-retrofit ultrasonic flow &amp; power logs validate actual ROI.</div></div>
                 </div>
 
                 <div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;">
@@ -433,7 +433,7 @@ add_filter('the_content', function ($content) {
                     <div>
                         <div class="tsh-kicker" style="color:#6ee7b7;">Solar Water Division • Clean, Off-Grid Water</div>
                         <h2 class="tsh-h2" style="color:#fff;">Solar Drinking Water — No Grid Needed</h2>
-                        <p style="color:#d1fae5;font-size:16px;line-height:1.7;margin:0 0 22px;">Guided by the 5 R's of Sustainability (Respect, Reduce, Reuse, Recycle, Replenish), our renewable manufacturing facility engineers decentralized solar water systems for green buildings, defence, and communities.</p>
+                        <p style="color:#E8F0EC;font-size:16px;line-height:1.7;margin:0 0 22px;">Guided by the 5 R's of Sustainability (Respect, Reduce, Reuse, Recycle, Replenish), our renewable manufacturing facility engineers decentralized solar water systems for green buildings, defence, and communities.</p>
                         <div class="tsh-eco-pills">
                             <span class="tsh-eco-pill">Solar PV Pumping</span>
                             <span class="tsh-eco-pill">Rainwater Harvesting</span>
@@ -512,14 +512,14 @@ add_action('wp_footer', function () {
                 if (p.y < 0 || p.y > h) p.vy *= -1;
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-                ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+                ctx.fillStyle = 'rgba(198, 144, 77, 0.55)';
                 ctx.fill();
                 for (var j = i + 1; j < pts.length; j++) {
                     var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx*dx + dy*dy;
                     if (d < 16500) {
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
-                        ctx.strokeStyle = 'rgba(56, 189, 248, ' + (0.16 * (1 - d/16500)) + ')';
+                        ctx.strokeStyle = 'rgba(198, 144, 77, ' + (0.16 * (1 - d/16500)) + ')';
                         ctx.lineWidth = 1;
                         ctx.stroke();
                     }
@@ -528,7 +528,7 @@ add_action('wp_footer', function () {
                 if (md < 24000) {
                     ctx.beginPath();
                     ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
-                    ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+                    ctx.strokeStyle = 'rgba(94, 154, 132, 0.35)';
                     ctx.lineWidth = 1.2;
                     ctx.stroke();
                 }
@@ -580,13 +580,13 @@ add_action('wp_footer', function () {
         var bs = document.getElementById('tshBtnSmart'), bl = document.getElementById('tshBtnLegacy');
         if (mode === 'smart') {
             bs.className = 'tsh-tbtn active-eco'; bl.className = 'tsh-tbtn';
-            document.getElementById('tshC1').textContent = '-20% to 35%'; document.getElementById('tshC1').style.color = '#34d399';
+            document.getElementById('tshC1').textContent = '-20% to 35%'; document.getElementById('tshC1').style.color = '#5E9A84';
             document.getElementById('tshD1').textContent = 'Audit-verified impeller trimming, hydraulic matching & VFD/IE5 upgrades cut kWh waste.';
-            document.getElementById('tshC2').textContent = 'Peak BEP'; document.getElementById('tshC2').style.color = '#38bdf8';
+            document.getElementById('tshC2').textContent = 'Peak BEP'; document.getElementById('tshC2').style.color = '#7EA4BC';
             document.getElementById('tshD2').textContent = 'Pumps operate near Best Efficiency Point without throttled discharge valves.';
             document.getElementById('tshC3').textContent = 'Low Vibration'; document.getElementById('tshC3').style.color = '#a78bfa';
             document.getElementById('tshD3').textContent = 'Eliminating cavitation and overload extends seal, bearing, and motor service life.';
-            document.getElementById('tshC4').textContent = '12–18 Mo'; document.getElementById('tshC4').style.color = '#fbbf24';
+            document.getElementById('tshC4').textContent = '12–18 Mo'; document.getElementById('tshC4').style.color = '#CFA063';
             document.getElementById('tshD4').textContent = 'Pre- and post-retrofit ultrasonic flow & power logs validate actual ROI.';
         } else {
             bl.className = 'tsh-tbtn active'; bs.className = 'tsh-tbtn';
@@ -594,7 +594,7 @@ add_action('wp_footer', function () {
             document.getElementById('tshD1').textContent = 'Oversized pumps and throttled valves burn excess kWh every operating hour.';
             document.getElementById('tshC2').textContent = 'Off-Curve'; document.getElementById('tshC2').style.color = '#fb923c';
             document.getElementById('tshD2').textContent = 'Operating far from Best Efficiency Point causes cavitation and pressure swings.';
-            document.getElementById('tshC3').textContent = 'High Wear'; document.getElementById('tshC3').style.color = '#94a3b8';
+            document.getElementById('tshC3').textContent = 'High Wear'; document.getElementById('tshC3').style.color = '#8B857C';
             document.getElementById('tshD3').textContent = 'Frequent mechanical seal failures, bearing wear, and unplanned downtime.';
             document.getElementById('tshC4').textContent = 'Unmeasured'; document.getElementById('tshC4').style.color = '#f87171';
             document.getElementById('tshD4').textContent = 'Compounding power bills with no baseline diagnostics to guide upgrades.';

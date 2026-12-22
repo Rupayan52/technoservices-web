@@ -71,35 +71,35 @@ add_filter('the_content', function ($content) {
     $base = 'https://www.technoservicesengineering.com';
     ob_start(); ?>
     <style>
-        .ts-app-hub { max-width: 1220px; margin: 28px auto 72px; padding: 0 20px; font-family: inherit; color: #1e293b; box-sizing: border-box; }
+        .ts-app-hub { max-width: 1220px; margin: 28px auto 72px; padding: 0 20px; font-family: inherit; color: #2A333B; box-sizing: border-box; }
         .ts-app-hub * { box-sizing: border-box; }
         .ts-ah-hero {
             border-radius: 22px; padding: 54px 40px; margin-bottom: 42px; color: #fff;
-            background: linear-gradient(128deg, #0b1120 0%, #0c4a6e 58%, #0f766e 130%);
-            box-shadow: 0 22px 54px rgba(15,23,42,0.16);
+            background: linear-gradient(128deg, #0b1120 0%, #0c4a6e 58%, #356B65 130%);
+            box-shadow: 0 22px 54px rgba(30, 38, 45,0.16);
         }
-        .ts-ah-kicker { text-transform: uppercase; letter-spacing: 0.15em; font-size: 12px; font-weight: 800; color: #7dd3fc; margin-bottom: 10px; }
+        .ts-ah-kicker { text-transform: uppercase; letter-spacing: 0.15em; font-size: 12px; font-weight: 800; color: #C9A472; margin-bottom: 10px; }
         .ts-ah-hero h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; margin: 0 0 12px; color: #fff; line-height: 1.15; }
-        .ts-ah-hero p { font-size: 16px; line-height: 1.7; color: #e2e8f0; margin: 0; max-width: 720px; }
+        .ts-ah-hero p { font-size: 16px; line-height: 1.7; color: #E5DFD5; margin: 0; max-width: 720px; }
         .ts-ah-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
         .ts-ah-card {
-            background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid #0284c7;
-            border-radius: 16px; padding: 26px; box-shadow: 0 8px 24px rgba(15,23,42,0.05);
+            background: #fff; border: 1px solid #E5DFD5; border-top: 4px solid #31607D;
+            border-radius: 16px; padding: 26px; box-shadow: 0 8px 24px rgba(30, 38, 45,0.05);
             display: flex; flex-direction: column; justify-content: space-between;
             transition: transform .22s ease, box-shadow .22s ease;
         }
-        .ts-ah-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(15,23,42,0.1); }
-        .ts-ah-card h2 { font-size: 20px; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
-        .ts-ah-card p { font-size: 14px; color: #64748b; line-height: 1.6; margin: 0 0 16px; }
+        .ts-ah-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(30, 38, 45,0.1); }
+        .ts-ah-card h2 { font-size: 20px; font-weight: 800; color: #1E262D; margin: 0 0 8px; }
+        .ts-ah-card p { font-size: 14px; color: #69665F; line-height: 1.6; margin: 0 0 16px; }
         .ts-ah-links { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; }
-        .ts-ah-links a { color: #0284c7 !important; text-decoration: none !important; font-size: 13.5px; font-weight: 700; }
+        .ts-ah-links a { color: #31607D !important; text-decoration: none !important; font-size: 13.5px; font-weight: 700; }
         .ts-ah-links a:hover { text-decoration: underline !important; }
         .ts-ah-cta {
             display: inline-block; text-align: center; padding: 10px 16px; border-radius: 10px;
-            background: #f0f9ff; color: #0284c7 !important; font-weight: 800; font-size: 13.5px;
-            text-decoration: none !important; border: 1px solid #bae6fd; transition: all .2s;
+            background: #F9F6F0; color: #31607D !important; font-weight: 800; font-size: 13.5px;
+            text-decoration: none !important; border: 1px solid #DDD4C6; transition: all .2s;
         }
-        .ts-ah-cta:hover { background: #0284c7; color: #fff !important; }
+        .ts-ah-cta:hover { background: #31607D; color: #fff !important; }
     </style>
     <div class="ts-app-hub">
         <section class="ts-ah-hero">
@@ -109,7 +109,7 @@ add_filter('the_content', function ($content) {
         </section>
 
         <section class="ts-ah-grid">
-            <div class="ts-ah-card" style="border-top-color:#0284c7;">
+            <div class="ts-ah-card" style="border-top-color:#31607D;">
                 <div>
                     <h2>Pumping Systems</h2>
                     <p>High-head, high-flow hydraulic systems engineered with Grundfos, Aqua Machineries &amp; SAM Turbo.</p>
@@ -123,7 +123,7 @@ add_filter('the_content', function ($content) {
                 <a class="ts-ah-cta" href="<?php echo esc_url("$base/pumping/"); ?>">Explore Pumping →</a>
             </div>
 
-            <div class="ts-ah-card" style="border-top-color:#0f766e;">
+            <div class="ts-ah-card" style="border-top-color:#356B65;">
                 <div>
                     <h2>Water &amp; Wastewater Treatment</h2>
                     <p>Customized WTP, RO, STP, ETP, and ZLD plants backed by Ion Exchange process technology.</p>
@@ -150,7 +150,7 @@ add_filter('the_content', function ($content) {
                 <a class="ts-ah-cta" href="<?php echo esc_url("$base/power-transmission/"); ?>">Explore Power Transmission →</a>
             </div>
 
-            <div class="ts-ah-card" style="border-top-color:#10b981;">
+            <div class="ts-ah-card" style="border-top-color:#48826E;">
                 <div>
                     <h2>Smart Water &amp; Solar</h2>
                     <p>100% solar-autonomous, chemical-free WTPs (1,500–2,000 LPD) with auto-backwash.</p>

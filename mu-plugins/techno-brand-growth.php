@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Techno Services Brand Authority, Diversity, Team & Principal Hub
- * Description: Showcases Techno Services' 4-division diversity, engineering team & careers culture, and technology principal partnership readiness in the official #21559B cobalt palette, plus adds indicative-only estimator guardrails.
+ * Description: Showcases Techno Services' 4-division diversity, engineering team & careers culture, and technology principal partnership readiness in the official #2E5775 cobalt palette, plus adds indicative-only estimator guardrails.
  */
 
 if (!defined('ABSPATH')) exit;
@@ -16,12 +16,12 @@ add_filter('the_content', function ($content) {
     ob_start(); ?>
     <style id="ts-brand-growth-css">
         .tsbg-wrap {
-            --ts-cobalt: #21559B;
-            --ts-cobalt-deep: #0f294d;
-            --ts-sky: #0284c7;
+            --ts-cobalt: #2E5775;
+            --ts-cobalt-deep: #243442;
+            --ts-sky: #31607D;
             --ts-charcoal: #696B6D;
             --ts-silver: #DEDEDF;
-            --ts-ink: #0f172a;
+            --ts-ink: #1E262D;
             max-width: 1220px;
             margin: 10px auto 76px;
             padding: 0 20px;
@@ -38,8 +38,8 @@ add_filter('the_content', function ($content) {
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--ts-cobalt);
-            background: rgba(33, 85, 155, 0.08);
-            border: 1px solid rgba(33, 85, 155, 0.18);
+            background: rgba(46, 87, 117, 0.08);
+            border: 1px solid rgba(46, 87, 117, 0.18);
             padding: 6px 14px;
             border-radius: 999px;
             margin-bottom: 14px;
@@ -53,7 +53,7 @@ add_filter('the_content', function ($content) {
         }
         .tsbg-lead {
             font-size: 15.5px;
-            color: #475569;
+            color: #515355;
             max-width: 760px;
             line-height: 1.65;
             margin: 0 0 26px;
@@ -62,10 +62,10 @@ add_filter('the_content', function ($content) {
         /* Pillar 1: Lively Interactive Diversity Explorer */
         .tsbg-div-box {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #E5DFD5;
             border-radius: 24px;
             padding: 34px 32px;
-            box-shadow: 0 18px 46px rgba(15, 23, 42, 0.06);
+            box-shadow: 0 18px 46px rgba(30, 38, 45, 0.06);
             margin-bottom: 30px;
             position: relative;
             overflow: hidden;
@@ -75,7 +75,7 @@ add_filter('the_content', function ($content) {
             position: absolute;
             top: 0; left: 0; right: 0;
             height: 4px;
-            background: linear-gradient(90deg, #21559B, #0284c7, #0f766e, #d97706);
+            background: linear-gradient(90deg, #2E5775, #31607D, #356B65, #d97706);
         }
         .tsbg-tabs {
             display: flex;
@@ -85,9 +85,9 @@ add_filter('the_content', function ($content) {
         }
         .tsbg-tab {
             appearance: none;
-            border: 1px solid #cbd5e1;
-            background: #f8fafc;
-            color: #334155;
+            border: 1px solid #D2C9BC;
+            background: #FAF8F4;
+            color: #3A3F44;
             font-size: 13.5px;
             font-weight: 700;
             padding: 10px 18px;
@@ -96,23 +96,23 @@ add_filter('the_content', function ($content) {
             transition: all .22s cubic-bezier(.2,.8,.2,1);
         }
         .tsbg-tab:hover {
-            border-color: #21559B;
-            color: #21559B;
+            border-color: #2E5775;
+            color: #2E5775;
             transform: translateY(-2px);
         }
         .tsbg-tab.active {
-            background: linear-gradient(135deg, #21559B 0%, #0284c7 100%);
+            background: linear-gradient(135deg, #2E5775 0%, #31607D 100%);
             border-color: transparent;
             color: #ffffff;
-            box-shadow: 0 10px 22px rgba(33, 85, 155, 0.25);
+            box-shadow: 0 10px 22px rgba(46, 87, 117, 0.25);
         }
         .tsbg-panel {
             display: grid;
             grid-template-columns: 1.25fr 0.95fr;
             gap: 26px;
             align-items: center;
-            background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 100%);
-            border: 1px solid #e2e8f0;
+            background: linear-gradient(135deg, #FAF8F4 0%, #F9F6F0 100%);
+            border: 1px solid #E5DFD5;
             border-radius: 18px;
             padding: 26px 28px;
             transition: opacity .2s ease;
@@ -121,12 +121,12 @@ add_filter('the_content', function ($content) {
             margin: 0 0 10px;
             font-size: 22px;
             font-weight: 800;
-            color: #0f172a;
+            color: #1E262D;
         }
         .tsbg-panel p {
             margin: 0 0 16px;
             font-size: 14.5px;
-            color: #475569;
+            color: #515355;
             line-height: 1.65;
         }
         .tsbg-pills {
@@ -138,18 +138,18 @@ add_filter('the_content', function ($content) {
         .tsbg-pill {
             font-size: 12px;
             font-weight: 700;
-            color: #21559B;
+            color: #2E5775;
             background: #ffffff;
-            border: 1px solid rgba(33, 85, 155, 0.2);
+            border: 1px solid rgba(46, 87, 117, 0.2);
             padding: 5px 12px;
             border-radius: 8px;
         }
         .tsbg-stat-card {
-            background: linear-gradient(145deg, #0f294d 0%, #21559B 100%);
+            background: linear-gradient(145deg, #243442 0%, #2E5775 100%);
             color: #ffffff;
             border-radius: 16px;
             padding: 24px;
-            box-shadow: 0 14px 30px rgba(15, 41, 77, 0.22);
+            box-shadow: 0 14px 30px rgba(36, 52, 66, 0.22);
         }
         .tsbg-stat-lbl {
             font-size: 11px;
@@ -168,7 +168,7 @@ add_filter('the_content', function ($content) {
         }
         .tsbg-panel .tsbg-stat-sub {
             font-size: 13.5px;
-            color: #e0f2fe !important;
+            color: #F4EFE6 !important;
             opacity: 0.95;
             line-height: 1.55;
             margin: 0;
@@ -192,16 +192,16 @@ add_filter('the_content', function ($content) {
             transform: translateY(-4px);
         }
         .tsbg-card-team {
-            background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
-            border: 1px solid #cbd5e1;
-            border-top: 5px solid #21559B;
-            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.06);
+            background: linear-gradient(160deg, #ffffff 0%, #FAF8F4 100%);
+            border: 1px solid #D2C9BC;
+            border-top: 5px solid #2E5775;
+            box-shadow: 0 16px 38px rgba(30, 38, 45, 0.06);
         }
         .tsbg-card-oem {
-            background: linear-gradient(145deg, #0b1120 0%, #0f294d 55%, #21559B 130%);
+            background: linear-gradient(145deg, #0b1120 0%, #243442 55%, #2E5775 130%);
             color: #ffffff;
             border: 1px solid rgba(147, 197, 253, 0.25);
-            box-shadow: 0 20px 44px rgba(15, 41, 77, 0.24);
+            box-shadow: 0 20px 44px rgba(36, 52, 66, 0.24);
         }
         .tsbg-list {
             list-style: none;
@@ -221,10 +221,10 @@ add_filter('the_content', function ($content) {
             position: absolute;
             left: 4px;
             font-weight: 900;
-            color: #0284c7;
+            color: #31607D;
         }
-        .tsbg-card-oem .tsbg-list li { color: #e2e8f0; }
-        .tsbg-card-oem .tsbg-list li::before { color: #7dd3fc; }
+        .tsbg-card-oem .tsbg-list li { color: #E5DFD5; }
+        .tsbg-card-oem .tsbg-list li::before { color: #C9A472; }
         .tsbg-actions {
             display: flex;
             flex-wrap: wrap;
@@ -235,7 +235,7 @@ add_filter('the_content', function ($content) {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: #21559B;
+            background: #2E5775;
             color: #ffffff !important;
             border: none;
             border-radius: 12px;
@@ -252,7 +252,7 @@ add_filter('the_content', function ($content) {
             align-items: center;
             gap: 8px;
             background: #ffffff;
-            color: #0f294d !important;
+            color: #243442 !important;
             border: none;
             border-radius: 12px;
             padding: 12px 20px;
@@ -262,14 +262,14 @@ add_filter('the_content', function ($content) {
             cursor: pointer;
             transition: background .2s ease, transform .2s ease;
         }
-        .tsbg-btn-light:hover { background: #e0f2fe; transform: translateY(-1px); }
+        .tsbg-btn-light:hover { background: #F4EFE6; transform: translateY(-1px); }
         .tsbg-btn-ghost {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             background: transparent;
-            color: #21559B !important;
-            border: 1.5px solid rgba(33, 85, 155, 0.35);
+            color: #2E5775 !important;
+            border: 1.5px solid rgba(46, 87, 117, 0.35);
             border-radius: 12px;
             padding: 10.5px 16px;
             font-size: 13.5px;
@@ -277,7 +277,7 @@ add_filter('the_content', function ($content) {
             text-decoration: none !important;
             cursor: pointer;
         }
-        .tsbg-btn-ghost:hover { background: #f0f9ff; border-color: #21559B; }
+        .tsbg-btn-ghost:hover { background: #F9F6F0; border-color: #2E5775; }
 
         @media (max-width: 860px) {
             .tsbg-panel .tsbg-btn-primary { font-size: 13px; padding: 11px 15px; white-space: nowrap; }
@@ -327,8 +327,8 @@ add_filter('the_content', function ($content) {
             <div class="tsbg-card tsbg-card-team">
                 <div>
                     <div class="tsbg-kicker">People Behind the Engineering</div>
-                    <h3 style="margin:0 0 10px;font-size:24px;font-weight:800;color:#0f172a;line-height:1.25;">Built by Engineers. Ready for Driven Talent.</h3>
-                    <p style="margin:0 0 16px;font-size:14.5px;color:#475569;line-height:1.65;">Our strength lies in our multidisciplinary engineering, commissioning, and after-sales teams operating across Kolkata, Guwahati, and Maheshtala Works—solving real industrial problems on the ground every day.</p>
+                    <h3 style="margin:0 0 10px;font-size:24px;font-weight:800;color:#1E262D;line-height:1.25;">Built by Engineers. Ready for Driven Talent.</h3>
+                    <p style="margin:0 0 16px;font-size:14.5px;color:#515355;line-height:1.65;">Our strength lies in our multidisciplinary engineering, commissioning, and after-sales teams operating across Kolkata, Guwahati, and Maheshtala Works—solving real industrial problems on the ground every day.</p>
                     <ul class="tsbg-list">
                         <li>Direct hands-on exposure to global &amp; Indian OEM technologies</li>
                         <li>Cross-functional roles in Field Engineering, Energy Audits, Sales &amp; Workshop Operations</li>
@@ -355,7 +355,7 @@ add_filter('the_content', function ($content) {
                 </div>
                 <div class="tsbg-actions">
                     <button type="button" class="tsbg-btn-light" onclick="tsBgOpenModal('Technology Provider / OEM Principal Partnership Enquiry')">Explore Principal Partnership &rarr;</button>
-                    <a href="<?php echo esc_url("$base/contact-us/"); ?>" style="color:#bae6fd;font-size:13.5px;font-weight:700;text-decoration:none;padding:8px 6px;">View Regional Footprint &rarr;</a>
+                    <a href="<?php echo esc_url("$base/contact-us/"); ?>" style="color:#DDD4C6;font-size:13.5px;font-weight:700;text-decoration:none;padding:8px 6px;">View Regional Footprint &rarr;</a>
                 </div>
             </div>
         </div>
@@ -451,8 +451,8 @@ add_action('wp_footer', function () {
             if (el.querySelector('.ts-est-disclaimer')) return;
             var note = document.createElement('div');
             note.className = 'ts-est-disclaimer';
-            note.style.cssText = 'margin-top:16px;padding:11px 14px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(148,163,184,0.28);font-size:12.5px;line-height:1.5;color:#cbd5e1;';
-            note.innerHTML = '<strong style="color:#7dd3fc;">Case-Specific Engineering Notice:</strong> Values shown above are indicative preliminary estimates only. We do not recommend self-selection from generic pump curves—final equipment sizing is engineered individually by our technical team.';
+            note.style.cssText = 'margin-top:16px;padding:11px 14px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(148,163,184,0.28);font-size:12.5px;line-height:1.5;color:#D2C9BC;';
+            note.innerHTML = '<strong style="color:#C9A472;">Case-Specific Engineering Notice:</strong> Values shown above are indicative preliminary estimates only. We do not recommend self-selection from generic pump curves—final equipment sizing is engineered individually by our technical team.';
             el.appendChild(note);
         });
     });

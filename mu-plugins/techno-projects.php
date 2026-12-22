@@ -136,56 +136,56 @@ add_action('wp_head', function () {
     <style>
         .site-header, .ast-primary-header-bar {
             background: rgba(255,255,255,0.98) !important;
-            box-shadow: 0 2px 16px rgba(15,23,42,0.07) !important;
+            box-shadow: 0 2px 16px rgba(30, 38, 45,0.07) !important;
             position: relative !important;
             z-index: 60 !important;
         }
-        .site-header *, .ast-primary-header-bar * { color: #0f172a !important; }
-        .ts-nav-highlight > a { color: #0f766e !important; }
+        .site-header *, .ast-primary-header-bar * { color: #1E262D !important; }
+        .ts-nav-highlight > a { color: #356B65 !important; }
         .entry-header, .ast-single-post-title { display: none !important; }
         .ast-separate-container .ast-article-single,
         .ast-separate-container #primary { background: transparent !important; padding: 0 !important; margin: 0 auto !important; box-shadow: none !important; }
 
-        .tsp-wrap { max-width: 1220px; margin: 26px auto 64px; padding: 0 20px; font-family: inherit; color: #1e293b; box-sizing: border-box; }
+        .tsp-wrap { max-width: 1220px; margin: 26px auto 64px; padding: 0 20px; font-family: inherit; color: #2A333B; box-sizing: border-box; }
         .tsp-wrap * { box-sizing: border-box; }
-        .tsp-subnav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
-        .tsp-subnav-lbl { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #64748b; margin-right: 6px; padding: 0 6px; }
-        .tsp-pill { font-size: 13px; font-weight: 600; color: #334155 !important; text-decoration: none !important; padding: 7px 14px; border-radius: 999px; background: #f8fafc; border: 1px solid #e2e8f0; transition: all .2s; }
-        .tsp-pill:hover, .tsp-pill.active { background: #0284c7; color: #fff !important; border-color: #0284c7; }
+        .tsp-subnav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fff; border: 1px solid #E5DFD5; border-radius: 14px; padding: 10px 14px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(30, 38, 45,0.04); }
+        .tsp-subnav-lbl { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #69665F; margin-right: 6px; padding: 0 6px; }
+        .tsp-pill { font-size: 13px; font-weight: 600; color: #3A3F44 !important; text-decoration: none !important; padding: 7px 14px; border-radius: 999px; background: #FAF8F4; border: 1px solid #E5DFD5; transition: all .2s; }
+        .tsp-pill:hover, .tsp-pill.active { background: #31607D; color: #fff !important; border-color: #31607D; }
 
         .tsp-hero {
             position: relative; overflow: hidden; border-radius: 22px; padding: 60px 44px; margin-bottom: 44px; color: #fff;
-            background: linear-gradient(128deg, #0b1120 0%, #1e293b 55%, #0369a1 130%);
-            box-shadow: 0 24px 60px rgba(15,23,42,0.22);
+            background: linear-gradient(128deg, #0b1120 0%, #2A333B 55%, #264D66 130%);
+            box-shadow: 0 24px 60px rgba(30, 38, 45,0.22);
         }
-        .tsp-hero-ind { background: linear-gradient(128deg, #0b1120 0%, #1e293b 52%, #b45309 135%); }
+        .tsp-hero-ind { background: linear-gradient(128deg, #0b1120 0%, #2A333B 52%, #b45309 135%); }
         .tsp-hero::before {
             content: ""; position: absolute; inset: 0; opacity: 0.13; pointer-events: none;
             background-image: linear-gradient(rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.22) 1px, transparent 1px);
             background-size: 36px 36px;
         }
         .tsp-hero-inner { position: relative; z-index: 2; max-width: 880px; }
-        .tsp-kicker { text-transform: uppercase; letter-spacing: 0.15em; font-size: 12px; font-weight: 800; color: #38bdf8; margin-bottom: 12px; }
-        .tsp-hero-ind .tsp-kicker { color: #fbbf24; }
+        .tsp-kicker { text-transform: uppercase; letter-spacing: 0.15em; font-size: 12px; font-weight: 800; color: #7EA4BC; margin-bottom: 12px; }
+        .tsp-hero-ind .tsp-kicker { color: #CFA063; }
         .tsp-hero h1 { font-size: clamp(32px, 4.4vw, 50px); font-weight: 800; line-height: 1.12; margin: 0 0 16px; color: #fff; letter-spacing: -0.025em; }
-        .tsp-hero p { font-size: 16.5px; line-height: 1.7; color: #e2e8f0; margin: 0 0 26px; max-width: 740px; }
+        .tsp-hero p { font-size: 16.5px; line-height: 1.7; color: #E5DFD5; margin: 0 0 26px; max-width: 740px; }
         .tsp-hbadges { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 28px; }
-        .tsp-hbadge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px); color: #f8fafc; font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
+        .tsp-hbadge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px); color: #FAF8F4; font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
 
         .tsp-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 52px; }
-        .tsp-kpi { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid #0284c7; border-radius: 14px; padding: 22px; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
+        .tsp-kpi { background: #fff; border: 1px solid #E5DFD5; border-top: 4px solid #31607D; border-radius: 14px; padding: 22px; box-shadow: 0 6px 18px rgba(30, 38, 45,0.04); }
         .tsp-kpi-amber { border-top-color: #d97706; }
-        .tsp-kpi-val { font-size: 28px; font-weight: 800; color: #0f172a; line-height: 1.15; margin-bottom: 6px; }
-        .tsp-kpi-lbl { font-size: 13px; color: #64748b; font-weight: 600; }
+        .tsp-kpi-val { font-size: 28px; font-weight: 800; color: #1E262D; line-height: 1.15; margin-bottom: 6px; }
+        .tsp-kpi-lbl { font-size: 13px; color: #69665F; font-weight: 600; }
 
-        .tsp-card-top { height: 11px; background: linear-gradient(90deg, #0284c7, #38bdf8); }
-        .tsp-card-top.industrial { background: linear-gradient(90deg, #b45309, #f59e0b); }
-        .tsp-card-top.solar { background: linear-gradient(90deg, #065f46, #10b981); }
+        .tsp-card-top { height: 11px; background: linear-gradient(90deg, #31607D, #7EA4BC); }
+        .tsp-card-top.industrial { background: linear-gradient(90deg, #b45309, #C48A47); }
+        .tsp-card-top.solar { background: linear-gradient(90deg, #065f46, #48826E); }
 
         .tsp-regions { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; }
-        .tsp-reg { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; text-align: center; }
-        .tsp-reg strong { display: block; font-size: 16px; color: #0f172a; margin-bottom: 4px; }
-        .tsp-reg span { font-size: 12.5px; color: #64748b; }
+        .tsp-reg { background: #fff; border: 1px solid #E5DFD5; border-radius: 12px; padding: 18px; text-align: center; }
+        .tsp-reg strong { display: block; font-size: 16px; color: #1E262D; margin-bottom: 4px; }
+        .tsp-reg span { font-size: 12.5px; color: #69665F; }
     </style>
     <?php
 }, 32);
@@ -234,7 +234,7 @@ add_filter('the_content', function ($content) {
                 <div class="tsp-kpi"><div class="tsp-kpi-val">₹30.6 Cr</div><div class="tsp-kpi-lbl">FY 2023–24 Revenue Milestone</div></div>
                 <div class="tsp-kpi tsp-kpi-amber"><div class="tsp-kpi-val">6 States</div><div class="tsp-kpi-lbl">WB • Odisha • Jharkhand • Bihar • Assam • Tripura</div></div>
                 <div class="tsp-kpi"><div class="tsp-kpi-val">23+</div><div class="tsp-kpi-lbl">Enterprise &amp; PSU Clients</div></div>
-                <div class="tsp-kpi" style="border-top-color:#0f766e;"><div class="tsp-kpi-val">100%</div><div class="tsp-kpi-lbl">Concept-to-Commissioning &amp; O&amp;M</div></div>
+                <div class="tsp-kpi" style="border-top-color:#356B65;"><div class="tsp-kpi-val">100%</div><div class="tsp-kpi-lbl">Concept-to-Commissioning &amp; O&amp;M</div></div>
             </section>
 
             <section class="ts-sec" id="tsp-explorer">
@@ -268,7 +268,7 @@ add_filter('the_content', function ($content) {
                             </div>
                             <div class="ts-proj-actions">
                                 <button type="button" class="ts-btn" style="padding:9px 15px;font-size:13px;" onclick='tspOpenCase(<?php echo $json; ?>)'>View Case Study →</button>
-                                <a href="<?php echo esc_url($p['app_url']); ?>" style="font-size:13px;font-weight:600;color:#0284c7;text-decoration:none;">Application</a>
+                                <a href="<?php echo esc_url($p['app_url']); ?>" style="font-size:13px;font-weight:600;color:#31607D;text-decoration:none;">Application</a>
                             </div>
                         </div>
                     </article>
@@ -374,17 +374,17 @@ add_filter('the_content', function ($content) {
         <!-- INTERACTIVE HEAVY-DUTY / SLURRY POWER CALCULATOR -->
         <section class="ts-sec ts-calc-box" id="tsp-slurry-calc">
             <div>
-                <div class="ts-kicker" style="color:#fbbf24;">Preliminary Industrial Duty Estimator (Indicative Only)</div>
+                <div class="ts-kicker" style="color:#CFA063;">Preliminary Industrial Duty Estimator (Indicative Only)</div>
                 <h2 class="ts-h2" style="color:#fff;">Slurry &amp; High-Head Duty-Point Estimator</h2>
-                <p style="color:#cbd5e1;font-size:15px;line-height:1.65;margin-bottom:24px;">Configure flow, total dynamic head, and slurry specific gravity (1.0 for river water up to 1.8 for dense ash/mineral slurry) to estimate required shaft power and HT/LT motor rating.</p>
+                <p style="color:#D2C9BC;font-size:15px;line-height:1.65;margin-bottom:24px;">Configure flow, total dynamic head, and slurry specific gravity (1.0 for river water up to 1.8 for dense ash/mineral slurry) to estimate required shaft power and HT/LT motor rating.</p>
                 <div class="ts-slider-row"><div class="ts-slider-hdr"><label for="tspQ">Flow Rate (m³/hr)</label><span id="tspQv">450 m³/hr</span></div><input type="range" id="tspQ" class="ts-range" min="50" max="3000" step="25" value="450" /></div>
                 <div class="ts-slider-row"><div class="ts-slider-hdr"><label for="tspH">Total Dynamic Head (m)</label><span id="tspHv">80 m</span></div><input type="range" id="tspH" class="ts-range" min="15" max="300" step="5" value="80" /></div>
                 <div class="ts-slider-row" style="margin-bottom:0;"><div class="ts-slider-hdr"><label for="tspSG">Fluid Specific Gravity (SG)</label><span id="tspSGv">1.25 (Ash Slurry)</span></div><input type="range" id="tspSG" class="ts-range" min="1.0" max="1.8" step="0.05" value="1.25" /></div>
             </div>
             <div class="ts-calc-out">
-                <div style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.1em;color:#94a3b8;font-weight:700;">Recommended Industrial Motor Rating</div>
-                <div class="ts-calc-big" id="tspOutHp" style="color:#fbbf24;">260 HP</div>
-                <div style="font-size:14px;color:#cbd5e1;margin-bottom:18px;" id="tspOutDet">Shaft Power: 170.3 kW • Voltage Class: LT / 3.3kV HT</div>
+                <div style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.1em;color:#8B857C;font-weight:700;">Recommended Industrial Motor Rating</div>
+                <div class="ts-calc-big" id="tspOutHp" style="color:#CFA063;">260 HP</div>
+                <div style="font-size:14px;color:#D2C9BC;margin-bottom:18px;" id="tspOutDet">Shaft Power: 170.3 kW • Voltage Class: LT / 3.3kV HT</div>
                 <button type="button" class="ts-btn" style="width:100%;background:#d97706;" onclick="tsOpenModal('Industrial Pump RFQ: ' + document.getElementById('tspOutHp').textContent + ' (' + document.getElementById('tspQv').textContent + ' @ ' + document.getElementById('tspHv').textContent + ')')">Send Duty Point to Industrial Desk →</button>
             </div>
         </section>

@@ -87,7 +87,7 @@ add_action('wp_head', function () {
             position: absolute;
             inset: -4px;
             border-radius: 50%;
-            background: conic-gradient(from 0deg, #38bdf8, #10b981, #f59e0b, #38bdf8);
+            background: conic-gradient(from 0deg, #7EA4BC, #48826E, #C48A47, #7EA4BC);
             animation: tsIntroSpin 1.1s linear infinite;
             -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
             mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
@@ -100,7 +100,7 @@ add_action('wp_head', function () {
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 36px rgba(56, 189, 248, 0.5);
+            box-shadow: 0 0 36px rgba(198, 144, 77, 0.5);
             overflow: hidden;
         }
         .ts-intro-core img {
@@ -125,7 +125,7 @@ add_action('wp_head', function () {
             font-weight: 700;
             letter-spacing: 0.24em;
             text-transform: uppercase;
-            background: linear-gradient(90deg, #7dd3fc, #34d399, #fbbf24);
+            background: linear-gradient(90deg, #C9A472, #5E9A84, #CFA063);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             opacity: 0;
@@ -143,7 +143,7 @@ add_action('wp_head', function () {
         .ts-intro-bar-fill {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #38bdf8, #10b981, #f59e0b);
+            background: linear-gradient(90deg, #7EA4BC, #48826E, #C48A47);
             animation: tsIntroLoad var(--ts-bar-dur, 2.5s) cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
         #tsIntroSkip {
@@ -154,7 +154,7 @@ add_action('wp_head', function () {
             background: rgba(2, 6, 23, 0.55);
             border: 1px solid rgba(255,255,255,0.24);
             backdrop-filter: blur(8px);
-            color: #e2e8f0;
+            color: #E5DFD5;
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.08em;
@@ -258,7 +258,7 @@ add_action('wp_body_open', function () {
             var h = c.height = window.innerHeight;
             var cx = w / 2, cy = h / 2;
             var streams = [];
-            var colors = ['#38bdf8', '#0ea5e9', '#10b981', '#f59e0b'];
+            var colors = ['#7EA4BC', '#4A7996', '#48826E', '#C48A47'];
             for (var i = 0; i < 42; i++) {
                 var ang = (Math.PI * 2 * i) / 42;
                 streams.push({
@@ -280,7 +280,7 @@ add_action('wp_body_open', function () {
                 var pulseR = 44 + (dt * Math.min(w, h) * 0.42);
                 ctx.beginPath();
                 ctx.arc(cx, cy, pulseR, 0, Math.PI * 2);
-                ctx.strokeStyle = 'rgba(56, 189, 248, ' + Math.max(0, 0.35 * (1 - dt)) + ')';
+                ctx.strokeStyle = 'rgba(198, 144, 77, ' + Math.max(0, 0.35 * (1 - dt)) + ')';
                 ctx.lineWidth = 2;
                 ctx.stroke();
 

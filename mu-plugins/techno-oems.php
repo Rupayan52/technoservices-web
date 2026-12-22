@@ -10,7 +10,7 @@ function ts_get_oem_pages() {
     $base = 'https://www.technoservicesengineering.com';
     return [
         1943 => [
-            'slug' => 'grundfos', 'name' => 'Grundfos', 'accent' => '#0284c7', 'accent_dark' => '#0c4a6e',
+            'slug' => 'grundfos', 'name' => 'Grundfos', 'accent' => '#31607D', 'accent_dark' => '#0c4a6e',
             'kicker' => 'Authorized Partner • Smart Pumping & IE5 Efficiency',
             'title' => 'Grundfos Smart Pumping Solutions',
             'subtitle' => 'World-leading IE5 permanent-magnet multistage pumps, constant-pressure hydro-pneumatic booster skids, and intelligent HVAC circulation systems—engineered, supplied, and serviced by Techno Services.',
@@ -36,7 +36,7 @@ function ts_get_oem_pages() {
             ]
         ],
         1945 => [
-            'slug' => 'ion-exchange', 'name' => 'Ion Exchange', 'accent' => '#0f766e', 'accent_dark' => '#064e3b',
+            'slug' => 'ion-exchange', 'name' => 'Ion Exchange', 'accent' => '#356B65', 'accent_dark' => '#064e3b',
             'kicker' => 'Authorized Partner • Total Water & Environment Management',
             'title' => 'Ion Exchange Water & Wastewater Systems',
             'subtitle' => 'India\'s premier water treatment technology—spanning potable WTPs, high-recovery RO plants, and 1,200+ KLD Sewage & Effluent Treatment Plants engineered from concept to commissioning by Techno Services.',
@@ -61,7 +61,7 @@ function ts_get_oem_pages() {
             ]
         ],
         1947 => [
-            'slug' => 'aqua-machineries-pvt-ltd', 'name' => 'Aqua Machineries', 'accent' => '#0369a1', 'accent_dark' => '#0f172a',
+            'slug' => 'aqua-machineries-pvt-ltd', 'name' => 'Aqua Machineries', 'accent' => '#264D66', 'accent_dark' => '#1E262D',
             'kicker' => 'Authorized Partner • Heavy-Duty Submersible & Dewatering',
             'title' => 'Aqua Machineries High-Head & HT Submersible Pumps',
             'subtitle' => 'Engineered for India\'s toughest open-cast mines, river intakes, and industrial sumps—featuring pontoon-mounted 650 HP HT submersibles and corrosion-proof metallurgy.',
@@ -85,7 +85,7 @@ function ts_get_oem_pages() {
             ]
         ],
         1949 => [
-            'slug' => 'sam-turbo-industry-pvt-ltd', 'name' => 'SAM Turbo', 'accent' => '#b45309', 'accent_dark' => '#0f172a',
+            'slug' => 'sam-turbo-industry-pvt-ltd', 'name' => 'SAM Turbo', 'accent' => '#b45309', 'accent_dark' => '#1E262D',
             'kicker' => 'Authorized Partner • Process, Slurry & River Intake Pumps',
             'title' => 'SAM Turbo Heavy-Duty Industrial & Slurry Pumps',
             'subtitle' => 'Precision-cast industrial process pumps, 27% high-chrome ash slurry pumps, and 485 HP barge-mounted river intake units trusted by NTPC, IOCL, and Jindal Power.',
@@ -110,7 +110,7 @@ function ts_get_oem_pages() {
             ]
         ],
         1951 => [
-            'slug' => 'premium', 'name' => 'Premium Transmission', 'accent' => '#d97706', 'accent_dark' => '#0f172a',
+            'slug' => 'premium', 'name' => 'Premium Transmission', 'accent' => '#d97706', 'accent_dark' => '#1E262D',
             'kicker' => 'Authorized Partner • Industrial Gearboxes & Fluid Couplings',
             'title' => 'Premium Transmission Gearboxes & Fluid Couplings',
             'subtitle' => 'High-torque Helical, Bevel-Helical, Planetary, and Worm gearboxes paired with hydrodynamic Fluid Couplings—engineered for ash handling, conveyors, crushers, and cooling towers.',
@@ -134,7 +134,7 @@ function ts_get_oem_pages() {
             ]
         ],
         1953 => [
-            'slug' => 'marathon-motors', 'name' => 'WEG / Marathon Motors', 'accent' => '#2563eb', 'accent_dark' => '#0f172a',
+            'slug' => 'marathon-motors', 'name' => 'WEG / Marathon Motors', 'accent' => '#31607D', 'accent_dark' => '#1E262D',
             'kicker' => 'Authorized Partner • HT & LT Industrial Electric Motors',
             'title' => 'Marathon Electric HT & LT Motors',
             'subtitle' => 'Rugged 3.3–11 kV High Tension motors and IE2/IE3/IE4 Low Tension safe-area & flameproof motors engineered for continuous heavy-industry duty.',
@@ -158,7 +158,7 @@ function ts_get_oem_pages() {
             ]
         ],
         1955 => [
-            'slug' => 'bharat-bijlee', 'name' => 'Bharat Bijlee', 'accent' => '#0284c7', 'accent_dark' => '#0f172a',
+            'slug' => 'bharat-bijlee', 'name' => 'Bharat Bijlee', 'accent' => '#31607D', 'accent_dark' => '#1E262D',
             'kicker' => 'Authorized Partner • Premium Motors & Industrial Drives',
             'title' => 'Bharat Bijlee Motors & SynchroVERT® IE4/IE5 Drives',
             'subtitle' => 'India\'s trusted electrical engineering pioneer—combining rugged IE2/IE3/IE4 motors, SynchroVERT® IE5 synchronous reluctance packages, and KEB VFD automation.',
@@ -195,27 +195,27 @@ add_action('wp_head', function () {
     <style>
         .site-header, .ast-primary-header-bar {
             background: rgba(255,255,255,0.98) !important;
-            box-shadow: 0 2px 16px rgba(15,23,42,0.07) !important;
+            box-shadow: 0 2px 16px rgba(30, 38, 45,0.07) !important;
             position: relative !important;
             z-index: 60 !important;
         }
-        .site-header *, .ast-primary-header-bar * { color: #0f172a !important; }
-        .ts-nav-highlight > a { color: #0f766e !important; }
+        .site-header *, .ast-primary-header-bar * { color: #1E262D !important; }
+        .ts-nav-highlight > a { color: #356B65 !important; }
         .entry-header, .ast-single-post-title { display: none !important; }
         .ast-separate-container .ast-article-single,
         .ast-separate-container #primary { background: transparent !important; padding: 0 !important; margin: 0 auto !important; box-shadow: none !important; }
 
-        .tso-wrap { --tso-acc: <?php echo esc_attr($acc); ?>; --tso-dark: <?php echo esc_attr($accd); ?>; max-width: 1220px; margin: 26px auto 64px; padding: 0 20px; font-family: inherit; color: #1e293b; box-sizing: border-box; }
+        .tso-wrap { --tso-acc: <?php echo esc_attr($acc); ?>; --tso-dark: <?php echo esc_attr($accd); ?>; max-width: 1220px; margin: 26px auto 64px; padding: 0 20px; font-family: inherit; color: #2A333B; box-sizing: border-box; }
         .tso-wrap * { box-sizing: border-box; }
-        .tso-subnav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
-        .tso-subnav-lbl { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #64748b; margin-right: 6px; padding: 0 6px; }
-        .tso-pill { font-size: 13px; font-weight: 600; color: #334155 !important; text-decoration: none !important; padding: 7px 14px; border-radius: 999px; background: #f8fafc; border: 1px solid #e2e8f0; transition: all .2s; }
+        .tso-subnav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fff; border: 1px solid #E5DFD5; border-radius: 14px; padding: 10px 14px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(30, 38, 45,0.04); }
+        .tso-subnav-lbl { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #69665F; margin-right: 6px; padding: 0 6px; }
+        .tso-pill { font-size: 13px; font-weight: 600; color: #3A3F44 !important; text-decoration: none !important; padding: 7px 14px; border-radius: 999px; background: #FAF8F4; border: 1px solid #E5DFD5; transition: all .2s; }
         .tso-pill:hover, .tso-pill.active { background: var(--tso-acc); color: #fff !important; border-color: var(--tso-acc); }
 
         .tso-hero {
             position: relative; overflow: hidden; border-radius: 22px; padding: 58px 44px; margin-bottom: 44px; color: #fff;
             background: linear-gradient(128deg, #0b1120 0%, var(--tso-dark) 56%, var(--tso-acc) 138%);
-            box-shadow: 0 24px 60px rgba(15,23,42,0.19);
+            box-shadow: 0 24px 60px rgba(30, 38, 45,0.19);
         }
         .tso-hero::before {
             content: ""; position: absolute; inset: 0; opacity: 0.13; pointer-events: none;
@@ -223,36 +223,36 @@ add_action('wp_head', function () {
             background-size: 36px 36px;
         }
         .tso-hero-inner { position: relative; z-index: 2; max-width: 880px; }
-        .tso-kicker { text-transform: uppercase; letter-spacing: 0.15em; font-size: 12px; font-weight: 800; color: #7dd3fc; margin-bottom: 12px; }
+        .tso-kicker { text-transform: uppercase; letter-spacing: 0.15em; font-size: 12px; font-weight: 800; color: #C9A472; margin-bottom: 12px; }
         .tso-hero h1 { font-size: clamp(30px, 4.2vw, 48px); font-weight: 800; line-height: 1.12; margin: 0 0 16px; color: #fff; letter-spacing: -0.025em; }
-        .tso-hero p { font-size: 16.5px; line-height: 1.7; color: #e2e8f0; margin: 0 0 26px; max-width: 740px; }
+        .tso-hero p { font-size: 16.5px; line-height: 1.7; color: #E5DFD5; margin: 0 0 26px; max-width: 740px; }
         .tso-badges { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 28px; }
-        .tso-hbadge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px); color: #f8fafc; font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
+        .tso-hbadge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px); color: #FAF8F4; font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
 
         .tso-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 52px; }
-        .tso-kpi { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid var(--tso-acc); border-radius: 14px; padding: 22px; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
-        .tso-kpi-val { font-size: 28px; font-weight: 800; color: #0f172a; line-height: 1.15; margin-bottom: 6px; }
-        .tso-kpi-lbl { font-size: 13px; color: #64748b; font-weight: 600; }
+        .tso-kpi { background: #fff; border: 1px solid #E5DFD5; border-top: 4px solid var(--tso-acc); border-radius: 14px; padding: 22px; box-shadow: 0 6px 18px rgba(30, 38, 45,0.04); }
+        .tso-kpi-val { font-size: 28px; font-weight: 800; color: #1E262D; line-height: 1.15; margin-bottom: 6px; }
+        .tso-kpi-lbl { font-size: 13px; color: #69665F; font-weight: 600; }
 
         .tso-sec { margin-bottom: 56px; }
         .tso-sec-kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; font-weight: 800; color: var(--tso-acc); margin-bottom: 6px; }
-        .tso-h2 { font-size: 30px; font-weight: 800; color: #0f172a; margin: 0 0 12px; letter-spacing: -0.02em; }
-        .tso-lead { font-size: 15.5px; color: #475569; line-height: 1.7; max-width: 780px; margin: 0 0 24px; }
+        .tso-h2 { font-size: 30px; font-weight: 800; color: #1E262D; margin: 0 0 12px; letter-spacing: -0.02em; }
+        .tso-lead { font-size: 15.5px; color: #515355; line-height: 1.7; max-width: 780px; margin: 0 0 24px; }
 
-        .tso-line-panel { background: #fff; border: 1px solid #e2e8f0; border-left: 5px solid var(--tso-acc); border-radius: 16px; padding: 30px; box-shadow: 0 8px 24px rgba(15,23,42,0.05); }
+        .tso-line-panel { background: #fff; border: 1px solid #E5DFD5; border-left: 5px solid var(--tso-acc); border-radius: 16px; padding: 30px; box-shadow: 0 8px 24px rgba(30, 38, 45,0.05); }
         .tso-list { list-style: none; padding: 0; margin: 16px 0 24px; display: grid; gap: 10px; }
-        .tso-list li { font-size: 14.5px; color: #334155; padding-left: 24px; position: relative; }
+        .tso-list li { font-size: 14.5px; color: #3A3F44; padding-left: 24px; position: relative; }
         .tso-list li::before { content: "✓"; position: absolute; left: 0; color: var(--tso-acc); font-weight: 800; }
 
         .tso-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
-        .tso-panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+        .tso-panel { background: #fff; border: 1px solid #E5DFD5; border-radius: 16px; padding: 28px; box-shadow: 0 4px 16px rgba(30, 38, 45,0.04); }
         .tso-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-        .tso-table td { padding: 12px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
-        .tso-table td:first-child { font-weight: 700; color: #0f172a; width: 38%; }
-        .tso-table td:last-child { color: #475569; }
-        .tso-ref-item { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid var(--tso-acc); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
-        .tso-ref-item strong { display: block; color: #0f172a; font-size: 15px; margin-bottom: 3px; }
-        .tso-ref-item span { font-size: 13.5px; color: #475569; }
+        .tso-table td { padding: 12px 10px; border-bottom: 1px solid #F3EFE8; vertical-align: top; }
+        .tso-table td:first-child { font-weight: 700; color: #1E262D; width: 38%; }
+        .tso-table td:last-child { color: #515355; }
+        .tso-ref-item { background: #FAF8F4; border: 1px solid #E5DFD5; border-left: 4px solid var(--tso-acc); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+        .tso-ref-item strong { display: block; color: #1E262D; font-size: 15px; margin-bottom: 3px; }
+        .tso-ref-item span { font-size: 13.5px; color: #515355; }
     </style>
     <?php
 }, 34);
@@ -324,8 +324,8 @@ add_filter('the_content', function ($content) {
             <div data-ts-tab-panels="oem-lines">
                 <?php foreach ($p['lines'] as $idx => $ln): ?>
                     <div class="tso-line-panel <?php echo $idx > 0 ? 'ts-hidden' : ''; ?>" data-panel="<?php echo esc_attr($ln['key']); ?>">
-                        <h3 style="font-size:23px;margin:0 0 10px;color:#0f172a;"><?php echo esc_html($ln['title']); ?></h3>
-                        <p style="font-size:15px;color:#475569;line-height:1.65;margin:0;"><?php echo esc_html($ln['desc']); ?></p>
+                        <h3 style="font-size:23px;margin:0 0 10px;color:#1E262D;"><?php echo esc_html($ln['title']); ?></h3>
+                        <p style="font-size:15px;color:#515355;line-height:1.65;margin:0;"><?php echo esc_html($ln['desc']); ?></p>
                         <ul class="tso-list">
                             <?php foreach ($ln['bullets'] as $bl): ?>
                                 <li><?php echo esc_html($bl); ?></li>

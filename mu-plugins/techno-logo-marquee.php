@@ -9,17 +9,17 @@ add_action('wp_head', function () {
     if (is_admin() || !is_front_page()) return; ?>
     <style id="ts-logo-marquee-css">
         .tslm-section{
-            width:100%;padding:42px 0 46px;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);
-            border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;overflow:hidden;box-sizing:border-box;
+            width:100%;padding:42px 0 46px;background:linear-gradient(180deg,#ffffff 0%,#FAF8F4 100%);
+            border-top:1px solid #E5DFD5;border-bottom:1px solid #E5DFD5;overflow:hidden;box-sizing:border-box;
         }
         .tslm-section *{box-sizing:border-box}
         .tslm-hd{text-align:center;max-width:920px;margin:0 auto 24px;padding:0 20px}
-        .tslm-kicker{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#475569;margin:0}
+        .tslm-kicker{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#515355;margin:0}
         .tslm-row-label{
             max-width:1240px;margin:0 auto 10px;padding:0 24px;display:flex;align-items:center;gap:10px;
-            font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#64748b;
+            font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#69665F;
         }
-        .tslm-row-label::after{content:'';flex:1;height:1px;background:#e2e8f0}
+        .tslm-row-label::after{content:'';flex:1;height:1px;background:#E5DFD5}
 
         .tslm-viewport{
             position:relative;width:100%;overflow:hidden;padding:8px 0;
@@ -35,30 +35,30 @@ add_action('wp_head', function () {
         .tslm-oem-card{
             display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px;
             height:68px;min-width:196px;padding:12px 24px;
-            background:#ffffff;border:1px solid #cbd5e1;border-bottom:2px solid #21559B;border-radius:14px;
-            box-shadow:0 6px 18px rgba(15,23,42,.05);text-decoration:none!important;flex-shrink:0;
+            background:#ffffff;border:1px solid #D2C9BC;border-bottom:2px solid #2E5775;border-radius:14px;
+            box-shadow:0 6px 18px rgba(30, 38, 45,.05);text-decoration:none!important;flex-shrink:0;
             transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s ease,border-color .2s ease;
         }
-        .tslm-oem-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(33,85,155,.14);border-color:#21559B}
+        .tslm-oem-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(46, 87, 117,.14);border-color:#2E5775}
         .tslm-oem-card img{max-height:36px!important;max-width:154px!important;width:auto!important;height:auto!important;object-fit:contain;display:block}
-        .tslm-oem-fallback{font-size:13.5px;font-weight:800;color:#0f294d;white-space:nowrap;letter-spacing:-0.01em}
-        .tslm-oem-dot{width:7px;height:7px;border-radius:50%;background:#21559B;flex-shrink:0}
+        .tslm-oem-fallback{font-size:13.5px;font-weight:800;color:#243442;white-space:nowrap;letter-spacing:-0.01em}
+        .tslm-oem-dot{width:7px;height:7px;border-radius:50%;background:#2E5775;flex-shrink:0}
 
         /* Row 2: Core-Sector Clients (Sleek Grayscale -> Full Color on Hover) */
         .tslm-cli-card{
             display:inline-flex!important;align-items:center!important;justify-content:center!important;
             height:58px;min-width:158px;padding:10px 22px;
-            background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;flex-shrink:0;
+            background:#ffffff;border:1px solid #E5DFD5;border-radius:12px;flex-shrink:0;
             transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
         }
-        .tslm-cli-card:hover{transform:translateY(-2px);border-color:#93c5fd;box-shadow:0 8px 18px rgba(15,23,42,.06)}
+        .tslm-cli-card:hover{transform:translateY(-2px);border-color:#93c5fd;box-shadow:0 8px 18px rgba(30, 38, 45,.06)}
         .tslm-cli-card img{
             max-height:32px!important;max-width:132px!important;width:auto!important;height:auto!important;
             object-fit:contain;display:block;
             filter:none;opacity:.96;transition:filter .22s ease,transform .22s ease;
         }
         .tslm-cli-card:hover img{filter:none;opacity:1;transform:scale(1.04)}
-        .tslm-cli-fallback{font-size:12.5px;font-weight:800;color:#334155;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+        .tslm-cli-fallback{font-size:12.5px;font-weight:800;color:#3A3F44;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
 
         @keyframes tslmScrollLeft{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
         @keyframes tslmScrollRight{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
@@ -72,7 +72,7 @@ add_action('wp_head', function () {
     
         /* VISIBILITY FIX: Recolor white-on-transparent logos + crisp fallback wordmarks */
         
-        .tslm-wordmark-fb{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:13.5px!important;font-weight:800!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:#0f294d!important;text-align:center!important;padding:4px 8px!important;line-height:1.2!important}
+        .tslm-wordmark-fb{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:13.5px!important;font-weight:800!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:#243442!important;text-align:center!important;padding:4px 8px!important;line-height:1.2!important}
     </style>
     <?php
 }, 98);

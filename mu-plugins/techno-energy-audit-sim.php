@@ -11,23 +11,23 @@ add_filter('the_content', function ($content) {
 
     ob_start(); ?>
     <style id="ts-easim-css">
-        .tseas-wrap{max-width:1220px;margin:32px auto 52px;padding:0 20px;box-sizing:border-box;color:#0f172a}
+        .tseas-wrap{max-width:1220px;margin:32px auto 52px;padding:0 20px;box-sizing:border-box;color:#1E262D}
         .tseas-wrap *{box-sizing:border-box}
-        .tseas-box{background:linear-gradient(135deg,#0b1120 0%,#0f294d 58%,#21559B 135%);border-radius:24px;padding:36px 32px;color:#fff;box-shadow:0 20px 48px rgba(15,41,77,.24)}
+        .tseas-box{background:linear-gradient(135deg,#0b1120 0%,#243442 58%,#2E5775 135%);border-radius:24px;padding:36px 32px;color:#fff;box-shadow:0 20px 48px rgba(36, 52, 66,.24)}
         .tseas-k{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#93c5fd;background:rgba(147,197,253,.14);border:1px solid rgba(147,197,253,.3);padding:6px 13px;border-radius:999px;margin-bottom:12px}
         .tseas-box h2{margin:0 0 8px;font-size:clamp(22px,3vw,32px);font-weight:800;color:#fff!important}
-        .tseas-lead{margin:0 0 26px;font-size:14.8px;color:#e0f2fe!important;max-width:780px;line-height:1.6}
+        .tseas-lead{margin:0 0 26px;font-size:14.8px;color:#F4EFE6!important;max-width:780px;line-height:1.6}
         .tseas-grid{display:grid;grid-template-columns:1.05fr 1.15fr;gap:24px;align-items:stretch}
         .tseas-panel{background:rgba(255,255,255,.07);border:1px solid rgba(147,197,253,.22);border-radius:18px;padding:22px}
-        .tseas-lbl{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#bae6fd;margin:0 0 6px}
+        .tseas-lbl{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#DDD4C6;margin:0 0 6px}
         .tseas-sel,.tseas-rng{width:100%;margin-bottom:16px}
-        .tseas-sel{padding:11px 12px;border-radius:10px;border:1px solid rgba(147,197,253,.35);background:#0f172a;color:#fff;font-size:14px;font-weight:600}
+        .tseas-sel{padding:11px 12px;border-radius:10px;border:1px solid rgba(147,197,253,.35);background:#1E262D;color:#fff;font-size:14px;font-weight:600}
         .tseas-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
-        .tseas-kpi{background:rgba(15,23,42,.55);border:1px solid rgba(147,197,253,.2);border-radius:14px;padding:15px}
-        .tseas-kpi small{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:4px}
-        .tseas-kpi strong{display:block;font-size:clamp(18px,2.2vw,24px);font-weight:800;color:#34d399;line-height:1.2}
-        .tseas-note{background:rgba(15,23,42,.65);border-left:3px solid #38bdf8;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#dbeafe;line-height:1.55;margin-bottom:18px}
-        .tseas-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0f294d!important;border:none;border-radius:11px;padding:12px 20px;font-size:14px;font-weight:800;cursor:pointer}
+        .tseas-kpi{background:rgba(30, 38, 45,.55);border:1px solid rgba(147,197,253,.2);border-radius:14px;padding:15px}
+        .tseas-kpi small{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#8B857C;margin-bottom:4px}
+        .tseas-kpi strong{display:block;font-size:clamp(18px,2.2vw,24px);font-weight:800;color:#5E9A84;line-height:1.2}
+        .tseas-note{background:rgba(30, 38, 45,.65);border-left:3px solid #7EA4BC;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#dbeafe;line-height:1.55;margin-bottom:18px}
+        .tseas-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#243442!important;border:none;border-radius:11px;padding:12px 20px;font-size:14px;font-weight:800;cursor:pointer}
         @media(max-width:860px){.tseas-grid{grid-template-columns:1fr}.tseas-box{padding:26px 18px}}
     </style>
     <section class="tseas-wrap" id="ts-regional-audit-sim">
@@ -67,8 +67,8 @@ add_filter('the_content', function ($content) {
                 <div class="tseas-panel" style="display:flex;flex-direction:column;justify-content:space-between;">
                     <div class="tseas-kpis">
                         <div class="tseas-kpi"><small>Indicative Annual Savings</small><strong id="tseasInr">—</strong></div>
-                        <div class="tseas-kpi"><small>Annual Energy Saved</small><strong id="tseasKwh" style="color:#38bdf8;">—</strong></div>
-                        <div class="tseas-kpi"><small>Typical Retrofit Payback</small><strong id="tseasPb" style="color:#fbbf24;">—</strong></div>
+                        <div class="tseas-kpi"><small>Annual Energy Saved</small><strong id="tseasKwh" style="color:#7EA4BC;">—</strong></div>
+                        <div class="tseas-kpi"><small>Typical Retrofit Payback</small><strong id="tseasPb" style="color:#CFA063;">—</strong></div>
                         <div class="tseas-kpi"><small>Est. CO₂ Reduction</small><strong id="tseasCo2" style="color:#a78bfa;">—</strong></div>
                     </div>
                     <div class="tseas-note">

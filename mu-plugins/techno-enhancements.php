@@ -59,17 +59,17 @@ add_action('wp_head', function () {
         .page-id-2740 .ast-primary-header-bar,
         .page-id-1925 .ast-primary-header-bar {
             background: rgba(255, 255, 255, 0.97) !important;
-            box-shadow: 0 2px 14px rgba(15, 23, 42, 0.08) !important;
+            box-shadow: 0 2px 14px rgba(30, 38, 45, 0.08) !important;
             position: relative !important;
             z-index: 50 !important;
         }
         .page-id-2740 .site-header *,
         .page-id-1925 .site-header * {
-            color: #0f172a !important;
+            color: #1E262D !important;
         }
         .page-id-2740 .ts-nav-highlight > a,
         .page-id-1925 .ts-nav-highlight > a {
-            color: #0f766e !important;
+            color: #356B65 !important;
         }
         .page-id-2740 .ts-wrap,
         .page-id-1925 .ts-wrap {
@@ -87,166 +87,166 @@ add_action('wp_head', function () {
             background-color: #ffffff !important;
             opacity: 1 !important;
             z-index: 9999 !important;
-            border: 1px solid #e2e8f0 !important;
+            border: 1px solid #E5DFD5 !important;
             border-radius: 10px !important;
-            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16) !important;
+            box-shadow: 0 14px 34px rgba(30, 38, 45, 0.16) !important;
             padding: 6px 0 !important;
         }
         .main-header-menu .sub-menu li,
         .main-header-menu .sub-menu a {
             background: #ffffff !important;
-            color: #0f172a !important;
+            color: #1E262D !important;
         }
         .main-header-menu .sub-menu a:hover {
-            background: #f0f9ff !important;
-            color: #0284c7 !important;
+            background: #F9F6F0 !important;
+            color: #31607D !important;
         }
 
         /* Nav Highlight */
-        .ts-nav-highlight > a { color: #0f766e !important; font-weight: 700 !important; }
+        .ts-nav-highlight > a { color: #356B65 !important; font-weight: 700 !important; }
 
         /* Shared Design System */
-        .ts-wrap { max-width: 1220px; margin: 48px auto; padding: 0 20px; font-family: inherit; color: #1e293b; box-sizing: border-box; }
+        .ts-wrap { max-width: 1220px; margin: 48px auto; padding: 0 20px; font-family: inherit; color: #2A333B; box-sizing: border-box; }
         .ts-wrap * { box-sizing: border-box; }
         .ts-sec { margin-bottom: 64px; }
-        .ts-kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; font-weight: 700; color: #0284c7; margin-bottom: 8px; }
-        .ts-h2 { font-size: 32px; font-weight: 800; color: #0f172a; margin: 0 0 14px; line-height: 1.2; letter-spacing: -0.02em; }
-        .ts-lead { font-size: 16px; line-height: 1.7; color: #475569; max-width: 820px; margin: 0 0 28px; }
+        .ts-kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; font-weight: 700; color: #31607D; margin-bottom: 8px; }
+        .ts-h2 { font-size: 32px; font-weight: 800; color: #1E262D; margin: 0 0 14px; line-height: 1.2; letter-spacing: -0.02em; }
+        .ts-lead { font-size: 16px; line-height: 1.7; color: #515355; max-width: 820px; margin: 0 0 28px; }
         .ts-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
         .ts-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
         .ts-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
         .ts-grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
 
         /* Cards */
-        .ts-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 26px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; display: flex; flex-direction: column; }
-        .ts-card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(15,23,42,0.10); border-color: #bae6fd; }
-        .ts-card h3 { font-size: 19px; font-weight: 700; color: #0f172a; margin: 0 0 10px; line-height: 1.3; }
-        .ts-card p { font-size: 14.5px; line-height: 1.65; color: #475569; margin: 0; }
-        .ts-badge { display: inline-block; align-self: flex-start; background: #e0f2fe; color: #0369a1; font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; margin-bottom: 12px; letter-spacing: 0.03em; }
+        .ts-card { background: #ffffff; border: 1px solid #E5DFD5; border-radius: 14px; padding: 26px; box-shadow: 0 4px 16px rgba(30, 38, 45,0.04); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; display: flex; flex-direction: column; }
+        .ts-card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(30, 38, 45,0.10); border-color: #DDD4C6; }
+        .ts-card h3 { font-size: 19px; font-weight: 700; color: #1E262D; margin: 0 0 10px; line-height: 1.3; }
+        .ts-card p { font-size: 14.5px; line-height: 1.65; color: #515355; margin: 0; }
+        .ts-badge { display: inline-block; align-self: flex-start; background: #F4EFE6; color: #264D66; font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; margin-bottom: 12px; letter-spacing: 0.03em; }
         .ts-badge-green { background: #dcfce7; color: #15803d; }
         .ts-badge-amber { background: #fef3c7; color: #b45309; }
-        .ts-badge-dark { background: #1e293b; color: #38bdf8; }
+        .ts-badge-dark { background: #2A333B; color: #7EA4BC; }
 
         /* Buttons */
-        .ts-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #0284c7; color: #fff !important; text-decoration: none !important; font-weight: 600; font-size: 14px; padding: 12px 22px; border-radius: 9px; border: none; cursor: pointer; transition: all .2s ease; }
-        .ts-btn:hover { background: #0369a1; transform: translateY(-1px); }
-        .ts-btn-eco { background: #0f766e; }
+        .ts-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #31607D; color: #fff !important; text-decoration: none !important; font-weight: 600; font-size: 14px; padding: 12px 22px; border-radius: 9px; border: none; cursor: pointer; transition: all .2s ease; }
+        .ts-btn:hover { background: #264D66; transform: translateY(-1px); }
+        .ts-btn-eco { background: #356B65; }
         .ts-btn-eco:hover { background: #115e59; }
-        .ts-btn-outline { background: transparent; border: 1.5px solid #38bdf8; color: #38bdf8 !important; }
-        .ts-btn-outline:hover { background: rgba(56,189,248,0.14); }
-        .ts-btn-ghost { background: #f1f5f9; color: #0f172a !important; }
-        .ts-btn-ghost:hover { background: #e2e8f0; }
+        .ts-btn-outline { background: transparent; border: 1.5px solid #7EA4BC; color: #7EA4BC !important; }
+        .ts-btn-outline:hover { background: rgba(198, 144, 77,0.14); }
+        .ts-btn-ghost { background: #F3EFE8; color: #1E262D !important; }
+        .ts-btn-ghost:hover { background: #E5DFD5; }
 
         /* KPI Strip */
-        .ts-kpi-band { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color: #fff; border-radius: 16px; padding: 38px 32px; }
-        .ts-kpi-num { font-size: 36px; font-weight: 800; color: #38bdf8; line-height: 1.1; margin-bottom: 6px; }
-        .ts-kpi-lbl { font-size: 13.5px; color: #cbd5e1; font-weight: 500; }
+        .ts-kpi-band { background: linear-gradient(135deg, #1E262D 0%, #1e3a5f 100%); color: #fff; border-radius: 16px; padding: 38px 32px; }
+        .ts-kpi-num { font-size: 36px; font-weight: 800; color: #7EA4BC; line-height: 1.1; margin-bottom: 6px; }
+        .ts-kpi-lbl { font-size: 13.5px; color: #D2C9BC; font-weight: 500; }
 
         /* Tabs & Filter Controls */
         .ts-toolbar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 26px; }
         .ts-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-        .ts-tab { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; }
-        .ts-tab.active, .ts-tab:hover { background: #0284c7; color: #ffffff; border-color: #0284c7; }
-        .ts-tab-eco.active, .ts-tab-eco:hover { background: #0f766e; border-color: #0f766e; }
-        .ts-search { padding: 10px 16px; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 14px; min-width: 240px; outline: none; transition: border-color .2s; }
-        .ts-search:focus { border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2,132,199,0.12); }
+        .ts-tab { background: #F3EFE8; color: #3A3F44; border: 1px solid #D2C9BC; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; }
+        .ts-tab.active, .ts-tab:hover { background: #31607D; color: #ffffff; border-color: #31607D; }
+        .ts-tab-eco.active, .ts-tab-eco:hover { background: #356B65; border-color: #356B65; }
+        .ts-search { padding: 10px 16px; border: 1px solid #D2C9BC; border-radius: 999px; font-size: 14px; min-width: 240px; outline: none; transition: border-color .2s; }
+        .ts-search:focus { border-color: #31607D; box-shadow: 0 0 0 3px rgba(49, 96, 125,0.12); }
         .ts-hidden { display: none !important; }
 
         /* INFRASTRUCTURE REBUILD (ID: 2740) */
         .ts-infra-hero {
             position: relative; overflow: hidden; border-radius: 20px;
-            background: linear-gradient(125deg, rgba(15,23,42,0.92) 0%, rgba(12,74,110,0.86) 55%, rgba(15,118,110,0.82) 100%),
+            background: linear-gradient(125deg, rgba(30, 38, 45,0.92) 0%, rgba(12,74,110,0.86) 55%, rgba(15,118,110,0.82) 100%),
                         url('/wp-content/uploads/ts-assets/infra-hero.png') center/cover no-repeat;
             color: #fff; padding: 64px 42px; margin-bottom: 56px;
-            box-shadow: 0 24px 60px rgba(15,23,42,0.22);
+            box-shadow: 0 24px 60px rgba(30, 38, 45,0.22);
         }
         .ts-infra-hero::before {
             content: ""; position: absolute; inset: 0; opacity: 0.14; pointer-events: none;
-            background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 26px 26px;
+            background-image: radial-gradient(#7EA4BC 1px, transparent 1px); background-size: 26px 26px;
         }
         .ts-infra-hero-inner { position: relative; z-index: 2; max-width: 860px; }
         .ts-infra-hero h1 { font-size: clamp(32px, 4.5vw, 50px); font-weight: 800; line-height: 1.12; margin: 0 0 18px; color: #fff; letter-spacing: -0.025em; }
-        .ts-infra-hero p { font-size: 17px; line-height: 1.7; color: #e2e8f0; margin: 0 0 28px; max-width: 720px; }
+        .ts-infra-hero p { font-size: 17px; line-height: 1.7; color: #E5DFD5; margin: 0 0 28px; max-width: 720px; }
         .ts-hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
-        .ts-hero-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(8px); color: #e0f2fe; font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
+        .ts-hero-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(8px); color: #F4EFE6; font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
 
         /* Project Card Enhancements */
         .ts-proj-card { padding: 0; overflow: hidden; }
-        .ts-proj-media { height: 195px; background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 14px; }
+        .ts-proj-media { height: 195px; background: linear-gradient(135deg, #1E262D 0%, #1e3a5f 100%); position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 14px; }
         .ts-proj-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
         .ts-proj-card:hover .ts-proj-media img { transform: scale(1.06); }
-        .ts-proj-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,0.08) 0%, rgba(15,23,42,0.72) 100%); }
-        .ts-proj-tag { position: relative; z-index: 2; background: rgba(15,23,42,0.82); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(4px); }
+        .ts-proj-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30, 38, 45,0.08) 0%, rgba(30, 38, 45,0.72) 100%); }
+        .ts-proj-tag { position: relative; z-index: 2; background: rgba(30, 38, 45,0.82); color: #7EA4BC; border: 1px solid rgba(198, 144, 77,0.35); font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(4px); }
         .ts-proj-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
-        .ts-proj-meta { font-size: 13px; color: #64748b; margin-bottom: 12px; display: grid; gap: 4px; }
-        .ts-proj-meta strong { color: #334155; }
-        .ts-proj-actions { margin-top: auto; padding-top: 14px; border-top: 1px solid #f1f5f9; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+        .ts-proj-meta { font-size: 13px; color: #69665F; margin-bottom: 12px; display: grid; gap: 4px; }
+        .ts-proj-meta strong { color: #3A3F44; }
+        .ts-proj-actions { margin-top: auto; padding-top: 14px; border-top: 1px solid #F3EFE8; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
 
         /* System Architecture Split */
-        .ts-arch-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; align-items: center; }
+        .ts-arch-panel { background: #FAF8F4; border: 1px solid #E5DFD5; border-radius: 16px; padding: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; align-items: center; }
         .ts-arch-list { list-style: none; padding: 0; margin: 16px 0 22px; display: grid; gap: 10px; }
-        .ts-arch-list li { font-size: 14.5px; color: #334155; padding-left: 24px; position: relative; }
-        .ts-arch-list li::before { content: "✓"; position: absolute; left: 0; color: #0284c7; font-weight: 800; }
-        .ts-arch-visual { border-radius: 12px; overflow: hidden; min-height: 240px; background: linear-gradient(135deg, #0c4a6e 0%, #0f172a 100%), url('/wp-content/uploads/ts-assets/infra-plant.png') center/cover no-repeat; background-blend-mode: overlay; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; color: #fff; }
+        .ts-arch-list li { font-size: 14.5px; color: #3A3F44; padding-left: 24px; position: relative; }
+        .ts-arch-list li::before { content: "✓"; position: absolute; left: 0; color: #31607D; font-weight: 800; }
+        .ts-arch-visual { border-radius: 12px; overflow: hidden; min-height: 240px; background: linear-gradient(135deg, #0c4a6e 0%, #1E262D 100%), url('/wp-content/uploads/ts-assets/infra-plant.png') center/cover no-repeat; background-blend-mode: overlay; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; color: #fff; }
 
         /* Interactive Energy Calculator */
-        .ts-calc-box { background: linear-gradient(135deg, #0f172a 0%, #16253b 100%); color: #fff; border-radius: 18px; padding: 38px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 32px; align-items: center; }
+        .ts-calc-box { background: linear-gradient(135deg, #1E262D 0%, #16253b 100%); color: #fff; border-radius: 18px; padding: 38px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 32px; align-items: center; }
         .ts-slider-row { margin-bottom: 20px; }
-        .ts-slider-hdr { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #e2e8f0; }
-        .ts-slider-hdr span { color: #38bdf8; font-weight: 800; }
-        .ts-range { width: 100%; accent-color: #38bdf8; cursor: pointer; }
-        .ts-calc-out { background: rgba(255,255,255,0.06); border: 1px solid rgba(56,189,248,0.28); border-radius: 14px; padding: 26px; }
+        .ts-slider-hdr { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #E5DFD5; }
+        .ts-slider-hdr span { color: #7EA4BC; font-weight: 800; }
+        .ts-range { width: 100%; accent-color: #7EA4BC; cursor: pointer; }
+        .ts-calc-out { background: rgba(255,255,255,0.06); border: 1px solid rgba(198, 144, 77,0.28); border-radius: 14px; padding: 26px; }
         .ts-calc-big { font-size: 36px; font-weight: 800; color: #4ade80; line-height: 1.1; margin: 6px 0 4px; }
 
         /* Site Gallery */
         .ts-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
-        .ts-gal-item { border-radius: 10px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; position: relative; border: 1px solid #e2e8f0; background: #0f172a; }
+        .ts-gal-item { border-radius: 10px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; position: relative; border: 1px solid #E5DFD5; background: #1E262D; }
         .ts-gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
         .ts-gal-item:hover img { transform: scale(1.08); }
 
         /* Timeline & Revenue Chart */
         .ts-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-        .ts-mile { background: #f8fafc; border-left: 4px solid #0284c7; padding: 18px; border-radius: 0 10px 10px 0; transition: background .2s; }
-        .ts-mile:hover { background: #f0f9ff; }
-        .ts-mile-yr { font-size: 22px; font-weight: 800; color: #0284c7; margin-bottom: 6px; }
-        .ts-mile-txt { font-size: 14px; line-height: 1.55; color: #334155; }
-        .ts-chart-box { background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 32px 24px; }
+        .ts-mile { background: #FAF8F4; border-left: 4px solid #31607D; padding: 18px; border-radius: 0 10px 10px 0; transition: background .2s; }
+        .ts-mile:hover { background: #F9F6F0; }
+        .ts-mile-yr { font-size: 22px; font-weight: 800; color: #31607D; margin-bottom: 6px; }
+        .ts-mile-txt { font-size: 14px; line-height: 1.55; color: #3A3F44; }
+        .ts-chart-box { background: #1E262D; color: #FAF8F4; border-radius: 14px; padding: 32px 24px; }
         .ts-chart-box .ts-h2 { color: #ffffff; }
-        .ts-chart-box .ts-lead { color: #cbd5e1; }
-        .ts-bars { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; height: 250px; padding-top: 32px; border-bottom: 1px solid #334155; }
+        .ts-chart-box .ts-lead { color: #D2C9BC; }
+        .ts-bars { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; height: 250px; padding-top: 32px; border-bottom: 1px solid #3A3F44; }
         .ts-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; position: relative; cursor: pointer; }
-        .ts-bar-val { font-size: 13px; font-weight: 700; color: #38bdf8; margin-bottom: 8px; text-align: center; }
-        .ts-bar { width: 100%; max-width: 72px; background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); border-radius: 6px 6px 0 0; transition: transform .2s, filter .2s; }
+        .ts-bar-val { font-size: 13px; font-weight: 700; color: #7EA4BC; margin-bottom: 8px; text-align: center; }
+        .ts-bar { width: 100%; max-width: 72px; background: linear-gradient(180deg, #7EA4BC 0%, #31607D 100%); border-radius: 6px 6px 0 0; transition: transform .2s, filter .2s; }
         .ts-bar-col:hover .ts-bar { filter: brightness(1.15); transform: scaleY(1.03); transform-origin: bottom; }
-        .ts-bar-tip { position: absolute; top: 0; background: #1e293b; color: #e2e8f0; border: 1px solid #38bdf8; font-size: 11.5px; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .2s; white-space: nowrap; }
+        .ts-bar-tip { position: absolute; top: 0; background: #2A333B; color: #E5DFD5; border: 1px solid #7EA4BC; font-size: 11.5px; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .2s; white-space: nowrap; }
         .ts-bar-col:hover .ts-bar-tip { opacity: 1; }
-        .ts-bar-lbl { font-size: 13px; color: #cbd5e1; margin-top: 10px; font-weight: 600; }
+        .ts-bar-lbl { font-size: 13px; color: #D2C9BC; margin-top: 10px; font-weight: 600; }
 
         .ts-clients { display: flex; flex-wrap: wrap; gap: 10px; }
-        .ts-chip { background: #f1f5f9; border: 1px solid #e2e8f0; color: #1e293b; font-size: 13.5px; font-weight: 600; padding: 8px 14px; border-radius: 8px; }
-        .ts-eco-hero { background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%); color: #ffffff; border-radius: 14px; padding: 40px 32px; margin-bottom: 40px; }
+        .ts-chip { background: #F3EFE8; border: 1px solid #E5DFD5; color: #2A333B; font-size: 13.5px; font-weight: 600; padding: 8px 14px; border-radius: 8px; }
+        .ts-eco-hero { background: linear-gradient(135deg, #064e3b 0%, #356B65 100%); color: #ffffff; border-radius: 14px; padding: 40px 32px; margin-bottom: 40px; }
         .ts-eco-hero .ts-kicker { color: #6ee7b7; }
         .ts-eco-hero .ts-h2 { color: #ffffff; font-size: 34px; }
-        .ts-eco-hero .ts-lead { color: #d1fae5; margin-bottom: 0; }
+        .ts-eco-hero .ts-lead { color: #E8F0EC; margin-bottom: 0; }
 
         /* Modals & Dock */
         .ts-dock { position: fixed; right: 20px; bottom: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
-        .ts-dock-btn { background: #0284c7; color: #fff !important; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 12px 20px; font-size: 13.5px; font-weight: 600; text-decoration: none !important; box-shadow: 0 8px 22px rgba(2,132,199,0.35); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: transform .2s, background .2s; }
-        .ts-dock-btn:hover { transform: translateY(-2px); background: #0369a1; }
-        .ts-modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.72); backdrop-filter: blur(4px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .ts-dock-btn { background: #31607D; color: #fff !important; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 12px 20px; font-size: 13.5px; font-weight: 600; text-decoration: none !important; box-shadow: 0 8px 22px rgba(49, 96, 125,0.35); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: transform .2s, background .2s; }
+        .ts-dock-btn:hover { transform: translateY(-2px); background: #264D66; }
+        .ts-modal-bg { position: fixed; inset: 0; background: rgba(30, 38, 45,0.72); backdrop-filter: blur(4px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
         .ts-modal-bg.open { display: flex; }
-        .ts-modal { background: #fff; border-radius: 16px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 30px; position: relative; box-shadow: 0 24px 60px rgba(15,23,42,0.35); }
-        .ts-modal h3 { margin: 0 0 8px; font-size: 22px; color: #0f172a; }
-        .ts-modal p { margin: 0 0 16px; font-size: 14.5px; color: #475569; line-height: 1.65; }
-        .ts-modal-close { position: absolute; top: 14px; right: 16px; background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 20px; color: #334155; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .ts-modal-close:hover { background: #e2e8f0; }
+        .ts-modal { background: #fff; border-radius: 16px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 30px; position: relative; box-shadow: 0 24px 60px rgba(30, 38, 45,0.35); }
+        .ts-modal h3 { margin: 0 0 8px; font-size: 22px; color: #1E262D; }
+        .ts-modal p { margin: 0 0 16px; font-size: 14.5px; color: #515355; line-height: 1.65; }
+        .ts-modal-close { position: absolute; top: 14px; right: 16px; background: #F3EFE8; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 20px; color: #3A3F44; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .ts-modal-close:hover { background: #E5DFD5; }
         .ts-spec-table { width: 100%; border-collapse: collapse; margin: 16px 0 22px; font-size: 14px; }
-        .ts-spec-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
-        .ts-spec-table td:first-child { font-weight: 700; color: #0f172a; width: 38%; background: #f8fafc; }
+        .ts-spec-table td { padding: 10px 12px; border-bottom: 1px solid #E5DFD5; }
+        .ts-spec-table td:first-child { font-weight: 700; color: #1E262D; width: 38%; background: #FAF8F4; }
         .ts-quick-links { display: grid; gap: 10px; }
-        .ts-quick-item { display: block; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 10px; text-decoration: none !important; color: #0f172a !important; font-weight: 600; font-size: 14px; transition: border-color .2s, background .2s; }
-        .ts-quick-item:hover { border-color: #0284c7; background: #f0f9ff; }
-        .ts-quick-item span { display: block; font-size: 12.5px; font-weight: 400; color: #64748b; margin-top: 2px; }
+        .ts-quick-item { display: block; padding: 12px 16px; border: 1px solid #E5DFD5; border-radius: 10px; text-decoration: none !important; color: #1E262D !important; font-weight: 600; font-size: 14px; transition: border-color .2s, background .2s; }
+        .ts-quick-item:hover { border-color: #31607D; background: #F9F6F0; }
+        .ts-quick-item span { display: block; font-size: 12.5px; font-weight: 400; color: #69665F; margin-top: 2px; }
     </style>
     <?php
 });
@@ -402,7 +402,7 @@ add_filter('the_content', function ($content) {
                             </div>
                             <div class="ts-proj-actions">
                                 <button type="button" class="ts-btn" style="padding:9px 16px;font-size:13px;" onclick='tsOpenCaseStudy(<?php echo $json; ?>)'>View Case Study →</button>
-                                <a href="<?php echo esc_url($p['oem_url']); ?>" style="font-size:13px;font-weight:600;color:#0284c7;text-decoration:none;">OEM Specs</a>
+                                <a href="<?php echo esc_url($p['oem_url']); ?>" style="font-size:13px;font-weight:600;color:#31607D;text-decoration:none;">OEM Specs</a>
                             </div>
                         </div>
                     </article>
@@ -426,7 +426,7 @@ add_filter('the_content', function ($content) {
                         <div>
                             <span class="ts-badge">Grundfos Authorized Partner</span>
                             <h3 style="font-size:24px;margin:0 0 10px;">Constant-Pressure Smart Booster Stations</h3>
-                            <p style="color:#475569;line-height:1.65;">Eliminate overhead tank structural loads and uneven top-floor pressure with VFD-driven IE5 permanent-magnet multistage pumping systems.</p>
+                            <p style="color:#515355;line-height:1.65;">Eliminate overhead tank structural loads and uneven top-floor pressure with VFD-driven IE5 permanent-magnet multistage pumping systems.</p>
                             <ul class="ts-arch-list">
                                 <li>Up to 35%–45% electrical energy reduction over fixed-speed pumps</li>
                                 <li>Automated cascade control, dry-run protection &amp; BMS integration</li>
@@ -444,7 +444,7 @@ add_filter('the_content', function ($content) {
                         <div>
                             <span class="ts-badge ts-badge-green">Ion Exchange Partner</span>
                             <h3 style="font-size:24px;margin:0 0 10px;">Zero-Liquid-Discharge Water &amp; Wastewater Plants</h3>
-                            <p style="color:#475569;line-height:1.65;">Complete raw-to-potable and sewage recycling ecosystems tailored for townships, hospitals, IT parks, and defence establishments.</p>
+                            <p style="color:#515355;line-height:1.65;">Complete raw-to-potable and sewage recycling ecosystems tailored for townships, hospitals, IT parks, and defence establishments.</p>
                             <ul class="ts-arch-list">
                                 <li>Customized WTPs (10 m³/hr to 100+ m³/hr) &amp; commercial RO systems</li>
                                 <li>High-capacity STPs up to 1,200+ KLD (MES Panagarh reference)</li>
@@ -465,7 +465,7 @@ add_filter('the_content', function ($content) {
                         <div>
                             <span class="ts-badge">Commercial MEP Suite</span>
                             <h3 style="font-size:24px;margin:0 0 10px;">Mission-Critical HVAC &amp; Fire-Fighting Pumping</h3>
-                            <p style="color:#475569;line-height:1.65;">Primary/secondary chilled-water circulation, condenser pumps, and statutory fire-fighting pump rooms engineered for zero downtime.</p>
+                            <p style="color:#515355;line-height:1.65;">Primary/secondary chilled-water circulation, condenser pumps, and statutory fire-fighting pump rooms engineered for zero downtime.</p>
                             <ul class="ts-arch-list">
                                 <li>Deployed at Infosys Business Center (New Town) &amp; RPSG K12 School</li>
                                 <li>Precision hydraulic balancing to prevent chiller delta-T syndrome</li>
@@ -483,7 +483,7 @@ add_filter('the_content', function ($content) {
                         <div>
                             <span class="ts-badge ts-badge-amber">Client Retention &amp; Lifecycle Care</span>
                             <h3 style="font-size:24px;margin:0 0 10px;">Pumping Energy Audits &amp; Annual Maintenance (O&amp;M)</h3>
-                            <p style="color:#475569;line-height:1.65;">Already running legacy pumps? Our engineers perform on-site ultrasonic flow &amp; power audits to uncover immediate payback opportunities.</p>
+                            <p style="color:#515355;line-height:1.65;">Already running legacy pumps? Our engineers perform on-site ultrasonic flow &amp; power audits to uncover immediate payback opportunities.</p>
                             <ul class="ts-arch-list">
                                 <li>Typical payback period of 12–18 months on IE5/VFD retrofits</li>
                                 <li>Preventive AMC &amp; rapid-response spares from Kolkata &amp; Guwahati</li>
@@ -502,9 +502,9 @@ add_filter('the_content', function ($content) {
             <!-- 4. INTERACTIVE IE5 / VFD ENERGY SAVINGS CALCULATOR -->
             <section class="ts-sec ts-calc-box" id="ts-energy-calc">
                 <div>
-                    <div class="ts-kicker" style="color:#38bdf8;">Interactive ROI Estimator</div>
+                    <div class="ts-kicker" style="color:#7EA4BC;">Interactive ROI Estimator</div>
                     <h2 class="ts-h2" style="color:#fff;">Estimate Your Building's Power Savings</h2>
-                    <p style="color:#cbd5e1;font-size:15px;line-height:1.65;margin-bottom:24px;">Adjust your facility's installed pump load and daily runtime to estimate savings from upgrading legacy fixed-speed pumps to IE5 Hydro-pneumatic VFD automation.</p>
+                    <p style="color:#D2C9BC;font-size:15px;line-height:1.65;margin-bottom:24px;">Adjust your facility's installed pump load and daily runtime to estimate savings from upgrading legacy fixed-speed pumps to IE5 Hydro-pneumatic VFD automation.</p>
 
                     <div class="ts-slider-row">
                         <div class="ts-slider-hdr"><label for="tsHp">Total Connected Pump Load (HP)</label><span id="tsHpVal">40 HP</span></div>
@@ -521,10 +521,10 @@ add_filter('the_content', function ($content) {
                 </div>
 
                 <div class="ts-calc-out">
-                    <div style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.1em;color:#94a3b8;font-weight:700;">Estimated Annual Cost Savings (at ~28% IE5/VFD Gain)</div>
+                    <div style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.1em;color:#8B857C;font-weight:700;">Estimated Annual Cost Savings (at ~28% IE5/VFD Gain)</div>
                     <div class="ts-calc-big" id="tsSaveInr">₹4,07,600</div>
-                    <div style="font-size:14px;color:#cbd5e1;margin-bottom:18px;">
-                        <strong style="color:#38bdf8;" id="tsSaveKwh">42,905 kWh/yr</strong> saved • <strong style="color:#6ee7b7;" id="tsSaveCo2">35.2 Tonnes CO₂</strong> avoided
+                    <div style="font-size:14px;color:#D2C9BC;margin-bottom:18px;">
+                        <strong style="color:#7EA4BC;" id="tsSaveKwh">42,905 kWh/yr</strong> saved • <strong style="color:#6ee7b7;" id="tsSaveCo2">35.2 Tonnes CO₂</strong> avoided
                     </div>
                     <button type="button" class="ts-btn ts-btn-eco" style="width:100%;" onclick="tsOpenModal('Energy Audit & IE5 Upgrade Estimate')">Get Exact On-Site Audit Report →</button>
                 </div>
@@ -594,7 +594,7 @@ add_filter('the_content', function ($content) {
         ob_start(); ?>
         <div class="ts-wrap">
             <div class="ts-sec ts-kpi-band">
-                <div class="ts-kicker" style="color:#38bdf8;">Engineering Excellence Since 2007</div>
+                <div class="ts-kicker" style="color:#7EA4BC;">Engineering Excellence Since 2007</div>
                 <h2 class="ts-h2" style="color:#fff;">Pumping, Water Treatment, Automation &amp; Smart Solar Systems</h2>
                 <div class="ts-grid-4" style="margin:24px 0 28px;">
                     <div><div class="ts-kpi-num">40+</div><div class="ts-kpi-lbl">Years Collective Expertise</div></div>
@@ -617,10 +617,10 @@ add_filter('the_content', function ($content) {
     if (is_page(2166)) {
         ob_start(); ?>
         <div class="ts-wrap">
-            <div class="ts-eco-hero" style="background:linear-gradient(130deg,#0b1220 0%,#0f2942 58%,#0284c7 135%);">
-                <div class="ts-kicker" style="color:#7dd3fc;">Est. 2007 • Kolkata HQ, Guwahati &amp; Maheshtala Works</div>
+            <div class="ts-eco-hero" style="background:linear-gradient(130deg,#1B2228 0%,#0f2942 58%,#31607D 135%);">
+                <div class="ts-kicker" style="color:#C9A472;">Est. 2007 • Kolkata HQ, Guwahati &amp; Maheshtala Works</div>
                 <h1 class="ts-h2" style="color:#fff;margin:0 0 12px;">Trusted Pumping &amp; Water Engineering Across Eastern &amp; North-East India</h1>
-                <p class="ts-lead" style="color:#e2e8f0;margin:0;">For nearly two decades, Techno Services has helped factories, power plants, buildings, and communities run reliable, energy-saving pumping and water systems—from initial design to commissioning and ongoing care.</p>
+                <p class="ts-lead" style="color:#E5DFD5;margin:0;">For nearly two decades, Techno Services has helped factories, power plants, buildings, and communities run reliable, energy-saving pumping and water systems—from initial design to commissioning and ongoing care.</p>
             </div>
             <div class="ts-sec">
                 <div class="ts-kicker">Our Journey • 40+ Years Collective Expertise</div>
@@ -638,7 +638,7 @@ add_filter('the_content', function ($content) {
             </div>
 
             <div class="ts-sec ts-chart-box">
-                <div class="ts-kicker" style="color:#38bdf8;">Financial Performance (Hover Bars for YoY Growth)</div>
+                <div class="ts-kicker" style="color:#7EA4BC;">Financial Performance (Hover Bars for YoY Growth)</div>
                 <h2 class="ts-h2">Steady Growth Over the Years (INR Lacs)</h2>
                 <p class="ts-lead">2.45× revenue expansion over 5 years backed by industrial, infrastructure, and sustainable water projects.</p>
                 <div class="ts-bars">
@@ -710,7 +710,7 @@ add_filter('the_content', function ($content) {
             <div class="ts-sec">
                 <div class="ts-kicker">R&amp;D Pipeline</div>
                 <h2 class="ts-h2">Coming Soon: Portable Solar Water Purifier</h2>
-                <div class="ts-card" style="border-left:4px solid #0f766e;">
+                <div class="ts-card" style="border-left:4px solid #356B65;">
                     <h3>Sustainable Off-Grid Purification</h3>
                     <p style="margin-bottom:14px;">A compact, solar-powered portable water purifier engineered with reusable and biodegradable modular filters—eliminating single-use plastic waste in field environments.</p>
                     <div class="ts-clients">

@@ -14,12 +14,12 @@ add_action('wp_head', function () {
 
         /* Compact 2-Tab Efficiency & Sustainability Switcher */
         .tshs-switcher{max-width:1220px;margin:34px auto 0;padding:0 20px;box-sizing:border-box}
-        .tshs-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:16px;padding:12px 16px}
-        .tshs-k{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#21559B}
+        .tshs-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#FAF8F4;border:1px solid #D2C9BC;border-radius:16px;padding:12px 16px}
+        .tshs-k{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#2E5775}
         .tshs-pills{display:flex;flex-wrap:wrap;gap:8px}
-        .tshs-btn{padding:9px 16px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:13px;font-weight:800;cursor:pointer;transition:all .18s}
-        .tshs-btn.active,.tshs-btn:hover{background:#21559B;color:#fff;border-color:#21559B}
-        .tshs-deep{font-size:12.8px;font-weight:800;color:#0284c7!important;text-decoration:none!important}
+        .tshs-btn{padding:9px 16px;border-radius:10px;border:1px solid #D2C9BC;background:#fff;color:#3A3F44;font-size:13px;font-weight:800;cursor:pointer;transition:all .18s}
+        .tshs-btn.active,.tshs-btn:hover{background:#2E5775;color:#fff;border-color:#2E5775}
+        .tshs-deep{font-size:12.8px;font-weight:800;color:#31607D!important;text-decoration:none!important}
         .tshs-deep:hover{text-decoration:underline!important}
     </style>
     <?php
@@ -52,7 +52,7 @@ add_action('wp_footer', function () {
             '<div class="tshs-bar">' +
                 '<div>' +
                     '<div class="tshs-k">Efficiency &amp; Sustainability Spotlights</div>' +
-                    '<div style="font-size:13px;color:#475569;font-weight:600;">Switch between our two flagship energy &amp; renewable solutions</div>' +
+                    '<div style="font-size:13px;color:#515355;font-weight:600;">Switch between our two flagship energy &amp; renewable solutions</div>' +
                 '</div>' +
                 '<div class="tshs-pills">' +
                     '<button type="button" class="tshs-btn active" data-t="audit">01. Pumping Energy Audits</button>' +

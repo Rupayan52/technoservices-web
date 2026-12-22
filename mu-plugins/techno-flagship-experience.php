@@ -40,7 +40,7 @@ add_action('wp_head', function () {
             color: #ffffff !important;
         }
         .tsh-hero .tsh-grad-txt {
-            background: linear-gradient(105deg, #38bdf8 0%, #34d399 48%, #7dd3fc 100%) !important;
+            background: linear-gradient(105deg, #7EA4BC 0%, #5E9A84 48%, #C9A472 100%) !important;
             background-size: 200% auto !important;
             -webkit-background-clip: text !important;
             background-clip: text !important;
@@ -55,7 +55,7 @@ add_action('wp_head', function () {
             font-family: var(--ts-font-body, 'Inter', sans-serif) !important;
             font-size: 16.5px !important;
             line-height: 1.68 !important;
-            color: #cbd5e1 !important;
+            color: #D2C9BC !important;
             max-width: 560px !important;
         }
 
@@ -95,7 +95,7 @@ add_action('wp_head', function () {
         .tsfx-stage {
             position: relative;
             border-radius: 22px;
-            background: linear-gradient(160deg, rgba(15, 23, 42, 0.90) 0%, rgba(11, 18, 32, 0.97) 100%);
+            background: linear-gradient(160deg, rgba(30, 38, 45, 0.90) 0%, rgba(27, 34, 40, 0.97) 100%);
             border: 1px solid rgba(148, 163, 184, 0.22);
             box-shadow: 0 30px 76px -18px rgba(2, 6, 23, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
             overflow: hidden;
@@ -111,8 +111,8 @@ add_action('wp_head', function () {
             transition: opacity 0.35s ease;
         }
         .tsfx-stage:hover {
-            border-color: rgba(56, 189, 248, 0.48);
-            box-shadow: 0 36px 84px -18px rgba(2, 6, 23, 0.85), 0 0 32px -8px rgba(56, 189, 248, 0.22);
+            border-color: rgba(198, 144, 77, 0.48);
+            box-shadow: 0 36px 84px -18px rgba(2, 6, 23, 0.85), 0 0 32px -8px rgba(198, 144, 77, 0.22);
         }
         .tsfx-stage:hover::before { opacity: 1; }
 
@@ -125,17 +125,17 @@ add_action('wp_head', function () {
         .tsfx-stage-tag {
             display: inline-flex; align-items: center; gap: 7px;
             font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.10em;
-            text-transform: uppercase; color: #e2e8f0 !important;
+            text-transform: uppercase; color: #E5DFD5 !important;
         }
         .tsfx-pulse {
-            width: 8px; height: 8px; border-radius: 50%; background: #34d399;
-            box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+            width: 8px; height: 8px; border-radius: 50%; background: #5E9A84;
+            box-shadow: 0 0 0 0 rgba(94, 154, 132, 0.7);
             animation: tsfxPulse 2.2s infinite;
         }
         @keyframes tsfxPulse {
-            0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75); }
-            70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(94, 154, 132, 0.75); }
+            70% { box-shadow: 0 0 0 9px rgba(94, 154, 132, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(94, 154, 132, 0); }
         }
         .tsfx-stage-viewport {
             position: relative; aspect-ratio: 16 / 10.4; overflow: hidden; background: #020617; cursor: pointer;
@@ -160,7 +160,7 @@ add_action('wp_head', function () {
         .tsfx-float-pill {
             position: absolute; top: 12px; left: 12px; z-index: 3;
             background: rgba(2, 6, 23, 0.76); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.38); color: #7dd3fc !important;
+            border: 1px solid rgba(198, 144, 77, 0.38); color: #C9A472 !important;
             font-size: 11px !important; font-weight: 700 !important; padding: 5px 11px; border-radius: 999px;
             letter-spacing: 0.03em; box-shadow: 0 4px 14px rgba(2, 6, 23, 0.35);
         }
@@ -177,7 +177,7 @@ add_action('wp_head', function () {
             line-height: 1.24 !important; margin: 0 0 3px !important; letter-spacing: -0.015em;
         }
         .tsfx-slide-cap span {
-            display: block; font-size: 12.5px !important; color: #cbd5e1 !important; line-height: 1.4 !important;
+            display: block; font-size: 12.5px !important; color: #D2C9BC !important; line-height: 1.4 !important;
         }
         .tsfx-slide-zoom {
             flex-shrink: 0; background: rgba(255, 255, 255, 0.15); color: #fff !important;
@@ -186,7 +186,7 @@ add_action('wp_head', function () {
             text-decoration: none !important; white-space: nowrap;
             transition: background 0.2s ease, transform 0.2s ease;
         }
-        .tsfx-slide:hover .tsfx-slide-zoom { background: rgba(2, 132, 199, 0.90); border-color: #7dd3fc; transform: translateY(-1px); }
+        .tsfx-slide:hover .tsfx-slide-zoom { background: rgba(49, 96, 125, 0.90); border-color: #C9A472; transform: translateY(-1px); }
 
         .tsfx-stage-tabs {
             display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -199,14 +199,14 @@ add_action('wp_head', function () {
             transition: background 0.22s ease !important;
         }
         .tsfx-stab:last-child { border-right: none !important; }
-        .tsfx-stab:hover { background: rgba(56, 189, 248, 0.09) !important; }
-        .tsfx-stab.active { background: rgba(56, 189, 248, 0.15) !important; }
-        .tsfx-stab-n { display: block; font-size: 10px !important; font-weight: 800 !important; color: #38bdf8 !important; letter-spacing: 0.08em; margin-bottom: 2px; }
-        .tsfx-stab-t { display: block; font-size: 11.5px !important; font-weight: 600 !important; color: #e2e8f0 !important; line-height: 1.25 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tsfx-stab:hover { background: rgba(198, 144, 77, 0.09) !important; }
+        .tsfx-stab.active { background: rgba(198, 144, 77, 0.15) !important; }
+        .tsfx-stab-n { display: block; font-size: 10px !important; font-weight: 800 !important; color: #7EA4BC !important; letter-spacing: 0.08em; margin-bottom: 2px; }
+        .tsfx-stab-t { display: block; font-size: 11.5px !important; font-weight: 600 !important; color: #E5DFD5 !important; line-height: 1.25 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .tsfx-stab-bar {
             position: absolute; left: 0; top: 0; height: 2.5px; width: 0;
-            background: linear-gradient(90deg, #38bdf8, #34d399);
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+            background: linear-gradient(90deg, #7EA4BC, #5E9A84);
+            box-shadow: 0 0 10px rgba(198, 144, 77, 0.85);
         }
 
         .tsfx-hud-strip {
@@ -214,7 +214,7 @@ add_action('wp_head', function () {
             background: rgba(148, 163, 184, 0.14); border-top: 1px solid rgba(148, 163, 184, 0.14);
         }
         .tsfx-hud-stat {
-            background: rgba(11, 18, 32, 0.96); padding: 11px 10px; text-align: center;
+            background: rgba(27, 34, 40, 0.96); padding: 11px 10px; text-align: center;
             transition: background 0.22s ease;
         }
         .tsfx-hud-stat:hover { background: rgba(15, 28, 52, 0.98); }
@@ -224,7 +224,7 @@ add_action('wp_head', function () {
             font-variant-numeric: tabular-nums; line-height: 1.15 !important;
         }
         .tsfx-hud-stat span {
-            display: block; font-size: 10.5px !important; color: #94a3b8 !important; margin-top: 2px; line-height: 1.2 !important;
+            display: block; font-size: 10.5px !important; color: #8B857C !important; margin-top: 2px; line-height: 1.2 !important;
         }
 
         /* ---------- B. SHARED INTERACTIVE SECTION SHELL ---------- */
@@ -233,35 +233,35 @@ add_action('wp_head', function () {
         }
         .tsfx-band * { box-sizing: border-box; }
         .tsfx-band-dark {
-            background: radial-gradient(950px circle at 14% 8%, rgba(14, 165, 233, 0.15), transparent 55%),
-                        radial-gradient(820px circle at 88% 85%, rgba(16, 185, 129, 0.13), transparent 55%),
+            background: radial-gradient(950px circle at 14% 8%, rgba(74, 121, 150, 0.15), transparent 55%),
+                        radial-gradient(820px circle at 88% 85%, rgba(72, 130, 110, 0.13), transparent 55%),
                         #060d1b !important;
-            color: #f8fafc !important;
+            color: #FAF8F4 !important;
         }
         .tsfx-band-light {
-            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%) !important;
-            color: #0b1220 !important;
+            background: linear-gradient(180deg, #FAF8F4 0%, #ffffff 100%) !important;
+            color: #1B2228 !important;
         }
         .tsfx-wrap { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
         .tsfx-kicker {
             display: inline-flex; align-items: center; gap: 8px;
             font-size: 11.5px !important; font-weight: 800 !important; letter-spacing: 0.15em !important;
-            text-transform: uppercase !important; color: #0284c7 !important; margin: 0 0 10px !important;
+            text-transform: uppercase !important; color: #31607D !important; margin: 0 0 10px !important;
         }
-        .tsfx-band-dark .tsfx-kicker { color: #38bdf8 !important; }
+        .tsfx-band-dark .tsfx-kicker { color: #7EA4BC !important; }
         .tsfx-kicker::before { content: ""; width: 20px; height: 2px; background: currentColor; border-radius: 2px; }
         .tsfx-h2 {
             font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important;
             font-size: clamp(26px, 3.2vw, 38px) !important; font-weight: 800 !important;
             letter-spacing: -0.028em !important; line-height: 1.15 !important;
-            margin: 0 0 12px !important; color: #0b1220 !important;
+            margin: 0 0 12px !important; color: #1B2228 !important;
         }
         .tsfx-band-dark .tsfx-h2 { color: #ffffff !important; }
         .tsfx-lead {
-            font-size: 15.5px !important; line-height: 1.65 !important; color: #475569 !important;
+            font-size: 15.5px !important; line-height: 1.65 !important; color: #515355 !important;
             max-width: 720px; margin: 0 0 28px !important;
         }
-        .tsfx-band-dark .tsfx-lead { color: #94a3b8 !important; }
+        .tsfx-band-dark .tsfx-lead { color: #8B857C !important; }
         .tsfx-hdr-row {
             display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 26px;
         }
@@ -269,23 +269,23 @@ add_action('wp_head', function () {
         /* ---------- C. X-RAY INSIDE OUR ENGINEERING (SLIDER + HOTSPOTS) ---------- */
         .tsfx-mode-switch {
             display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
-            background: rgba(15, 23, 42, 0.06); border: 1px solid rgba(15, 23, 42, 0.10);
+            background: rgba(30, 38, 45, 0.06); border: 1px solid rgba(30, 38, 45, 0.10);
         }
         .tsfx-mbtn {
-            border: none !important; background: transparent !important; color: #334155 !important;
+            border: none !important; background: transparent !important; color: #3A3F44 !important;
             font-size: 13px !important; font-weight: 700 !important; padding: 8px 16px !important;
             border-radius: 999px !important; cursor: pointer;
             transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
         }
-        .tsfx-mbtn.active { background: #0b1220 !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(11, 18, 32, 0.22); }
+        .tsfx-mbtn.active { background: #1B2228 !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(27, 34, 40, 0.22); }
 
         .tsfx-xray-grid {
             display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); gap: 24px; align-items: stretch;
         }
         .tsfx-xray-stage {
             position: relative; border-radius: 20px; overflow: hidden;
-            background: #020617; border: 1px solid rgba(15, 23, 42, 0.14);
-            box-shadow: 0 24px 58px -18px rgba(15, 23, 42, 0.26);
+            background: #020617; border: 1px solid rgba(30, 38, 45, 0.14);
+            box-shadow: 0 24px 58px -18px rgba(30, 38, 45, 0.26);
             aspect-ratio: 4 / 3; user-select: none; touch-action: none;
         }
         .tsfx-xray-stage img {
@@ -297,41 +297,41 @@ add_action('wp_head', function () {
         }
         .tsfx-xray-divider {
             position: absolute; top: 0; bottom: 0; left: 48%; width: 2.5px; z-index: 6;
-            background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 50%, #34d399 100%);
-            box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
+            background: linear-gradient(180deg, #C9A472 0%, #7EA4BC 50%, #5E9A84 100%);
+            box-shadow: 0 0 18px rgba(198, 144, 77, 0.9);
             transform: translateX(-1px); pointer-events: none;
             transition: box-shadow 0.2s ease;
         }
         .tsfx-xray-stage.is-dragging .tsfx-xray-divider {
-            box-shadow: 0 0 28px rgba(56, 189, 248, 1), 0 0 8px #ffffff;
+            box-shadow: 0 0 28px rgba(198, 144, 77, 1), 0 0 8px #ffffff;
         }
         .tsfx-xray-handle {
             position: absolute; top: 50%; left: 48%; z-index: 7;
             transform: translate(-50%, -50%);
             width: 48px; height: 48px; border-radius: 50%;
-            background: rgba(11, 18, 32, 0.92); border: 2px solid #38bdf8; color: #fff;
+            background: rgba(27, 34, 40, 0.92); border: 2px solid #7EA4BC; color: #fff;
             display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800;
-            box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.22), 0 12px 26px rgba(2, 6, 23, 0.55);
+            box-shadow: 0 0 0 6px rgba(198, 144, 77, 0.22), 0 12px 26px rgba(2, 6, 23, 0.55);
             cursor: ew-resize;
             transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
         }
         .tsfx-xray-handle:hover, .tsfx-xray-stage.is-dragging .tsfx-xray-handle {
             transform: translate(-50%, -50%) scale(1.12);
-            background: #0284c7; border-color: #ffffff;
-            box-shadow: 0 0 0 10px rgba(56, 189, 248, 0.28), 0 14px 30px rgba(2, 6, 23, 0.65);
+            background: #31607D; border-color: #ffffff;
+            box-shadow: 0 0 0 10px rgba(198, 144, 77, 0.28), 0 14px 30px rgba(2, 6, 23, 0.65);
         }
         .tsfx-xray-lbl {
             position: absolute; top: 14px; z-index: 5;
             background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.18); color: #f8fafc !important;
+            border: 1px solid rgba(255, 255, 255, 0.18); color: #FAF8F4 !important;
             font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.08em;
             text-transform: uppercase; padding: 5px 11px; border-radius: 999px; pointer-events: none;
         }
         .tsfx-xray-lbl-l { left: 14px; }
-        .tsfx-xray-lbl-r { right: 14px; border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc !important; }
+        .tsfx-xray-lbl-r { right: 14px; border-color: rgba(198, 144, 77, 0.45); color: #C9A472 !important; }
         .tsfx-xray-hint {
             position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 5;
-            background: rgba(2, 6, 23, 0.80); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(2, 6, 23, 0.80); color: #E5DFD5; border: 1px solid rgba(255, 255, 255, 0.18);
             font-size: 11.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px;
             backdrop-filter: blur(10px); white-space: nowrap; pointer-events: none;
             transition: opacity 0.45s ease, transform 0.45s ease;
@@ -350,107 +350,107 @@ add_action('wp_head', function () {
         .tsfx-pin {
             position: absolute; transform: translate(-50%, -50%);
             width: 34px; height: 34px; border-radius: 50%;
-            background: rgba(11, 18, 32, 0.90) !important; color: #fff !important;
-            border: 2px solid #38bdf8 !important; font-size: 11.5px !important; font-weight: 800 !important;
+            background: rgba(27, 34, 40, 0.90) !important; color: #fff !important;
+            border: 2px solid #7EA4BC !important; font-size: 11.5px !important; font-weight: 800 !important;
             display: inline-flex; align-items: center; justify-content: center;
             cursor: pointer; padding: 0 !important;
-            box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75);
+            box-shadow: 0 0 0 0 rgba(198, 144, 77, 0.75);
             animation: tsfxPinPulse 2.4s infinite;
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease !important;
         }
         .tsfx-pin:hover, .tsfx-pin.active {
-            background: #0284c7 !important; border-color: #ffffff !important;
+            background: #31607D !important; border-color: #ffffff !important;
             transform: translate(-50%, -50%) scale(1.18) !important;
         }
         @keyframes tsfxPinPulse {
-            0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75); }
-            70% { box-shadow: 0 0 0 12px rgba(56, 189, 248, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(198, 144, 77, 0.75); }
+            70% { box-shadow: 0 0 0 12px rgba(198, 144, 77, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(198, 144, 77, 0); }
         }
 
         .tsfx-inspector {
-            background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.09); border-radius: 20px;
+            background: #ffffff; border: 1px solid rgba(30, 38, 45, 0.09); border-radius: 20px;
             padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
-            box-shadow: 0 10px 36px -12px rgba(15, 23, 42, 0.10);
+            box-shadow: 0 10px 36px -12px rgba(30, 38, 45, 0.10);
         }
         .tsfx-insp-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
         .tsfx-ipill {
-            background: #f1f5f9 !important; color: #334155 !important; border: 1px solid rgba(15, 23, 42, 0.09) !important;
+            background: #F3EFE8 !important; color: #3A3F44 !important; border: 1px solid rgba(30, 38, 45, 0.09) !important;
             border-radius: 999px !important; padding: 6.5px 12.5px !important; font-size: 12px !important; font-weight: 700 !important;
             cursor: pointer; transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
         }
         .tsfx-ipill.active, .tsfx-ipill:hover {
-            background: #0284c7 !important; color: #fff !important; border-color: #0284c7 !important;
+            background: #31607D !important; color: #fff !important; border-color: #31607D !important;
             transform: translateY(-1px);
         }
         .tsfx-insp-badge {
             display: inline-block; font-size: 11px !important; font-weight: 800 !important; text-transform: uppercase;
-            letter-spacing: 0.09em; color: #0f766e !important; background: rgba(15, 118, 110, 0.10);
+            letter-spacing: 0.09em; color: #356B65 !important; background: rgba(15, 118, 110, 0.10);
             padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
         }
         .tsfx-insp-title {
             font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important;
-            font-size: 21px !important; font-weight: 800 !important; color: #0b1220 !important;
+            font-size: 21px !important; font-weight: 800 !important; color: #1B2228 !important;
             margin: 0 0 10px !important; line-height: 1.25 !important; letter-spacing: -0.02em;
         }
         .tsfx-insp-desc {
-            font-size: 14.5px !important; color: #475569 !important; line-height: 1.62 !important; margin: 0 0 16px !important;
+            font-size: 14.5px !important; color: #515355 !important; line-height: 1.62 !important; margin: 0 0 16px !important;
         }
         .tsfx-insp-thumb {
             display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 14px;
-            background: #f8fafc; border: 1px solid rgba(15, 23, 42, 0.08);
+            background: #FAF8F4; border: 1px solid rgba(30, 38, 45, 0.08);
             transition: border-color 0.22s ease, background 0.22s ease; cursor: pointer;
         }
-        .tsfx-insp-thumb:hover { border-color: rgba(2, 132, 199, 0.35); background: #f0f9ff; }
+        .tsfx-insp-thumb:hover { border-color: rgba(49, 96, 125, 0.35); background: #F9F6F0; }
         .tsfx-insp-thumb img {
             width: 82px !important; height: 62px !important; border-radius: 10px; object-fit: cover !important;
             flex-shrink: 0; margin: 0 !important;
         }
-        .tsfx-insp-thumb strong { display: block; font-size: 13.5px !important; color: #0b1220 !important; font-weight: 700 !important; }
-        .tsfx-insp-thumb span { display: block; font-size: 12.25px !important; color: #64748b !important; margin-top: 2px; }
+        .tsfx-insp-thumb strong { display: block; font-size: 13.5px !important; color: #1B2228 !important; font-weight: 700 !important; }
+        .tsfx-insp-thumb span { display: block; font-size: 12.25px !important; color: #69665F !important; margin-top: 2px; }
         .tsfx-insp-actions { display: flex; flex-wrap: wrap; gap: 10px; }
         .tsfx-btn-primary {
-            background: linear-gradient(135deg, #0284c7, #0369a1) !important; color: #ffffff !important; border: none !important;
+            background: linear-gradient(135deg, #31607D, #264D66) !important; color: #ffffff !important; border: none !important;
             border-radius: 11px !important; padding: 11px 18px !important; font-size: 13.5px !important;
             font-weight: 700 !important; cursor: pointer; text-decoration: none !important;
             display: inline-flex; align-items: center; gap: 6px;
-            box-shadow: 0 6px 18px -6px rgba(2, 132, 199, 0.55);
+            box-shadow: 0 6px 18px -6px rgba(49, 96, 125, 0.55);
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
         }
-        .tsfx-btn-primary:hover { box-shadow: 0 12px 26px -6px rgba(2, 132, 199, 0.65); }
+        .tsfx-btn-primary:hover { box-shadow: 0 12px 26px -6px rgba(49, 96, 125, 0.65); }
         .tsfx-btn-ghost {
-            background: #f1f5f9 !important; color: #0b1220 !important; border: 1px solid rgba(15, 23, 42, 0.12) !important;
+            background: #F3EFE8 !important; color: #1B2228 !important; border: 1px solid rgba(30, 38, 45, 0.12) !important;
             border-radius: 11px !important; padding: 11px 16px !important; font-size: 13.5px !important;
             font-weight: 700 !important; cursor: pointer; text-decoration: none !important; display: inline-flex; align-items: center; gap: 6px;
             transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
         }
-        .tsfx-btn-ghost:hover { border-color: rgba(2, 132, 199, 0.35) !important; transform: translateY(-1px); }
+        .tsfx-btn-ghost:hover { border-color: rgba(49, 96, 125, 0.35) !important; transform: translateY(-1px); }
 
         /* ---------- D. ANIMATED WATER TRANSFORMATION SIMULATOR ---------- */
         .tsfx-sim-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
         .tsfx-sim-tab {
-            background: rgba(255, 255, 255, 0.05) !important; color: #cbd5e1 !important;
+            background: rgba(255, 255, 255, 0.05) !important; color: #D2C9BC !important;
             border: 1px solid rgba(148, 163, 184, 0.22) !important; border-radius: 12px !important;
             padding: 11px 17px !important; font-size: 13.5px !important; font-weight: 700 !important;
             cursor: pointer; transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
         }
-        .tsfx-sim-tab:hover { border-color: rgba(56, 189, 248, 0.55) !important; color: #fff !important; transform: translateY(-1px); }
+        .tsfx-sim-tab:hover { border-color: rgba(198, 144, 77, 0.55) !important; color: #fff !important; transform: translateY(-1px); }
         .tsfx-sim-tab.active {
-            background: linear-gradient(135deg, #0284c7, #0f766e) !important;
+            background: linear-gradient(135deg, #31607D, #356B65) !important;
             border-color: rgba(125, 211, 252, 0.68) !important; color: #ffffff !important;
-            box-shadow: 0 10px 28px -6px rgba(2, 132, 199, 0.52);
+            box-shadow: 0 10px 28px -6px rgba(49, 96, 125, 0.52);
         }
 
         .tsfx-sim-board {
             display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.94fr); gap: 22px; align-items: stretch;
         }
         .tsfx-sim-left {
-            background: rgba(15, 23, 42, 0.74); border: 1px solid rgba(148, 163, 184, 0.18);
+            background: rgba(30, 38, 45, 0.74); border: 1px solid rgba(148, 163, 184, 0.18);
             border-radius: 20px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
         }
         .tsfx-pipe-wrap {
-            background: radial-gradient(circle at 86% 45%, rgba(52, 211, 153, 0.09), rgba(2, 6, 23, 0.70) 60%);
-            border: 1px solid rgba(56, 189, 248, 0.18);
+            background: radial-gradient(circle at 86% 45%, rgba(94, 154, 132, 0.09), rgba(2, 6, 23, 0.70) 60%);
+            border: 1px solid rgba(198, 144, 77, 0.18);
             border-radius: 16px; padding: 18px 12px 14px; overflow: hidden;
         }
         .tsfx-pipe-svg { width: 100%; height: auto; display: block; }
@@ -465,17 +465,17 @@ add_action('wp_head', function () {
             border-radius: 14px; padding: 15px 14px;
             transition: border-color 0.25s ease, background 0.25s ease;
         }
-        .tsfx-gauge:hover { border-color: rgba(56, 189, 248, 0.35); background: rgba(255, 255, 255, 0.065); }
-        .tsfx-gauge-lbl { font-size: 10.5px !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 0.09em; color: #94a3b8 !important; }
+        .tsfx-gauge:hover { border-color: rgba(198, 144, 77, 0.35); background: rgba(255, 255, 255, 0.065); }
+        .tsfx-gauge-lbl { font-size: 10.5px !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 0.09em; color: #8B857C !important; }
         .tsfx-gauge-val {
             font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important;
-            font-size: clamp(16.5px, 1.55vw, 19.5px) !important; font-weight: 800 !important; color: #38bdf8 !important;
+            font-size: clamp(16.5px, 1.55vw, 19.5px) !important; font-weight: 800 !important; color: #7EA4BC !important;
             font-variant-numeric: tabular-nums; margin: 6px 0 4px; line-height: 1.15 !important; white-space: nowrap;
         }
-        .tsfx-gauge-sub { font-size: 12px !important; color: #cbd5e1 !important; line-height: 1.4 !important; }
+        .tsfx-gauge-sub { font-size: 12px !important; color: #D2C9BC !important; line-height: 1.4 !important; }
 
         .tsfx-sim-card {
-            background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(56, 189, 248, 0.24);
+            background: rgba(30, 38, 45, 0.88); border: 1px solid rgba(198, 144, 77, 0.24);
             border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
             box-shadow: 0 22px 52px -18px rgba(2, 6, 23, 0.65);
         }
@@ -492,7 +492,7 @@ add_action('wp_head', function () {
         .tsfx-sim-photo:hover img { transform: scale(1.045); }
         .tsfx-sim-zoom-chip {
             position: absolute; right: 12px; bottom: 12px; z-index: 3;
-            background: rgba(2, 6, 23, 0.78); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(2, 6, 23, 0.78); color: #FAF8F4; border: 1px solid rgba(255, 255, 255, 0.22);
             backdrop-filter: blur(8px); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
             opacity: 0; transform: translateY(4px); transition: opacity 0.22s ease, transform 0.22s ease;
         }
@@ -503,15 +503,15 @@ add_action('wp_head', function () {
             font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important;
             font-size: 19px !important; font-weight: 800 !important; color: #ffffff !important; margin: 0 !important; line-height: 1.25 !important;
         }
-        .tsfx-sim-body p { font-size: 13.75px !important; color: #cbd5e1 !important; margin: 0 !important; line-height: 1.58 !important; }
+        .tsfx-sim-body p { font-size: 13.75px !important; color: #D2C9BC !important; margin: 0 !important; line-height: 1.58 !important; }
 
         /* ---------- E. INTERACTIVE EASTERN & NE INDIA DEPLOYMENT MAP ---------- */
         .tsfx-map-grid {
             display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr); gap: 24px; align-items: stretch;
         }
         .tsfx-map-box {
-            position: relative; background: radial-gradient(circle at 46% 58%, rgba(14, 165, 233, 0.15), rgba(2, 6, 23, 0.97) 72%);
-            border: 1px solid rgba(56, 189, 248, 0.24); border-radius: 22px; padding: 16px; overflow: hidden;
+            position: relative; background: radial-gradient(circle at 46% 58%, rgba(74, 121, 150, 0.15), rgba(2, 6, 23, 0.97) 72%);
+            border: 1px solid rgba(198, 144, 77, 0.24); border-radius: 22px; padding: 16px; overflow: hidden;
             box-shadow: 0 24px 60px -18px rgba(2, 6, 23, 0.65);
         }
         .tsfx-map-svg { width: 100%; height: auto; display: block; }
@@ -527,32 +527,32 @@ add_action('wp_head', function () {
         #tsfxActiveHalo { transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
 
         .tsfx-map-detail {
-            background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.09); border-radius: 22px;
+            background: #ffffff; border: 1px solid rgba(30, 38, 45, 0.09); border-radius: 22px;
             overflow: hidden; display: flex; flex-direction: column;
-            box-shadow: 0 14px 38px -12px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 14px 38px -12px rgba(30, 38, 45, 0.12);
         }
-        .tsfx-md-media { position: relative; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #0b1220, #0c4a6e); overflow: hidden; cursor: pointer; }
+        .tsfx-md-media { position: relative; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #1B2228, #0c4a6e); overflow: hidden; cursor: pointer; }
         .tsfx-md-media img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; margin: 0 !important; transition: transform 0.5s ease; }
         .tsfx-md-media:hover img { transform: scale(1.04); }
         .tsfx-md-fallback {
             position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
-            padding: 22px; background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.32), rgba(11, 18, 32, 0.94) 70%);
+            padding: 22px; background: radial-gradient(circle at 80% 20%, rgba(198, 144, 77, 0.32), rgba(27, 34, 40, 0.94) 70%);
             color: #fff;
         }
         .tsfx-md-body { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; flex: 1; }
-        .tsfx-md-loc { font-size: 11.5px !important; font-weight: 800 !important; text-transform: uppercase; letter-spacing: 0.09em; color: #0284c7 !important; }
+        .tsfx-md-loc { font-size: 11.5px !important; font-weight: 800 !important; text-transform: uppercase; letter-spacing: 0.09em; color: #31607D !important; }
         .tsfx-md-title {
             font-family: var(--ts-font-display, 'Plus Jakarta Sans', sans-serif) !important;
-            font-size: 20px !important; font-weight: 800 !important; color: #0b1220 !important; margin: 4px 0 8px !important; line-height: 1.25 !important;
+            font-size: 20px !important; font-weight: 800 !important; color: #1B2228 !important; margin: 4px 0 8px !important; line-height: 1.25 !important;
         }
-        .tsfx-md-desc { font-size: 14px !important; color: #475569 !important; line-height: 1.6 !important; margin: 0 !important; }
-        .tsfx-md-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid rgba(15, 23, 42, 0.07); }
-        .tsfx-md-meta small { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; }
-        .tsfx-md-meta strong { display: block; font-size: 13.5px; color: #0b1220; font-weight: 700; margin-top: 2px; }
+        .tsfx-md-desc { font-size: 14px !important; color: #515355 !important; line-height: 1.6 !important; margin: 0 !important; }
+        .tsfx-md-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; border-radius: 12px; background: #FAF8F4; border: 1px solid rgba(30, 38, 45, 0.07); }
+        .tsfx-md-meta small { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #69665F; font-weight: 700; }
+        .tsfx-md-meta strong { display: block; font-size: 13.5px; color: #1B2228; font-weight: 700; margin-top: 2px; }
         .tsfx-map-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 
         /* ---------- F. REAL BUILDS INFINITE HARDWARE FILMSTRIP ---------- */
-        .tsfx-film-band { padding: 38px 0 56px; background: #f8fafc; overflow: hidden; }
+        .tsfx-film-band { padding: 38px 0 56px; background: #FAF8F4; overflow: hidden; }
         .tsfx-film-mask {
             position: relative; overflow: hidden;
             -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
@@ -563,20 +563,20 @@ add_action('wp_head', function () {
         @keyframes tsfxFilm { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         .tsfx-film-item {
             width: 270px; flex-shrink: 0; border-radius: 16px; overflow: hidden; background: #ffffff;
-            border: 1px solid rgba(15, 23, 42, 0.08); cursor: pointer;
-            box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.09);
+            border: 1px solid rgba(30, 38, 45, 0.08); cursor: pointer;
+            box-shadow: 0 4px 16px -6px rgba(30, 38, 45, 0.09);
             transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.32s ease;
         }
         .tsfx-film-item:hover {
-            transform: translateY(-4px); border-color: rgba(2, 132, 199, 0.42);
-            box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.16);
+            transform: translateY(-4px); border-color: rgba(49, 96, 125, 0.42);
+            box-shadow: 0 14px 28px -10px rgba(30, 38, 45, 0.16);
         }
-        .tsfx-film-img { aspect-ratio: 4 / 3; overflow: hidden; background: #0f172a; }
+        .tsfx-film-img { aspect-ratio: 4 / 3; overflow: hidden; background: #1E262D; }
         .tsfx-film-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; margin: 0 !important; transition: transform 0.5s ease; }
         .tsfx-film-item:hover .tsfx-film-img img { transform: scale(1.05); }
         .tsfx-film-cap { padding: 11px 13px; }
-        .tsfx-film-cap strong { display: block; font-size: 13px !important; font-weight: 700 !important; color: #0b1220 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .tsfx-film-cap span { display: block; font-size: 11.5px !important; color: #0284c7 !important; font-weight: 600; margin-top: 2px; }
+        .tsfx-film-cap strong { display: block; font-size: 13px !important; font-weight: 700 !important; color: #1B2228 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tsfx-film-cap span { display: block; font-size: 11.5px !important; color: #31607D !important; font-weight: 600; margin-top: 2px; }
 
         @media (max-width: 980px) {
             .tsfx-xray-grid, .tsfx-sim-board, .tsfx-map-grid { grid-template-columns: 1fr; }
@@ -635,7 +635,7 @@ function tsfx_render_hero_stage() {
     <div class="tsfx-stage" id="tsfxHeroStage">
         <div class="tsfx-stage-top">
             <span class="tsfx-stage-tag"><span class="tsfx-pulse"></span> Real Hardware Built &amp; Commissioned by Us</span>
-            <a href="#tsfx-xray" style="font-size:11.5px;font-weight:700;color:#38bdf8;text-decoration:none;">X-Ray Inside &darr;</a>
+            <a href="#tsfx-xray" style="font-size:11.5px;font-weight:700;color:#7EA4BC;text-decoration:none;">X-Ray Inside &darr;</a>
         </div>
         <div class="tsfx-stage-viewport" id="tsfxHeroViewport">
             <?php foreach ($slides as $i => $s): ?>
@@ -668,9 +668,9 @@ function tsfx_render_hero_stage() {
         </div>
         <div class="tsfx-hud-strip">
             <div class="tsfx-hud-stat"><strong data-tsh-count="40" data-tsh-suf="+">40+</strong><span>Yrs Expertise</span></div>
-            <div class="tsfx-hud-stat"><strong style="color:#34d399;" data-tsh-count="30.6" data-tsh-pre="&#8377;" data-tsh-suf=" Cr">&#8377;30.6 Cr</strong><span>FY24 Revenue</span></div>
-            <div class="tsfx-hud-stat"><strong style="color:#fbbf24;">650 HP</strong><span>Tata Steel Pit</span></div>
-            <div class="tsfx-hud-stat"><strong style="color:#38bdf8;">1,200 KLD</strong><span>MES Panagarh</span></div>
+            <div class="tsfx-hud-stat"><strong style="color:#5E9A84;" data-tsh-count="30.6" data-tsh-pre="&#8377;" data-tsh-suf=" Cr">&#8377;30.6 Cr</strong><span>FY24 Revenue</span></div>
+            <div class="tsfx-hud-stat"><strong style="color:#CFA063;">650 HP</strong><span>Tata Steel Pit</span></div>
+            <div class="tsfx-hud-stat"><strong style="color:#7EA4BC;">1,200 KLD</strong><span>MES Panagarh</span></div>
         </div>
     </div>
     <?php
@@ -788,48 +788,48 @@ function tsfx_render_full_homepage_suite() {
                     <div class="tsfx-pipe-wrap">
                         <svg class="tsfx-pipe-svg" viewBox="0 0 760 182" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated water treatment flow schematic">
                             <defs>
-                                <linearGradient id="tsfxPipe1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
-                                <linearGradient id="tsfxPipe2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
+                                <linearGradient id="tsfxPipe1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C48A47"/><stop offset="100%" stop-color="#7EA4BC"/></linearGradient>
+                                <linearGradient id="tsfxPipe2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7EA4BC"/><stop offset="100%" stop-color="#5E9A84"/></linearGradient>
                                 <filter id="tsfxGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
                             </defs>
                             <!-- Base pipes -->
                             <line x1="168" y1="76" x2="210" y2="76" stroke="rgba(245,158,11,0.22)" stroke-width="10" stroke-linecap="round"/>
-                            <line x1="364" y1="76" x2="404" y2="76" stroke="rgba(56,189,248,0.22)" stroke-width="10" stroke-linecap="round"/>
-                            <line x1="558" y1="76" x2="598" y2="76" stroke="rgba(52,211,153,0.24)" stroke-width="10" stroke-linecap="round"/>
+                            <line x1="364" y1="76" x2="404" y2="76" stroke="rgba(198, 144, 77,0.22)" stroke-width="10" stroke-linecap="round"/>
+                            <line x1="558" y1="76" x2="598" y2="76" stroke="rgba(94, 154, 132,0.24)" stroke-width="10" stroke-linecap="round"/>
                             <!-- Animated liquid flows -->
-                            <line x1="168" y1="76" x2="210" y2="76" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" class="tsfx-flow-raw"/>
+                            <line x1="168" y1="76" x2="210" y2="76" stroke="#C48A47" stroke-width="4" stroke-linecap="round" class="tsfx-flow-raw"/>
                             <line x1="364" y1="76" x2="404" y2="76" stroke="url(#tsfxPipe1)" stroke-width="4" stroke-linecap="round" class="tsfx-flow-mid"/>
                             <line x1="558" y1="76" x2="598" y2="76" stroke="url(#tsfxPipe2)" stroke-width="4" stroke-linecap="round" class="tsfx-flow-clean"/>
                             <!-- Flowing droplet orbs -->
-                            <circle r="4" fill="#fbbf24" filter="url(#tsfxGlow)"><animateMotion dur="1.6s" repeatCount="indefinite" path="M168,76 L210,76"/></circle>
-                            <circle r="4" fill="#38bdf8" filter="url(#tsfxGlow)"><animateMotion dur="1.4s" repeatCount="indefinite" path="M364,76 L404,76"/></circle>
-                            <circle r="4.5" fill="#34d399" filter="url(#tsfxGlow)"><animateMotion dur="1.2s" repeatCount="indefinite" path="M558,76 L598,76"/></circle>
+                            <circle r="4" fill="#CFA063" filter="url(#tsfxGlow)"><animateMotion dur="1.6s" repeatCount="indefinite" path="M168,76 L210,76"/></circle>
+                            <circle r="4" fill="#7EA4BC" filter="url(#tsfxGlow)"><animateMotion dur="1.4s" repeatCount="indefinite" path="M364,76 L404,76"/></circle>
+                            <circle r="4.5" fill="#5E9A84" filter="url(#tsfxGlow)"><animateMotion dur="1.2s" repeatCount="indefinite" path="M558,76 L598,76"/></circle>
 
                             <!-- Node 1: Raw Input (Generous 154px width) -->
                             <g transform="translate(14, 34)">
-                                <rect width="154" height="84" rx="16" fill="#0f172a" stroke="#f59e0b" stroke-width="1.6"/>
-                                <text x="77" y="31" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">RAW INPUT</text>
+                                <rect width="154" height="84" rx="16" fill="#1E262D" stroke="#C48A47" stroke-width="1.6"/>
+                                <text x="77" y="31" text-anchor="middle" fill="#CFA063" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">RAW INPUT</text>
                                 <text id="tsfxNode1" x="77" y="56" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Fe &gt; 2.4 ppm</text>
                             </g>
                             <!-- Node 2: Stage 1 -->
                             <g transform="translate(210, 34)">
-                                <rect width="154" height="84" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
-                                <text x="77" y="31" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">STAGE 01</text>
+                                <rect width="154" height="84" rx="16" fill="#1E262D" stroke="#7EA4BC" stroke-width="1.6"/>
+                                <text x="77" y="31" text-anchor="middle" fill="#C9A472" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">STAGE 01</text>
                                 <text id="tsfxNode2" x="77" y="56" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Auto-Backwash IRF</text>
                             </g>
                             <!-- Node 3: Stage 2 -->
                             <g transform="translate(404, 34)">
-                                <rect width="154" height="84" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
-                                <text x="77" y="31" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">STAGE 02</text>
+                                <rect width="154" height="84" rx="16" fill="#1E262D" stroke="#7EA4BC" stroke-width="1.6"/>
+                                <text x="77" y="31" text-anchor="middle" fill="#C9A472" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">STAGE 02</text>
                                 <text id="tsfxNode3" x="77" y="56" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Hollow-Fiber UF</text>
                             </g>
                             <!-- Node 4: Clean Output -->
                             <g transform="translate(598, 34)">
-                                <rect width="148" height="84" rx="16" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+                                <rect width="148" height="84" rx="16" fill="#064e3b" stroke="#5E9A84" stroke-width="1.8"/>
                                 <text x="74" y="31" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">CLEAN OUTPUT</text>
                                 <text id="tsfxNode4" x="74" y="56" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Fe &lt; 0.2 ppm</text>
                             </g>
-                            <text id="tsfxPipeFoot" x="380" y="156" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="600" font-family="Inter,sans-serif">Automated self-backwash removes dissolved iron without manual valve labor</text>
+                            <text id="tsfxPipeFoot" x="380" y="156" text-anchor="middle" fill="#8B857C" font-size="12.5" font-weight="600" font-family="Inter,sans-serif">Automated self-backwash removes dissolved iron without manual valve labor</text>
                         </svg>
                     </div>
 
@@ -841,12 +841,12 @@ function tsfx_render_full_homepage_suite() {
                         </div>
                         <div class="tsfx-gauge">
                             <div class="tsfx-gauge-lbl" id="tsfxG2L">Typical Capacity</div>
-                            <div class="tsfx-gauge-val" style="color:#34d399 !important;" id="tsfxG2V">200–500 LPH</div>
+                            <div class="tsfx-gauge-val" style="color:#5E9A84 !important;" id="tsfxG2V">200–500 LPH</div>
                             <div class="tsfx-gauge-sub" id="tsfxG2S">Modular FRP / stainless skid footprint</div>
                         </div>
                         <div class="tsfx-gauge">
                             <div class="tsfx-gauge-lbl" id="tsfxG3L">Power &amp; Care</div>
-                            <div class="tsfx-gauge-val" style="color:#fbbf24 !important;" id="tsfxG3V">Auto-Rinse</div>
+                            <div class="tsfx-gauge-val" style="color:#CFA063 !important;" id="tsfxG3V">Auto-Rinse</div>
                             <div class="tsfx-gauge-sub" id="tsfxG3S">Scheduled self-backwash extends filter life</div>
                         </div>
                     </div>
@@ -895,8 +895,8 @@ function tsfx_render_full_homepage_suite() {
                     <svg class="tsfx-map-svg" viewBox="0 0 620 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive deployment map of Eastern and North-East India">
                         <defs>
                             <linearGradient id="tsfxArcGrad" x1="0" y1="0" x2="1" y2="0">
-                                <stop offset="0%" stop-color="#38bdf8"/>
-                                <stop offset="100%" stop-color="#34d399"/>
+                                <stop offset="0%" stop-color="#7EA4BC"/>
+                                <stop offset="100%" stop-color="#5E9A84"/>
                             </linearGradient>
                             <pattern id="tsfxGridPat" width="28" height="28" patternUnits="userSpaceOnUse">
                                 <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="1"/>
@@ -908,11 +908,11 @@ function tsfx_render_full_homepage_suite() {
                             <path d="M90,115 L220,108 L242,148 L215,192 L105,192 L84,154 Z"/>
                             <path d="M105,192 L215,192 L238,225 L224,282 L132,282 L98,242 Z"/>
                             <path d="M98,282 L224,282 L248,332 L185,392 L95,382 L76,328 Z"/>
-                            <path d="M242,148 L272,118 L296,124 L298,158 L276,178 L302,240 L294,328 L248,332 L224,282 L238,225 L215,192 Z" fill="rgba(2, 132, 199, 0.22)" stroke="rgba(56, 189, 248, 0.45)"/>
-                            <path d="M298,142 L352,135 L465,105 L548,88 L560,126 L496,162 L448,176 L432,208 L398,214 L344,180 L298,172 Z" fill="rgba(15, 118, 110, 0.24)" stroke="rgba(52, 211, 153, 0.45)"/>
+                            <path d="M242,148 L272,118 L296,124 L298,158 L276,178 L302,240 L294,328 L248,332 L224,282 L238,225 L215,192 Z" fill="rgba(49, 96, 125, 0.22)" stroke="rgba(198, 144, 77, 0.45)"/>
+                            <path d="M298,142 L352,135 L465,105 L548,88 L560,126 L496,162 L448,176 L432,208 L398,214 L344,180 L298,172 Z" fill="rgba(15, 118, 110, 0.24)" stroke="rgba(94, 154, 132, 0.45)"/>
                             <path d="M338,180 L424,184 L424,214 L342,212 Z"/>
-                            <path d="M372,248 L408,244 L412,306 L378,318 L364,284 Z" fill="rgba(15, 118, 110, 0.24)" stroke="rgba(52, 211, 153, 0.45)"/>
-                            <path d="M468,212 L518,210 L526,282 L476,292 L462,252 Z" fill="rgba(15, 118, 110, 0.24)" stroke="rgba(52, 211, 153, 0.45)"/>
+                            <path d="M372,248 L408,244 L412,306 L378,318 L364,284 Z" fill="rgba(15, 118, 110, 0.24)" stroke="rgba(94, 154, 132, 0.45)"/>
+                            <path d="M468,212 L518,210 L526,282 L476,292 L462,252 Z" fill="rgba(15, 118, 110, 0.24)" stroke="rgba(94, 154, 132, 0.45)"/>
                         </g>
 
                         <g fill="rgba(148,163,184,0.55)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.12em">
@@ -941,51 +941,51 @@ function tsfx_render_full_homepage_suite() {
 
                         <g id="tsfxMapPins">
                             <g class="tsfx-mpin" data-tsfx-mid="0" data-tsfx-mcat="solar" data-x="252" data-y="244" transform="translate(252,244)">
-                                <circle r="11" fill="none" stroke="#34d399" stroke-width="1.6" class="tsfx-mpin-ring"/>
-                                <circle r="6.5" fill="#34d399" stroke="#ffffff" stroke-width="2"/>
+                                <circle r="11" fill="none" stroke="#5E9A84" stroke-width="1.6" class="tsfx-mpin-ring"/>
+                                <circle r="6.5" fill="#5E9A84" stroke="#ffffff" stroke-width="2"/>
                                 <text x="12" y="4" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">Bolpur (DST)</text>
                             </g>
                             <g class="tsfx-mpin" data-tsfx-mid="1" data-tsfx-mcat="hub" data-x="272" data-y="302" transform="translate(272,302)">
-                                <circle r="13" fill="none" stroke="#38bdf8" stroke-width="1.8" class="tsfx-mpin-ring"/>
-                                <circle r="7.5" fill="#0284c7" stroke="#ffffff" stroke-width="2.2"/>
-                                <text x="12" y="4" fill="#7dd3fc" font-size="11" font-weight="800" font-family="Inter,sans-serif">Kolkata HQ &amp; Works</text>
+                                <circle r="13" fill="none" stroke="#7EA4BC" stroke-width="1.8" class="tsfx-mpin-ring"/>
+                                <circle r="7.5" fill="#31607D" stroke="#ffffff" stroke-width="2.2"/>
+                                <text x="12" y="4" fill="#C9A472" font-size="11" font-weight="800" font-family="Inter,sans-serif">Kolkata HQ &amp; Works</text>
                             </g>
                             <g class="tsfx-mpin" data-tsfx-mid="2" data-tsfx-mcat="solar" data-x="286" data-y="284" transform="translate(286,284)">
-                                <circle r="5.5" fill="#34d399" stroke="#ffffff" stroke-width="1.8"/>
+                                <circle r="5.5" fill="#5E9A84" stroke="#ffffff" stroke-width="1.8"/>
                             </g>
                             <g class="tsfx-mpin" data-tsfx-mid="3" data-tsfx-mcat="industry" data-x="234" data-y="256" transform="translate(234,256)">
-                                <circle r="5.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.8"/>
+                                <circle r="5.5" fill="#CFA063" stroke="#ffffff" stroke-width="1.8"/>
                             </g>
                             <g class="tsfx-mpin" data-tsfx-mid="4" data-tsfx-mcat="industry" data-x="178" data-y="242" transform="translate(178,242)">
-                                <circle r="6" fill="#fbbf24" stroke="#ffffff" stroke-width="1.8"/>
+                                <circle r="6" fill="#CFA063" stroke="#ffffff" stroke-width="1.8"/>
                                 <text x="-12" y="-11" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700" font-family="Inter,sans-serif">Tata Steel</text>
                             </g>
                             <g class="tsfx-mpin" data-tsfx-mid="5" data-tsfx-mcat="industry" data-x="165" data-y="158" transform="translate(165,158)">
-                                <circle r="6" fill="#fbbf24" stroke="#ffffff" stroke-width="1.8"/>
+                                <circle r="6" fill="#CFA063" stroke="#ffffff" stroke-width="1.8"/>
                                 <text x="0" y="-11" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700" font-family="Inter,sans-serif">NTPC Barh</text>
                             </g>
                             <g class="tsfx-mpin" data-tsfx-mid="6" data-tsfx-mcat="hub" data-x="392" data-y="166" transform="translate(392,166)">
-                                <circle r="12" fill="none" stroke="#38bdf8" stroke-width="1.6" class="tsfx-mpin-ring"/>
-                                <circle r="7" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
-                                <text x="12" y="-4" fill="#7dd3fc" font-size="11" font-weight="800" font-family="Inter,sans-serif">Guwahati • IOCL</text>
+                                <circle r="12" fill="none" stroke="#7EA4BC" stroke-width="1.6" class="tsfx-mpin-ring"/>
+                                <circle r="7" fill="#31607D" stroke="#ffffff" stroke-width="2"/>
+                                <text x="12" y="-4" fill="#C9A472" font-size="11" font-weight="800" font-family="Inter,sans-serif">Guwahati • IOCL</text>
                             </g>
                             <g class="tsfx-mpin" data-tsfx-mid="7" data-tsfx-mcat="industry" data-x="345" data-y="160" transform="translate(345,160)">
-                                <circle r="5.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.8"/>
+                                <circle r="5.5" fill="#CFA063" stroke="#ffffff" stroke-width="1.8"/>
                             </g>
                             <g class="tsfx-mpin" data-tsfx-mid="8" data-tsfx-mcat="solar" data-x="388" data-y="282" transform="translate(388,282)">
-                                <circle r="6" fill="#34d399" stroke="#ffffff" stroke-width="1.8"/>
+                                <circle r="6" fill="#5E9A84" stroke="#ffffff" stroke-width="1.8"/>
                                 <text x="12" y="4" fill="#a7f3d0" font-size="10" font-weight="700" font-family="Inter,sans-serif">Tripura</text>
                             </g>
                             <g class="tsfx-mpin" data-tsfx-mid="9" data-tsfx-mcat="solar" data-x="492" data-y="248" transform="translate(492,248)">
-                                <circle r="6" fill="#34d399" stroke="#ffffff" stroke-width="1.8"/>
+                                <circle r="6" fill="#5E9A84" stroke="#ffffff" stroke-width="1.8"/>
                                 <text x="0" y="-11" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="700" font-family="Inter,sans-serif">Manipur</text>
                             </g>
                         </g>
                     </svg>
-                    <div style="display:flex;flex-wrap:wrap;gap:14px;padding:8px 8px 2px;font-size:11.5px;color:#cbd5e1;font-weight:600;">
-                        <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#0284c7;border:1.5px solid #fff;margin-right:5px;"></i>HQ &amp; Branch Hubs</span>
-                        <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#34d399;border:1.5px solid #fff;margin-right:5px;"></i>Solar &amp; Water Sites</span>
-                        <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#fbbf24;border:1.5px solid #fff;margin-right:5px;"></i>Heavy Industry &amp; Defence</span>
+                    <div style="display:flex;flex-wrap:wrap;gap:14px;padding:8px 8px 2px;font-size:11.5px;color:#D2C9BC;font-weight:600;">
+                        <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#31607D;border:1.5px solid #fff;margin-right:5px;"></i>HQ &amp; Branch Hubs</span>
+                        <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#5E9A84;border:1.5px solid #fff;margin-right:5px;"></i>Solar &amp; Water Sites</span>
+                        <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#CFA063;border:1.5px solid #fff;margin-right:5px;"></i>Heavy Industry &amp; Defence</span>
                     </div>
                 </div>
 
@@ -995,7 +995,7 @@ function tsfx_render_full_homepage_suite() {
                         <div class="tsfx-md-fallback" id="tsfxMdFallback" style="display:none;">
                             <span class="tsfx-float-pill" style="position:static;margin-bottom:10px;" id="tsfxMdFallTag">Heavy Industry</span>
                             <strong style="font-size:24px;font-family:var(--ts-font-display,sans-serif);" id="tsfxMdFallMetric">650 HP</strong>
-                            <span style="font-size:13px;color:#cbd5e1;margin-top:4px;" id="tsfxMdFallSub">Commissioned Reference</span>
+                            <span style="font-size:13px;color:#D2C9BC;margin-top:4px;" id="tsfxMdFallSub">Commissioned Reference</span>
                         </div>
                     </div>
                     <div class="tsfx-md-body">
@@ -1022,7 +1022,7 @@ function tsfx_render_full_homepage_suite() {
     <section class="tsfx-film-band" aria-label="Real commissioned equipment filmstrip">
         <div class="tsfx-wrap" style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
             <div class="tsfx-kicker" style="margin:0 !important;">Real Builds &bull; Zero Stock Photos &bull; Click Any Frame to Zoom</div>
-            <a href="<?php echo esc_url(home_url('/projects/')); ?>" style="font-size:13.5px;font-weight:700;color:#0284c7;text-decoration:none;">Explore Full Photo Archive &rarr;</a>
+            <a href="<?php echo esc_url(home_url('/projects/')); ?>" style="font-size:13.5px;font-weight:700;color:#31607D;text-decoration:none;">Explore Full Photo Archive &rarr;</a>
         </div>
         <div class="tsfx-film-mask">
             <div class="tsfx-film-track">

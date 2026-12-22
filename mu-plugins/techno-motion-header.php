@@ -90,13 +90,13 @@ add_action('wp_head', function () {
             --ts-font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             --ts-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --ts-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-            --ts-ink: #0b1220;
-            --ts-accent: #0284c7;
-            --ts-border-subtle: rgba(15, 23, 42, 0.08);
-            --ts-border-hover: rgba(2, 132, 199, 0.30);
-            --ts-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
-            --ts-shadow-md: 0 2px 6px rgba(15, 23, 42, 0.04), 0 12px 30px -8px rgba(15, 23, 42, 0.10);
-            --ts-shadow-lg: 0 4px 12px rgba(15, 23, 42, 0.05), 0 22px 48px -14px rgba(15, 23, 42, 0.16);
+            --ts-ink: #1B2228;
+            --ts-accent: #31607D;
+            --ts-border-subtle: rgba(30, 38, 45, 0.08);
+            --ts-border-hover: rgba(49, 96, 125, 0.30);
+            --ts-shadow-sm: 0 1px 2px rgba(30, 38, 45, 0.04), 0 4px 12px rgba(30, 38, 45, 0.04);
+            --ts-shadow-md: 0 2px 6px rgba(30, 38, 45, 0.04), 0 12px 30px -8px rgba(30, 38, 45, 0.10);
+            --ts-shadow-lg: 0 4px 12px rgba(30, 38, 45, 0.05), 0 22px 48px -14px rgba(30, 38, 45, 0.16);
         }
 
         html:not(.lenis) { scroll-behavior: smooth; }
@@ -117,7 +117,7 @@ add_action('wp_head', function () {
         img[src*="logo.jpg"], img[src*="Untitled-design-1.png"] { aspect-ratio: auto; }
 
         a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-            outline: 2px solid rgba(2, 132, 199, 0.55) !important;
+            outline: 2px solid rgba(49, 96, 125, 0.55) !important;
             outline-offset: 2px !important;
         }
 
@@ -127,15 +127,15 @@ add_action('wp_head', function () {
             background: rgba(255, 255, 255, 0.78) !important;
             backdrop-filter: blur(20px) saturate(180%) !important;
             -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-            border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
-            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) inset, 0 4px 20px rgba(15, 23, 42, 0.04) !important;
+            border-bottom: 1px solid rgba(30, 38, 45, 0.07) !important;
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) inset, 0 4px 20px rgba(30, 38, 45, 0.04) !important;
             transition: background 0.35s var(--ts-ease-spring), box-shadow 0.35s var(--ts-ease-spring), border-color 0.35s var(--ts-ease-spring) !important;
         }
         .site-header::before { display: none !important; content: none !important; }
         .site-header.ts-scrolled {
             background: rgba(255, 255, 255, 0.92) !important;
-            border-bottom-color: rgba(15, 23, 42, 0.10) !important;
-            box-shadow: 0 8px 32px -6px rgba(15, 23, 42, 0.10) !important;
+            border-bottom-color: rgba(30, 38, 45, 0.10) !important;
+            box-shadow: 0 8px 32px -6px rgba(30, 38, 45, 0.10) !important;
         }
         .ast-primary-header-bar {
             background: transparent !important; box-shadow: none !important; border: none !important;
@@ -151,18 +151,18 @@ add_action('wp_head', function () {
         .site-header .site-logo-img { display: inline-flex !important; align-items: center !important; padding-right: 0 !important; margin: 0 !important; }
         .site-header .site-logo-img img {
             max-height: 44px !important; width: auto !important; border-radius: 50%;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
+            box-shadow: 0 2px 10px rgba(30, 38, 45, 0.10);
             transition: transform 0.35s var(--ts-ease-spring), max-height 0.35s var(--ts-ease-spring);
         }
         .site-header.ts-scrolled .site-logo-img img { max-height: 38px !important; }
         .site-header .site-logo-img img:hover { transform: scale(1.04); }
         .site-header .ast-site-title-wrap {
             display: flex !important; flex-direction: column !important; justify-content: center !important;
-            border-left: 1.5px solid rgba(15, 23, 42, 0.14); padding-left: 12px !important; margin: 0 !important;
+            border-left: 1.5px solid rgba(30, 38, 45, 0.14); padding-left: 12px !important; margin: 0 !important;
         }
         .site-header .site-description {
             font-family: var(--ts-font-display) !important; font-size: 10.5px !important; font-weight: 700 !important;
-            letter-spacing: 0.13em !important; text-transform: uppercase !important; color: #334155 !important;
+            letter-spacing: 0.13em !important; text-transform: uppercase !important; color: #3A3F44 !important;
             background: none !important; -webkit-text-fill-color: currentColor !important;
             margin: 0 !important; line-height: 1.25 !important; white-space: nowrap !important;
         }
@@ -173,51 +173,51 @@ add_action('wp_head', function () {
             transition: color 0.22s var(--ts-ease-spring), background 0.22s var(--ts-ease-spring), transform 0.22s var(--ts-ease-spring) !important;
         }
         .site-header .main-header-menu > li > a:hover, .site-header .main-header-menu > li.current-menu-item > a {
-            color: var(--ts-accent) !important; background: rgba(2, 132, 199, 0.07) !important;
+            color: var(--ts-accent) !important; background: rgba(49, 96, 125, 0.07) !important;
         }
         .site-header .main-header-menu > li > a:active { transform: scale(0.97) !important; }
         .site-header .ts-nav-highlight > a {
-            background: rgba(15, 118, 110, 0.09) !important; color: #0f766e !important;
+            background: rgba(15, 118, 110, 0.09) !important; color: #356B65 !important;
             border: 1px solid rgba(15, 118, 110, 0.22) !important; font-weight: 600 !important; margin-left: 4px !important;
         }
         .site-header .ts-nav-highlight > a:hover {
-            background: #0f766e !important; color: #ffffff !important; transform: translateY(-1px);
+            background: #356B65 !important; color: #ffffff !important; transform: translateY(-1px);
             box-shadow: 0 6px 16px rgba(15, 118, 110, 0.22);
         }
 
         .site-header .main-header-menu .sub-menu {
             background: rgba(255, 255, 255, 0.96) !important;
             backdrop-filter: blur(20px) saturate(180%) !important; -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-            z-index: 99999 !important; border: 1px solid rgba(15, 23, 42, 0.09) !important; border-radius: 14px !important;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 20px 44px -10px rgba(15, 23, 42, 0.16) !important;
+            z-index: 99999 !important; border: 1px solid rgba(30, 38, 45, 0.09) !important; border-radius: 14px !important;
+            box-shadow: 0 4px 12px rgba(30, 38, 45, 0.06), 0 20px 44px -10px rgba(30, 38, 45, 0.16) !important;
             padding: 6px !important; margin-top: 8px !important;
             transition: opacity 0.22s var(--ts-ease-spring), transform 0.22s var(--ts-ease-spring) !important;
         }
         .site-header .main-header-menu .sub-menu a {
             border-radius: 9px !important; padding: 8.5px 13px !important; font-size: 13.25px !important;
-            font-weight: 500 !important; color: #1e293b !important;
+            font-weight: 500 !important; color: #2A333B !important;
             transition: background 0.18s var(--ts-ease-spring), color 0.18s var(--ts-ease-spring), transform 0.18s var(--ts-ease-spring) !important;
         }
         .site-header .main-header-menu .sub-menu a:hover {
-            background: rgba(2, 132, 199, 0.07) !important; color: var(--ts-accent) !important; transform: translateX(3px);
+            background: rgba(49, 96, 125, 0.07) !important; color: var(--ts-accent) !important; transform: translateX(3px);
         }
 
         /* GPU Hairline Scroll Progress */
         #tsScrollProgress {
             position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 10002;
-            background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 65%, #14b8a6 100%);
+            background: linear-gradient(90deg, #31607D 0%, #4A7996 65%, #14b8a6 100%);
             transform-origin: left center; transform: scaleX(0); will-change: transform; pointer-events: none; opacity: 0.9;
         }
 
         /* Calm Editorial Surfaces + Fluent 2 Pointer Depth */
         .tsh-root, body.page-id-2740, body.page-id-2708, body.page-id-1659, body.page-id-1925, body.page-id-2166 {
             background:
-                radial-gradient(900px circle at 12% 0%, rgba(14, 165, 233, 0.055) 0%, transparent 55%),
+                radial-gradient(900px circle at 12% 0%, rgba(74, 121, 150, 0.055) 0%, transparent 55%),
                 radial-gradient(800px circle at 88% 18%, rgba(20, 184, 166, 0.045) 0%, transparent 50%),
-                #f8fafc !important;
+                #FAF8F4 !important;
         }
-        .tsh-finder { position: relative; background: #ffffff !important; border: 1px solid rgba(15, 23, 42, 0.09) !important; box-shadow: var(--ts-shadow-md) !important; }
-        .tsh-result-card { background: linear-gradient(135deg, #0b1220 0%, #0f2942 55%, #0c4a6e 100%) !important; box-shadow: var(--ts-shadow-lg) !important; }
+        .tsh-finder { position: relative; background: #ffffff !important; border: 1px solid rgba(30, 38, 45, 0.09) !important; box-shadow: var(--ts-shadow-md) !important; }
+        .tsh-result-card { background: linear-gradient(135deg, #1B2228 0%, #0f2942 55%, #0c4a6e 100%) !important; box-shadow: var(--ts-shadow-lg) !important; }
 
         .tsh-bento-card, .ts-card, .tsa-hub-card, .tsc-dept, .tsh-comp-card, .tsh-hud-tile,
         .tsa-kpi, .tsp-kpi, .tso-kpi, .tso-panel, .tsp-reg, .ts-quick-item, .tscl-card {
@@ -233,21 +233,21 @@ add_action('wp_head', function () {
         @media (hover: hover) and (pointer: fine) {
             .ts-fluent-surface::after {
                 content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; z-index: 1;
-                background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(14, 165, 233, 0.085), transparent 58%);
+                background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(74, 121, 150, 0.085), transparent 58%);
                 transition: opacity 0.32s var(--ts-ease-spring);
             }
             .ts-fluent-surface:hover::after { opacity: 1; }
             .tsh-comp-card.ts-fluent-surface::after, .tsh-hud-tile.ts-fluent-surface::after {
-                background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 60%);
+                background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(198, 144, 77, 0.14), transparent 60%);
             }
         }
 
         .tsh-bento-ico {
-            background: linear-gradient(135deg, rgba(2, 132, 199, 0.10), rgba(14, 165, 233, 0.16)) !important;
-            border: 1px solid rgba(2, 132, 199, 0.16);
+            background: linear-gradient(135deg, rgba(49, 96, 125, 0.10), rgba(74, 121, 150, 0.16)) !important;
+            border: 1px solid rgba(49, 96, 125, 0.16);
             transition: transform 0.38s var(--ts-ease-spring), box-shadow 0.38s var(--ts-ease-spring);
         }
-        .tsh-bento-card:hover .tsh-bento-ico { transform: translateY(-2px) scale(1.06); box-shadow: 0 8px 18px rgba(2, 132, 199, 0.16); }
+        .tsh-bento-card:hover .tsh-bento-ico { transform: translateY(-2px) scale(1.06); box-shadow: 0 8px 18px rgba(49, 96, 125, 0.16); }
 
         /* Tactile Button & Pill Physics */
         .tsh-btn-glow, .ts-btn, .ts-dock-btn, .ts-tab, .tsh-opt, .tsh-tbtn, .tsh-mq-chip, .tsc-loc-btn, .tscl-btn,
@@ -258,7 +258,7 @@ add_action('wp_head', function () {
         }
         .tsh-btn-glow::after, .ts-dock-btn::after { display: none !important; animation: none !important; }
         .tsh-btn-glow:hover, .ts-btn:hover, .ts-dock-btn:hover, .tscl-btn:hover, .elementor-button:hover, input[type="submit"].wpcf7-submit:hover {
-            transform: translateY(-1.5px); box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.34) !important;
+            transform: translateY(-1.5px); box-shadow: 0 10px 24px -6px rgba(49, 96, 125, 0.34) !important;
         }
         .tsh-btn-glow:active, .ts-btn:active, .ts-dock-btn:active, .ts-tab:active, .tsh-opt:active, .tsh-tbtn:active,
         .tscl-btn:active, .elementor-button:active, input[type="submit"].wpcf7-submit:active {
@@ -271,7 +271,7 @@ add_action('wp_head', function () {
             transition: border-color 0.22s var(--ts-ease-spring), box-shadow 0.22s var(--ts-ease-spring), background-color 0.22s var(--ts-ease-spring) !important;
         }
         .wpcf7-form input:focus, .wpcf7-form select:focus, .wpcf7-form textarea:focus, .ts-search:focus {
-            border-color: #0284c7 !important; box-shadow: 0 0 0 3.5px rgba(2, 132, 199, 0.14) !important;
+            border-color: #31607D !important; box-shadow: 0 0 0 3.5px rgba(49, 96, 125, 0.14) !important;
         }
         .ts-modal-bg {
             backdrop-filter: blur(8px) saturate(140%) !important; -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
