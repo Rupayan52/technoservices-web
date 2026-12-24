@@ -279,7 +279,7 @@ add_filter('the_content', function ($content) {
                 'prod_url' => 'https://www.technoservicesengineering.com/product/water-treatment-plant-2/',
                 'scope' => 'Design, Supply, Installation, Testing & Commissioning (SITC) of high-capacity 40 m³/hr WTP for multi-tower residential township.',
                 'impact' => 'Consistent potable water quality across thousands of residents with automated backwash and minimal chemical footprint.',
-                'img' => $img0
+                'img' => ''
             ],
             [
                 'id' => 'olympia-beaumont', 'cat' => 'real-estate', 'sector' => 'Real Estate',
@@ -289,7 +289,7 @@ add_filter('the_content', function ($content) {
                 'prod_url' => 'https://www.technoservicesengineering.com/product/water-treatment-plant-2/',
                 'scope' => 'Customized 10 m³/hr filtration and softening plant engineered for compact urban residential utility footprints.',
                 'impact' => 'Eliminates hardness and iron scaling across domestic plumbing and HVAC loops.',
-                'img' => $img1
+                'img' => ''
             ],
             [
                 'id' => 'primarc-southwinds', 'cat' => 'real-estate', 'sector' => 'Real Estate',
@@ -299,7 +299,7 @@ add_filter('the_content', function ($content) {
                 'prod_url' => 'https://www.technoservicesengineering.com/product/hydropneumatic-systems-2/',
                 'scope' => 'VFD-controlled multi-pump hydro-pneumatic booster station delivering constant pressure across high-rise residential floors.',
                 'impact' => 'Up to 35% power reduction vs. conventional fixed-speed boosters with whisper-quiet operation.',
-                'img' => $img2
+                'img' => ''
             ],
             [
                 'id' => 'itc-sonar', 'cat' => 'hospitality', 'sector' => 'Luxury Hospitality',
@@ -358,7 +358,7 @@ add_filter('the_content', function ($content) {
                     <p>From 5-star hotels and IT campuses to defence garrisons and green townships, Techno Services engineers high-efficiency pumping, water treatment, and automation systems that slash OPEX and guarantee 24×7 uptime.</p>
                     <div style="display:flex;flex-wrap:wrap;gap:12px;">
                         <a href="#ts-infra-portfolio" class="ts-btn">Explore Executed Projects ↓</a>
-                        <a href="#ts-energy-calc" class="ts-btn ts-btn-eco">Calculate IE5 Energy Savings</a>
+                        <a href="#ts-energy-calc" class="ts-btn ts-btn-eco">On-Site Pumping Energy Audits</a>
                         <button type="button" class="ts-btn ts-btn-outline" onclick="tsOpenModal('Infrastructure Consultation')">Speak to an MEP Engineer</button>
                     </div>
                 </div>
@@ -499,34 +499,23 @@ add_filter('the_content', function ($content) {
                 </div>
             </section>
 
-            <!-- 4. INTERACTIVE IE5 / VFD ENERGY SAVINGS CALCULATOR -->
+            <!-- 4. ON-SITE PUMPING ENERGY AUDITS (CASE-SPECIFIC ENGINEERING) -->
             <section class="ts-sec ts-calc-box" id="ts-energy-calc">
                 <div>
-                    <div class="ts-kicker" style="color:#7EA4BC;">Interactive ROI Estimator</div>
-                    <h2 class="ts-h2" style="color:#fff;">Estimate Your Building's Power Savings</h2>
-                    <p style="color:#D2C9BC;font-size:15px;line-height:1.65;margin-bottom:24px;">Adjust your facility's installed pump load and daily runtime to estimate savings from upgrading legacy fixed-speed pumps to IE5 Hydro-pneumatic VFD automation.</p>
-
-                    <div class="ts-slider-row">
-                        <div class="ts-slider-hdr"><label for="tsHp">Total Connected Pump Load (HP)</label><span id="tsHpVal">40 HP</span></div>
-                        <input type="range" id="tsHp" class="ts-range" min="10" max="250" step="5" value="40" />
-                    </div>
-                    <div class="ts-slider-row">
-                        <div class="ts-slider-hdr"><label for="tsHrs">Daily Operating Hours</label><span id="tsHrsVal">14 hrs/day</span></div>
-                        <input type="range" id="tsHrs" class="ts-range" min="4" max="24" step="1" value="14" />
-                    </div>
-                    <div class="ts-slider-row" style="margin-bottom:0;">
-                        <div class="ts-slider-hdr"><label for="tsRate">Commercial Electricity Tariff (₹/kWh)</label><span id="tsRateVal">₹9.5 / kWh</span></div>
-                        <input type="range" id="tsRate" class="ts-range" min="6" max="14" step="0.5" value="9.5" />
-                    </div>
+                    <div class="ts-kicker" style="color:#C9A472;">Case-Specific Diagnostics • Zero Guesswork</div>
+                    <h2 class="ts-h2" style="color:#fff;">On-Site Pumping Energy Audits &amp; IE5 Retrofits</h2>
+                    <p style="color:#D2C9BC;font-size:15px;line-height:1.65;margin-bottom:18px;">Real power savings depend on actual pipe friction, duty variation, and existing pump wear — never generic online calculators. Our engineers conduct non-intrusive clamp-on ultrasonic flow and 3-phase power diagnostics on live plant headers with zero shutdown.</p>
+                    <ul style="color:#E5DFD5;font-size:14px;line-height:1.7;margin:0;padding-left:18px;">
+                        <li>Live hydraulic duty &amp; wire-to-water efficiency measurement</li>
+                        <li>Identification of throttled valves, oversized impellers &amp; motor drift</li>
+                        <li>Engineer-verified IE5 / VFD retrofit roadmap backed by measured data</li>
+                    </ul>
                 </div>
-
                 <div class="ts-calc-out">
-                    <div style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.1em;color:#8B857C;font-weight:700;">Estimated Annual Cost Savings (at ~28% IE5/VFD Gain)</div>
-                    <div class="ts-calc-big" id="tsSaveInr">₹4,07,600</div>
-                    <div style="font-size:14px;color:#D2C9BC;margin-bottom:18px;">
-                        <strong style="color:#7EA4BC;" id="tsSaveKwh">42,905 kWh/yr</strong> saved • <strong style="color:#6ee7b7;" id="tsSaveCo2">35.2 Tonnes CO₂</strong> avoided
-                    </div>
-                    <button type="button" class="ts-btn ts-btn-eco" style="width:100%;" onclick="tsOpenModal('Energy Audit & IE5 Upgrade Estimate')">Get Exact On-Site Audit Report →</button>
+                    <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:#C9A472;font-weight:700;">Engineer-Verified Audit Desk</div>
+                    <div style="font-size:22px;font-weight:800;color:#fff;margin:8px 0 10px;line-height:1.25;">Every Building Is Assessed Case-by-Case</div>
+                    <div style="font-size:14px;color:#D2C9BC;margin-bottom:18px;line-height:1.6;">Share your connected pump inventory and daily operating schedule. Our Kolkata or Guwahati team will plan a site visit and measured audit report.</div>
+                    <button type="button" class="ts-btn ts-btn-eco" style="width:100%;" onclick="tsOpenModal('On-Site Pumping Energy Audit Consultation')">Schedule an On-Site Energy Audit →</button>
                 </div>
             </section>
 
@@ -771,6 +760,8 @@ add_action('wp_footer', function () {
     </div>
 
     <script>
+/* ts-null-guard */
+try {
     function tsOpenModal(ctx){
         var t = document.getElementById('tsModalTitle');
         var m = document.getElementById('tsModalMail');
@@ -873,6 +864,8 @@ add_action('wp_footer', function () {
             });
         }
     });
-    </script>
+    
+} catch (_tsGuardErr) {}
+</script>
     <?php
 });

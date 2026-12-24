@@ -537,7 +537,7 @@ add_action('wp_footer', function () {
                                 <span class="tsai-av">&#10022;</span>
                                 <div>
                                     <strong>Techno AI</strong>
-                                    <span><i class="tsai-dot"></i> Live Navigation, Audit ROI &amp; Engineering Desk</span>
+                                    <span><i class="tsai-dot"></i> Live Navigation &amp; Engineering Desk</span>
                                 </div>
                             </div>
                             <div class="tsai-bar-acts">
@@ -547,7 +547,7 @@ add_action('wp_footer', function () {
                         </div>
                         <div id="tsAiFeed" class="tsai-feed"></div>
                         <div class="tsai-chips" id="tsAiChips">
-                            <button type="button" class="tsai-chip" data-q="Estimate annual savings for a 200 kW pump station on CESC">200 kW CESC Audit ROI</button>
+                            <button type="button" class="tsai-chip" data-q="How does your on-site ultrasonic pumping energy audit work?">On-Site Energy Audits</button>
                             <button type="button" class="tsai-chip" data-q="Open the Projects Scope Matrix page">Open Projects Matrix</button>
                             <button type="button" class="tsai-chip" data-q="Start my personalized interactive whole-website tour">Start Whole-Site Tour</button>
                             <button type="button" class="tsai-chip" data-q="Open the engineering enquiry modal for an STP plant">Book Engineer</button>
@@ -697,12 +697,12 @@ add_action('wp_footer', function () {
                 },
                 {
                     id:'energy_audits', path:'/energy-audits/', url:BASE + '/energy-audits/', selector:'#ts-regional-audit-sim, .ts-hero, h1',
-                    pageLabel:'Energy Audits', kicker:'INTERACTIVE TOOL • ROI SCREENING',
-                    title:'Regional Pumping Energy Audit & ROI Estimator',
-                    desc:'Screen annual kWh & ₹ electricity waste across CESC, WBSEDCL, APDCL, and Eastern HT grids before booking an ultrasonic on-site audit.',
-                    highlights:['Tariff-aware ROI simulator for Eastern & North-East grids','Pinpoints throttling loss, impeller oversizing & motor drift','Non-intrusive field testing with zero plant shutdown'],
-                    why:'Quantifies annual pumping electricity waste in under 30 seconds.',
-                    askPrompt:'Estimate annual pumping audit savings for a 200 kW plant load on CESC.'
+                    pageLabel:'Energy Audits', kicker:'FIELD DIAGNOSTICS • ZERO SHUTDOWN',
+                    title:'On-Site Pumping Energy Audit Diagnostics',
+                    desc:'Non-intrusive clamp-on ultrasonic flow and 3-phase power diagnostics conducted directly at your facility before recommending any retrofit.',
+                    highlights:['Clamp-on ultrasonic flow & 3-phase power logging on live headers','Pinpoints throttling loss, impeller oversizing & motor drift','Non-intrusive field testing with zero plant shutdown'],
+                    why:'Documents real pumping losses from measured site data, never guesswork.',
+                    askPrompt:'How do your engineers conduct an on-site ultrasonic pumping energy audit?'
                 },
                 {
                     id:'projects_matrix', path:'/projects/', url:BASE + '/projects/', selector:'#ts-scope-matrix, .ts-hero, h1',
@@ -722,7 +722,7 @@ add_action('wp_footer', function () {
                 badge: 'Techno AI • Detailed Whole-Site Guide',
                 tourName: 'Complete Techno Services Engineering Tour',
                 promptTitle: 'Take a detailed tour of the whole website?',
-                promptBody: 'Walk interactively across our 7 OEMs, 4 engineering divisions, energy audit ROI tool, and verified project proofs.',
+                promptBody: 'Walk interactively across our 7 OEMs, 4 engineering divisions, on-site energy audit desk, and verified project proofs.',
                 stops: stops
             };
         }
@@ -757,12 +757,12 @@ add_action('wp_footer', function () {
                     askPrompt:'Which OEM principals cover industrial pumping, motors, and water treatment?'
                 },
                 {
-                    sel:'#ts-regional-audit-sim', pageLabel:'ROI Simulator', kicker:'INTERACTIVE CALCULATOR • ENERGY AUDITS',
-                    title:'Eastern & NE India Energy Audit Estimator',
-                    desc:'Choose your regional utility tariff (CESC, WBSEDCL, APDCL) and connected motor kW to screen annual kWh and ₹ savings before an ultrasonic field audit.',
-                    highlights:['Live tariff presets for CESC, WBSEDCL, APDCL & HT grids','Estimates 20–34% typical pumping power reduction','Screens payback window (typically 12–18 months) instantly'],
-                    why:'Gives an immediate financial business case for a field audit.',
-                    askPrompt:'Estimate annual savings for a 250 kW pumping system running 24x7 on CESC.'
+                    sel:'#ts-regional-audit-sim', pageLabel:'Energy Audits', kicker:'FIELD DIAGNOSTICS • ENERGY AUDITS',
+                    title:'On-Site Pumping Energy Audit Protocol',
+                    desc:'Learn how our engineers use non-intrusive ultrasonic flow meters and power analyzers to measure real pumping efficiency on site.',
+                    highlights:['Zero pipe cutting or plant shutdown during measurement','Maps live operating duty against Best Efficiency Point','Delivers an engineer-verified retrofit and payback report'],
+                    why:'Replaces generic assumptions with measured site performance.',
+                    askPrompt:'What information do you need to schedule an on-site pumping energy audit?'
                 },
                 {
                     sel:'#ts-scope-matrix', pageLabel:'Projects Matrix', kicker:'EXECUTION PROOF • FILTERABLE',

@@ -277,46 +277,42 @@ add_filter('the_content', function ($content) {
             </div>
         </section>
 
-        <!-- 3. INTERACTIVE 2-STEP ENGINEERING SOLUTION FINDER -->
+        <!-- 3. CASE-SPECIFIC ENGINEERING CONSULTATION DESK -->
         <section class="tsh-sec" id="tsh-finder">
             <div class="tsh-container">
-                <div class="tsh-kicker">Quick System Finder</div>
-                <h2 class="tsh-h2">Right-Sized Solutions for Your Site</h2>
-                <p class="tsh-lead">Every factory, building, and site has different water and pumping needs. Pick your sector and requirement below to see the right setup and connect directly with our engineers.</p>
+                <div class="tsh-kicker">Case-Specific Engineering Desk</div>
+                <h2 class="tsh-h2">Engineered by People — Never Auto-Selected Online</h2>
+                <p class="tsh-lead">Every industrial plant, commercial building, and rural water scheme has distinct fluid chemistry, head loss, and duty cycles. We review every enquiry individually rather than letting generic website tools guess equipment sizing.</p>
 
                 <div class="tsh-finder">
-                    <div>
-                        <div class="tsh-step-lbl">Step 1 — Select Your Sector</div>
-                        <div class="tsh-opt-grid" id="tshSectors">
-                            <button type="button" class="tsh-opt active" data-sec="industrial">Power / Mining / Steel</button>
-                            <button type="button" class="tsh-opt" data-sec="oilgas">Oil &amp; Gas / Refinery</button>
-                            <button type="button" class="tsh-opt" data-sec="commercial">Real Estate / Hospitality / IT</button>
-                            <button type="button" class="tsh-opt" data-sec="govt">Govt / Defence / Rural</button>
+                    <div style="display:grid;gap:14px;">
+                        <div style="background:#FFFDF9;border:1px solid #DDD5C9;border-left:4px solid #2E5775;border-radius:14px;padding:16px 18px;">
+                            <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#2E5775;margin-bottom:4px;">Step 01 • Share Site Parameters</div>
+                            <div style="font-size:14px;color:#3A3F44;line-height:1.55;">Send us your water analysis report, duty sheet, flow/head requirement, or existing equipment details.</div>
                         </div>
-
-                        <div class="tsh-step-lbl">Step 2 — Select Your Requirement</div>
-                        <div class="tsh-opt-grid" id="tshNeeds" style="margin-bottom:0;">
-                            <button type="button" class="tsh-opt active" data-need="pumping">Pumping &amp; Intake</button>
-                            <button type="button" class="tsh-opt" data-need="treatment">WTP / RO / STP</button>
-                            <button type="button" class="tsh-opt" data-need="power">Motors, Gearboxes &amp; VFD</button>
-                            <button type="button" class="tsh-opt" data-need="audit">Energy Audit / IE5 Retrofit</button>
-                            <button type="button" class="tsh-opt" data-need="solar">Smart Solar Water</button>
+                        <div style="background:#FFFDF9;border:1px solid #DDD5C9;border-left:4px solid #C6904D;border-radius:14px;padding:16px 18px;">
+                            <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#8C6230;margin-bottom:4px;">Step 02 • Engineer-Verified Sizing &amp; OEM Matching</div>
+                            <div style="font-size:14px;color:#3A3F44;line-height:1.55;">Our Kolkata &amp; Guwahati engineers validate metallurgy, hydraulics, and process stages with our 7 authorized OEMs or Maheshtala Works.</div>
+                        </div>
+                        <div style="background:#FFFDF9;border:1px solid #DDD5C9;border-left:4px solid #356B65;border-radius:14px;padding:16px 18px;">
+                            <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#356B65;margin-bottom:4px;">Step 03 • Concept to Commissioning &amp; AMC</div>
+                            <div style="font-size:14px;color:#3A3F44;line-height:1.55;">Complete supply, site installation, commissioning handover, operator training, and genuine OEM spares support.</div>
                         </div>
                     </div>
 
                     <div class="tsh-result-card" id="tshFinderOut">
                         <div>
-                            <span class="tsh-res-badge" id="tshFBadge">Aligned Engineering Scope</span>
-                            <h3 id="tshFTitle">High-Head Mine De-Watering &amp; Ash Slurry Systems</h3>
-                            <p id="tshFDesc">Pontoon-mounted HT submersibles and 27% high-chrome slurry skids engineered for abrasive, continuous 24×7 heavy-industry duty.</p>
+                            <span class="tsh-res-badge">Direct Engineering Review</span>
+                            <h3>Discuss Your Plant or Project Requirement</h3>
+                            <p>Whether you need heavy-duty industrial pumping, water/wastewater treatment, HT/LT drives, an on-site energy audit, or solar potable water skids, speak directly with an application engineer.</p>
                             <div class="tsh-res-meta">
-                                <div><strong>Matched OEMs:</strong> <span id="tshFOem">Aqua Machineries • SAM Turbo</span></div>
-                                <div><strong>Proven Reference:</strong> <span id="tshFRef">Tata Steel (650 HP) &amp; NTPC Barh</span></div>
+                                <div><strong>Regional Hubs:</strong> Kolkata HQ • Guwahati Branch • Maheshtala Works</div>
+                                <div><strong>Response Desk:</strong> +91 98316 90211 • Case-by-case engineering evaluation</div>
                             </div>
                         </div>
                         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                            <a id="tshFLink" href="<?php echo esc_url("$base/industrial/"); ?>" class="tsh-btn-glow" style="padding:11px 18px;font-size:13.5px;">See Solution Details →</a>
-                            <button type="button" class="tsh-btn-glass" style="padding:11px 16px;font-size:13.5px;" onclick="tsOpenModal('Solution Finder RFQ: ' + document.getElementById('tshFTitle').textContent)">Ask an Engineer</button>
+                            <button type="button" class="tsh-btn-glow" style="padding:11px 18px;font-size:13.5px;border:none;cursor:pointer;" onclick="tsOpenModal('Case-Specific Engineering Consultation')">Speak With an Engineer →</button>
+                            <a href="<?php echo esc_url("$base/contact-us/"); ?>" class="tsh-btn-glass" style="padding:11px 16px;font-size:13.5px;">Reach Our 3 Hubs</a>
                         </div>
                     </div>
                 </div>
@@ -486,6 +482,8 @@ add_action('wp_footer', function () {
     $base = 'https://www.technoservicesengineering.com';
     ?>
     <script>
+/* ts-null-guard */
+try {
     // 1. Lightweight GPU-Friendly Hydraulic Particle Network Canvas
     (function(){
         var c = document.getElementById('tshCanvas');
@@ -600,6 +598,8 @@ add_action('wp_footer', function () {
             document.getElementById('tshD4').textContent = 'Compounding power bills with no baseline diagnostics to guide upgrades.';
         }
     }
-    </script>
+    
+} catch (_tsGuardErr) {}
+</script>
     <?php
 }, 45);

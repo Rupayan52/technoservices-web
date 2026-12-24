@@ -635,7 +635,7 @@ function tsfx_render_hero_stage() {
     <div class="tsfx-stage" id="tsfxHeroStage">
         <div class="tsfx-stage-top">
             <span class="tsfx-stage-tag"><span class="tsfx-pulse"></span> Real Hardware Built &amp; Commissioned by Us</span>
-            <a href="#tsfx-xray" style="font-size:11.5px;font-weight:700;color:#7EA4BC;text-decoration:none;">X-Ray Inside &darr;</a>
+            <a href="#tsfx-xray" style="font-size:11.5px;font-weight:700;color:#7EA4BC;text-decoration:none;">Field Hardware &darr;</a>
         </div>
         <div class="tsfx-stage-viewport" id="tsfxHeroViewport">
             <?php foreach ($slides as $i => $s): ?>
@@ -667,10 +667,10 @@ function tsfx_render_hero_stage() {
             <?php endforeach; ?>
         </div>
         <div class="tsfx-hud-strip">
-            <div class="tsfx-hud-stat"><strong data-tsh-count="40" data-tsh-suf="+">40+</strong><span>Yrs Expertise</span></div>
-            <div class="tsfx-hud-stat"><strong style="color:#5E9A84;" data-tsh-count="30.6" data-tsh-pre="&#8377;" data-tsh-suf=" Cr">&#8377;30.6 Cr</strong><span>FY24 Revenue</span></div>
-            <div class="tsfx-hud-stat"><strong style="color:#CFA063;">650 HP</strong><span>Tata Steel Pit</span></div>
-            <div class="tsfx-hud-stat"><strong style="color:#7EA4BC;">1,200 KLD</strong><span>MES Panagarh</span></div>
+            <div class="tsfx-hud-stat"><strong>24VDC</strong><span>Battery-Free Solar</span></div>
+            <div class="tsfx-hud-stat"><strong style="color:#5E9A84;">Maheshtala</strong><span>In-House Skid Works</span></div>
+            <div class="tsfx-hud-stat"><strong style="color:#CFA063;">Fe &lt; 0.5 ppm</strong><span>Auto-Backwash IRF</span></div>
+            <div class="tsfx-hud-stat"><strong style="color:#7EA4BC;">DST / WB</strong><span>Field Handovers</span></div>
         </div>
     </div>
     <?php
@@ -679,69 +679,62 @@ function tsfx_render_hero_stage() {
 
 function tsfx_render_xray_section() {
     $img = tsfx_img_base();
+    $cards = [
+        [
+            'img' => $img . 'paruldanga-phase2-uf-irf.webp',
+            'badge' => 'DST Govt. of India • Bolpur, WB',
+            'title' => 'Paruldanga Phase II — 650 LPD Solar UF + 200 LPH IRF',
+            'desc' => 'Commissioned rural drinking water unit combining solar-powered ultrafiltration, UV disinfection, and a 200 LPH Auto-Backwash Iron Removal Filter supervised with Visva-Bharati & NBIRT.',
+        ],
+        [
+            'img' => $img . 'inside-1250-lpd-swtp-manifold.webp',
+            'badge' => 'Maheshtala Works • In-House Assembly',
+            'title' => 'Inside a 1,250 LPD Solar Water Treatment Plant (SWTP)',
+            'desc' => 'Internal pre-filtration vessels, cartridge housings, pressure manifold, and 24VDC hydraulic train fabricated and hydro-tested at our Maheshtala workshop prior to dispatch.',
+        ],
+        [
+            'img' => $img . 'auto-backwash-irf-200lph.webp',
+            'badge' => 'High-Iron Groundwater • Bengal & Assam',
+            'title' => '200 LPH Auto-Backwash Iron Removal Filter (IRF)',
+            'desc' => 'Self-cleaning multiport filtration vessel built for high-iron borewells (>1.5 ppm Fe), running scheduled backwash and rinse cycles to protect downstream membranes and plumbing.',
+        ],
+        [
+            'img' => $img . 'coupled-irf-uf-filtration-skid.webp',
+            'badge' => 'Dual-Stage Potable Treatment',
+            'title' => 'Coupled IRF + Ultrafiltration (UF) Skid',
+            'desc' => 'Pre-plumbed iron removal and hollow-fiber ultrafiltration skid retaining natural water minerals while removing iron, suspended solids, and microbial turbidity.',
+        ],
+    ];
     ob_start(); ?>
     <section class="tsfx-band tsfx-band-light" id="tsfx-xray">
         <div class="tsfx-wrap">
             <div class="tsfx-hdr-row">
                 <div>
-                    <div class="tsfx-kicker">Interactive Hardware X-Ray</div>
-                    <h2 class="tsfx-h2">Look Inside What We Actually Build</h2>
-                    <p class="tsfx-lead" style="margin-bottom:0 !important;">Most industrial sites hide behind stock graphics. Drag the glowing divider to peel open a live commissioned unit and inspect our Kolkata-assembled internal manifold—or switch to Pin Mode to explore every stage.</p>
+                    <div class="tsfx-kicker">Verified Field &amp; Workshop Photography</div>
+                    <h2 class="tsfx-h2">Real Water Systems Built &amp; Commissioned by Us</h2>
+                    <p class="tsfx-lead" style="margin-bottom:0 !important;">Every photograph below corresponds directly to an actual unit assembled at our Maheshtala Works or commissioned on site across Eastern &amp; North-East India. Click any image to inspect full resolution.</p>
                 </div>
-                <div class="tsfx-mode-switch" role="tablist" aria-label="X-Ray inspection mode">
-                    <button type="button" class="tsfx-mbtn active" data-tsfx-xmode="slider">Drag X-Ray Curtain</button>
-                    <button type="button" class="tsfx-mbtn" data-tsfx-xmode="pins">Blueprint Pins (5)</button>
-                </div>
+                <a href="<?php echo esc_url(home_url('/renewable-energy-products/')); ?>" class="tsfx-btn-ghost">Explore Own Products &rarr;</a>
             </div>
 
-            <div class="tsfx-xray-grid">
-                <div class="tsfx-xray-stage" id="tsfxXrayStage">
-                    <img src="<?php echo esc_url($img . 'paruldanga-phase2-uf-irf.webp'); ?>" alt="Commissioned field solar water unit exterior" width="1200" height="900" loading="lazy" decoding="async" />
-                    <div class="tsfx-xray-inside" id="tsfxXrayInside">
-                        <img src="<?php echo esc_url($img . 'inside-1250-lpd-swtp-manifold.webp'); ?>" alt="Inside a 1,250 LPD Solar Water Treatment Plant manifold" width="1200" height="1600" loading="lazy" decoding="async" />
-                    </div>
-                    <span class="tsfx-xray-lbl tsfx-xray-lbl-l">Field Installed Unit</span>
-                    <span class="tsfx-xray-lbl tsfx-xray-lbl-r">Inside Our Skid (X-Ray)</span>
-                    <div class="tsfx-xray-divider" id="tsfxXrayDiv"></div>
-                    <div class="tsfx-xray-handle" id="tsfxXrayHandle" role="slider" tabindex="0" aria-label="Drag to reveal internal skid engineering" aria-valuemin="8" aria-valuemax="92" aria-valuenow="48">&#8596;</div>
-                    <div class="tsfx-xray-hint">&#8592; Drag handle to look inside &#8594;</div>
-
-                    <div class="tsfx-pins-layer" aria-label="Engineering hotspots">
-                        <button type="button" class="tsfx-pin active" style="left:56%;top:32%;" data-tsfx-pin="0">1</button>
-                        <button type="button" class="tsfx-pin" style="left:39%;top:72%;" data-tsfx-pin="1">2</button>
-                        <button type="button" class="tsfx-pin" style="left:69%;top:64%;" data-tsfx-pin="2">3</button>
-                        <button type="button" class="tsfx-pin" style="left:45%;top:50%;" data-tsfx-pin="3">4</button>
-                        <button type="button" class="tsfx-pin" style="left:26%;top:28%;" data-tsfx-pin="4">5</button>
-                    </div>
-                </div>
-
-                <div class="tsfx-inspector">
-                    <div>
-                        <div class="tsfx-insp-pills" id="tsfxPinPills">
-                            <button type="button" class="tsfx-ipill active" data-tsfx-pin="0">1. Auto-Backwash IRF</button>
-                            <button type="button" class="tsfx-ipill" data-tsfx-pin="1">2. RO / UF Bank</button>
-                            <button type="button" class="tsfx-ipill" data-tsfx-pin="2">3. 24VDC Solar Drive</button>
-                            <button type="button" class="tsfx-ipill" data-tsfx-pin="3">4. Float Protection</button>
-                            <button type="button" class="tsfx-ipill" data-tsfx-pin="4">5. Maheshtala Skid</button>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:20px;margin-top:26px;">
+                <?php foreach ($cards as $c): ?>
+                    <article style="background:#FFFDF9;border:1px solid #DDD5C9;border-top:3px solid #2E5775;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(30,38,45,0.05);">
+                        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#1E262D;cursor:pointer;"
+                             data-tsfg-src="<?php echo esc_url($c['img']); ?>"
+                             data-tsfg-title="<?php echo esc_attr($c['title']); ?>"
+                             data-tsfg-loc="<?php echo esc_attr($c['badge']); ?>"
+                             data-tsfg-spec="<?php echo esc_attr($c['desc']); ?>"
+                             data-tsfg-badge="<?php echo esc_attr($c['badge']); ?>">
+                            <img src="<?php echo esc_url($c['img']); ?>" alt="<?php echo esc_attr($c['title']); ?>" width="1200" height="900" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                            <span class="tsfx-float-pill"><?php echo esc_html($c['badge']); ?></span>
                         </div>
-                        <div id="tsfxInspContent">
-                            <span class="tsfx-insp-badge" id="tsfxInspBadge">Stage 01 • High-Iron Groundwater</span>
-                            <h3 class="tsfx-insp-title" id="tsfxInspTitle">Auto-Backwash Iron Removal Vessel</h3>
-                            <p class="tsfx-insp-desc" id="tsfxInspDesc">Groundwater in West Bengal and Assam often carries heavy iron (&gt;1.5 ppm) that clogs ordinary filters fast. Our self-cleaning multiport vessel flushes itself automatically, dropping iron below 0.5 ppm and doubling membrane life.</p>
-                            <div class="tsfx-insp-thumb" id="tsfxInspThumb">
-                                <img id="tsfxInspImg" src="<?php echo esc_url($img . 'auto-backwash-irf-200lph.webp'); ?>" alt="Detail view" width="1200" height="1600" loading="lazy" decoding="async" />
-                                <div>
-                                    <strong id="tsfxInspStat">Fe &gt;1.5 ppm &rarr; &lt;0.5 ppm</strong>
-                                    <span id="tsfxInspSub">200–300 LPH scheduled auto-backwash &amp; rinse &bull; Click to zoom</span>
-                                </div>
-                            </div>
+                        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1;">
+                            <h3 style="margin:0;font-size:16px;font-weight:800;color:#1E262D;line-height:1.3;"><?php echo esc_html($c['title']); ?></h3>
+                            <p style="margin:0;font-size:13.5px;color:#515355;line-height:1.6;"><?php echo esc_html($c['desc']); ?></p>
                         </div>
-                    </div>
-                    <div class="tsfx-insp-actions">
-                        <button type="button" class="tsfx-btn-primary tsfx-mag" id="tsfxInspQuote">Ask About This Setup &rarr;</button>
-                        <a href="<?php echo esc_url(home_url('/renewable-energy-products/')); ?>" class="tsfx-btn-ghost">All Solar Specs</a>
-                    </div>
-                </div>
+                    </article>
+                <?php endforeach; ?>
             </div>
         </div>
     </section>
@@ -769,106 +762,34 @@ function tsfx_render_full_homepage_suite() {
     echo tsfx_render_xray_section();
     ?>
 
-    <!-- LIVE ANIMATED WATER TRANSFORMATION SIMULATOR -->
+    <!-- CASE-SPECIFIC WATER & UTILITY ENGINEERING APPROACH -->
     <section class="tsfx-band tsfx-band-dark" id="tsfx-simulator">
         <div class="tsfx-wrap">
-            <div class="tsfx-kicker">Interactive Treatment Lab</div>
-            <h2 class="tsfx-h2">Pick Your Water Problem. Watch How We Solve It.</h2>
-            <p class="tsfx-lead">Select the exact water or power challenge at your site to see our live treatment path, expected raw-to-clean drop, and a real system we have already commissioned.</p>
+            <div class="tsfx-kicker">Engineer-Led Evaluation • Zero Automated Guesswork</div>
+            <h2 class="tsfx-h2">Every Water &amp; Pumping Project Starts With Your Site Data</h2>
+            <p class="tsfx-lead">Raw groundwater chemistry, silt load, piping friction, and grid reliability vary sharply across Eastern and North-East India. Rather than offering automated online selectors, our engineers design every system around verified site inputs.</p>
 
-            <div class="tsfx-sim-tabs" id="tsfxSimTabs" role="tablist">
-                <button type="button" class="tsfx-sim-tab active" data-tsfx-sim="iron">High-Iron Borewell (Bengal / Assam)</button>
-                <button type="button" class="tsfx-sim-tab" data-tsfx-sim="tds">High-TDS Commercial Site</button>
-                <button type="button" class="tsfx-sim-tab" data-tsfx-sim="offgrid">No Grid Power / Rural &amp; Hilly</button>
-                <button type="button" class="tsfx-sim-tab" data-tsfx-sim="chiller">Office &amp; Canteen Chilled Water</button>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px;">
+                <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(201,164,114,0.24);border-radius:16px;padding:20px;">
+                    <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#C9A472;margin-bottom:6px;">01 • Water &amp; Fluid Analysis</div>
+                    <h3 style="margin:0 0 8px;font-size:16px;color:#fff !important;">Chemistry &amp; Solids Profile</h3>
+                    <p style="margin:0;font-size:13.5px;color:#DDD4C6 !important;line-height:1.6;">Review of raw TDS, dissolved iron, hardness, turbidity, or slurry solids concentration before recommending any treatment stage or metallurgy.</p>
+                </div>
+                <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(201,164,114,0.24);border-radius:16px;padding:20px;">
+                    <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#C9A472;margin-bottom:6px;">02 • Hydraulic &amp; Power Audit</div>
+                    <h3 style="margin:0 0 8px;font-size:16px;color:#fff !important;">Measured Duty Conditions</h3>
+                    <p style="margin:0;font-size:13.5px;color:#DDD4C6 !important;line-height:1.6;">Validation of operating flow, total dynamic head, suction geometry, and power availability (grid, HT, or off-grid solar PV).</p>
+                </div>
+                <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(201,164,114,0.24);border-radius:16px;padding:20px;">
+                    <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#C9A472;margin-bottom:6px;">03 • OEM &amp; Skid Integration</div>
+                    <h3 style="margin:0 0 8px;font-size:16px;color:#fff !important;">Right-Sized Execution</h3>
+                    <p style="margin:0;font-size:13.5px;color:#DDD4C6 !important;line-height:1.6;">Matching genuine equipment from our 7 OEM principals or Maheshtala-built water skids with full commissioning and spares continuity.</p>
+                </div>
             </div>
 
-            <div class="tsfx-sim-board">
-                <div class="tsfx-sim-left">
-                    <div class="tsfx-pipe-wrap">
-                        <svg class="tsfx-pipe-svg" viewBox="0 0 760 182" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated water treatment flow schematic">
-                            <defs>
-                                <linearGradient id="tsfxPipe1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C48A47"/><stop offset="100%" stop-color="#7EA4BC"/></linearGradient>
-                                <linearGradient id="tsfxPipe2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7EA4BC"/><stop offset="100%" stop-color="#5E9A84"/></linearGradient>
-                                <filter id="tsfxGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-                            </defs>
-                            <!-- Base pipes -->
-                            <line x1="168" y1="76" x2="210" y2="76" stroke="rgba(245,158,11,0.22)" stroke-width="10" stroke-linecap="round"/>
-                            <line x1="364" y1="76" x2="404" y2="76" stroke="rgba(198, 144, 77,0.22)" stroke-width="10" stroke-linecap="round"/>
-                            <line x1="558" y1="76" x2="598" y2="76" stroke="rgba(94, 154, 132,0.24)" stroke-width="10" stroke-linecap="round"/>
-                            <!-- Animated liquid flows -->
-                            <line x1="168" y1="76" x2="210" y2="76" stroke="#C48A47" stroke-width="4" stroke-linecap="round" class="tsfx-flow-raw"/>
-                            <line x1="364" y1="76" x2="404" y2="76" stroke="url(#tsfxPipe1)" stroke-width="4" stroke-linecap="round" class="tsfx-flow-mid"/>
-                            <line x1="558" y1="76" x2="598" y2="76" stroke="url(#tsfxPipe2)" stroke-width="4" stroke-linecap="round" class="tsfx-flow-clean"/>
-                            <!-- Flowing droplet orbs -->
-                            <circle r="4" fill="#CFA063" filter="url(#tsfxGlow)"><animateMotion dur="1.6s" repeatCount="indefinite" path="M168,76 L210,76"/></circle>
-                            <circle r="4" fill="#7EA4BC" filter="url(#tsfxGlow)"><animateMotion dur="1.4s" repeatCount="indefinite" path="M364,76 L404,76"/></circle>
-                            <circle r="4.5" fill="#5E9A84" filter="url(#tsfxGlow)"><animateMotion dur="1.2s" repeatCount="indefinite" path="M558,76 L598,76"/></circle>
-
-                            <!-- Node 1: Raw Input (Generous 154px width) -->
-                            <g transform="translate(14, 34)">
-                                <rect width="154" height="84" rx="16" fill="#1E262D" stroke="#C48A47" stroke-width="1.6"/>
-                                <text x="77" y="31" text-anchor="middle" fill="#CFA063" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">RAW INPUT</text>
-                                <text id="tsfxNode1" x="77" y="56" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Fe &gt; 2.4 ppm</text>
-                            </g>
-                            <!-- Node 2: Stage 1 -->
-                            <g transform="translate(210, 34)">
-                                <rect width="154" height="84" rx="16" fill="#1E262D" stroke="#7EA4BC" stroke-width="1.6"/>
-                                <text x="77" y="31" text-anchor="middle" fill="#C9A472" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">STAGE 01</text>
-                                <text id="tsfxNode2" x="77" y="56" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Auto-Backwash IRF</text>
-                            </g>
-                            <!-- Node 3: Stage 2 -->
-                            <g transform="translate(404, 34)">
-                                <rect width="154" height="84" rx="16" fill="#1E262D" stroke="#7EA4BC" stroke-width="1.6"/>
-                                <text x="77" y="31" text-anchor="middle" fill="#C9A472" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">STAGE 02</text>
-                                <text id="tsfxNode3" x="77" y="56" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Hollow-Fiber UF</text>
-                            </g>
-                            <!-- Node 4: Clean Output -->
-                            <g transform="translate(598, 34)">
-                                <rect width="148" height="84" rx="16" fill="#064e3b" stroke="#5E9A84" stroke-width="1.8"/>
-                                <text x="74" y="31" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="800" letter-spacing="0.08em" font-family="Inter,sans-serif">CLEAN OUTPUT</text>
-                                <text id="tsfxNode4" x="74" y="56" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Fe &lt; 0.2 ppm</text>
-                            </g>
-                            <text id="tsfxPipeFoot" x="380" y="156" text-anchor="middle" fill="#8B857C" font-size="12.5" font-weight="600" font-family="Inter,sans-serif">Automated self-backwash removes dissolved iron without manual valve labor</text>
-                        </svg>
-                    </div>
-
-                    <div class="tsfx-gauges" id="tsfxGaugesWrap">
-                        <div class="tsfx-gauge">
-                            <div class="tsfx-gauge-lbl" id="tsfxG1L">Raw vs. Clean Water</div>
-                            <div class="tsfx-gauge-val" id="tsfxG1V">2.4 &rarr; &lt;0.2 ppm</div>
-                            <div class="tsfx-gauge-sub" id="tsfxG1S">Clear, stain-free IS 10500 potable water</div>
-                        </div>
-                        <div class="tsfx-gauge">
-                            <div class="tsfx-gauge-lbl" id="tsfxG2L">Typical Capacity</div>
-                            <div class="tsfx-gauge-val" style="color:#5E9A84 !important;" id="tsfxG2V">200–500 LPH</div>
-                            <div class="tsfx-gauge-sub" id="tsfxG2S">Modular FRP / stainless skid footprint</div>
-                        </div>
-                        <div class="tsfx-gauge">
-                            <div class="tsfx-gauge-lbl" id="tsfxG3L">Power &amp; Care</div>
-                            <div class="tsfx-gauge-val" style="color:#CFA063 !important;" id="tsfxG3V">Auto-Rinse</div>
-                            <div class="tsfx-gauge-sub" id="tsfxG3S">Scheduled self-backwash extends filter life</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="tsfx-sim-card">
-                    <div class="tsfx-sim-photo" id="tsfxSimPhoto">
-                        <img id="tsfxSimImg" src="<?php echo esc_url($img . 'auto-backwash-irf-200lph.webp'); ?>" alt="Recommended commissioned system" width="1200" height="1600" loading="lazy" decoding="async" />
-                        <span class="tsfx-float-pill" id="tsfxSimPill">Bengal &amp; Assam Proof</span>
-                        <span class="tsfx-sim-zoom-chip">Click to Zoom &#8599;</span>
-                    </div>
-                    <div class="tsfx-sim-body">
-                        <div id="tsfxSimCopy">
-                            <h3 id="tsfxSimTitle">200 LPH Auto-Backwash IRF + UF Train</h3>
-                            <p id="tsfxSimDesc">Built specifically for high-iron West Bengal &amp; Assam groundwater belts. Eliminates yellow rust staining, metallic odor, and downstream RO/UF fouling automatically.</p>
-                        </div>
-                        <div class="tsfx-insp-actions">
-                            <button type="button" class="tsfx-btn-primary tsfx-mag" id="tsfxSimQuote">Quote This System &rarr;</button>
-                            <a id="tsfxSimLink" href="<?php echo esc_url(home_url('/wtp/')); ?>" class="tsfx-btn-ghost" style="background:rgba(255,255,255,0.08)!important;color:#fff!important;border-color:rgba(255,255,255,0.18)!important;">See Specs</a>
-                        </div>
-                    </div>
-                </div>
+            <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;">
+                <button type="button" class="tsfx-btn-primary tsfx-mag" onclick="if(typeof tsOpenModal==='function'){tsOpenModal('Case-Specific Water &amp; Pumping Engineering Review');}">Share Your Site Parameters With an Engineer &rarr;</button>
+                <a href="<?php echo esc_url(home_url('/contact-us/')); ?>" class="tsfx-btn-ghost" style="background:rgba(255,255,255,0.08)!important;color:#fff!important;border-color:rgba(255,255,255,0.22)!important;">Contact Kolkata / Guwahati Desk</a>
             </div>
         </div>
     </section>
@@ -1089,6 +1010,8 @@ add_action('wp_footer', function () {
     $base = esc_js(home_url('/'));
     ?>
     <script id="ts-flagship-experience-js">
+/* ts-null-guard */
+try {
     (function(){
         var IMG = '<?php echo $img; ?>';
         var BASE = '<?php echo $base; ?>';
@@ -1544,6 +1467,8 @@ add_action('wp_footer', function () {
             });
         }
     })();
-    </script>
+    
+} catch (_tsGuardErr) {}
+</script>
     <?php
 }, 98);

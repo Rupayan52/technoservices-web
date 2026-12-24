@@ -371,21 +371,23 @@ add_filter('the_content', function ($content) {
             </div>
         </section>
 
-        <!-- INTERACTIVE HEAVY-DUTY / SLURRY POWER CALCULATOR -->
+        <!-- HEAVY-DUTY & SLURRY ENGINEERING REVIEW DESK -->
         <section class="ts-sec ts-calc-box" id="tsp-slurry-calc">
             <div>
-                <div class="ts-kicker" style="color:#CFA063;">Preliminary Industrial Duty Estimator (Indicative Only)</div>
-                <h2 class="ts-h2" style="color:#fff;">Slurry &amp; High-Head Duty-Point Estimator</h2>
-                <p style="color:#D2C9BC;font-size:15px;line-height:1.65;margin-bottom:24px;">Configure flow, total dynamic head, and slurry specific gravity (1.0 for river water up to 1.8 for dense ash/mineral slurry) to estimate required shaft power and HT/LT motor rating.</p>
-                <div class="ts-slider-row"><div class="ts-slider-hdr"><label for="tspQ">Flow Rate (m³/hr)</label><span id="tspQv">450 m³/hr</span></div><input type="range" id="tspQ" class="ts-range" min="50" max="3000" step="25" value="450" /></div>
-                <div class="ts-slider-row"><div class="ts-slider-hdr"><label for="tspH">Total Dynamic Head (m)</label><span id="tspHv">80 m</span></div><input type="range" id="tspH" class="ts-range" min="15" max="300" step="5" value="80" /></div>
-                <div class="ts-slider-row" style="margin-bottom:0;"><div class="ts-slider-hdr"><label for="tspSG">Fluid Specific Gravity (SG)</label><span id="tspSGv">1.25 (Ash Slurry)</span></div><input type="range" id="tspSG" class="ts-range" min="1.0" max="1.8" step="0.05" value="1.25" /></div>
+                <div class="ts-kicker" style="color:#C9A472;">Industrial Engineering Desk • Case-Specific Sizing</div>
+                <h2 class="ts-h2" style="color:#fff;">Heavy-Duty Pumping &amp; Slurry Engineering Review</h2>
+                <p style="color:#D2C9BC;font-size:15px;line-height:1.65;margin-bottom:16px;">Ash slurry, mine de-watering, and river-intake stations cannot be sized safely by an online calculator. Specific gravity, particle abrasiveness, sump geometry, and seasonal river-level swings dictate pump metallurgy, seal plan, and LT/HT drive selection.</p>
+                <ul style="color:#E5DFD5;font-size:14px;line-height:1.7;margin:0;padding-left:18px;">
+                    <li>Slurry solids concentration, particle size &amp; fluid chemistry review</li>
+                    <li>Pontoon, barge, vertical turbine, or HT submersible architecture evaluation</li>
+                    <li>Complete mechanical, electrical &amp; commissioning scope from Kolkata &amp; Guwahati</li>
+                </ul>
             </div>
             <div class="ts-calc-out">
-                <div style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.1em;color:#8B857C;font-weight:700;">Recommended Industrial Motor Rating</div>
-                <div class="ts-calc-big" id="tspOutHp" style="color:#CFA063;">260 HP</div>
-                <div style="font-size:14px;color:#D2C9BC;margin-bottom:18px;" id="tspOutDet">Shaft Power: 170.3 kW • Voltage Class: LT / 3.3kV HT</div>
-                <button type="button" class="ts-btn" style="width:100%;background:#d97706;" onclick="tsOpenModal('Industrial Pump RFQ: ' + document.getElementById('tspOutHp').textContent + ' (' + document.getElementById('tspQv').textContent + ' @ ' + document.getElementById('tspHv').textContent + ')')">Send Duty Point to Industrial Desk →</button>
+                <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:#C9A472;font-weight:700;">Core-Sector Industrial Desk</div>
+                <div style="font-size:21px;font-weight:800;color:#fff;margin:8px 0 10px;line-height:1.25;">Submit Your Industrial Duty Sheet</div>
+                <div style="font-size:14px;color:#D2C9BC;margin-bottom:18px;line-height:1.6;">Share your tender specs, BOQ, or plant duty conditions for an engineer-verified technical proposal.</div>
+                <button type="button" class="ts-btn" style="width:100%;background:#C6904D;color:#1E262D;" onclick="tsOpenModal('Industrial Duty Sheet &amp; Engineering Review')">Send Duty Sheet to Industrial Desk →</button>
             </div>
         </section>
 
@@ -434,6 +436,8 @@ add_action('wp_footer', function () {
     if (!is_page([1659, 2708])) return;
     ?>
     <script>
+/* ts-null-guard */
+try {
     function tspOpenCase(p){
         document.getElementById('tspCsSector').textContent = p.sector;
         document.getElementById('tspCsTitle').textContent = p.client;
@@ -479,6 +483,8 @@ add_action('wp_footer', function () {
         [q, h, sg].forEach(function(el){ el.addEventListener('input', recalc); });
         recalc();
     })();
-    </script>
+    
+} catch (_tsGuardErr) {}
+</script>
     <?php
 }, 38);
