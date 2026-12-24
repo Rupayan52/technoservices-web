@@ -924,7 +924,7 @@ add_action('wp_footer', function () {
                 ? ('This Page Deep Walkthrough (' + stops.length + ' Sections)')
                 : (activePlan.tourName || 'Complete Techno Services Engineering Tour');
             document.getElementById('tsTourHeroDesc').textContent = isPage
-                ? 'Highlights every key section, calculator, and navigation block on this page in sequence—tap any stop to jump straight there.'
+                ? 'Highlights every key section, engineering capability, and navigation block on this page in sequence—tap any stop to jump straight there.'
                 : 'Follows you seamlessly across pages with technical specs, 3 bullet takeaways per stop, and 1-tap Techno AI answers.';
             document.getElementById('tsStartTourBtn').innerHTML = isPage
                 ? 'Start Page Walkthrough &rarr;'
@@ -1291,7 +1291,7 @@ add_action('wp_footer', function () {
                             '</div>' +
                             '<div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:11.2px;color:#dbeafe;">' +
                                 '<span>Payback: <strong>' + c.payback + '</strong></span>' +
-                                '<a href="' + c.url + '" style="color:#fff;font-weight:800;text-decoration:underline;">Open Simulator &rarr;</a>' +
+                                '<a href="' + c.url + '" style="color:#fff;font-weight:800;text-decoration:underline;">View Engineering Details &rarr;</a>' +
                             '</div>';
                         box.appendChild(kpi);
                     } else if (a.type === 'navigate' && a.url) {
