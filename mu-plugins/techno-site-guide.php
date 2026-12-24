@@ -885,7 +885,7 @@ add_action('wp_footer', function () {
             {t:'Water, RO, ETP & STP Treatment', d:'WTP, High-Recovery RO, 1,200+ KLD STP Recycling', cat:'Division', u: BASE + '/treatment/', kw:'water treatment wtp ro stp etp sewage recycling'},
             {t:'Smart Solar Potable Water', d:'Off-grid PV pumping & seasonal TDS mineral balancing', cat:'Solar', u: BASE + '/renewable-energy-products/', kw:'solar renewable carbon credit potable offgrid'},
             {t:'Power Transmission & Drives', d:'HT/LT Motors, Helical/Worm Gearboxes & Couplings', cat:'Division', u: BASE + '/power-transmission/', kw:'motor gearbox coupling ht lt ie5 vfd drive'},
-            {t:'Pumping Energy Audits & ROI Tool', d:'CESC/WBSEDCL/APDCL tariff-aware kWh savings estimator', cat:'Tool', u: BASE + '/energy-audits/', kw:'energy audit ultrasonic vfd savings cesc wbsedcl apdcl payback roi'},
+            {t:'On-Site Pumping Energy Audits', d:'Non-intrusive ultrasonic flow & 3-phase power diagnostics on live plant headers', cat:'Service', u: BASE + '/energy-audits/', kw:'energy audit ultrasonic vfd savings cesc wbsedcl apdcl payback roi'},
             {t:'Executed Projects & Scope Matrix', d:'Filterable industrial & infrastructure execution proofs', cat:'Proof', u: BASE + '/projects/', kw:'projects matrix case study power mining oil gas refinery'},
             {t:'About Us & Credentials', d:'Est. 2007 • 3 Hubs • Outcomes & Principals', cat:'Company', u: BASE + '/about-us/', kw:'about us principals technology providers credentials kolkata guwahati'},
             {t:'Careers & Engineering Squads', d:'Application, Field Audit, Maheshtala Works & Sales tracks', cat:'Talent', u: BASE + '/careers/', kw:'careers jobs hiring mechanical electrical engineer workshop'},
