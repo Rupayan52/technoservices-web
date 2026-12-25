@@ -57,24 +57,15 @@ add_action('wp_head', function () {
         box-shadow: 0 22px 44px rgba(5, 18, 46, 0.14), 0 0 22px rgba(228, 185, 91, 0.18) !important;
       }
 
-      /* 2. Photorealistic Frosted Garland Swag Arch (Every Page) */
-      #tsg-garland-wrap {
+      /* 2. Top Gold Foil Line + Frosted Garland Hanging Cleanly Below Header */
+      #tsg-top-foil {
         position: fixed;
         top: 0;
         left: 0;
         right: 0;
-        z-index: 99982;
-        pointer-events: none;
-        overflow: hidden;
-      }
-      #tsg-garland-wrap::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
         height: 3px;
-        z-index: 3;
+        z-index: 99996;
+        pointer-events: none;
         background: linear-gradient(90deg, #071D4E 0%, #C6904D 22%, #FCE6A6 50%, #C6904D 78%, #071D4E 100%);
         background-size: 200% 100%;
         animation: tsgFoil 8s linear infinite;
@@ -83,22 +74,26 @@ add_action('wp_head', function () {
         0% { background-position: 200% 0; }
         100% { background-position: -200% 0; }
       }
+      #tsg-garland-wrap {
+        position: absolute;
+        top: var(--tsg-header-h, 112px);
+        left: 0;
+        right: 0;
+        z-index: 28;
+        pointer-events: none;
+        overflow: hidden;
+      }
       .tsg-garland-img {
         display: block;
-        width: 104%;
+        width: 102%;
         max-width: none;
-        margin-left: -2%;
+        margin-left: -1%;
         margin-top: -12px;
-        max-height: 158px;
+        max-height: 98px;
         object-fit: cover;
         object-position: top center;
-        filter: drop-shadow(0 12px 18px rgba(5, 18, 46, 0.36));
-        opacity: 0.96;
-        transition: opacity 0.3s ease, transform 0.3s ease;
-      }
-      body.tsg-scrolled .tsg-garland-img {
-        opacity: 0.78;
-        transform: translateY(-28%);
+        filter: drop-shadow(0 12px 18px rgba(5, 18, 46, 0.38));
+        opacity: 0.97;
       }
 
       /* 3. Full-Viewport 3-Layer Snowfall & Warm Bokeh Canvas */
@@ -435,7 +430,7 @@ add_action('wp_head', function () {
       .tsg-modal-close:hover { background: #E4B95B; color: #05122E; }
 
       @media (max-width: 920px) {
-        .tsg-garland-img { max-height: 86px; margin-top: -6px; }
+        .tsg-garland-img { max-height: 60px; margin-top: -8px; }
         .tsg-gala-inner, .tsg-modal-shell { grid-template-columns: 1fr; }
         .tsg-gala-glass { padding: 26px 22px; }
         .tsg-gala-section { background-position: center center; }
@@ -444,7 +439,7 @@ add_action('wp_head', function () {
         .tsg-wreath-btn { width: 54px; height: 54px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        #tsg-snow-canvas, #tsg-garland-wrap::before { animation: none !important; }
+        #tsg-snow-canvas, #tsg-top-foil { animation: none !important; }
         #tsg-snow-canvas { display: none !important; }
       }
     </style>
@@ -462,7 +457,10 @@ add_action('wp_footer', function () {
     $flyer_card = $base . 'christmas-2026.png';
     $is_home    = is_front_page() || is_home();
     ?>
-    <!-- Photorealistic Edge-to-Edge Frosted Garland Arch -->
+    <!-- Top Animated Champagne-Gold Hairline -->
+    <div id="tsg-top-foil" aria-hidden="true"></div>
+
+    <!-- Photorealistic Frosted Garland Arch (Anchored Below Header) -->
     <div id="tsg-garland-wrap" aria-hidden="true">
       <img class="tsg-garland-img" src="<?php echo esc_url($garland); ?>" alt="" decoding="async" />
     </div>
@@ -541,10 +539,32 @@ add_action('wp_footer', function () {
         var NY_MS = Date.parse('2027-01-01T00:00:00+05:30');
         if (Date.now() > CUTOFF_MS) return;
 
-        // 1. Subtle garland tuck on scroll so navigation always stays crisp
-        window.addEventListener('scroll', function () {
-          document.body.classList.toggle('tsg-scrolled', window.scrollY > 140);
-        }, { passive: true });
+        // 1. Anchor garland cleanly right below the header bar (never hides menu or dropdowns)
+        function syncGarlandUnderHeader() {
+          var wrap = document.getElementById('tsg-garland-wrap');
+          if (!wrap) return;
+          var maxBottom = 0;
+          var minHeaderZ = 99999;
+          var els = document.querySelectorAll('header, .site-header, .ts-header, #masthead, .ts-topbar, .ts-utility-bar');
+          els.forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.height > 20 && r.height < 240 && r.top < 140) {
+              var b = Math.round(r.bottom + window.scrollY);
+              if (window.scrollY === 0 && b > maxBottom) maxBottom = b;
+              var z = parseInt(getComputedStyle(el).zIndex, 10);
+              if (!isNaN(z) && z > 10 && z < minHeaderZ) minHeaderZ = z;
+            }
+          });
+          if (maxBottom >= 60 && maxBottom <= 220) {
+            wrap.style.top = (maxBottom - 6) + 'px';
+          }
+          if (minHeaderZ < 99999) {
+            wrap.style.zIndex = String(Math.max(15, minHeaderZ - 1));
+          }
+        }
+        syncGarlandUnderHeader();
+        window.addEventListener('load', syncGarlandUnderHeader);
+        window.addEventListener('resize', syncGarlandUnderHeader, { passive: true });
 
         // 2. Mount Grand Gala Showcase (below hero on homepage, above footer on every inner page)
         var tpl = document.getElementById('tsg-gala-tpl');
