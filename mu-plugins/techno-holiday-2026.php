@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: Techno Services — Grand Luxury Christmas 2026 Takeover (Auto-Expiring)
- * Description: Photorealistic frosted spruce garland arch, architectural evening gala hero & inner-page finale, royal-navy velvet wreath concierge dock, and 3-layer bokeh snowfall across every page. Auto-disables after Dec 31, 2026 23:59:59 IST.
+ * Plugin Name: Techno Services — Complete Vivid Christmas 2026 Makeover (Auto-Expiring)
+ * Description: Full-site Ruby Crimson, Deep Pine Evergreen, Champagne Gold & Snow White Christmas edition across every page. Auto-disables after Dec 31, 2026 23:59:59 IST.
  */
 
 if (!defined('ABSPATH')) {
@@ -23,231 +23,395 @@ add_action('wp_head', function () {
     if (is_admin() || !ts_is_christmas_2026_active()) {
         return;
     }
+    $base = 'https://www.technoservicesengineering.com/wp-content/uploads/ts-holiday/';
     ?>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap" />
-    <style id="ts-xmas-luxury-2026-css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" />
+    <style id="ts-xmas-vivid-2026-css">
       :root {
-        --tsg-navy: #0B2A6F;
-        --tsg-midnight: #05122E;
-        --tsg-gold: #E4B95B;
-        --tsg-gold-bright: #FCE6A6;
-        --tsg-gold-deep: #A67422;
-        --tsg-emerald: #0D3D2E;
-        --tsg-azure: #2B8CE3;
-        --tsg-snow: #FFFFFF;
+        --tsx-crimson: #9E1324;
+        --tsx-crimson-bright: #C81D32;
+        --tsx-crimson-dark: #5C0915;
+        --tsx-pine: #0C3B2B;
+        --tsx-pine-bright: #145B42;
+        --tsx-gold: #E8BA4E;
+        --tsx-gold-light: #FFF0BE;
+        --tsx-navy: #0B2A6F;
       }
 
-      /* 1. Sitewide Luxury Champagne-Gold & Frosted Polish */
-      ::selection {
-        background: #0B2A6F;
-        color: #FCE6A6;
-      }
-      header.site-header, .ts-header, #masthead {
-        border-bottom: 1px solid rgba(228, 185, 91, 0.45) !important;
-        box-shadow: 0 10px 34px rgba(5, 18, 46, 0.10) !important;
-      }
-      .ts-s2s-card, .ts-exec-card, .ts-5r-pill, .ts-innov-callout {
-        border-color: rgba(228, 185, 91, 0.34) !important;
-        box-shadow: 0 12px 32px rgba(5, 18, 46, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
-      }
-      .ts-s2s-card:hover, .ts-exec-card:hover {
-        border-color: rgba(228, 185, 91, 0.85) !important;
-        box-shadow: 0 22px 44px rgba(5, 18, 46, 0.14), 0 0 22px rgba(228, 185, 91, 0.18) !important;
-      }
-
-      /* 2. Top Gold Foil Line + Frosted Garland Hanging Cleanly Below Header */
-      #tsg-top-foil {
+      /* 1. Top Animated Gold-Ruby-Pine Hairline */
+      #tsx-top-foil {
         position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        z-index: 99996;
+        top: 0; left: 0; right: 0;
+        height: 3.5px;
+        z-index: 99998;
         pointer-events: none;
-        background: linear-gradient(90deg, #071D4E 0%, #C6904D 22%, #FCE6A6 50%, #C6904D 78%, #071D4E 100%);
+        background: linear-gradient(90deg, #9E1324 0%, #E8BA4E 25%, #FFF0BE 50%, #145B42 75%, #9E1324 100%);
         background-size: 200% 100%;
-        animation: tsgFoil 8s linear infinite;
+        animation: tsxFoilMove 6s linear infinite;
       }
-      @keyframes tsgFoil {
+      @keyframes tsxFoilMove {
         0% { background-position: 200% 0; }
         100% { background-position: -200% 0; }
       }
-      .tsg-gala-garland { position:absolute; top:-6px; left:50%; transform:translateX(-50%); width:min(100%, 1440px); height:auto; z-index:4; pointer-events:none; filter:drop-shadow(0 12px 20px rgba(3,10,28,0.52)); }
 
-      /* 3. Full-Viewport 3-Layer Snowfall & Warm Bokeh Canvas */
-      #tsg-snow-canvas {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 99945;
+      /* 2. Live Utility Bar -> Velvet Crimson & Deep Pine with Twinkling Micro Fairy Lights */
+      .tsx-live-topbar {
+        position: relative !important;
+        background: linear-gradient(90deg, #5C0915 0%, #941324 38%, #0E3E2D 76%, #07261C 100%) !important;
+        border-bottom: 1.5px solid rgba(232, 186, 78, 0.72) !important;
+        box-shadow: 0 4px 18px rgba(92, 9, 21, 0.35) !important;
+        overflow: visible !important;
       }
-      body.tsg-fx-paused #tsg-snow-canvas { opacity: 0; transition: opacity 0.3s ease; }
+      .tsx-live-topbar a, .tsx-live-topbar span {
+        color: #FFF7E6 !important;
+      }
+      #tsx-fairy-lights {
+        position: absolute;
+        left: 0; right: 0; bottom: -11px;
+        height: 14px;
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start;
+        pointer-events: none;
+        z-index: 90;
+        overflow: hidden;
+      }
+      .tsx-light-bulb {
+        width: 7px;
+        height: 9px;
+        border-radius: 50% 50% 55% 55%;
+        margin-top: 2px;
+        animation: tsxBulbGlow 1.9s ease-in-out infinite alternate;
+      }
+      .tsx-light-bulb.gold { background: #FFE27A; color: #F5C518; box-shadow: 0 0 10px #F5C518, 0 0 18px rgba(245,197,24,0.7); }
+      .tsx-light-bulb.red  { background: #FF5C72; color: #E11D48; box-shadow: 0 0 10px #E11D48, 0 0 18px rgba(225,29,72,0.7); animation-delay: 0.55s; }
+      .tsx-light-bulb.snow { background: #FFFFFF; color: #93C5FD; box-shadow: 0 0 10px #FFFFFF, 0 0 16px rgba(147,197,253,0.8); animation-delay: 1.1s; }
+      .tsx-light-bulb.pine { background: #4ADE80; color: #10B981; box-shadow: 0 0 10px #10B981, 0 0 16px rgba(16,185,129,0.7); animation-delay: 1.5s; }
+      @keyframes tsxBulbGlow {
+        0% { opacity: 0.45; transform: scale(0.92); }
+        100% { opacity: 1; transform: scale(1.12); }
+      }
 
-      /* 4. Homepage Grand Architectural Gala Showcase & Inner-Page Finale */
-      .tsg-gala-section {
+      /* 3. Live Main Header & Festive Ruby CTA */
+      .tsx-live-header {
+        background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 100%) !important;
+        border-bottom: 2px solid rgba(232, 186, 78, 0.55) !important;
+        box-shadow: 0 10px 30px rgba(92, 9, 21, 0.08) !important;
+      }
+      .tsx-live-header-cta {
+        background: linear-gradient(135deg, #B51628 0%, #8C0F1E 100%) !important;
+        color: #FFFFFF !important;
+        border: 1.5px solid rgba(255, 240, 190, 0.65) !important;
+        box-shadow: 0 6px 18px rgba(158, 19, 36, 0.34) !important;
+        position: relative !important;
+      }
+      .tsx-live-header-cta:hover {
+        background: linear-gradient(135deg, #C81D32 0%, #9E1324 100%) !important;
+        box-shadow: 0 10px 24px rgba(158, 19, 36, 0.48), 0 0 14px rgba(232, 186, 78, 0.45) !important;
+      }
+      .tsx-holly-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-left: 10px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #9E1324, #C81D32);
+        color: #FFF0BE !important;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        border: 1px solid rgba(232, 186, 78, 0.7);
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+
+      /* 4. Live Hero Makeover (Homepage & Every Inner Page Above the Fold) */
+      .tsx-live-hero {
+        position: relative !important;
+        overflow: hidden !important;
+        background-color: #120914 !important;
+        border-bottom: 3px solid #E8BA4E !important;
+      }
+      .tsx-live-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background:
+          linear-gradient(104deg, rgba(64, 7, 18, 0.86) 0%, rgba(10, 38, 30, 0.76) 46%, rgba(8, 22, 52, 0.56) 76%, rgba(12, 22, 46, 0.45) 100%),
+          url('<?php echo esc_url($base . 'gala-hero-2026.jpg'); ?>') right center / cover no-repeat;
+        pointer-events: none;
+      }
+      .tsx-live-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background:
+          radial-gradient(circle at 18% 22%, rgba(232, 186, 78, 0.22), transparent 44%),
+          radial-gradient(circle at 82% 76%, rgba(200, 29, 50, 0.22), transparent 46%);
+        pointer-events: none;
+      }
+      .tsx-live-hero > * {
+        position: relative;
+        z-index: 2;
+      }
+      .tsx-live-hero h1 span,
+      .tsx-live-hero h1 em,
+      .tsx-live-hero h1 strong {
+        background: linear-gradient(115deg, #F6CF65 0%, #FFF3C4 48%, #E5A93B 100%) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        color: transparent !important;
+        -webkit-text-fill-color: transparent !important;
+      }
+      .tsx-hero-xmas-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 14px;
+        padding: 7px 15px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(158, 19, 36, 0.92), rgba(14, 75, 56, 0.92));
+        border: 1.5px solid rgba(255, 240, 190, 0.75);
+        color: #FFF7DF !important;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(232, 186, 78, 0.28);
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .tsx-hero-xmas-pill:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 240, 190, 0.48);
+      }
+      .tsx-hero-cta-ruby {
+        background: linear-gradient(135deg, #C81D32 0%, #8E1020 100%) !important;
+        color: #FFFFFF !important;
+        border: 1.5px solid rgba(255, 240, 190, 0.75) !important;
+        box-shadow: 0 10px 26px rgba(158, 19, 36, 0.46) !important;
+      }
+      .tsx-hero-cta-ruby:hover {
+        filter: brightness(1.08);
+        transform: translateY(-2px);
+      }
+      .tsx-hero-cta-pine {
+        background: linear-gradient(135deg, rgba(12, 59, 43, 0.92) 0%, rgba(18, 86, 62, 0.92) 100%) !important;
+        color: #FFF7E6 !important;
+        border: 1.5px solid rgba(232, 186, 78, 0.75) !important;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28) !important;
+      }
+      .tsx-hero-card-gold {
+        border: 1.5px solid rgba(232, 186, 78, 0.68) !important;
+        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52), 0 0 32px rgba(232, 186, 78, 0.18), inset 0 2px 0 rgba(255, 240, 190, 0.55) !important;
+      }
+      .tsx-hero-snow-wave {
+        position: absolute;
+        left: 0; right: 0; bottom: -1px;
+        width: 100%;
+        height: 44px;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.94;
+      }
+
+      /* 5. Sitewide Frosted Winter & Festive Card Polish */
+      .ts-s2s-card, .ts-exec-card, .ts-5r-pill, .ts-innov-callout {
+        border-top: 4px solid #9E1324 !important;
+        box-shadow: 0 12px 30px rgba(92, 9, 21, 0.08), inset 0 2px 0 rgba(255, 255, 255, 0.98) !important;
+      }
+      .ts-s2s-card:nth-child(even), .ts-exec-card:nth-child(even), .ts-5r-pill:nth-child(even) {
+        border-top-color: #0E4B38 !important;
+      }
+      .ts-s2s-card:nth-child(3n), .ts-exec-card:nth-child(3n) {
+        border-top-color: #D49E2A !important;
+      }
+      .ts-s2s-card:hover, .ts-exec-card:hover {
+        box-shadow: 0 20px 42px rgba(158, 19, 36, 0.14), 0 0 0 1.5px rgba(232, 186, 78, 0.72) !important;
+      }
+
+      /* 6. Grand Festive Gala Section with Uncropped Garland Arch */
+      .tsx-gala-band {
         position: relative;
         z-index: 42;
-        min-height: 540px;
-        display: flex;
-        align-items: center;
-        background-color: #05122E;
-        background-position: right center;
-        background-size: cover;
-        background-repeat: no-repeat;
+        background: #0D1422 url('<?php echo esc_url($base . 'gala-hero-2026.jpg'); ?>') right center / cover no-repeat;
         color: #FFFFFF;
         font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         overflow: hidden;
-        border-top: 2px solid rgba(228, 185, 91, 0.65);
-        border-bottom: 2px solid rgba(228, 185, 91, 0.65);
+        border-top: 3px solid #E8BA4E;
+        border-bottom: 3px solid #E8BA4E;
       }
-      .tsg-gala-section.tsg-inner-finale {
-        min-height: 460px;
-      }
-      .tsg-gala-scrim {
+      .tsx-gala-scrim {
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(92deg, rgba(4, 14, 38, 0.92) 0%, rgba(7, 25, 64, 0.80) 44%, rgba(7, 25, 64, 0.28) 72%, rgba(4, 14, 38, 0.14) 100%),
-          radial-gradient(circle at 20% 20%, rgba(228, 185, 91, 0.16), transparent 52%);
+          linear-gradient(94deg, rgba(66, 8, 20, 0.90) 0%, rgba(12, 42, 34, 0.80) 45%, rgba(7, 22, 54, 0.34) 76%, rgba(7, 22, 54, 0.16) 100%);
         pointer-events: none;
       }
-      .tsg-gala-inner {
+      .tsx-gala-garland {
+        position: absolute;
+        top: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(100%, 1440px);
+        height: auto;
+        z-index: 4;
+        pointer-events: none;
+        filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
+      }
+      .tsx-gala-inner {
         position: relative;
-        z-index: 3;
-        width: 100%;
+        z-index: 5;
         max-width: 1220px;
         margin: 0 auto;
-        padding: 150px 24px 76px;
+        padding: 155px 24px 80px;
         display: grid;
         grid-template-columns: minmax(0, 620px) 1fr;
         gap: 32px;
         align-items: center;
       }
-      .tsg-gala-glass {
+      .tsx-gala-box {
         padding: 36px 38px;
         border-radius: 20px;
-        background: rgba(6, 20, 52, 0.62);
-        border: 1px solid rgba(228, 185, 91, 0.45);
-        box-shadow: 0 28px 70px rgba(2, 8, 24, 0.56), inset 0 1px 0 rgba(252, 230, 166, 0.28);
+        background: linear-gradient(145deg, rgba(84, 10, 24, 0.72), rgba(10, 44, 34, 0.74));
+        border: 1.5px solid rgba(232, 186, 78, 0.68);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 190, 0.38);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
       }
-      .tsg-eyebrow-row {
+      .tsx-gala-eyebrow {
         display: flex;
         align-items: center;
         gap: 12px;
-        margin-bottom: 16px;
-      }
-      .tsg-mini-wreath {
-        width: 44px;
-        height: 44px;
-        object-fit: contain;
-        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
-      }
-      .tsg-eyebrow {
+        margin-bottom: 14px;
         font-size: 11px;
         font-weight: 800;
-        letter-spacing: 0.22em;
+        letter-spacing: 0.2em;
         text-transform: uppercase;
-        color: #FCE6A6;
+        color: #FFF0BE;
       }
-      .tsg-gala-title {
+      .tsx-gala-eyebrow img {
+        width: 46px;
+        height: 46px;
+        object-fit: contain;
+        filter: drop-shadow(0 4px 10px rgba(0,0,0,0.45));
+      }
+      .tsx-gala-title {
         font-family: 'Cormorant Garamond', Georgia, serif;
-        font-size: clamp(34px, 4.2vw, 56px);
+        font-size: clamp(34px, 4.2vw, 54px);
         font-weight: 700;
-        line-height: 1.06;
-        margin: 0 0 16px;
+        line-height: 1.08;
+        margin: 0 0 14px;
         color: #FFFFFF;
-        letter-spacing: -0.01em;
       }
-      .tsg-gold-foil {
-        background: linear-gradient(120deg, #C6904D 0%, #FFF1C2 48%, #DFB15B 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+      .tsx-gala-title em {
         font-style: italic;
+        color: #FFE28A;
       }
-      .tsg-gala-copy {
+      .tsx-gala-copy {
         font-size: 15px;
-        line-height: 1.72;
-        color: rgba(239, 245, 255, 0.88);
+        line-height: 1.7;
+        color: rgba(255, 247, 232, 0.90);
         margin: 0 0 24px;
       }
-      .tsg-countdown {
+      .tsx-countdown {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-bottom: 26px;
+        margin-bottom: 24px;
       }
-      .tsg-cd-unit {
+      .tsx-cd-box {
         min-width: 72px;
         padding: 10px 12px;
         border-radius: 12px;
-        background: rgba(255, 255, 255, 0.07);
-        border: 1px solid rgba(228, 185, 91, 0.36);
+        background: rgba(255, 255, 255, 0.10);
+        border: 1px solid rgba(255, 240, 190, 0.45);
         text-align: center;
       }
-      .tsg-cd-num {
+      .tsx-cd-num {
         display: block;
         font-size: 22px;
         font-weight: 800;
-        color: #FCE6A6;
+        color: #FFE28A;
         line-height: 1.1;
         font-variant-numeric: tabular-nums;
       }
-      .tsg-cd-lbl {
+      .tsx-cd-lbl {
         display: block;
         margin-top: 3px;
         font-size: 9.5px;
         font-weight: 700;
-        letter-spacing: 0.16em;
+        letter-spacing: 0.15em;
         text-transform: uppercase;
-        color: rgba(235, 244, 255, 0.72);
+        color: rgba(255, 247, 232, 0.78);
       }
-      .tsg-actions {
+      .tsx-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
       }
-      .tsg-btn {
+      .tsx-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 8px;
-        padding: 13px 24px;
+        padding: 13px 22px;
         border-radius: 10px;
         font-size: 13.5px;
         font-weight: 800;
-        letter-spacing: 0.02em;
         text-decoration: none !important;
         cursor: pointer;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
-      .tsg-btn-gold {
-        background: linear-gradient(135deg, #C6904D 0%, #FCE6A6 55%, #D9A443 100%);
-        color: #061434 !important;
+      .tsx-btn-gold {
+        background: linear-gradient(135deg, #D9A136 0%, #FFF0BE 55%, #DFAA3E 100%);
+        color: #2B070E !important;
         border: none;
-        box-shadow: 0 12px 28px rgba(228, 185, 91, 0.34);
+        box-shadow: 0 10px 26px rgba(232, 186, 78, 0.38);
       }
-      .tsg-btn-gold:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 16px 34px rgba(228, 185, 91, 0.50);
-      }
-      .tsg-btn-outline {
-        background: rgba(255, 255, 255, 0.09);
+      .tsx-btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(232, 186, 78, 0.55); }
+      .tsx-btn-crimson {
+        background: linear-gradient(135deg, #B51628 0%, #820D1B 100%);
         color: #FFFFFF !important;
-        border: 1px solid rgba(252, 230, 166, 0.45);
+        border: 1px solid rgba(255, 240, 190, 0.6);
       }
-      .tsg-btn-outline:hover {
-        background: rgba(255, 255, 255, 0.18);
+      .tsx-btn-crimson:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+      /* 7. Snowy Evergreen Footer Crown */
+      .tsx-live-footer {
+        position: relative !important;
+        background: linear-gradient(180deg, #09261D 0%, #071A2F 55%, #1A0810 100%) !important;
+        border-top: 3px solid #E8BA4E !important;
+      }
+      .tsx-footer-skyline {
+        display: block;
+        width: 100%;
+        height: 68px;
+        margin-bottom: -2px;
+        pointer-events: none;
       }
 
-      /* 5. Right-Edge Photorealistic Wreath Concierge Dock (Zero Collision) */
-      #tsg-dock {
+      /* 8. Full-Viewport Crisp Snowfall & Festive Bokeh Canvas */
+      #tsx-snow-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 99935;
+      }
+      body.tsx-fx-paused #tsx-snow-canvas { opacity: 0; transition: opacity 0.3s ease; }
+      body.tsx-fx-paused .tsx-light-bulb { animation-play-state: paused !important; }
+
+      /* 9. Right-Edge Wreath Concierge Dock (Zero Collision with Bottom Bars) */
+      #tsx-dock {
         position: fixed;
         right: 12px;
         top: 52%;
@@ -256,63 +420,50 @@ add_action('wp_head', function () {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 8px;
+        gap: 7px;
       }
-      .tsg-wreath-btn {
+      .tsx-wreath-btn {
         width: 68px;
         height: 68px;
         padding: 4px;
         border-radius: 50%;
-        border: 1.5px solid rgba(228, 185, 91, 0.72);
-        background: radial-gradient(circle, rgba(11, 42, 111, 0.92), rgba(5, 18, 46, 0.96));
-        box-shadow: 0 14px 34px rgba(5, 18, 46, 0.45), 0 0 20px rgba(228, 185, 91, 0.28);
+        border: 2px solid #E8BA4E;
+        background: radial-gradient(circle, #7D1020, #0C3B2B);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(232, 186, 78, 0.35);
         cursor: pointer;
-        position: relative;
-        transition: transform 0.24s ease, box-shadow 0.24s ease;
+        transition: transform 0.22s ease;
       }
-      .tsg-wreath-btn:hover {
-        transform: scale(1.08);
-        box-shadow: 0 18px 40px rgba(5, 18, 46, 0.55), 0 0 28px rgba(252, 230, 166, 0.45);
-      }
-      .tsg-wreath-btn img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-      .tsg-dock-pill {
+      .tsx-wreath-btn:hover { transform: scale(1.08); }
+      .tsx-wreath-btn img { display: block; width: 100%; height: 100%; object-fit: contain; }
+      .tsx-dock-pill {
         padding: 4px 10px;
         border-radius: 999px;
-        background: rgba(6, 20, 52, 0.92);
-        border: 1px solid rgba(228, 185, 91, 0.55);
-        color: #FCE6A6;
+        background: linear-gradient(135deg, #9E1324, #6E0C18);
+        border: 1px solid #E8BA4E;
+        color: #FFF0BE;
         font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
         font-size: 9.5px;
         font-weight: 800;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        white-space: nowrap;
-        box-shadow: 0 8px 18px rgba(5, 18, 46, 0.34);
         cursor: pointer;
       }
-      .tsg-fx-btn {
+      .tsx-fx-btn {
         width: 34px;
         height: 34px;
         border-radius: 50%;
-        border: 1px solid rgba(228, 185, 91, 0.45);
-        background: rgba(6, 20, 52, 0.88);
-        color: #FCE6A6;
+        border: 1px solid rgba(232, 186, 78, 0.65);
+        background: rgba(12, 59, 43, 0.92);
+        color: #FFF0BE;
         font-size: 14px;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 8px 20px rgba(5, 18, 46, 0.34);
       }
-      .tsg-fx-btn:hover { background: #0B2A6F; }
 
-      /* 6. Widescreen 2-Column Executive Holiday Gala Modal */
-      #tsg-modal {
+      /* 10. 2-Column Festive Greeting Modal */
+      #tsx-modal {
         position: fixed;
         inset: 0;
         z-index: 999999;
@@ -320,107 +471,62 @@ add_action('wp_head', function () {
         align-items: center;
         justify-content: center;
         padding: 20px;
-        background: rgba(4, 14, 38, 0.86);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        background: rgba(24, 6, 12, 0.86);
+        backdrop-filter: blur(12px);
       }
-      #tsg-modal.open { display: flex; }
-      .tsg-modal-shell {
+      #tsx-modal.open { display: flex; }
+      .tsx-modal-shell {
         position: relative;
         width: 100%;
-        max-width: 920px;
+        max-width: 900px;
         max-height: 92vh;
         overflow-y: auto;
         display: grid;
         grid-template-columns: 1fr 1fr;
         border-radius: 22px;
-        background: linear-gradient(145deg, #071A45 0%, #0B2A6F 55%, #05122E 100%);
-        border: 1.5px solid rgba(228, 185, 91, 0.65);
-        box-shadow: 0 40px 100px rgba(0, 0, 0, 0.72);
+        background: linear-gradient(145deg, #5C0915 0%, #0E3B2C 58%, #071A38 100%);
+        border: 2px solid #E8BA4E;
+        box-shadow: 0 36px 96px rgba(0, 0, 0, 0.72);
         color: #FFFFFF;
         font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       }
-      .tsg-modal-media {
-        background: #040E26;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-right: 1px solid rgba(228, 185, 91, 0.32);
+      .tsx-modal-media {
+        background: #0A0E17;
+        border-right: 1px solid rgba(232, 186, 78, 0.45);
       }
-      .tsg-modal-media img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .tsg-modal-body {
-        padding: 38px 34px;
+      .tsx-modal-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .tsx-modal-body {
+        padding: 36px 32px;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        position: relative;
       }
-      .tsg-modal-wreath {
-        width: 66px;
-        height: 66px;
-        object-fit: contain;
-        margin-bottom: 12px;
-        filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
-      }
-      .tsg-modal-title {
-        font-family: 'Cormorant Garamond', Georgia, serif;
-        font-size: 36px;
-        font-weight: 700;
-        line-height: 1.1;
-        margin: 6px 0 14px;
-        color: #FFFFFF;
-      }
-      .tsg-modal-copy {
-        font-size: 14.5px;
-        line-height: 1.68;
-        color: rgba(235, 244, 255, 0.86);
-        margin: 0 0 18px;
-      }
-      .tsg-modal-sig {
-        font-size: 12.5px;
-        font-weight: 800;
-        color: #FCE6A6;
-        padding-top: 14px;
-        margin-bottom: 22px;
-        border-top: 1px solid rgba(228, 185, 91, 0.28);
-      }
-      .tsg-modal-close {
+      .tsx-modal-close {
         position: absolute;
-        top: 14px;
-        right: 14px;
+        top: 12px; right: 12px;
         z-index: 5;
-        width: 38px;
-        height: 38px;
+        width: 36px; height: 36px;
         border-radius: 50%;
-        border: 1px solid rgba(228, 185, 91, 0.55);
-        background: rgba(4, 14, 38, 0.85);
-        color: #FCE6A6;
-        font-size: 22px;
-        line-height: 1;
+        border: 1.5px solid #E8BA4E;
+        background: rgba(92, 9, 21, 0.9);
+        color: #FFF0BE;
+        font-size: 20px;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
       }
-      .tsg-modal-close:hover { background: #E4B95B; color: #05122E; }
 
       @media (max-width: 920px) {
-        .tsg-gala-garland { width:115%; top:-4px; }
-        .tsg-gala-inner, .tsg-modal-shell { grid-template-columns: 1fr; }
-        .tsg-gala-glass { padding: 26px 22px; }
-        .tsg-gala-section { background-position: center center; }
-        .tsg-modal-media { border-right: none; border-bottom: 1px solid rgba(228, 185, 91, 0.32); }
-        .tsg-modal-body { padding: 26px 22px; }
-        .tsg-wreath-btn { width: 54px; height: 54px; }
+        .tsx-gala-inner, .tsx-modal-shell { grid-template-columns: 1fr; }
+        .tsx-gala-inner { padding: 92px 18px 54px; }
+        .tsx-gala-box { padding: 24px 20px; }
+        .tsx-holly-tag { display: none; }
+        .tsx-wreath-btn { width: 54px; height: 54px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        #tsg-snow-canvas, #tsg-top-foil { animation: none !important; }
-        #tsg-snow-canvas { display: none !important; }
+        #tsx-snow-canvas, #tsx-top-foil, .tsx-light-bulb { animation: none !important; }
+        #tsx-snow-canvas { display: none !important; }
       }
     </style>
     <?php
@@ -432,40 +538,37 @@ add_action('wp_footer', function () {
     }
     $base       = 'https://www.technoservicesengineering.com/wp-content/uploads/ts-holiday/';
     $garland    = $base . 'garland-2026.png';
-    $gala_hero  = $base . 'gala-hero-2026.jpg';
     $wreath     = $base . 'wreath-2026.png';
     $flyer_card = $base . 'christmas-2026.png';
     $is_home    = is_front_page() || is_home();
     ?>
-    <!-- Top Animated Champagne-Gold Hairline -->
-    <div id="tsg-top-foil" aria-hidden="true"></div>
+    <div id="tsx-top-foil" aria-hidden="true"></div>
+    <canvas id="tsx-snow-canvas" aria-hidden="true"></canvas>
 
-    <!-- 3-Layer Depth-of-Field Bokeh & Crystal Snowfall Canvas -->
-    <canvas id="tsg-snow-canvas" aria-hidden="true"></canvas>
-
-    <!-- Grand Architectural Gala Section Template (Top of Homepage / Above Footer on Inner Pages) -->
-    <template id="tsg-gala-tpl">
-      <section class="tsg-gala-section <?php echo $is_home ? '' : 'tsg-inner-finale'; ?>" style="background-image:url('<?php echo esc_url($gala_hero); ?>');" aria-label="Season's Greetings 2026 — Techno Services Engineering Systems Pvt. Ltd.">
-        <div class="tsg-gala-scrim" aria-hidden="true"></div>
-        <div class="tsg-gala-inner">
-          <div class="tsg-gala-glass">
-            <div class="tsg-eyebrow-row">
-              <img class="tsg-mini-wreath" src="<?php echo esc_url($wreath); ?>" alt="" />
-              <span class="tsg-eyebrow">Season&rsquo;s Greetings &middot; December 2026</span>
+    <!-- Grand Gala Section Template -->
+    <template id="tsx-gala-tpl">
+      <section class="tsx-gala-band" aria-label="Merry Christmas 2026 — Techno Services Engineering Systems Pvt. Ltd.">
+        <div class="tsx-gala-scrim" aria-hidden="true"></div>
+        <img class="tsx-gala-garland" src="<?php echo esc_url($garland); ?>" alt="" decoding="async" />
+        <div class="tsx-gala-inner">
+          <div class="tsx-gala-box">
+            <div class="tsx-gala-eyebrow">
+              <img src="<?php echo esc_url($wreath); ?>" alt="" />
+              <span>Merry Christmas &middot; Season&rsquo;s Greetings 2026</span>
             </div>
-            <h2 class="tsg-gala-title">Merry Christmas &amp; <span class="tsg-gold-foil">Engineering Excellence</span> Into 2027</h2>
-            <p class="tsg-gala-copy">
-              Wishing our industrial clients, OEM principals, and engineering partners across Eastern &amp; North-East India a warm, luminous holiday season. Thank you for trusting <strong>Techno Services Engineering Systems Pvt. Ltd.</strong> from Source to Solution throughout 2026.
+            <h2 class="tsx-gala-title">Warm Holiday Wishes &amp; <em>Engineering Excellence</em> Into 2027</h2>
+            <p class="tsx-gala-copy">
+              Wishing our industrial clients, OEM principals, and engineering partners across Eastern &amp; North-East India a joyful Christmas and a prosperous 2027. Thank you for trusting <strong>Techno Services Engineering Systems Pvt. Ltd.</strong> from Source to Solution.
             </p>
-            <div class="tsg-countdown" id="tsgCountdown" aria-label="Countdown to 2027">
-              <div class="tsg-cd-unit"><span class="tsg-cd-num" data-u="d">06</span><span class="tsg-cd-lbl">Days</span></div>
-              <div class="tsg-cd-unit"><span class="tsg-cd-num" data-u="h">00</span><span class="tsg-cd-lbl">Hours</span></div>
-              <div class="tsg-cd-unit"><span class="tsg-cd-num" data-u="m">00</span><span class="tsg-cd-lbl">Mins</span></div>
-              <div class="tsg-cd-unit"><span class="tsg-cd-num" data-u="s">00</span><span class="tsg-cd-lbl">Secs</span></div>
+            <div class="tsx-countdown" id="tsxCountdown">
+              <div class="tsx-cd-box"><span class="tsx-cd-num" data-u="d">06</span><span class="tsx-cd-lbl">Days</span></div>
+              <div class="tsx-cd-box"><span class="tsx-cd-num" data-u="h">00</span><span class="tsx-cd-lbl">Hours</span></div>
+              <div class="tsx-cd-box"><span class="tsx-cd-num" data-u="m">00</span><span class="tsx-cd-lbl">Mins</span></div>
+              <div class="tsx-cd-box"><span class="tsx-cd-num" data-u="s">00</span><span class="tsx-cd-lbl">Secs</span></div>
             </div>
-            <div class="tsg-actions">
-              <button type="button" class="tsg-btn tsg-btn-gold" id="tsgGalaCardBtn">View Official Holiday Card</button>
-              <a class="tsg-btn tsg-btn-outline" href="/contact/">Schedule a 2027 Project Review &rarr;</a>
+            <div class="tsx-actions">
+              <button type="button" class="tsx-btn tsx-btn-gold" id="tsxGalaOpenBtn">View Official Holiday Card</button>
+              <a class="tsx-btn tsx-btn-crimson" href="/contact/">Plan 2027 Projects &rarr;</a>
             </div>
           </div>
           <div aria-hidden="true"></div>
@@ -473,183 +576,274 @@ add_action('wp_footer', function () {
       </section>
     </template>
 
-    <!-- Right-Edge Photorealistic Wreath Concierge Dock -->
-    <div id="tsg-dock">
-      <button type="button" class="tsg-wreath-btn" id="tsgDockWreath" aria-label="Open Official 2026 Christmas Card">
+    <!-- Right-Edge Wreath Dock -->
+    <div id="tsx-dock">
+      <button type="button" class="tsx-wreath-btn" id="tsxDockWreath" aria-label="Open Official 2026 Christmas Card">
         <img src="<?php echo esc_url($wreath); ?>" alt="Christmas 2026 Greeting" />
       </button>
-      <button type="button" class="tsg-dock-pill" id="tsgDockPill">2026 Card</button>
-      <button type="button" class="tsg-fx-btn" id="tsgFxToggle" title="Toggle snow effect" aria-label="Toggle snow effect">&#10052;</button>
+      <button type="button" class="tsx-dock-pill" id="tsxDockPill">Merry Xmas</button>
+      <button type="button" class="tsx-fx-btn" id="tsxFxToggle" title="Toggle snow & lights" aria-label="Toggle snow and lights">&#10052;</button>
     </div>
 
-    <!-- 2-Column Executive Greeting Modal -->
-    <div id="tsg-modal" role="dialog" aria-modal="true" aria-label="Merry Christmas from Techno Services Engineering Systems Pvt. Ltd.">
-      <div class="tsg-modal-shell">
-        <button type="button" class="tsg-modal-close" id="tsgModalClose" aria-label="Close">&times;</button>
-        <div class="tsg-modal-media">
+    <!-- 2-Column Festive Modal -->
+    <div id="tsx-modal" role="dialog" aria-modal="true" aria-label="Merry Christmas from Techno Services">
+      <div class="tsx-modal-shell">
+        <button type="button" class="tsx-modal-close" id="tsxModalClose" aria-label="Close">&times;</button>
+        <div class="tsx-modal-media">
           <img src="<?php echo esc_url($flyer_card); ?>" alt="Merry Christmas 2026 — Techno Services Engineering Systems Pvt. Ltd." />
         </div>
-        <div class="tsg-modal-body">
-          <img class="tsg-modal-wreath" src="<?php echo esc_url($wreath); ?>" alt="" />
-          <div class="tsg-eyebrow">Official Holiday Greeting &middot; 2026</div>
-          <h2 class="tsg-modal-title">Source to Solution &mdash; Ready for 2027</h2>
-          <p class="tsg-modal-copy">
-            Warm Christmas wishes to every plant head, project consultant, OEM partner, and team member across Eastern &amp; North-East India. Here&rsquo;s to engineering reliable water, pumping, power, and renewable milestones together in 2027.
-          </p>
-          <div class="tsg-modal-sig">
-            Techno Services Engineering Systems Pvt. Ltd.<br/>
-            <span style="font-weight:500;color:rgba(235,244,255,0.72);">Kolkata HQ &middot; Guwahati Branch &middot; Maheshtala Works</span>
+        <div class="tsx-modal-body">
+          <div class="tsx-gala-eyebrow" style="margin-bottom:10px;">
+            <img src="<?php echo esc_url($wreath); ?>" alt="" />
+            <span>Official Greeting &middot; Dec 2026</span>
           </div>
-          <div class="tsg-actions">
-            <a class="tsg-btn tsg-btn-gold" href="/contact/">Plan 2027 Projects &rarr;</a>
-            <a class="tsg-btn tsg-btn-outline" href="<?php echo esc_url($flyer_card); ?>" download="Techno-Services-Christmas-2026.png">Download Card</a>
+          <h2 class="tsx-gala-title" style="font-size:34px;">Source to Solution &mdash; <em>Ready for 2027</em></h2>
+          <p class="tsx-gala-copy">
+            Warm Christmas wishes to our clients, OEM partners, and engineering teams across Kolkata, Guwahati, and Eastern &amp; North-East India.
+          </p>
+          <p style="font-size:12.5px;font-weight:800;color:#FFE28A;padding-top:12px;margin:0 0 20px;border-top:1px solid rgba(232,186,78,0.35);">
+            Techno Services Engineering Systems Pvt. Ltd.<br/>
+            <span style="font-weight:500;color:rgba(255,247,232,0.78);">Kolkata HQ &middot; Guwahati Branch &middot; Maheshtala Works</span>
+          </p>
+          <div class="tsx-actions">
+            <a class="tsx-btn tsx-btn-gold" href="/contact/">Plan 2027 Projects &rarr;</a>
+            <a class="tsx-btn tsx-btn-crimson" href="<?php echo esc_url($flyer_card); ?>" download="Techno-Services-Christmas-2026.png">Download Card</a>
           </div>
         </div>
       </div>
     </div>
 
-    <script id="ts-xmas-luxury-2026-js">
+    <script id="ts-xmas-vivid-2026-js">
       (function () {
-        var CUTOFF_MS = Date.parse('2026-12-31T23:59:59+05:30');
-        var NY_MS = Date.parse('2027-01-01T00:00:00+05:30');
-        if (Date.now() > CUTOFF_MS) return;
+        var CUTOFF = Date.parse('2026-12-31T23:59:59+05:30');
+        var NY = Date.parse('2027-01-01T00:00:00+05:30');
+        if (Date.now() > CUTOFF) return;
 
-        // 1. Anchor garland cleanly right below the header bar (never hides menu or dropdowns)
-        function syncGarlandUnderHeader() {
-          var wrap = document.getElementById('tsg-garland-wrap');
-          if (!wrap) return;
-          var maxBottom = 0;
-          var minHeaderZ = 99999;
-          var els = document.querySelectorAll('header, .site-header, .ts-header, #masthead, .ts-topbar, .ts-utility-bar');
-          els.forEach(function (el) {
-            var r = el.getBoundingClientRect();
-            if (r.height > 20 && r.height < 240 && r.top < 140) {
-              var b = Math.round(r.bottom + window.scrollY);
-              if (window.scrollY === 0 && b > maxBottom) maxBottom = b;
-              var z = parseInt(getComputedStyle(el).zIndex, 10);
-              if (!isNaN(z) && z > 10 && z < minHeaderZ) minHeaderZ = z;
-            }
-          });
-          if (maxBottom >= 60 && maxBottom <= 220) {
-            wrap.style.top = (maxBottom - 6) + 'px';
-          }
-          if (minHeaderZ < 99999) {
-            wrap.style.zIndex = String(Math.max(15, minHeaderZ - 1));
-          }
-        }
-        syncGarlandUnderHeader();
-        window.addEventListener('load', syncGarlandUnderHeader);
-        window.addEventListener('resize', syncGarlandUnderHeader, { passive: true });
-
-        // 2. Mount Grand Gala Showcase (below hero on homepage, above footer on every inner page)
-        var tpl = document.getElementById('tsg-gala-tpl');
-        var isHome = <?php echo $is_home ? 'true' : 'false'; ?>;
-        if (tpl) {
-          if (isHome) {
-            var hero = document.querySelector('.ts-hero, main > section:first-of-type, section');
-            if (hero && hero.parentNode) {
-              hero.parentNode.insertBefore(tpl.content.cloneNode(true), hero.nextSibling);
-            } else {
-              document.body.appendChild(tpl.content.cloneNode(true));
-            }
-          } else {
-            var footer = document.querySelector('footer.site-footer, .ts-footer, #colophon, footer');
-            if (footer && footer.parentNode) {
-              footer.parentNode.insertBefore(tpl.content.cloneNode(true), footer);
-            } else {
-              document.body.appendChild(tpl.content.cloneNode(true));
-            }
-          }
-        }
-
-        // 3. Modal controls
-        var modal = document.getElementById('tsg-modal');
+        var modal = document.getElementById('tsx-modal');
         function openModal() { if (modal) modal.classList.add('open'); }
         function closeModal() { if (modal) modal.classList.remove('open'); }
-        ['tsgDockWreath', 'tsgDockPill', 'tsgGalaCardBtn'].forEach(function (id) {
+
+        // 1. Dynamically discover & theme the ACTUAL live topbar, header, hero, CTAs, and footer
+        function applyLiveChristmasTheme() {
+          // A. Top Utility Bar (contains Est. 2007 or 98316)
+          var topbar = null;
+          document.querySelectorAll('div, section, nav, header').forEach(function (el) {
+            if (topbar) return;
+            var r = el.getBoundingClientRect();
+            if (r.top >= -2 && r.top <= 16 && r.height >= 24 && r.height <= 64 && r.width > window.innerWidth * 0.85) {
+              var txt = (el.textContent || '');
+              if (txt.indexOf('Est. 2007') !== -1 || txt.indexOf('98316') !== -1) topbar = el;
+            }
+          });
+          if (topbar && !topbar.classList.contains('tsx-live-topbar')) {
+            topbar.classList.add('tsx-live-topbar');
+            var lights = document.createElement('div');
+            lights.id = 'tsx-fairy-lights';
+            lights.setAttribute('aria-hidden', 'true');
+            var palette = ['gold', 'red', 'snow', 'pine'];
+            var bulbs = window.innerWidth < 768 ? 16 : 34;
+            for (var b = 0; b < bulbs; b++) {
+              var sp = document.createElement('span');
+              sp.className = 'tsx-light-bulb ' + palette[b % palette.length];
+              lights.appendChild(sp);
+            }
+            topbar.appendChild(lights);
+          }
+
+          // B. Sticky Main Header + Get a Quote CTA + Festive Brand Tag
+          var header = null;
+          document.querySelectorAll('header, nav, div').forEach(function (el) {
+            if (header || el === topbar) return;
+            var r = el.getBoundingClientRect();
+            if (r.top >= 20 && r.top <= 90 && r.height >= 50 && r.height <= 110 && r.width > window.innerWidth * 0.85) {
+              var txt = (el.textContent || '');
+              if (txt.indexOf('Solutions') !== -1 && txt.indexOf('Partner Brands') !== -1) header = el;
+            }
+          });
+          if (header) {
+            header.classList.add('tsx-live-header');
+            header.querySelectorAll('a, button').forEach(function (btn) {
+              if (/get a quote/i.test(btn.textContent || '')) btn.classList.add('tsx-live-header-cta');
+            });
+            if (!header.querySelector('.tsx-holly-tag')) {
+              var brandLink = header.querySelector('a');
+              if (brandLink) {
+                var tag = document.createElement('span');
+                tag.className = 'tsx-holly-tag';
+                tag.textContent = '★ Holiday 2026';
+                brandLink.appendChild(tag);
+              }
+            }
+          }
+
+          // C. Hero Section (First H1 container on homepage AND every inner page)
+          var h1 = document.querySelector('h1');
+          var hero = h1 ? h1.closest('section, .ts-hero, [class*="hero"]') : null;
+          if (!hero && h1 && h1.parentElement && h1.parentElement.parentElement) {
+            hero = h1.parentElement.parentElement.parentElement;
+          }
+          if (hero && hero !== document.body && !hero.classList.contains('tsx-live-hero')) {
+            hero.classList.add('tsx-live-hero');
+
+            // Inject clickable Merry Christmas 2026 pill cleanly in normal flow above H1
+            if (h1 && !hero.querySelector('.tsx-hero-xmas-pill')) {
+              var pill = document.createElement('button');
+              pill.type = 'button';
+              pill.className = 'tsx-hero-xmas-pill';
+              pill.innerHTML = '<span>&#10024; Merry Christmas 2026 &middot; Season&rsquo;s Greetings</span><span>&rarr;</span>';
+              pill.addEventListener('click', openModal);
+              var targetParent = h1.parentNode;
+              if (targetParent) targetParent.insertBefore(pill, targetParent.firstChild);
+            }
+
+            // Style Hero CTAs (Ruby Crimson primary + Pine Gold secondary)
+            var heroBtns = hero.querySelectorAll('a[href], button:not(.tsx-hero-xmas-pill)');
+            var ctaIdx = 0;
+            heroBtns.forEach(function (el) {
+              var t = (el.textContent || '').trim();
+              if (/find your right|get a free quote|request|consult|contact|explore/i.test(t)) {
+                el.classList.add(ctaIdx === 0 ? 'tsx-hero-cta-ruby' : 'tsx-hero-cta-pine');
+                ctaIdx++;
+              }
+            });
+
+            // Highlight right-hand hardware showcase card if present
+            hero.querySelectorAll('div').forEach(function (d) {
+              var txt = d.textContent || '';
+              var r = d.getBoundingClientRect();
+              if (txt.indexOf('REAL HARDWARE') !== -1 && r.width > 260 && r.width < 680 && r.height > 260) {
+                d.classList.add('tsx-hero-card-gold');
+              }
+            });
+
+            // Crisp Snowdrift Wave along Hero Bottom Edge (behind content)
+            var wave = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            wave.setAttribute('class', 'tsx-hero-snow-wave');
+            wave.setAttribute('viewBox', '0 0 1440 44');
+            wave.setAttribute('preserveAspectRatio', 'none');
+            wave.innerHTML =
+              '<path d="M0,26 Q240,4 520,24 T1060,18 T1440,26 L1440,44 L0,44 Z" fill="rgba(255,255,255,0.22)"/>' +
+              '<path d="M0,34 Q360,16 740,32 T1440,28 L1440,44 L0,44 Z" fill="#FFFFFF"/>';
+            hero.appendChild(wave);
+          }
+
+          // D. Mount Grand Gala Band (below hero on homepage, above footer on inner pages)
+          var galaTpl = document.getElementById('tsx-gala-tpl');
+          var isHome = <?php echo $is_home ? 'true' : 'false'; ?>;
+          var footer = document.querySelector('footer, #colophon, .site-footer, .ts-footer');
+          if (galaTpl && !document.querySelector('.tsx-gala-band')) {
+            if (isHome && hero && hero.parentNode) {
+              hero.parentNode.insertBefore(galaTpl.content.cloneNode(true), hero.nextSibling);
+            } else if (footer && footer.parentNode) {
+              footer.parentNode.insertBefore(galaTpl.content.cloneNode(true), footer);
+            }
+            var gBtn = document.getElementById('tsxGalaOpenBtn');
+            if (gBtn) gBtn.addEventListener('click', openModal);
+          }
+
+          // E. Snowy Pine Horizon Crown on Footer
+          if (footer && !footer.classList.contains('tsx-live-footer')) {
+            footer.classList.add('tsx-live-footer');
+            var sky = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            sky.setAttribute('class', 'tsx-footer-skyline');
+            sky.setAttribute('viewBox', '0 0 1440 68');
+            sky.setAttribute('preserveAspectRatio', 'none');
+            sky.innerHTML =
+              '<rect width="1440" height="68" fill="transparent"/>' +
+              '<path d="M0,48 Q300,18 680,44 T1440,38 L1440,68 L0,68 Z" fill="#0C3B2B" opacity="0.55"/>' +
+              '<g fill="#09261D">' +
+                '<polygon points="90,8 66,66 114,66"/><polygon points="132,20 112,68 152,68"/>' +
+                '<polygon points="1280,10 1254,66 1306,66"/><polygon points="1330,22 1310,68 1350,68"/>' +
+              '</g>' +
+              '<path d="M0,56 Q400,36 860,56 T1440,50 L1440,68 L0,68 Z" fill="#09261D"/>';
+            if (footer.parentNode) footer.parentNode.insertBefore(sky, footer);
+          }
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', applyLiveChristmasTheme);
+        } else {
+          applyLiveChristmasTheme();
+        }
+        window.addEventListener('load', applyLiveChristmasTheme);
+
+        // 2. Modal & Countdown
+        ['tsxDockWreath', 'tsxDockPill'].forEach(function (id) {
           var el = document.getElementById(id);
           if (el) el.addEventListener('click', openModal);
         });
-        var closeBtn = document.getElementById('tsgModalClose');
+        var closeBtn = document.getElementById('tsxModalClose');
         if (closeBtn) closeBtn.addEventListener('click', closeModal);
         if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
 
-        // 4. Live 2027 IST Countdown
-        var cd = document.getElementById('tsgCountdown');
-        function tickCountdown() {
-          if (!cd) return;
-          var diff = Math.max(0, NY_MS - Date.now());
-          var vals = {
+        function tickCd() {
+          var root = document.getElementById('tsxCountdown');
+          if (!root) return;
+          var diff = Math.max(0, NY - Date.now());
+          var m = {
             d: Math.floor(diff / 86400000),
             h: Math.floor((diff % 86400000) / 3600000),
             m: Math.floor((diff % 3600000) / 60000),
             s: Math.floor((diff % 60000) / 1000)
           };
-          Object.keys(vals).forEach(function (k) {
-            var el = cd.querySelector('[data-u="' + k + '"]');
-            if (el) el.textContent = String(vals[k]).padStart(2, '0');
+          Object.keys(m).forEach(function (k) {
+            var n = root.querySelector('[data-u="' + k + '"]');
+            if (n) n.textContent = String(m[k]).padStart(2, '0');
           });
         }
-        tickCountdown();
-        setInterval(tickCountdown, 1000);
+        tickCd();
+        setInterval(tickCd, 1000);
 
-        // 5. FX Toggle
-        var fxBtn = document.getElementById('tsgFxToggle');
-        var paused = localStorage.getItem('tsg_2026_paused') === '1';
+        // 3. Snow FX Toggle + Rich Multi-Layer Snow & Gold Bokeh Canvas
+        var fxBtn = document.getElementById('tsxFxToggle');
+        var paused = localStorage.getItem('tsx_2026_paused') === '1';
         function syncFx() {
-          document.body.classList.toggle('tsg-fx-paused', paused);
-          if (fxBtn) fxBtn.style.opacity = paused ? '0.48' : '1';
+          document.body.classList.toggle('tsx-fx-paused', paused);
+          if (fxBtn) fxBtn.style.opacity = paused ? '0.45' : '1';
         }
         syncFx();
         if (fxBtn) {
           fxBtn.addEventListener('click', function () {
             paused = !paused;
-            localStorage.setItem('tsg_2026_paused', paused ? '1' : '0');
+            localStorage.setItem('tsx_2026_paused', paused ? '1' : '0');
             syncFx();
           });
         }
 
-        // 6. 3-Layer Warm Gold Bokeh & Crystal Snowfall Canvas
-        var canvas = document.getElementById('tsg-snow-canvas');
+        var canvas = document.getElementById('tsx-snow-canvas');
         if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           var ctx = canvas.getContext('2d');
           var W = 0, H = 0, raf = 0, wind = 0, windTarget = 0;
-
-          function resize() {
-            W = canvas.width = window.innerWidth;
-            H = canvas.height = window.innerHeight;
-          }
+          function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
           resize();
           window.addEventListener('resize', resize, { passive: true });
-          window.addEventListener('mousemove', function (e) {
-            windTarget = ((e.clientX / Math.max(1, W)) - 0.5) * 0.85;
-          }, { passive: true });
+          window.addEventListener('mousemove', function (e) { windTarget = ((e.clientX / Math.max(1, W)) - 0.5) * 1.1; }, { passive: true });
 
-          var count = W < 768 ? 30 : 60;
+          var count = W < 768 ? 42 : 82;
           var parts = [];
           for (var i = 0; i < count; i++) {
-            var type = i % 3; // 0 = bokeh gold orb, 1 = soft snow, 2 = star crystal
+            var t = i % 4; // 0 = bright crystal, 1-2 = crisp snow, 3 = warm gold bokeh
             parts.push({
               x: Math.random() * W,
               y: Math.random() * H,
-              r: type === 0 ? (2.4 + Math.random() * 3.8) : type === 2 ? (2.8 + Math.random() * 2.2) : (1.3 + Math.random() * 1.9),
-              vy: 0.28 + Math.random() * 0.65,
-              vx: (Math.random() - 0.5) * 0.3,
-              angle: Math.random() * Math.PI * 2,
-              spin: (Math.random() - 0.5) * 0.014,
+              r: t === 0 ? (3.5 + Math.random() * 3.0) : t === 3 ? (2.8 + Math.random() * 4.2) : (1.8 + Math.random() * 2.4),
+              vy: 0.45 + Math.random() * 0.95,
+              vx: (Math.random() - 0.5) * 0.4,
+              a: Math.random() * Math.PI * 2,
+              spin: (Math.random() - 0.5) * 0.02,
               phase: Math.random() * Math.PI * 2,
-              type: type,
-              alpha: type === 0 ? (0.18 + Math.random() * 0.26) : (0.38 + Math.random() * 0.45)
+              t: t,
+              alpha: t === 3 ? (0.28 + Math.random() * 0.34) : (0.58 + Math.random() * 0.38)
             });
           }
 
-          function drawStarFlake(x, y, r, a, alpha) {
+          function drawCrystal(x, y, r, a, al) {
             ctx.save();
             ctx.translate(x, y);
             ctx.rotate(a);
-            ctx.strokeStyle = 'rgba(255, 255, 255, ' + alpha.toFixed(3) + ')';
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(255,255,255,' + al.toFixed(3) + ')';
+            ctx.lineWidth = 1.25;
             ctx.beginPath();
             for (var k = 0; k < 3; k++) {
               var ang = (k * Math.PI) / 3;
@@ -660,46 +854,46 @@ add_action('wp_footer', function () {
             ctx.restore();
           }
 
-          function frame() {
+          function loop() {
             if (!paused) {
               ctx.clearRect(0, 0, W, H);
-              wind += (windTarget - wind) * 0.03;
+              wind += (windTarget - wind) * 0.035;
               for (var j = 0; j < parts.length; j++) {
                 var p = parts[j];
-                p.phase += 0.015;
-                p.angle += p.spin;
+                p.phase += 0.018;
+                p.a += p.spin;
                 p.y += p.vy;
-                p.x += p.vx + wind * (p.type === 2 ? 1.0 : 0.45) + Math.sin(p.phase) * 0.25;
+                p.x += p.vx + wind * (p.t === 0 ? 1.1 : 0.55) + Math.sin(p.phase) * 0.35;
                 if (p.y > H + 12) { p.y = -12; p.x = Math.random() * W; }
                 if (p.x > W + 12) p.x = -12;
                 if (p.x < -12) p.x = W + 12;
 
-                if (p.type === 2) {
-                  drawStarFlake(p.x, p.y, p.r, p.angle, p.alpha);
-                } else if (p.type === 0) {
-                  var grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.2);
-                  grad.addColorStop(0, 'rgba(252, 230, 166, ' + p.alpha.toFixed(3) + ')');
-                  grad.addColorStop(1, 'rgba(228, 185, 91, 0)');
-                  ctx.fillStyle = grad;
+                if (p.t === 0) {
+                  drawCrystal(p.x, p.y, p.r, p.a, p.alpha);
+                } else if (p.t === 3) {
+                  var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.2);
+                  g.addColorStop(0, 'rgba(255, 240, 190, ' + p.alpha.toFixed(3) + ')');
+                  g.addColorStop(1, 'rgba(232, 186, 78, 0)');
+                  ctx.fillStyle = g;
                   ctx.beginPath();
                   ctx.arc(p.x, p.y, p.r * 2.2, 0, Math.PI * 2);
                   ctx.fill();
                 } else {
-                  ctx.fillStyle = 'rgba(240, 247, 255, ' + p.alpha.toFixed(3) + ')';
+                  ctx.fillStyle = 'rgba(255, 255, 255, ' + p.alpha.toFixed(3) + ')';
                   ctx.beginPath();
                   ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
                   ctx.fill();
                 }
               }
             }
-            raf = requestAnimationFrame(frame);
+            raf = requestAnimationFrame(loop);
           }
 
           document.addEventListener('visibilitychange', function () {
             if (document.hidden) cancelAnimationFrame(raf);
-            else raf = requestAnimationFrame(frame);
+            else raf = requestAnimationFrame(loop);
           });
-          raf = requestAnimationFrame(frame);
+          raf = requestAnimationFrame(loop);
         }
       })();
     </script>
