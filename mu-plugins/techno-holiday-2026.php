@@ -144,6 +144,7 @@ add_action('wp_head', function () {
       /* 4. Full-Bleed Hero Makeover (Balanced Above-the-Fold Rhythm) */
       .tsx-live-hero {
         position: relative !important;
+        isolation: isolate !important;
         overflow: hidden !important;
         background-color: #120914 !important;
         border-bottom: 3px solid #E8BA4E !important;
@@ -152,23 +153,22 @@ add_action('wp_head', function () {
         content: "";
         position: absolute;
         inset: 0;
-        z-index: 0;
+        z-index: -1;
         background:
           linear-gradient(104deg, rgba(64, 7, 18, 0.86) 0%, rgba(10, 38, 30, 0.76) 46%, rgba(8, 22, 52, 0.56) 76%, rgba(12, 22, 46, 0.44) 100%),
-          url('<?php echo esc_url($base . 'gala-hero-2026.jpg'); ?>') right center / cover no-repeat;
+          url('<?php echo esc_url($base . "gala-hero-2026.jpg"); ?>') right center / cover no-repeat;
         pointer-events: none;
       }
       .tsx-live-hero::after {
         content: "";
         position: absolute;
         inset: 0;
-        z-index: 0;
+        z-index: -1;
         background:
           radial-gradient(circle at 18% 22%, rgba(232, 186, 78, 0.20), transparent 44%),
           radial-gradient(circle at 82% 76%, rgba(200, 29, 50, 0.20), transparent 46%);
         pointer-events: none;
       }
-      .tsx-live-hero > * { position: relative; z-index: 2; }
       .tsx-hero-xmas-pill {
         display: inline-flex;
         align-items: center;
@@ -273,7 +273,7 @@ add_action('wp_head', function () {
         z-index: 5;
         max-width: 1220px;
         margin: 0 auto;
-        padding: 155px 24px 80px;
+        padding: 174px 24px 96px;
         display: grid;
         grid-template-columns: minmax(0, 620px) 1fr;
         gap: 32px;
@@ -307,7 +307,7 @@ add_action('wp_head', function () {
       }
       .tsx-gala-title, .tsx-gala-band h2.tsx-gala-title, #tsx-modal h2.tsx-gala-title {
         font-family: 'Cormorant Garamond', Georgia, serif !important;
-        font-size: clamp(34px, 4.2vw, 54px) !important;
+        font-size: clamp(30px, 3.2vw, 45px) !important;
         font-weight: 700 !important;
         line-height: 1.08 !important;
         margin: 0 0 14px !important;
@@ -709,18 +709,70 @@ add_action('wp_footer', function () {
             });
           }
 
-          // D. Harmonize Bottom-Left Techno AI & Bottom-Right Quick Enquiry Pills
-          document.querySelectorAll('button, a, div').forEach(function (el) {
-            var style = getComputedStyle(el);
-            if (style.position !== 'fixed') return;
-            var txt = (el.textContent || '').trim();
-            if (txt.length > 48) return;
-            if (/techno ai/i.test(txt) && /guide/i.test(txt)) {
-              el.classList.add('tsx-corner-ai');
-            } else if (/quick enquiry/i.test(txt)) {
-              el.classList.add('tsx-corner-enquiry');
+          // D. Reliably Move Visible Quick Enquiry / AMC Beside Techno AI on Bottom-Left
+          function findVisibleCornerPill(regex) {
+            var best = null;
+            document.querySelectorAll("button, a, div, aside").forEach(function (el) {
+              var txt = (el.textContent || "").trim();
+              if (!txt || txt.length > 70 || !regex.test(txt)) return;
+              var st = getComputedStyle(el);
+              if (st.display === "none" || st.visibility === "hidden" || parseFloat(st.opacity) === 0) return;
+              var r = el.getBoundingClientRect();
+              if (r.width < 40 || r.height < 22 || r.height > 110 || r.bottom < window.innerHeight - 150) return;
+              var cur = el, fixedEl = null;
+              while (cur && cur !== document.body && cur !== document.documentElement) {
+                var cr = cur.getBoundingClientRect();
+                if (getComputedStyle(cur).position === "fixed" && cr.height < 140 && cr.width < 440) {
+                  fixedEl = cur;
+                  break;
+                }
+                cur = cur.parentElement;
+              }
+              if (fixedEl) {
+                var btn = fixedEl.matches("button, a") ? fixedEl : (fixedEl.querySelector("button, a") || fixedEl);
+                best = { fixed: fixedEl, btn: btn };
+              }
+            });
+            return best;
+          }
+
+          function alignBottomWidgets() {
+            var ai = findVisibleCornerPill(/techno ai/i);
+            var enq = findVisibleCornerPill(/quick enquiry/i);
+            if (ai) {
+              ai.btn.style.setProperty("background", "linear-gradient(135deg, rgba(10,38,30,0.94), rgba(7,24,46,0.96))", "important");
+              ai.btn.style.setProperty("border", "1px solid rgba(232,186,78,0.68)", "important");
             }
-          });
+            if (enq) {
+              enq.btn.style.setProperty("background", "linear-gradient(135deg, #A31426 0%, #6F0C18 100%)", "important");
+              enq.btn.style.setProperty("border", "1.5px solid rgba(255,240,190,0.75)", "important");
+              enq.btn.style.setProperty("color", "#FFFFFF", "important");
+              enq.fixed.style.setProperty("right", "auto", "important");
+              if (ai) {
+                var r = ai.fixed.getBoundingClientRect();
+                var btm = Math.max(12, Math.round(window.innerHeight - r.bottom));
+                if (window.innerWidth < 560) {
+                  enq.fixed.style.setProperty("left", Math.max(12, Math.round(r.left)) + "px", "important");
+                  enq.fixed.style.setProperty("bottom", Math.round(btm + r.height + 8) + "px", "important");
+                } else {
+                  enq.fixed.style.setProperty("left", Math.round(r.right + 10) + "px", "important");
+                  enq.fixed.style.setProperty("bottom", btm + "px", "important");
+                }
+              } else {
+                enq.fixed.style.setProperty("left", "16px", "important");
+                enq.fixed.style.setProperty("bottom", "16px", "important");
+              }
+            }
+          }
+
+          alignBottomWidgets();
+          setTimeout(alignBottomWidgets, 300);
+          setTimeout(alignBottomWidgets, 1000);
+          setTimeout(alignBottomWidgets, 2200);
+          if (!window.__tsxDockResizeBound) {
+            window.__tsxDockResizeBound = true;
+            window.addEventListener("resize", alignBottomWidgets, { passive: true });
+          }
 
           // E. Mount Full-Bleed Grand Gala Band + Snowy Pine Footer
           var galaTpl = document.getElementById('tsx-gala-tpl');
