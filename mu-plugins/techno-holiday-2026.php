@@ -661,38 +661,63 @@ add_action('wp_footer', function () {
 
           // B. Sticky Main Header + Get a Quote CTA + Festive Brand Tag
           var header = null;
-          document.querySelectorAll('header, nav, div').forEach(function (el) {
-            if (header || el === topbar) return;
-            var r = el.getBoundingClientRect();
-            if (r.top >= 20 && r.top <= 90 && r.height >= 50 && r.height <= 110 && r.width > window.innerWidth * 0.85) {
-              var txt = (el.textContent || '');
-              if (txt.indexOf('Solutions') !== -1 && txt.indexOf('Partner Brands') !== -1) header = el;
+          var hCandidates = document.querySelectorAll("header, nav, div");
+          for (var hi = 0; hi < hCandidates.length; hi++) {
+            var hel = hCandidates[hi];
+            if (hel === topbar || hel.contains(topbar)) continue;
+            var hr = hel.getBoundingClientRect();
+            if (hr.top >= -5 && hr.top <= 115 && hr.height >= 48 && hr.height <= 115 && hr.width > window.innerWidth * 0.85) {
+              var htxt = hel.textContent || "";
+              if (htxt.indexOf("Solutions") !== -1 && htxt.indexOf("Partner Brands") !== -1) {
+                header = hel;
+              }
             }
-          });
+          }
           if (header) {
-            header.classList.add('tsx-live-header');
-            header.querySelectorAll('a, button').forEach(function (btn) {
-              if (/get a quote/i.test(btn.textContent || '')) btn.classList.add('tsx-live-header-cta');
+            header.classList.add("tsx-live-header");
+            header.querySelectorAll("a, button").forEach(function (btn) {
+              if (/get a quote/i.test(btn.textContent || "")) {
+                btn.classList.add("tsx-live-header-cta");
+                btn.style.setProperty("background", "linear-gradient(135deg, #B51628 0%, #8C0F1E 100%)", "important");
+                btn.style.setProperty("color", "#FFFFFF", "important");
+                btn.style.setProperty("border", "1.5px solid rgba(255, 240, 190, 0.72)", "important");
+              }
             });
-            if (!header.querySelector('.tsx-holly-tag')) {
-              var brandLink = header.querySelector('a');
+            if (!header.querySelector(".tsx-holly-tag")) {
+              var brandLink = header.querySelector("a");
               if (brandLink) {
-                var tag = document.createElement('span');
-                tag.className = 'tsx-holly-tag';
-                tag.textContent = '★ Holiday 2026';
+                var tag = document.createElement("span");
+                tag.className = "tsx-holly-tag";
+                tag.textContent = "★ Holiday 2026";
                 brandLink.appendChild(tag);
               }
             }
           }
 
           // C. Hero Section (First H1 container on homepage AND every inner page)
-          var h1 = document.querySelector('h1');
-          var hero = h1 ? h1.closest('section, .ts-hero, [class*="hero"]') : null;
-          if (!hero && h1 && h1.parentElement && h1.parentElement.parentElement) {
-            hero = h1.parentElement.parentElement.parentElement;
+          var h1 = document.querySelector("h1");
+          var hero = null;
+          var cur = h1 ? h1.parentElement : null;
+          while (cur && cur !== document.body && cur !== document.documentElement) {
+            var tag = cur.tagName;
+            var cr = cur.getBoundingClientRect();
+            if (tag !== "MAIN" && cur.id !== "page" && cur.id !== "content" && cr.height > 260 && cr.height < 1300) {
+              hero = cur;
+              if (cr.width >= window.innerWidth * 0.96) break;
+            }
+            cur = cur.parentElement;
           }
-          if (hero && hero !== document.body && !hero.classList.contains('tsx-live-hero')) {
-            hero.classList.add('tsx-live-hero');
+          if (h1) {
+            h1.querySelectorAll("span, em, strong, b, mark").forEach(function (sp) {
+              sp.style.setProperty("background", "linear-gradient(115deg, #F6CF65 0%, #FFF3C4 48%, #E5A93B 100%)", "important");
+              sp.style.setProperty("-webkit-background-clip", "text", "important");
+              sp.style.setProperty("background-clip", "text", "important");
+              sp.style.setProperty("color", "transparent", "important");
+              sp.style.setProperty("-webkit-text-fill-color", "transparent", "important");
+            });
+          }
+          if (hero && hero !== document.body && !hero.classList.contains("tsx-live-hero")) {
+            hero.classList.add("tsx-live-hero");
 
             // Inject clickable Merry Christmas 2026 pill cleanly in normal flow above H1
             if (h1 && !hero.querySelector('.tsx-hero-xmas-pill')) {
