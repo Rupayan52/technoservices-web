@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: Techno Services — Complete Vivid Christmas 2026 Makeover (Auto-Expiring)
- * Description: Full-site Ruby Crimson, Deep Pine Evergreen, Champagne Gold & Snow White Christmas edition across every page. Auto-disables after Dec 31, 2026 23:59:59 IST.
+ * Plugin Name: Techno Services — Polished Luxury Christmas 2026 Theme (Auto-Expiring)
+ * Description: Sitewide Crimson, Deep Pine, Champagne Gold & Snow White Christmas edition with zero UI collisions. Auto-disables after Dec 31, 2026 23:59:59 IST.
  */
 
 if (!defined('ABSPATH')) {
@@ -29,23 +29,14 @@ add_action('wp_head', function () {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" />
     <style id="ts-xmas-vivid-2026-css">
-      :root {
-        --tsx-crimson: #9E1324;
-        --tsx-crimson-bright: #C81D32;
-        --tsx-crimson-dark: #5C0915;
-        --tsx-pine: #0C3B2B;
-        --tsx-pine-bright: #145B42;
-        --tsx-gold: #E8BA4E;
-        --tsx-gold-light: #FFF0BE;
-        --tsx-navy: #0B2A6F;
-      }
+      body { overflow-x: clip; }
 
-      /* 1. Top Animated Gold-Ruby-Pine Hairline */
+      /* 1. Top Animated Gold-Ruby-Pine Foil Hairline */
       #tsx-top-foil {
         position: fixed;
         top: 0; left: 0; right: 0;
         height: 3.5px;
-        z-index: 99998;
+        z-index: 99999;
         pointer-events: none;
         background: linear-gradient(90deg, #9E1324 0%, #E8BA4E 25%, #FFF0BE 50%, #145B42 75%, #9E1324 100%);
         background-size: 200% 100%;
@@ -56,12 +47,14 @@ add_action('wp_head', function () {
         100% { background-position: -200% 0; }
       }
 
-      /* 2. Live Utility Bar -> Velvet Crimson & Deep Pine with Twinkling Micro Fairy Lights */
-      .tsx-live-topbar {
+      /* 2. Utility Bar -> Velvet Crimson & Pine + Twinkling Fairy Lights (Priority 9999) */
+      .tsx-live-topbar,
+      .ts-topbar.tsx-live-topbar,
+      .ts-utility-bar.tsx-live-topbar {
         position: relative !important;
-        background: linear-gradient(90deg, #5C0915 0%, #941324 38%, #0E3E2D 76%, #07261C 100%) !important;
-        border-bottom: 1.5px solid rgba(232, 186, 78, 0.72) !important;
-        box-shadow: 0 4px 18px rgba(92, 9, 21, 0.35) !important;
+        background: linear-gradient(90deg, #5A0814 0%, #981325 38%, #0E3E2D 76%, #07241A 100%) !important;
+        border-bottom: 1.5px solid rgba(232, 186, 78, 0.78) !important;
+        box-shadow: 0 4px 16px rgba(90, 8, 20, 0.32) !important;
         overflow: visible !important;
       }
       .tsx-live-topbar a, .tsx-live-topbar span {
@@ -69,67 +62,86 @@ add_action('wp_head', function () {
       }
       #tsx-fairy-lights {
         position: absolute;
-        left: 0; right: 0; bottom: -11px;
-        height: 14px;
+        left: 0; right: 0; bottom: -9px;
+        height: 12px;
         display: flex;
         justify-content: space-around;
         align-items: flex-start;
         pointer-events: none;
-        z-index: 90;
-        overflow: hidden;
+        z-index: 99990;
       }
       .tsx-light-bulb {
-        width: 7px;
-        height: 9px;
+        width: 6px;
+        height: 8px;
         border-radius: 50% 50% 55% 55%;
-        margin-top: 2px;
-        animation: tsxBulbGlow 1.9s ease-in-out infinite alternate;
+        margin-top: 1px;
+        animation: tsxBulbGlow 2.1s ease-in-out infinite alternate;
       }
-      .tsx-light-bulb.gold { background: #FFE27A; color: #F5C518; box-shadow: 0 0 10px #F5C518, 0 0 18px rgba(245,197,24,0.7); }
-      .tsx-light-bulb.red  { background: #FF5C72; color: #E11D48; box-shadow: 0 0 10px #E11D48, 0 0 18px rgba(225,29,72,0.7); animation-delay: 0.55s; }
-      .tsx-light-bulb.snow { background: #FFFFFF; color: #93C5FD; box-shadow: 0 0 10px #FFFFFF, 0 0 16px rgba(147,197,253,0.8); animation-delay: 1.1s; }
-      .tsx-light-bulb.pine { background: #4ADE80; color: #10B981; box-shadow: 0 0 10px #10B981, 0 0 16px rgba(16,185,129,0.7); animation-delay: 1.5s; }
+      .tsx-light-bulb.gold { background: #FFE27A; box-shadow: 0 0 8px #F5C518, 0 0 14px rgba(245,197,24,0.75); }
+      .tsx-light-bulb.red  { background: #FF6479; box-shadow: 0 0 8px #E11D48, 0 0 14px rgba(225,29,72,0.75); animation-delay: 0.55s; }
+      .tsx-light-bulb.snow { background: #FFFFFF; box-shadow: 0 0 8px #FFFFFF, 0 0 14px rgba(186,230,253,0.85); animation-delay: 1.1s; }
+      .tsx-light-bulb.pine { background: #4ADE80; box-shadow: 0 0 8px #10B981, 0 0 14px rgba(16,185,129,0.75); animation-delay: 1.5s; }
       @keyframes tsxBulbGlow {
-        0% { opacity: 0.45; transform: scale(0.92); }
+        0% { opacity: 0.48; transform: scale(0.9); }
         100% { opacity: 1; transform: scale(1.12); }
       }
-
-      /* 3. Live Main Header & Festive Ruby CTA */
-      .tsx-live-header {
-        background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 100%) !important;
-        border-bottom: 2px solid rgba(232, 186, 78, 0.55) !important;
-        box-shadow: 0 10px 30px rgba(92, 9, 21, 0.08) !important;
-      }
-      .tsx-live-header-cta {
-        background: linear-gradient(135deg, #B51628 0%, #8C0F1E 100%) !important;
-        color: #FFFFFF !important;
-        border: 1.5px solid rgba(255, 240, 190, 0.65) !important;
-        box-shadow: 0 6px 18px rgba(158, 19, 36, 0.34) !important;
-        position: relative !important;
-      }
-      .tsx-live-header-cta:hover {
-        background: linear-gradient(135deg, #C81D32 0%, #9E1324 100%) !important;
-        box-shadow: 0 10px 24px rgba(158, 19, 36, 0.48), 0 0 14px rgba(232, 186, 78, 0.45) !important;
-      }
-      .tsx-holly-tag {
+      .tsx-topbar-fx {
         display: inline-flex;
         align-items: center;
         gap: 5px;
         margin-left: 10px;
-        padding: 3px 9px;
+        padding: 2px 9px;
         border-radius: 999px;
-        background: linear-gradient(135deg, #9E1324, #C81D32);
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(232, 186, 78, 0.6);
         color: #FFF0BE !important;
-        font-size: 10px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        line-height: 1.4;
+        transition: background 0.18s ease, opacity 0.18s ease;
+      }
+      .tsx-topbar-fx:hover { background: rgba(232, 186, 78, 0.24); }
+
+      /* 3. Main Header, Clickable Wreath Holiday Pill & Ruby CTA */
+      .tsx-live-header {
+        background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%) !important;
+        border-bottom: 2px solid rgba(232, 186, 78, 0.58) !important;
+        box-shadow: 0 8px 26px rgba(90, 8, 20, 0.08) !important;
+      }
+      .tsx-holly-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: 12px;
+        padding: 4px 11px 4px 5px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #9E1324 0%, #740D1A 100%);
+        color: #FFF0BE !important;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 10.5px;
         font-weight: 800;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.09em;
         text-transform: uppercase;
-        border: 1px solid rgba(232, 186, 78, 0.7);
+        border: 1px solid rgba(232, 186, 78, 0.78);
+        box-shadow: 0 4px 12px rgba(158, 19, 36, 0.24);
+        cursor: pointer;
         vertical-align: middle;
         white-space: nowrap;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .tsx-holly-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(158, 19, 36, 0.36);
+      }
+      .tsx-holly-btn img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+        border-radius: 50%;
       }
 
-      /* 4. Live Hero Makeover (Homepage & Every Inner Page Above the Fold) */
+      /* 4. Full-Bleed Hero Makeover (Balanced Above-the-Fold Rhythm) */
       .tsx-live-hero {
         position: relative !important;
         overflow: hidden !important;
@@ -142,7 +154,7 @@ add_action('wp_head', function () {
         inset: 0;
         z-index: 0;
         background:
-          linear-gradient(104deg, rgba(64, 7, 18, 0.86) 0%, rgba(10, 38, 30, 0.76) 46%, rgba(8, 22, 52, 0.56) 76%, rgba(12, 22, 46, 0.45) 100%),
+          linear-gradient(104deg, rgba(64, 7, 18, 0.86) 0%, rgba(10, 38, 30, 0.76) 46%, rgba(8, 22, 52, 0.56) 76%, rgba(12, 22, 46, 0.44) 100%),
           url('<?php echo esc_url($base . 'gala-hero-2026.jpg'); ?>') right center / cover no-repeat;
         pointer-events: none;
       }
@@ -152,77 +164,66 @@ add_action('wp_head', function () {
         inset: 0;
         z-index: 0;
         background:
-          radial-gradient(circle at 18% 22%, rgba(232, 186, 78, 0.22), transparent 44%),
-          radial-gradient(circle at 82% 76%, rgba(200, 29, 50, 0.22), transparent 46%);
+          radial-gradient(circle at 18% 22%, rgba(232, 186, 78, 0.20), transparent 44%),
+          radial-gradient(circle at 82% 76%, rgba(200, 29, 50, 0.20), transparent 46%);
         pointer-events: none;
       }
-      .tsx-live-hero > * {
-        position: relative;
-        z-index: 2;
-      }
-      .tsx-live-hero h1 span,
-      .tsx-live-hero h1 em,
-      .tsx-live-hero h1 strong {
-        background: linear-gradient(115deg, #F6CF65 0%, #FFF3C4 48%, #E5A93B 100%) !important;
-        -webkit-background-clip: text !important;
-        background-clip: text !important;
-        color: transparent !important;
-        -webkit-text-fill-color: transparent !important;
-      }
+      .tsx-live-hero > * { position: relative; z-index: 2; }
       .tsx-hero-xmas-pill {
         display: inline-flex;
         align-items: center;
-        gap: 9px;
-        margin-bottom: 14px;
-        padding: 7px 15px;
+        gap: 8px;
+        margin: 0 0 10px 0;
+        padding: 5px 14px;
         border-radius: 999px;
         background: linear-gradient(90deg, rgba(158, 19, 36, 0.92), rgba(14, 75, 56, 0.92));
         border: 1.5px solid rgba(255, 240, 190, 0.75);
         color: #FFF7DF !important;
         font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-        font-size: 11.5px;
+        font-size: 10.5px;
         font-weight: 800;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(232, 186, 78, 0.28);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.30);
         cursor: pointer;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
       }
       .tsx-hero-xmas-pill:hover {
         transform: translateY(-1px);
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 240, 190, 0.48);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 18px rgba(255, 240, 190, 0.4);
       }
       .tsx-hero-cta-ruby {
         background: linear-gradient(135deg, #C81D32 0%, #8E1020 100%) !important;
         color: #FFFFFF !important;
         border: 1.5px solid rgba(255, 240, 190, 0.75) !important;
-        box-shadow: 0 10px 26px rgba(158, 19, 36, 0.46) !important;
+        box-shadow: 0 10px 24px rgba(158, 19, 36, 0.44) !important;
       }
-      .tsx-hero-cta-ruby:hover {
-        filter: brightness(1.08);
-        transform: translateY(-2px);
-      }
+      .tsx-hero-cta-ruby:hover { filter: brightness(1.08); transform: translateY(-2px); }
       .tsx-hero-cta-pine {
         background: linear-gradient(135deg, rgba(12, 59, 43, 0.92) 0%, rgba(18, 86, 62, 0.92) 100%) !important;
         color: #FFF7E6 !important;
         border: 1.5px solid rgba(232, 186, 78, 0.75) !important;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28) !important;
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.26) !important;
       }
       .tsx-hero-card-gold {
         border: 1.5px solid rgba(232, 186, 78, 0.68) !important;
-        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52), 0 0 32px rgba(232, 186, 78, 0.18), inset 0 2px 0 rgba(255, 240, 190, 0.55) !important;
-      }
-      .tsx-hero-snow-wave {
-        position: absolute;
-        left: 0; right: 0; bottom: -1px;
-        width: 100%;
-        height: 44px;
-        z-index: 1;
-        pointer-events: none;
-        opacity: 0.94;
+        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.50), 0 0 28px rgba(232, 186, 78, 0.16), inset 0 2px 0 rgba(255, 240, 190, 0.50) !important;
       }
 
-      /* 5. Sitewide Frosted Winter & Festive Card Polish */
+      /* 5. Harmonized Floating Corner Pills (Techno AI & Quick Enquiry) */
+      .tsx-corner-ai {
+        background: linear-gradient(135deg, rgba(10, 38, 30, 0.92), rgba(7, 24, 46, 0.94)) !important;
+        border: 1px solid rgba(232, 186, 78, 0.62) !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42) !important;
+      }
+      .tsx-corner-enquiry {
+        background: linear-gradient(135deg, #A31426 0%, #6F0C18 100%) !important;
+        border: 1.5px solid rgba(255, 240, 190, 0.72) !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 10px 26px rgba(158, 19, 36, 0.45) !important;
+      }
+
+      /* 6. Sitewide Festive Card Accents */
       .ts-s2s-card, .ts-exec-card, .ts-5r-pill, .ts-innov-callout {
         border-top: 4px solid #9E1324 !important;
         box-shadow: 0 12px 30px rgba(92, 9, 21, 0.08), inset 0 2px 0 rgba(255, 255, 255, 0.98) !important;
@@ -233,20 +234,16 @@ add_action('wp_head', function () {
       .ts-s2s-card:nth-child(3n), .ts-exec-card:nth-child(3n) {
         border-top-color: #D49E2A !important;
       }
-      .ts-s2s-card:hover, .ts-exec-card:hover {
-        box-shadow: 0 20px 42px rgba(158, 19, 36, 0.14), 0 0 0 1.5px rgba(232, 186, 78, 0.72) !important;
-      }
 
-      /* 6. Grand Festive Gala Section with Uncropped Garland Arch */
-      body { overflow-x: clip; }
+      /* 7. Full-Bleed Grand Gala Band with Uncropped Garland */
       .tsx-gala-band {
+        position: relative;
+        z-index: 42;
         width: 100vw !important;
         max-width: 100vw !important;
         margin-left: calc(50% - 50vw) !important;
         margin-right: calc(50% - 50vw) !important;
         box-sizing: border-box !important;
-        position: relative;
-        z-index: 42;
         background: #0D1422 url('<?php echo esc_url($base . 'gala-hero-2026.jpg'); ?>') right center / cover no-repeat;
         color: #FFFFFF;
         font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -257,8 +254,7 @@ add_action('wp_head', function () {
       .tsx-gala-scrim {
         position: absolute;
         inset: 0;
-        background:
-          linear-gradient(94deg, rgba(66, 8, 20, 0.90) 0%, rgba(12, 42, 34, 0.80) 45%, rgba(7, 22, 54, 0.34) 76%, rgba(7, 22, 54, 0.16) 100%);
+        background: linear-gradient(94deg, rgba(66, 8, 20, 0.90) 0%, rgba(12, 42, 34, 0.80) 45%, rgba(7, 22, 54, 0.34) 76%, rgba(7, 22, 54, 0.16) 100%);
         pointer-events: none;
       }
       .tsx-gala-garland {
@@ -286,7 +282,7 @@ add_action('wp_head', function () {
       .tsx-gala-box {
         padding: 36px 38px;
         border-radius: 20px;
-        background: linear-gradient(145deg, rgba(84, 10, 24, 0.72), rgba(10, 44, 34, 0.74));
+        background: linear-gradient(145deg, rgba(84, 10, 24, 0.74), rgba(10, 44, 34, 0.76));
         border: 1.5px solid rgba(232, 186, 78, 0.68);
         box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 190, 0.38);
         backdrop-filter: blur(14px);
@@ -310,7 +306,7 @@ add_action('wp_head', function () {
         filter: drop-shadow(0 4px 10px rgba(0,0,0,0.45));
       }
       .tsx-gala-title, .tsx-gala-band h2.tsx-gala-title, #tsx-modal h2.tsx-gala-title {
-        font-family: "Cormorant Garamond", Georgia, serif !important;
+        font-family: 'Cormorant Garamond', Georgia, serif !important;
         font-size: clamp(34px, 4.2vw, 54px) !important;
         font-weight: 700 !important;
         line-height: 1.08 !important;
@@ -361,11 +357,7 @@ add_action('wp_head', function () {
         text-transform: uppercase;
         color: rgba(255, 247, 232, 0.78);
       }
-      .tsx-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
+      .tsx-actions { display: flex; flex-wrap: wrap; gap: 12px; }
       .tsx-btn {
         display: inline-flex;
         align-items: center;
@@ -393,7 +385,7 @@ add_action('wp_head', function () {
       }
       .tsx-btn-crimson:hover { transform: translateY(-2px); filter: brightness(1.08); }
 
-      /* 7. Snowy Evergreen Footer Crown */
+      /* 8. Snowy Evergreen Footer Crown */
       .tsx-live-footer {
         position: relative !important;
         background: linear-gradient(180deg, #09261D 0%, #071A2F 55%, #1A0810 100%) !important;
@@ -407,71 +399,20 @@ add_action('wp_head', function () {
         pointer-events: none;
       }
 
-      /* 8. Full-Viewport Crisp Snowfall & Festive Bokeh Canvas */
+      /* 9. Atmospheric Snowfall Canvas (Starts Below White Header so Nav Stays Razor-Sharp) */
       #tsx-snow-canvas {
         position: fixed;
-        inset: 0;
+        top: 106px;
+        left: 0;
         width: 100%;
-        height: 100%;
+        height: calc(100vh - 106px);
         pointer-events: none;
-        z-index: 99935;
+        z-index: 99920;
       }
       body.tsx-fx-paused #tsx-snow-canvas { opacity: 0; transition: opacity 0.3s ease; }
       body.tsx-fx-paused .tsx-light-bulb { animation-play-state: paused !important; }
 
-      /* 9. Right-Edge Wreath Concierge Dock (Zero Collision with Bottom Bars) */
-      #tsx-dock {
-        position: fixed;
-        right: 18px;
-        top: 52%;
-        transform: translateY(-50%);
-        z-index: 99970;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 7px;
-      }
-      .tsx-wreath-btn {
-        width: 68px;
-        height: 68px;
-        padding: 4px;
-        border-radius: 50%;
-        border: 2px solid #E8BA4E;
-        background: radial-gradient(circle, #7D1020, #0C3B2B);
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(232, 186, 78, 0.35);
-        cursor: pointer;
-        transition: transform 0.22s ease;
-      }
-      .tsx-wreath-btn:hover { transform: scale(1.08); }
-      .tsx-wreath-btn img { display: block; width: 100%; height: 100%; object-fit: contain; }
-      .tsx-dock-pill {
-        padding: 4px 10px;
-        border-radius: 999px;
-        background: linear-gradient(135deg, #9E1324, #6E0C18);
-        border: 1px solid #E8BA4E;
-        color: #FFF0BE;
-        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-        font-size: 9.5px;
-        font-weight: 800;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        cursor: pointer;
-      }
-      .tsx-fx-btn {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        border: 1px solid rgba(232, 186, 78, 0.65);
-        background: rgba(12, 59, 43, 0.92);
-        color: #FFF0BE;
-        font-size: 14px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      /* 10. 2-Column Festive Greeting Modal */
+      /* 10. 2-Column Executive Greeting Modal */
       #tsx-modal {
         position: fixed;
         inset: 0;
@@ -499,17 +440,9 @@ add_action('wp_head', function () {
         color: #FFFFFF;
         font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       }
-      .tsx-modal-media {
-        background: #0A0E17;
-        border-right: 1px solid rgba(232, 186, 78, 0.45);
-      }
+      .tsx-modal-media { background: #0A0E17; border-right: 1px solid rgba(232, 186, 78, 0.45); }
       .tsx-modal-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-      .tsx-modal-body {
-        padding: 36px 32px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
+      .tsx-modal-body { padding: 36px 32px; display: flex; flex-direction: column; justify-content: center; }
       .tsx-modal-close {
         position: absolute;
         top: 12px; right: 12px;
@@ -530,8 +463,9 @@ add_action('wp_head', function () {
         .tsx-gala-inner, .tsx-modal-shell { grid-template-columns: 1fr; }
         .tsx-gala-inner { padding: 92px 18px 54px; }
         .tsx-gala-box { padding: 24px 20px; }
-        .tsx-holly-tag { display: none; }
-        .tsx-wreath-btn { width: 54px; height: 54px; }
+        .tsx-holly-btn span { display: none; }
+        .tsx-holly-btn { padding: 3px; margin-left: 8px; }
+        #tsx-snow-canvas { top: 68px; height: calc(100vh - 68px); }
       }
       @media (prefers-reduced-motion: reduce) {
         #tsx-snow-canvas, #tsx-top-foil, .tsx-light-bulb { animation: none !important; }
@@ -539,7 +473,7 @@ add_action('wp_head', function () {
       }
     </style>
     <?php
-}, 99);
+}, 9999);
 
 add_action('wp_footer', function () {
     if (is_admin() || !ts_is_christmas_2026_active()) {
@@ -585,16 +519,7 @@ add_action('wp_footer', function () {
       </section>
     </template>
 
-    <!-- Right-Edge Wreath Dock -->
-    <div id="tsx-dock">
-      <button type="button" class="tsx-wreath-btn" id="tsxDockWreath" aria-label="Open Official 2026 Christmas Card">
-        <img src="<?php echo esc_url($wreath); ?>" alt="Christmas 2026 Greeting" />
-      </button>
-      <button type="button" class="tsx-dock-pill" id="tsxDockPill">Merry Xmas</button>
-      <button type="button" class="tsx-fx-btn" id="tsxFxToggle" title="Toggle snow & lights" aria-label="Toggle snow and lights">&#10052;</button>
-    </div>
-
-    <!-- 2-Column Festive Modal -->
+    <!-- 2-Column Festive Greeting Modal -->
     <div id="tsx-modal" role="dialog" aria-modal="true" aria-label="Merry Christmas from Techno Services">
       <div class="tsx-modal-shell">
         <button type="button" class="tsx-modal-close" id="tsxModalClose" aria-label="Close">&times;</button>
@@ -628,112 +553,146 @@ add_action('wp_footer', function () {
         var NY = Date.parse('2027-01-01T00:00:00+05:30');
         if (Date.now() > CUTOFF) return;
 
+        var WREATH_URL = '<?php echo esc_url($wreath); ?>';
         var modal = document.getElementById('tsx-modal');
+        var paused = localStorage.getItem('tsx_2026_paused') === '1';
+
         function openModal() { if (modal) modal.classList.add('open'); }
         function closeModal() { if (modal) modal.classList.remove('open'); }
+        function syncFx() {
+          document.body.classList.toggle('tsx-fx-paused', paused);
+          var b = document.getElementById('tsxTopFxBtn');
+          if (b) {
+            b.style.opacity = paused ? '0.55' : '1';
+            b.textContent = paused ? '❄ Snow Off' : '❄ Snow On';
+          }
+        }
 
-        // 1. Dynamically discover & theme the ACTUAL live topbar, header, hero, CTAs, and footer
         function applyLiveChristmasTheme() {
-          // A. Top Utility Bar (contains Est. 2007 or 98316)
+          // A. Top Utility Bar (pick the deepest full-width bar containing Est. 2007 / 98316)
           var topbar = null;
           document.querySelectorAll('div, section, nav, header').forEach(function (el) {
-            if (topbar) return;
             var r = el.getBoundingClientRect();
-            if (r.top >= -2 && r.top <= 16 && r.height >= 24 && r.height <= 64 && r.width > window.innerWidth * 0.85) {
-              var txt = (el.textContent || '');
-              if (txt.indexOf('Est. 2007') !== -1 || txt.indexOf('98316') !== -1) topbar = el;
+            if (r.top >= -4 && r.top <= 18 && r.height >= 24 && r.height <= 68 && r.width > window.innerWidth * 0.85) {
+              var txt = el.textContent || '';
+              if (txt.indexOf('Est. 2007') !== -1 || txt.indexOf('98316') !== -1) {
+                topbar = el;
+              }
             }
           });
           if (topbar && !topbar.classList.contains('tsx-live-topbar')) {
             topbar.classList.add('tsx-live-topbar');
+            topbar.style.setProperty('background', 'linear-gradient(90deg, #5A0814 0%, #981325 38%, #0E3E2D 76%, #07241A 100%)', 'important');
+            topbar.style.setProperty('border-bottom', '1.5px solid rgba(232, 186, 78, 0.78)', 'important');
+            topbar.style.setProperty('overflow', 'visible', 'important');
+
+            // Twinkling micro fairy lights along utility bar bottom edge
             var lights = document.createElement('div');
             lights.id = 'tsx-fairy-lights';
             lights.setAttribute('aria-hidden', 'true');
             var palette = ['gold', 'red', 'snow', 'pine'];
-            var bulbs = window.innerWidth < 768 ? 16 : 34;
-            for (var b = 0; b < bulbs; b++) {
+            var count = window.innerWidth < 768 ? 16 : 36;
+            for (var i = 0; i < count; i++) {
               var sp = document.createElement('span');
-              sp.className = 'tsx-light-bulb ' + palette[b % palette.length];
+              sp.className = 'tsx-light-bulb ' + palette[i % palette.length];
               lights.appendChild(sp);
             }
             topbar.appendChild(lights);
-          }
 
-          // B. Sticky Main Header + Get a Quote CTA + Festive Brand Tag
-          var header = null;
-          var hCandidates = document.querySelectorAll("header, nav, div");
-          for (var hi = 0; hi < hCandidates.length; hi++) {
-            var hel = hCandidates[hi];
-            if (hel === topbar || hel.contains(topbar)) continue;
-            var hr = hel.getBoundingClientRect();
-            if (hr.top >= -5 && hr.top <= 115 && hr.height >= 48 && hr.height <= 115 && hr.width > window.innerWidth * 0.85) {
-              var htxt = hel.textContent || "";
-              if (htxt.indexOf("Solutions") !== -1 && htxt.indexOf("Partner Brands") !== -1) {
-                header = hel;
-              }
+            // Clean Snow On/Off toggle right beside LinkedIn link
+            var linkedinLink = Array.prototype.find.call(topbar.querySelectorAll('a'), function (a) {
+              return /linkedin/i.test(a.textContent || '');
+            });
+            if (linkedinLink && linkedinLink.parentNode && !document.getElementById('tsxTopFxBtn')) {
+              var fxBtn = document.createElement('button');
+              fxBtn.type = 'button';
+              fxBtn.id = 'tsxTopFxBtn';
+              fxBtn.className = 'tsx-topbar-fx';
+              fxBtn.addEventListener('click', function () {
+                paused = !paused;
+                localStorage.setItem('tsx_2026_paused', paused ? '1' : '0');
+                syncFx();
+              });
+              linkedinLink.parentNode.appendChild(fxBtn);
+              syncFx();
             }
           }
+
+          // B. Sticky Main Header + Clickable Wreath Holiday Pill + Ruby CTA
+          var header = null;
+          document.querySelectorAll('header, nav, div').forEach(function (el) {
+            if (el === topbar || (topbar && el.contains(topbar))) return;
+            var r = el.getBoundingClientRect();
+            if (r.top >= -5 && r.top <= 115 && r.height >= 48 && r.height <= 115 && r.width > window.innerWidth * 0.85) {
+              var txt = el.textContent || '';
+              if (txt.indexOf('Solutions') !== -1 && txt.indexOf('Partner Brands') !== -1) {
+                header = el;
+              }
+            }
+          });
           if (header) {
-            header.classList.add("tsx-live-header");
-            header.querySelectorAll("a, button").forEach(function (btn) {
-              if (/get a quote/i.test(btn.textContent || "")) {
-                btn.classList.add("tsx-live-header-cta");
-                btn.style.setProperty("background", "linear-gradient(135deg, #B51628 0%, #8C0F1E 100%)", "important");
-                btn.style.setProperty("color", "#FFFFFF", "important");
-                btn.style.setProperty("border", "1.5px solid rgba(255, 240, 190, 0.72)", "important");
+            header.classList.add('tsx-live-header');
+            header.querySelectorAll('a, button').forEach(function (btn) {
+              if (/get a quote/i.test(btn.textContent || '')) {
+                btn.style.setProperty('background', 'linear-gradient(135deg, #B51628 0%, #8C0F1E 100%)', 'important');
+                btn.style.setProperty('color', '#FFFFFF', 'important');
+                btn.style.setProperty('border', '1.5px solid rgba(255, 240, 190, 0.72)', 'important');
               }
             });
-            if (!header.querySelector(".tsx-holly-tag")) {
-              var brandLink = header.querySelector("a");
-              if (brandLink) {
-                var tag = document.createElement("span");
-                tag.className = "tsx-holly-tag";
-                tag.textContent = "★ Holiday 2026";
-                brandLink.appendChild(tag);
+            if (!header.querySelector('.tsx-holly-btn')) {
+              var brandLink = header.querySelector('a');
+              if (brandLink && brandLink.parentNode) {
+                var hBtn = document.createElement('button');
+                hBtn.type = 'button';
+                hBtn.className = 'tsx-holly-btn';
+                hBtn.setAttribute('aria-label', 'Open Official 2026 Christmas Card');
+                hBtn.innerHTML = '<img src="' + WREATH_URL + '" alt="" /><span>Holiday 2026</span>';
+                hBtn.addEventListener('click', openModal);
+                brandLink.parentNode.insertBefore(hBtn, brandLink.nextSibling);
               }
             }
           }
 
-          // C. Hero Section (First H1 container on homepage AND every inner page)
-          var h1 = document.querySelector("h1");
+          // C. Full-Bleed Hero + Tighter Above-the-Fold Rhythm + Champagne Gold Headline
+          var h1 = document.querySelector('h1');
           var hero = null;
           var cur = h1 ? h1.parentElement : null;
           while (cur && cur !== document.body && cur !== document.documentElement) {
-            var tag = cur.tagName;
             var cr = cur.getBoundingClientRect();
-            if (tag !== "MAIN" && cur.id !== "page" && cur.id !== "content" && cr.height > 260 && cr.height < 1300) {
+            if (cur.tagName !== 'MAIN' && cur.id !== 'page' && cur.id !== 'content' && cr.height > 260 && cr.height < 1300) {
               hero = cur;
               if (cr.width >= window.innerWidth * 0.96) break;
             }
             cur = cur.parentElement;
           }
           if (h1) {
-            h1.querySelectorAll("span, em, strong, b, mark").forEach(function (sp) {
-              sp.style.setProperty("background", "linear-gradient(115deg, #F6CF65 0%, #FFF3C4 48%, #E5A93B 100%)", "important");
-              sp.style.setProperty("-webkit-background-clip", "text", "important");
-              sp.style.setProperty("background-clip", "text", "important");
-              sp.style.setProperty("color", "transparent", "important");
-              sp.style.setProperty("-webkit-text-fill-color", "transparent", "important");
+            h1.querySelectorAll('span, em, strong, b, mark').forEach(function (sp) {
+              sp.style.setProperty('background', 'linear-gradient(115deg, #F6CF65 0%, #FFF3C4 48%, #E5A93B 100%)', 'important');
+              sp.style.setProperty('-webkit-background-clip', 'text', 'important');
+              sp.style.setProperty('background-clip', 'text', 'important');
+              sp.style.setProperty('color', 'transparent', 'important');
+              sp.style.setProperty('-webkit-text-fill-color', 'transparent', 'important');
             });
           }
-          if (hero && hero !== document.body && !hero.classList.contains("tsx-live-hero")) {
-            hero.classList.add("tsx-live-hero");
+          if (hero && hero !== document.body && !hero.classList.contains('tsx-live-hero')) {
+            hero.classList.add('tsx-live-hero');
+            // Gently trim excessive top padding so trust bar stays cleanly in view
+            var padTop = parseFloat(getComputedStyle(hero).paddingTop) || 0;
+            if (padTop > 56) {
+              hero.style.setProperty('padding-top', Math.max(36, Math.round(padTop * 0.58)) + 'px', 'important');
+            }
 
-            // Inject clickable Merry Christmas 2026 pill cleanly in normal flow above H1
             if (h1 && !hero.querySelector('.tsx-hero-xmas-pill')) {
               var pill = document.createElement('button');
               pill.type = 'button';
               pill.className = 'tsx-hero-xmas-pill';
               pill.innerHTML = '<span>&#10024; Merry Christmas 2026 &middot; Season&rsquo;s Greetings</span><span>&rarr;</span>';
               pill.addEventListener('click', openModal);
-              var targetParent = h1.parentNode;
-              if (targetParent) targetParent.insertBefore(pill, targetParent.firstChild);
+              if (h1.parentNode) h1.parentNode.insertBefore(pill, h1.parentNode.firstChild);
             }
 
-            // Style Hero CTAs (Ruby Crimson primary + Pine Gold secondary)
-            var heroBtns = hero.querySelectorAll('a[href], button:not(.tsx-hero-xmas-pill)');
             var ctaIdx = 0;
-            heroBtns.forEach(function (el) {
+            hero.querySelectorAll('a[href], button:not(.tsx-hero-xmas-pill)').forEach(function (el) {
               var t = (el.textContent || '').trim();
               if (/find your right|get a free quote|request|consult|contact|explore/i.test(t)) {
                 el.classList.add(ctaIdx === 0 ? 'tsx-hero-cta-ruby' : 'tsx-hero-cta-pine');
@@ -741,7 +700,6 @@ add_action('wp_footer', function () {
               }
             });
 
-            // Highlight right-hand hardware showcase card if present
             hero.querySelectorAll('div').forEach(function (d) {
               var txt = d.textContent || '';
               var r = d.getBoundingClientRect();
@@ -749,11 +707,22 @@ add_action('wp_footer', function () {
                 d.classList.add('tsx-hero-card-gold');
               }
             });
-
-            // Clean gold border kept without washing out trust bar
           }
 
-          // D. Mount Grand Gala Band (below hero on homepage, above footer on inner pages)
+          // D. Harmonize Bottom-Left Techno AI & Bottom-Right Quick Enquiry Pills
+          document.querySelectorAll('button, a, div').forEach(function (el) {
+            var style = getComputedStyle(el);
+            if (style.position !== 'fixed') return;
+            var txt = (el.textContent || '').trim();
+            if (txt.length > 48) return;
+            if (/techno ai/i.test(txt) && /guide/i.test(txt)) {
+              el.classList.add('tsx-corner-ai');
+            } else if (/quick enquiry/i.test(txt)) {
+              el.classList.add('tsx-corner-enquiry');
+            }
+          });
+
+          // E. Mount Full-Bleed Grand Gala Band + Snowy Pine Footer
           var galaTpl = document.getElementById('tsx-gala-tpl');
           var isHome = <?php echo $is_home ? 'true' : 'false'; ?>;
           var footer = document.querySelector('footer, #colophon, .site-footer, .ts-footer');
@@ -767,7 +736,6 @@ add_action('wp_footer', function () {
             if (gBtn) gBtn.addEventListener('click', openModal);
           }
 
-          // E. Snowy Pine Horizon Crown on Footer
           if (footer && !footer.classList.contains('tsx-live-footer')) {
             footer.classList.add('tsx-live-footer');
             var sky = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -775,7 +743,6 @@ add_action('wp_footer', function () {
             sky.setAttribute('viewBox', '0 0 1440 68');
             sky.setAttribute('preserveAspectRatio', 'none');
             sky.innerHTML =
-              '<rect width="1440" height="68" fill="transparent"/>' +
               '<path d="M0,48 Q300,18 680,44 T1440,38 L1440,68 L0,68 Z" fill="#0C3B2B" opacity="0.55"/>' +
               '<g fill="#09261D">' +
                 '<polygon points="90,8 66,66 114,66"/><polygon points="132,20 112,68 152,68"/>' +
@@ -793,11 +760,7 @@ add_action('wp_footer', function () {
         }
         window.addEventListener('load', applyLiveChristmasTheme);
 
-        // 2. Modal & Countdown
-        ['tsxDockWreath', 'tsxDockPill'].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.addEventListener('click', openModal);
-        });
+        // Modal & Countdown
         var closeBtn = document.getElementById('tsxModalClose');
         if (closeBtn) closeBtn.addEventListener('click', closeModal);
         if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
@@ -820,47 +783,38 @@ add_action('wp_footer', function () {
         }
         tickCd();
         setInterval(tickCd, 1000);
-
-        // 3. Snow FX Toggle + Rich Multi-Layer Snow & Gold Bokeh Canvas
-        var fxBtn = document.getElementById('tsxFxToggle');
-        var paused = localStorage.getItem('tsx_2026_paused') === '1';
-        function syncFx() {
-          document.body.classList.toggle('tsx-fx-paused', paused);
-          if (fxBtn) fxBtn.style.opacity = paused ? '0.45' : '1';
-        }
         syncFx();
-        if (fxBtn) {
-          fxBtn.addEventListener('click', function () {
-            paused = !paused;
-            localStorage.setItem('tsx_2026_paused', paused ? '1' : '0');
-            syncFx();
-          });
-        }
 
+        // Refined Atmospheric Snowfall Canvas (Softer Opacity, Below Header)
         var canvas = document.getElementById('tsx-snow-canvas');
         if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           var ctx = canvas.getContext('2d');
           var W = 0, H = 0, raf = 0, wind = 0, windTarget = 0;
-          function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+          function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = Math.max(200, window.innerHeight - 106);
+          }
           resize();
           window.addEventListener('resize', resize, { passive: true });
-          window.addEventListener('mousemove', function (e) { windTarget = ((e.clientX / Math.max(1, W)) - 0.5) * 1.1; }, { passive: true });
+          window.addEventListener('mousemove', function (e) {
+            windTarget = ((e.clientX / Math.max(1, W)) - 0.5) * 0.85;
+          }, { passive: true });
 
-          var count = W < 768 ? 42 : 82;
+          var total = W < 768 ? 26 : 52;
           var parts = [];
-          for (var i = 0; i < count; i++) {
-            var t = i % 4; // 0 = bright crystal, 1-2 = crisp snow, 3 = warm gold bokeh
+          for (var i = 0; i < total; i++) {
+            var t = i % 4;
             parts.push({
               x: Math.random() * W,
               y: Math.random() * H,
-              r: t === 0 ? (3.5 + Math.random() * 3.0) : t === 3 ? (2.8 + Math.random() * 4.2) : (1.8 + Math.random() * 2.4),
-              vy: 0.45 + Math.random() * 0.95,
-              vx: (Math.random() - 0.5) * 0.4,
+              r: t === 0 ? (2.6 + Math.random() * 2.0) : t === 3 ? (2.2 + Math.random() * 3.0) : (1.2 + Math.random() * 1.7),
+              vy: 0.35 + Math.random() * 0.72,
+              vx: (Math.random() - 0.5) * 0.3,
               a: Math.random() * Math.PI * 2,
-              spin: (Math.random() - 0.5) * 0.02,
+              spin: (Math.random() - 0.5) * 0.015,
               phase: Math.random() * Math.PI * 2,
               t: t,
-              alpha: t === 3 ? (0.28 + Math.random() * 0.34) : (0.58 + Math.random() * 0.38)
+              alpha: t === 3 ? (0.16 + Math.random() * 0.22) : (0.28 + Math.random() * 0.30)
             });
           }
 
@@ -869,7 +823,7 @@ add_action('wp_footer', function () {
             ctx.translate(x, y);
             ctx.rotate(a);
             ctx.strokeStyle = 'rgba(255,255,255,' + al.toFixed(3) + ')';
-            ctx.lineWidth = 1.25;
+            ctx.lineWidth = 1;
             ctx.beginPath();
             for (var k = 0; k < 3; k++) {
               var ang = (k * Math.PI) / 3;
@@ -883,13 +837,13 @@ add_action('wp_footer', function () {
           function loop() {
             if (!paused) {
               ctx.clearRect(0, 0, W, H);
-              wind += (windTarget - wind) * 0.035;
+              wind += (windTarget - wind) * 0.03;
               for (var j = 0; j < parts.length; j++) {
                 var p = parts[j];
-                p.phase += 0.018;
+                p.phase += 0.016;
                 p.a += p.spin;
                 p.y += p.vy;
-                p.x += p.vx + wind * (p.t === 0 ? 1.1 : 0.55) + Math.sin(p.phase) * 0.35;
+                p.x += p.vx + wind * (p.t === 0 ? 0.9 : 0.45) + Math.sin(p.phase) * 0.28;
                 if (p.y > H + 12) { p.y = -12; p.x = Math.random() * W; }
                 if (p.x > W + 12) p.x = -12;
                 if (p.x < -12) p.x = W + 12;
@@ -897,12 +851,12 @@ add_action('wp_footer', function () {
                 if (p.t === 0) {
                   drawCrystal(p.x, p.y, p.r, p.a, p.alpha);
                 } else if (p.t === 3) {
-                  var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.2);
+                  var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.1);
                   g.addColorStop(0, 'rgba(255, 240, 190, ' + p.alpha.toFixed(3) + ')');
                   g.addColorStop(1, 'rgba(232, 186, 78, 0)');
                   ctx.fillStyle = g;
                   ctx.beginPath();
-                  ctx.arc(p.x, p.y, p.r * 2.2, 0, Math.PI * 2);
+                  ctx.arc(p.x, p.y, p.r * 2.1, 0, Math.PI * 2);
                   ctx.fill();
                 } else {
                   ctx.fillStyle = 'rgba(255, 255, 255, ' + p.alpha.toFixed(3) + ')';
@@ -924,4 +878,4 @@ add_action('wp_footer', function () {
       })();
     </script>
     <?php
-}, 99);
+}, 9999);
