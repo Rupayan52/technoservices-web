@@ -238,7 +238,13 @@ add_action('wp_head', function () {
       }
 
       /* 6. Grand Festive Gala Section with Uncropped Garland Arch */
+      body { overflow-x: clip; }
       .tsx-gala-band {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        margin-left: calc(50% - 50vw) !important;
+        margin-right: calc(50% - 50vw) !important;
+        box-sizing: border-box !important;
         position: relative;
         z-index: 42;
         background: #0D1422 url('<?php echo esc_url($base . 'gala-hero-2026.jpg'); ?>') right center / cover no-repeat;
@@ -303,17 +309,20 @@ add_action('wp_head', function () {
         object-fit: contain;
         filter: drop-shadow(0 4px 10px rgba(0,0,0,0.45));
       }
-      .tsx-gala-title {
-        font-family: 'Cormorant Garamond', Georgia, serif;
-        font-size: clamp(34px, 4.2vw, 54px);
-        font-weight: 700;
-        line-height: 1.08;
-        margin: 0 0 14px;
-        color: #FFFFFF;
+      .tsx-gala-title, .tsx-gala-band h2.tsx-gala-title, #tsx-modal h2.tsx-gala-title {
+        font-family: "Cormorant Garamond", Georgia, serif !important;
+        font-size: clamp(34px, 4.2vw, 54px) !important;
+        font-weight: 700 !important;
+        line-height: 1.08 !important;
+        margin: 0 0 14px !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45) !important;
       }
-      .tsx-gala-title em {
-        font-style: italic;
-        color: #FFE28A;
+      .tsx-gala-title em, .tsx-gala-band h2.tsx-gala-title em, #tsx-modal h2.tsx-gala-title em {
+        font-style: italic !important;
+        color: #FFE28A !important;
+        -webkit-text-fill-color: #FFE28A !important;
       }
       .tsx-gala-copy {
         font-size: 15px;
@@ -413,13 +422,13 @@ add_action('wp_head', function () {
       /* 9. Right-Edge Wreath Concierge Dock (Zero Collision with Bottom Bars) */
       #tsx-dock {
         position: fixed;
-        right: 12px;
+        right: 18px;
         top: 52%;
         transform: translateY(-50%);
         z-index: 99970;
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-end;
         gap: 7px;
       }
       .tsx-wreath-btn {
@@ -716,15 +725,7 @@ add_action('wp_footer', function () {
               }
             });
 
-            // Crisp Snowdrift Wave along Hero Bottom Edge (behind content)
-            var wave = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-            wave.setAttribute('class', 'tsx-hero-snow-wave');
-            wave.setAttribute('viewBox', '0 0 1440 44');
-            wave.setAttribute('preserveAspectRatio', 'none');
-            wave.innerHTML =
-              '<path d="M0,26 Q240,4 520,24 T1060,18 T1440,26 L1440,44 L0,44 Z" fill="rgba(255,255,255,0.22)"/>' +
-              '<path d="M0,34 Q360,16 740,32 T1440,28 L1440,44 L0,44 Z" fill="#FFFFFF"/>';
-            hero.appendChild(wave);
+            // Clean gold border kept without washing out trust bar
           }
 
           // D. Mount Grand Gala Band (below hero on homepage, above footer on inner pages)
