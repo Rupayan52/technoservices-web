@@ -74,27 +74,7 @@ add_action('wp_head', function () {
         0% { background-position: 200% 0; }
         100% { background-position: -200% 0; }
       }
-      #tsg-garland-wrap {
-        position: absolute;
-        top: var(--tsg-header-h, 112px);
-        left: 0;
-        right: 0;
-        z-index: 28;
-        pointer-events: none;
-        overflow: hidden;
-      }
-      .tsg-garland-img {
-        display: block;
-        width: 102%;
-        max-width: none;
-        margin-left: -1%;
-        margin-top: -12px;
-        max-height: 98px;
-        object-fit: cover;
-        object-position: top center;
-        filter: drop-shadow(0 12px 18px rgba(5, 18, 46, 0.38));
-        opacity: 0.97;
-      }
+      .tsg-gala-garland { position:absolute; top:-6px; left:50%; transform:translateX(-50%); width:min(100%, 1440px); height:auto; z-index:4; pointer-events:none; filter:drop-shadow(0 12px 20px rgba(3,10,28,0.52)); }
 
       /* 3. Full-Viewport 3-Layer Snowfall & Warm Bokeh Canvas */
       #tsg-snow-canvas {
@@ -141,7 +121,7 @@ add_action('wp_head', function () {
         width: 100%;
         max-width: 1220px;
         margin: 0 auto;
-        padding: 78px 24px 72px;
+        padding: 150px 24px 76px;
         display: grid;
         grid-template-columns: minmax(0, 620px) 1fr;
         gap: 32px;
@@ -430,7 +410,7 @@ add_action('wp_head', function () {
       .tsg-modal-close:hover { background: #E4B95B; color: #05122E; }
 
       @media (max-width: 920px) {
-        .tsg-garland-img { max-height: 60px; margin-top: -8px; }
+        .tsg-gala-garland { width:115%; top:-4px; }
         .tsg-gala-inner, .tsg-modal-shell { grid-template-columns: 1fr; }
         .tsg-gala-glass { padding: 26px 22px; }
         .tsg-gala-section { background-position: center center; }
@@ -459,11 +439,6 @@ add_action('wp_footer', function () {
     ?>
     <!-- Top Animated Champagne-Gold Hairline -->
     <div id="tsg-top-foil" aria-hidden="true"></div>
-
-    <!-- Photorealistic Frosted Garland Arch (Anchored Below Header) -->
-    <div id="tsg-garland-wrap" aria-hidden="true">
-      <img class="tsg-garland-img" src="<?php echo esc_url($garland); ?>" alt="" decoding="async" />
-    </div>
 
     <!-- 3-Layer Depth-of-Field Bokeh & Crystal Snowfall Canvas -->
     <canvas id="tsg-snow-canvas" aria-hidden="true"></canvas>
