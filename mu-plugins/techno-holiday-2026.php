@@ -210,6 +210,35 @@ add_action('wp_head', function () {
         box-shadow: 0 24px 56px rgba(0, 0, 0, 0.50), 0 0 28px rgba(232, 186, 78, 0.16), inset 0 2px 0 rgba(255, 240, 190, 0.50) !important;
       }
 
+      
+      @media (max-width: 767px) {
+        html, body, #page, #content, .site, .site-main {
+          max-width: 100vw !important;
+          overflow-x: hidden !important;
+        }
+        .tsx-live-hero {
+          margin-top: 0 !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          padding-bottom: 112px !important;
+        }
+        .tsx-live-hero > *,
+        .tsx-live-hero .tsx-hero-card-gold,
+        .tsx-gala-wrap,
+        .tsx-gala-card {
+          max-width: 100% !important;
+          min-width: 0 !important;
+          width: 100% !important;
+          box-sizing: border-box !important;
+          transform: none !important;
+        }
+        .tsx-live-hero [class*="grid"],
+        .tsx-live-hero [class*="flex"] {
+          flex-wrap: wrap !important;
+          grid-template-columns: 1fr !important;
+        }
+      }
+
       /* 5. Harmonized Floating Corner Pills (Techno AI & Quick Enquiry) */
       .tsx-corner-ai {
         background: linear-gradient(135deg, rgba(10, 38, 30, 0.92), rgba(7, 24, 46, 0.94)) !important;
@@ -751,9 +780,10 @@ add_action('wp_footer', function () {
               if (ai) {
                 var r = ai.fixed.getBoundingClientRect();
                 var btm = Math.max(12, Math.round(window.innerHeight - r.bottom));
-                if (window.innerWidth < 560) {
-                  enq.fixed.style.setProperty("left", Math.max(12, Math.round(r.left)) + "px", "important");
-                  enq.fixed.style.setProperty("bottom", Math.round(btm + r.height + 8) + "px", "important");
+                if (window.innerWidth < 640) {
+                  enq.fixed.style.setProperty("left", "auto", "important");
+                  enq.fixed.style.setProperty("right", "12px", "important");
+                  enq.fixed.style.setProperty("bottom", btm + "px", "important");
                 } else {
                   enq.fixed.style.setProperty("left", Math.round(r.right + 10) + "px", "important");
                   enq.fixed.style.setProperty("bottom", btm + "px", "important");
