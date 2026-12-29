@@ -84,7 +84,7 @@ add_action('wp_footer', function () {
     ?>
     <script id="ts-logo-marquee-js">
     document.addEventListener('DOMContentLoaded', function(){
-        var HAS_LOGO = new Set(["grundfos", "aqua-machineries", "sam-turbo", "bharat-bijlee", "tata-steel", "ntpc", "iocl", "itc", "infosys", "wipro", "larsen-toubro", "oil-india", "jindal", "dalmia-cement", "shapoorji-pallonji", "taj-bengal", "the-westin", "novotel", "hyatt-regency", "ambuja-realty", "ps-group", "primarc"]);
+        var HAS_LOGO = new Set(["grundfos","aqua-machineries","sam-turbo","bharat-bijlee","tata-steel","ntpc","iocl","itc","infosys","wipro","larsen-toubro","oil-india","jindal","dalmia-cement","shapoorji-pallonji","taj-bengal","the-westin","novotel","hyatt-regency","ambuja-realty","ps-group","primarc","ion-exchange","premium-transmission","weg-marathon"]);
         var BASE = '<?php echo esc_js($b); ?>';
         var U = '<?php echo esc_js($u); ?>';
 
@@ -135,14 +135,14 @@ add_action('wp_footer', function () {
 
         function oemCard(o){
             var inner = HAS_LOGO.has(o.slug)
-                ? '<img src="' + U + '/' + o.slug + '.png?v=2" alt="' + o.name + '" title="' + o.name + '" loading="eager">'
+                ? '<img src="' + U + '/' + o.slug + '.png?v=3" alt="' + o.name + '" title="' + o.name + '" loading="eager">'
                 : '<span class="tslm-oem-dot"></span><span class="tslm-oem-fallback">' + o.name + '</span>';
             return '<a class="tslm-oem-card" href="' + o.url + '" aria-label="' + o.name + '">' + inner + '</a>';
         }
 
         function cliCard(c){
             var inner = HAS_LOGO.has(c.slug)
-                ? '<img src="' + U + '/' + c.slug + '.png?v=2" alt="' + c.name + '" title="' + c.name + '" loading="eager">'
+                ? '<img src="' + U + '/' + c.slug + '.png?v=3" alt="' + c.name + '" title="' + c.name + '" loading="eager">'
                 : '<span class="tslm-cli-fallback">' + c.name + '</span>';
             return '<div class="tslm-cli-card" title="' + c.name + '">' + inner + '</div>';
         }
