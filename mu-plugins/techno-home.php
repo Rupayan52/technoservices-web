@@ -277,48 +277,6 @@ add_filter('the_content', function ($content) {
             </div>
         </section>
 
-        <!-- 3. CASE-SPECIFIC ENGINEERING CONSULTATION DESK -->
-        <section class="tsh-sec" id="tsh-finder">
-            <div class="tsh-container">
-                <div class="tsh-kicker">Case-Specific Engineering Desk</div>
-                <h2 class="tsh-h2">Engineered by People — Never Auto-Selected Online</h2>
-                <p class="tsh-lead">Every industrial plant, commercial building, and rural water scheme has distinct fluid chemistry, head loss, and duty cycles. We review every enquiry individually rather than letting generic website tools guess equipment sizing.</p>
-
-                <div class="tsh-finder">
-                    <div style="display:grid;gap:14px;">
-                        <div style="background:#FFFDF9;border:1px solid #DDD5C9;border-left:4px solid #2E5775;border-radius:14px;padding:16px 18px;">
-                            <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#2E5775;margin-bottom:4px;">Step 01 • Share Site Parameters</div>
-                            <div style="font-size:14px;color:#3A3F44;line-height:1.55;">Send us your water analysis report, duty sheet, flow/head requirement, or existing equipment details.</div>
-                        </div>
-                        <div style="background:#FFFDF9;border:1px solid #DDD5C9;border-left:4px solid #C6904D;border-radius:14px;padding:16px 18px;">
-                            <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#8C6230;margin-bottom:4px;">Step 02 • Engineer-Verified Sizing &amp; OEM Matching</div>
-                            <div style="font-size:14px;color:#3A3F44;line-height:1.55;">Our Kolkata &amp; Guwahati engineers validate metallurgy, hydraulics, and process stages with our 7 authorized OEMs or Maheshtala Works.</div>
-                        </div>
-                        <div style="background:#FFFDF9;border:1px solid #DDD5C9;border-left:4px solid #356B65;border-radius:14px;padding:16px 18px;">
-                            <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#356B65;margin-bottom:4px;">Step 03 • Concept to Commissioning &amp; AMC</div>
-                            <div style="font-size:14px;color:#3A3F44;line-height:1.55;">Complete supply, site installation, commissioning handover, operator training, and genuine OEM spares support.</div>
-                        </div>
-                    </div>
-
-                    <div class="tsh-result-card" id="tshFinderOut">
-                        <div>
-                            <span class="tsh-res-badge">Direct Engineering Review</span>
-                            <h3>Discuss Your Plant or Project Requirement</h3>
-                            <p>Whether you need heavy-duty industrial pumping, water/wastewater treatment, HT/LT drives, an on-site energy audit, or solar potable water skids, speak directly with an application engineer.</p>
-                            <div class="tsh-res-meta">
-                                <div><strong>Regional Hubs:</strong> Kolkata HQ • Guwahati Branch • Maheshtala Works</div>
-                                <div><strong>Response Desk:</strong> +91 98316 90211 • Case-by-case engineering evaluation</div>
-                            </div>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                            <button type="button" class="tsh-btn-glow" style="padding:11px 18px;font-size:13.5px;border:none;cursor:pointer;" onclick="tsOpenModal('Case-Specific Engineering Consultation')">Speak With an Engineer →</button>
-                            <a href="<?php echo esc_url("$base/contact-us/"); ?>" class="tsh-btn-glass" style="padding:11px 16px;font-size:13.5px;">Reach Our 3 Hubs</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- 4. INDUSTRIES WE SERVE (BENTO GRID — REPLACING BROKEN FLIP BOXES) -->
         <section class="tsh-sec" style="padding-top:16px;">
             <div class="tsh-container">
@@ -396,32 +354,6 @@ add_filter('the_content', function ($content) {
             </div>
         </section>
 
-        <!-- 5. INTERACTIVE LEGACY VS SMART PLANT COMPARISON -->
-        <section class="tsh-comp-wrap">
-            <div class="tsh-container">
-                <div class="tsh-kicker" style="color:#7EA4BC;">Save on Electricity • Pumping Energy Audits</div>
-                <h2 class="tsh-h2" style="color:#fff;">See How Much Power a Pump Audit Can Save</h2>
-                <p class="tsh-lead" style="color:#D2C9BC;">We test your pumps on-site to spot hidden electricity waste—with zero plant shutdown—and show exact payback before you spend a rupee. Toggle below to see the difference.</p>
-
-                <div class="tsh-toggle-bar" role="tablist">
-                    <button type="button" class="tsh-tbtn active-eco" id="tshBtnSmart" onclick="tshSetComp('smart')">⚡ Post-Audit Optimized System</button>
-                    <button type="button" class="tsh-tbtn" id="tshBtnLegacy" onclick="tshSetComp('legacy')">Before Audit (Unaudited System)</button>
-                </div>
-
-                <div class="tsh-comp-grid" id="tshCompCards">
-                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#8B857C;font-weight:700;text-transform:uppercase;">Measured Power Draw</div><div class="tsh-comp-val" id="tshC1" style="color:#5E9A84;">-20% to 35%</div><div style="font-size:14px;color:#D2C9BC;" id="tshD1">Audit-verified impeller trimming, hydraulic matching &amp; VFD/IE5 upgrades cut kWh waste.</div></div>
-                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#8B857C;font-weight:700;text-transform:uppercase;">Hydraulic Duty Match</div><div class="tsh-comp-val" id="tshC2" style="color:#7EA4BC;">Peak BEP</div><div style="font-size:14px;color:#D2C9BC;" id="tshD2">Pumps operate near Best Efficiency Point without throttled discharge valves.</div></div>
-                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#8B857C;font-weight:700;text-transform:uppercase;">Equipment Reliability</div><div class="tsh-comp-val" id="tshC3" style="color:#a78bfa;">Low Vibration</div><div style="font-size:14px;color:#D2C9BC;" id="tshD3">Eliminating cavitation and overload extends seal, bearing, and motor service life.</div></div>
-                    <div class="tsh-comp-card"><div style="font-size:12.5px;color:#8B857C;font-weight:700;text-transform:uppercase;">Audit-Backed Payback</div><div class="tsh-comp-val" id="tshC4" style="color:#CFA063;">12–18 Mo</div><div style="font-size:14px;color:#D2C9BC;" id="tshD4">Pre- and post-retrofit ultrasonic flow &amp; power logs validate actual ROI.</div></div>
-                </div>
-
-                <div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;">
-                    <a href="<?php echo esc_url("$base/energy-audits/"); ?>" class="tsh-btn-glow">Book an On-Site Energy Audit →</a>
-                    <a href="<?php echo esc_url("$base/about-us/"); ?>" class="tsh-btn-glass">Our Story Since 2007</a>
-                </div>
-            </div>
-        </section>
-
         <!-- 6. SMART WATER & SUSTAINABILITY SPOTLIGHT -->
         <section class="tsh-sec">
             <div class="tsh-container">
@@ -462,7 +394,7 @@ add_filter('the_content', function ($content) {
             <div class="tsh-container">
                 <div class="tsh-final-cta">
                     <h2>Ready to Upgrade Your Pumping or Water System?</h2>
-                    <p>Whether you need a 650 HP industrial de-watering station, a 1,200 KLD STP, an IE5 hotel booster upgrade, or an on-site pumping energy audit—our engineering desk responds directly.</p>
+                    <p>Whether you need a 650 HP industrial de-watering station, a 1,200 KLD STP, an IE5 hotel booster upgrade—our engineering desk responds directly.</p>
                     <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
                         <button type="button" class="tsh-btn-glow" onclick="tsOpenModal('Direct Engineering Consultation')">Get a Quote →</button>
                         <a href="tel:+919831690211" class="tsh-btn-glass">📞 Call +91 98316 90211</a>

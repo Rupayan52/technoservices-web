@@ -290,9 +290,10 @@ add_action('wp_head', function () {
       /* 3. Growth & Trajectory Split (2007-2024 + ₹30.62 Cr Chart) */
       .ts-growth-grid {
         display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 44px;
-        align-items: center;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        max-width: 980px;
+        margin: 0 auto;
       }
       .ts-timeline {
         display: grid;
@@ -639,7 +640,7 @@ add_action('wp_footer', function () {
         </section>
 
         <!-- BAND 3: 2007-2024 Journey & Revenue Scale -->
-        <section class="ts-ppt-bg-navy" aria-label="Company Journey and Revenue Scale">
+        <section class="ts-ppt-bg-navy" aria-label="Company Journey Since 2007">
           <div class="ts-ppt-container">
             <div class="ts-growth-grid">
               <div>
@@ -655,34 +656,14 @@ add_action('wp_footer', function () {
                   <div class="ts-ms-item"><span class="ts-ms-year">2007 &ndash; 2009</span><p>Founded in 2007 and incorporated as Techno Services Engineering Systems Pvt. Ltd. in 2009.</p></div>
                   <div class="ts-ms-item"><span class="ts-ms-year">2015 &ndash; 2016</span><p>Launched Treatment &amp; Pumping Automation vertical; achieved Tata Steel HT Submersible breakthrough.</p></div>
                   <div class="ts-ms-item"><span class="ts-ms-year">2018</span><p>Opened Guwahati Branch to serve Assam and North-East India refineries, defence &amp; utilities.</p></div>
-                  <div class="ts-ms-item"><span class="ts-ms-year">2022 &ndash; 2024</span><p>Commissioned Maheshtala Renewable Energy factory and crossed ₹30 Cr annual revenue in FY24.</p></div>
+                  <div class="ts-ms-item"><span class="ts-ms-year">2022 &ndash; 2024</span><p>Commissioned Maheshtala Renewable Energy factory for off-grid solar water treatment and purification systems.</p></div>
                 </div>
               </div>
-
-              <div class="ts-rev-card">
-                <div class="ts-rev-head">
-                  <div>
-                    <div class="ts-rev-sub">Revenue Growth Trajectory</div>
-                    <div class="ts-rev-big">&#8377;30.62 Cr</div>
-                  </div>
-                  <span class="ts-rev-sub" style="color:#F5C518;">2.4x Growth (FY20&ndash;24)</span>
-                </div>
-                <div class="ts-rev-bars" aria-label="Revenue growth from FY 2019-20 to FY 2023-24">
-                  <div class="ts-rev-col"><span class="ts-rev-val">12.51</span><div class="ts-rev-bar" style="height:41%;"></div></div>
-                  <div class="ts-rev-col"><span class="ts-rev-val">14.43</span><div class="ts-rev-bar" style="height:47%;"></div></div>
-                  <div class="ts-rev-col"><span class="ts-rev-val">22.29</span><div class="ts-rev-bar" style="height:73%;"></div></div>
-                  <div class="ts-rev-col"><span class="ts-rev-val">26.90</span><div class="ts-rev-bar" style="height:88%;"></div></div>
-                  <div class="ts-rev-col peak"><span class="ts-rev-val">30.62</span><div class="ts-rev-bar" style="height:100%;"></div></div>
-                </div>
-                <div class="ts-rev-labels">
-                  <span>FY20</span><span>FY21</span><span>FY22</span><span>FY23</span><span style="color:#F5C518;">FY24</span>
-                </div>
-                <div class="ts-hubs-strip">
+              <div class="ts-hubs-strip" style="margin-top:8px;">
                   <span>&#9679; Kolkata Headquarters</span>
                   <span>&#9679; Guwahati Branch</span>
                   <span>&#9679; Maheshtala Works</span>
                 </div>
-              </div>
             </div>
           </div>
         </section>
