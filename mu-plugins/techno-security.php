@@ -107,3 +107,13 @@ add_action('wp_login', function () {
 add_filter('login_errors', function () {
     return 'Invalid credentials. Please verify your username and password.';
 });
+
+// 9. Strip WordPress core/plugin ?ver= query strings on public asset URLs
+function ts_sec_strip_asset_ver($src) {
+    if (!is_admin() && is_string($src) && strpos($src, 'ver=') !== false) {
+        return remove_query_arg('ver', $src);
+    }
+    return $src;
+}
+add_filter('style_loader_src', 'ts_sec_strip_asset_ver', 9999);
+add_filter('script_loader_src', 'ts_sec_strip_asset_ver', 9999);

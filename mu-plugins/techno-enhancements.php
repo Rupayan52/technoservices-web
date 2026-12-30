@@ -6,18 +6,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-// 1. LiteSpeed Cache purge endpoint for Git Bash deploys
-add_action('init', function () {
-    if (isset($_GET['ts_purge']) && $_GET['ts_purge'] === 'tsec2026') {
-        if (class_exists('\LiteSpeed\Purge')) {
-            \LiteSpeed\Purge::purge_all();
-        }
-        do_action('litespeed_purge_all');
-        header('Content-Type: text/plain');
-        echo "LITESPEED_PURGED_OK";
-        exit;
-    }
-});
+// 1. Cache purge moved exclusively to HMAC-signed /wp-json/ts-agent/v1/cache/purge
 
 // 2. Add "Smart Water & Solar" to Primary Navigation Menu
 add_filter('wp_nav_menu_items', function ($items, $args) {

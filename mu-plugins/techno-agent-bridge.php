@@ -83,12 +83,19 @@ function ts_agent_check_compliance($text) {
 }
 
 function ts_agent_purge_cache() {
+    if (function_exists('opcache_reset')) {
+        @opcache_reset();
+    }
+    if (class_exists('\\LiteSpeed\\Purge')) {
+        \\LiteSpeed\\Purge::purge_all('ts-agent-hmac');
+    }
     if (has_action('litespeed_purge_all')) {
         do_action('litespeed_purge_all');
     }
     if (function_exists('wp_cache_flush')) {
         wp_cache_flush();
     }
+    do_action('ts_agent_authorized_deploy_sync');
     return true;
 }
 
