@@ -2,6 +2,10 @@
 set -euo pipefail
 source .env
 
+if command -v php >/dev/null 2>&1; then
+  for file in mu-plugins/*.php; do php -l "$file" >/dev/null || exit 1; done
+fi
+
 for file in mu-plugins/*.php; do
   fname=$(basename "$file")
   echo "Uploading $file..."
