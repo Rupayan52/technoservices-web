@@ -109,8 +109,9 @@ add_filter('rest_authentication_errors', function ($result) {
     $route  = $_SERVER['REQUEST_URI'] ?? '';
     // Allow public read-only requests and Contact Form 7 public submissions
     if (in_array($method, ['GET', 'HEAD', 'OPTIONS'], true)) return $result;
-    if (strpos($route, '/contact-form-7/') !== false) return $result;
-    if (strpos($route, '/ts-agent/v1/') !== false) return $result;
+    $path = (string) parse_url($route, PHP_URL_PATH);
+    if (strpos($path, '/wp-json/contact-form-7/') === 0) return $result;
+    if (strpos($path, '/wp-json/ts-agent/v1/') === 0) return $result;
     if (!ts_is_verified_owner()) {
         return new WP_Error('ts_rest_locked', 'REST API writes are restricted to the Website Owner.', ['status' => 403]);
     }
@@ -132,9 +133,8 @@ function ts_compute_integrity_hashes() {
 
 // Sync baseline automatically on authorized deploy purge or manual owner reset
 add_action('init', function () {
-    $is_deploy_sync = (isset($_GET['ts_purge']) && $_GET['ts_purge'] === 'tsec2026');
     $is_manual_sync = (is_admin() && ts_is_verified_owner() && isset($_GET['ts_sync_integrity']) && check_admin_referer('ts_sync_integrity'));
-    if ($is_deploy_sync || $is_manual_sync) {
+    if ($is_manual_sync) {
         update_option('ts_integrity_baseline', ts_compute_integrity_hashes(), false);
     }
 }, 2);
@@ -165,5 +165,9 @@ add_action('admin_notices', function () {
 });
 
 add_action('ts_owner_resync_integrity', function () {
+    update_option('ts_integrity_baseline', ts_compute_integrity_hashes(), false);
+});
+
+add_action('ts_agent_authorized_deploy_sync', function () {
     update_option('ts_integrity_baseline', ts_compute_integrity_hashes(), false);
 });

@@ -50,7 +50,11 @@ add_action('init', function () {
 add_action('rest_api_init', function () {
     register_rest_route('ts/v1', '/sync-cache', [
         'methods'             => ['GET', 'POST'],
-        'permission_callback' => '__return_true',
+        'permission_callback' => function ($request) {
+            if (current_user_can('manage_options')) return true;
+            if (function_exists('ts_agent_verify_hmac') && ts_agent_verify_hmac($request) === true) return true;
+            return new WP_Error('ts_forbidden', 'Authorized admin or HMAC signature required.', ['status' => 403]);
+        },
         'callback'            => function ($request) {
             $force = !empty($request->get_param('force')) && current_user_can('manage_options');
             $res = ts_maybe_purge_on_mu_change($force);
