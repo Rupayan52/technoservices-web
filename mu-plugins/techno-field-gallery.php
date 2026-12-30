@@ -23,7 +23,11 @@ function tsfg_catalog() {
         'irf-auto-2' => ['file'=>'auto-backwash-irf-vessel.webp','w'=>1200,'h'=>2134,'badge'=>'Zero-Manual Backwash','title'=>'Automated Backwash IRF & Pre-Treatment Vessel','loc'=>'High-Iron Groundwater Treatment','spec'=>'Scheduled backwash & rinse cycles extending downstream UF and RO membrane life','cat'=>'irf'],
         'irf-uf-skid' => ['file'=>'coupled-irf-uf-filtration-skid.webp','w'=>907,'h'=>576,'badge'=>'Dual-Stage Treatment','title'=>'Coupled Iron Removal Filter (IRF) + Ultrafiltration (UF) Skid','loc'=>'Rural & Institutional Schemes','spec'=>'Retains natural minerals while eliminating iron, suspended solids & microbial turbidity','cat'=>'irf'],
         'solar-uf-500' => ['file'=>'solar-uf-250-500-lph.webp','w'=>1040,'h'=>780,'badge'=>'Off-Grid Hilly Terrain','title'=>'250–500 LPH Solar-Powered Ultrafiltration (UF) System','loc'=>'Tripura & NE India (NBIRT)','spec'=>'Low-pressure hollow-fiber UF membrane skid engineered for hilly off-grid pipelines','cat'=>'irf'],
-        'spv-array' => ['file'=>'solar-pv-water-autonomy-array.webp','w'=>1200,'h'=>534,'badge'=>'Zero-Emission Power','title'=>'Dedicated Solar PV Array for 24VDC Water Autonomy','loc'=>'Eastern & NE India Sites','spec'=>'Direct solar-to-storage architecture eliminating recurring battery bank replacement costs','cat'=>'community']
+        'spv-array' => ['file'=>'solar-pv-water-autonomy-array.webp','w'=>1200,'h'=>534,'badge'=>'Zero-Emission Power','title'=>'Dedicated Solar PV Array for 24VDC Water Autonomy','loc'=>'Eastern & NE India Sites','spec'=>'Direct solar-to-storage architecture eliminating recurring battery bank replacement costs','cat'=>'community'],
+        'emp-accountability-team' => ['file'=>'emp-accountability-team-group.webp','w'=>1280,'h'=>960,'badge'=>'Employee Engagement • Dec 2026','title'=>'Accountability Training — Full Team Cohort','loc'=>'Kolkata','spec'=>'Cross-functional engineering, sales, and operations leads after completing the internal Accountability workshop','cat'=>'engagement'],
+        'emp-accountability-session' => ['file'=>'emp-accountability-workshop-session.webp','w'=>1400,'h'=>1050,'badge'=>'Employee Engagement • Workshop','title'=>'Role Clarity & Prioritization Briefing','loc'=>'Kolkata Training Session','spec'=>'Interactive discussion on translating ownership frameworks into consistent Concept to Commissioning execution','cat'=>'engagement'],
+        'emp-accountability-activity' => ['file'=>'emp-accountability-hands-on-activity.webp','w'=>1400,'h'=>1050,'badge'=>'Employee Engagement • Team Exercise','title'=>'Hands-On Workflow & Ownership Simulation','loc'=>'Kolkata Training Session','spec'=>'Collaborative table exercise mapping handoffs, bottlenecks, and shared team deliverables','cat'=>'engagement'],
+        'emp-accountability-raci' => ['file'=>'emp-accountability-raci-framework.webp','w'=>1400,'h'=>1050,'badge'=>'Framework • RACI Matrix','title'=>'RACI Framework — Responsible, Accountable, Consulted, Informed','loc'=>'Internal Capability Program','spec'=>'Structured role-alignment model adopted across project delivery, client support, and workshop operations','cat'=>'engagement']
     ];
 }
 
@@ -55,7 +59,7 @@ function tsfg_render_card($key, $extra_class = '') {
 }
 
 function tsfg_is_target_page() {
-    return is_front_page() || is_page([6, 1925, 1659, 1919, 1921, 1897]) || is_page(['renewable-energy-products', 'projects', 'wtp', 'ro', 'treatment']);
+    return is_front_page() || is_page([6, 1925, 1659, 1919, 1921, 1897, 2167, 2682]) || is_page(['renewable-energy-products', 'projects', 'wtp', 'ro', 'treatment', 'careers', 'career', 'gallery']);
 }
 
 add_action('wp_head', function () {
@@ -424,6 +428,65 @@ add_filter('the_content', function ($content) {
         return $content . '<div class="tsfg-outer">' . $wtp_strip . '</div>';
     }
 
+    // 6. CAREERS & TEAM CULTURE (ID 2167): Employee Engagement Showcase
+    if (is_page(2167) || is_page(['careers', 'career'])) {
+        ob_start(); ?>
+        <section class="tsfg-sec" data-tsfg-scope="engagement">
+            <div class="tsfg-hdr">
+                <div>
+                    <div class="tsfg-kicker">Employee Engagement &bull; Internal Training</div>
+                    <h2 class="tsfg-heading">Accountability &amp; Team Alignment Workshop</h2>
+                    <p class="tsfg-sub">Clear ownership on site starts with how teams align off site. Our engineering, sales, and operations leads recently completed a hands-on session covering the Work Management Matrix and the RACI Framework to strengthen role clarity and cross-functional execution.</p>
+                </div>
+            </div>
+            <div class="tsfg-grid-2">
+                <?php
+                foreach (['emp-accountability-team', 'emp-accountability-session', 'emp-accountability-activity', 'emp-accountability-raci'] as $k) {
+                    echo tsfg_render_card($k);
+                }
+                ?>
+            </div>
+        </section>
+        <?php
+        $eng_strip = ob_get_clean();
+        return $content . '<div class="tsfg-outer">' . $eng_strip . '</div>';
+    }
+
+    // 7. GALLERY PAGE (ID 2682): Employee Engagement + Field Installations Hub
+    if (is_page(2682) || is_page('gallery')) {
+        ob_start(); ?>
+        <section class="tsfg-sec" data-tsfg-scope="gallery-hub">
+            <div class="tsfg-hdr">
+                <div>
+                    <div class="tsfg-kicker">Techno Services Gallery</div>
+                    <h2 class="tsfg-heading">Employee Engagement &amp; Field Installations</h2>
+                    <p class="tsfg-sub">Internal team training workshops alongside commissioned water treatment, solar RO, and community handover sites across Eastern &amp; North-East India.</p>
+                </div>
+                <div class="tsfg-filters" data-tsfg-filters>
+                    <button type="button" class="tsfg-pill active" data-filter="all">All Photos</button>
+                    <button type="button" class="tsfg-pill" data-filter="engagement">Employee Engagement</button>
+                    <button type="button" class="tsfg-pill" data-filter="community">DST &amp; Community</button>
+                    <button type="button" class="tsfg-pill" data-filter="ro">Solar RO &amp; Chiller</button>
+                    <button type="button" class="tsfg-pill" data-filter="irf">Auto-Backwash IRF &amp; UF</button>
+                </div>
+            </div>
+            <div class="tsfg-grid-3">
+                <?php
+                foreach ([
+                    'emp-accountability-team', 'emp-accountability-session', 'emp-accountability-activity', 'emp-accountability-raci',
+                    'paruldanga-p2', 'paruldanga-training-main', 'ro-150-lph', 'the-volt', 'solar-ro-1000',
+                    'inside-1250-swtp', 'irf-200-auto', 'solar-uf-500', 'spv-array'
+                ] as $k) {
+                    echo tsfg_render_card($k);
+                }
+                ?>
+            </div>
+        </section>
+        <?php
+        $gal_hub = ob_get_clean();
+        return $content . '<div class="tsfg-outer">' . $gal_hub . '</div>';
+    }
+
     return $content;
 }, 999);
 
@@ -487,6 +550,8 @@ add_action('wp_footer', function () {
             badge.textContent = (c.dataset.tsfgBadge || '') + (c.dataset.tsfgLoc ? '  •  ' + c.dataset.tsfgLoc : '');
             title.textContent = c.dataset.tsfgTitle || '';
             spec.textContent = c.dataset.tsfgSpec || '';
+            rfq.dataset.cat = c.dataset.tsfgCat || '';
+            rfq.textContent = c.dataset.tsfgCat === 'engagement' ? 'Explore Careers & Team →' : 'Ask About This System →';
             lb.classList.add('open');
             document.body.style.overflow = 'hidden';
         }
@@ -520,6 +585,11 @@ add_action('wp_footer', function () {
         document.getElementById('tsfgLbPrev').addEventListener('click', function(){ show(idx - 1); });
         document.getElementById('tsfgLbNext').addEventListener('click', function(){ show(idx + 1); });
         rfq.addEventListener('click', function(){
+            if (rfq.dataset.cat === 'engagement') {
+                close();
+                window.location.href = '/careers/';
+                return;
+            }
             var subject = 'Technical RFQ: ' + (title.textContent || 'Solar Water / Treatment System');
             close();
             if (typeof tsOpenModal === 'function') { tsOpenModal(subject); }
