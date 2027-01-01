@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: Techno Services — ISO 14414 Pump Energy Audit Case Studies
- * Description: Interactive Pump Energy Audit methodology & verified case study showcase (ISO 14414 / Grundfos Energy Check). Auto-mounts on Energy Audit, Pumping, and Projects pages, and provides [ts_energy_audit_cases].
+ * Plugin Name: Techno Services — ISO 14414 Pump Energy Audit Case Studies (6 Verified Audits)
+ * Description: Interactive Pump Energy Audit methodology & 6 verified ISO 14414 / Grundfos Energy Check case studies. Auto-mounts on Energy Audit, Pumping, and Projects pages, and provides [ts_energy_audit_cases].
  */
 
 if (!defined('ABSPATH')) {
@@ -16,24 +16,49 @@ add_filter('litespeed_optimize_js_excludes', function ($list) {
 function ts_get_energy_audit_cases(): array {
     return [
         [
+            'id' => 'bardhaman-hospital-hvac',
+            'tag' => 'Healthcare HVAC · 4-Pump Hydraulic Upgrade',
+            'filters' => ['healthcare', 'replacement'],
+            'title' => 'Multi-Specialty Hospital — Bardhaman, West Bengal',
+            'system' => 'HVAC Secondary Chilled Water & Condenser Loops',
+            'challenge' => 'All 4 continuously running legacy HVAC pumps (2× Secondary @ 162 m³/hr, 32 m and 2× Condenser @ 179.5 m³/hr, 25 m; 8,400 hrs/yr each) operated well below peak hydraulic efficiency.',
+            'solution' => 'Drop-in high-efficiency replacement with 2× Grundfos NB 65-160/176 (Secondary) and 2× Grundfos NB 80-160/158 (Condenser) without system piping changes.',
+            'kwh_yr' => '1,29,360',
+            'inr_yr' => '₹9.06 Lakh',
+            'investment' => '₹10.34 Lakh',
+            'payback' => '1.11 yrs',
+            'co2_yr' => '92.9 t',
+            'pumps_scope' => '4 of 4 Assessed Pumps Optimized (8,400 hrs/yr)',
+            'lifecycle_10' => '₹96.58 Lakh',
+            'lifecycle_15' => '₹1.63 Cr',
+            'duty_rows' => [
+                ['Secondary Pump 1',  '162.0 m³/hr @ 32.0 m', '8,400 hrs/yr', '44,520 kWh/yr', 'Grundfos NB 65-160/176'],
+                ['Secondary Pump 2',  '162.0 m³/hr @ 32.0 m', '8,400 hrs/yr', '39,312 kWh/yr', 'Grundfos NB 65-160/176'],
+                ['Condenser Pump 1',  '179.5 m³/hr @ 25.0 m', '8,400 hrs/yr', '22,764 kWh/yr', 'Grundfos NB 80-160/158'],
+                ['Condenser Pump 2',  '179.5 m³/hr @ 25.0 m', '8,400 hrs/yr', '22,764 kWh/yr', 'Grundfos NB 80-160/158'],
+            ],
+            'load_profile' => [],
+            'notes' => 'ISO 14414 Energy Check (±10% accuracy, Aug 2025) modeled at ₹7.00/kWh with 3% annual energy escalation and 718 g/kWh CO₂ factor. Delivers ₹1.63 Cr projected 15-year savings.',
+        ],
+        [
             'id' => 'anandapur-hospital-vfd',
-            'tag' => 'Healthcare HVAC · VFD Retrofit',
+            'tag' => 'Healthcare HVAC · VFD Panel Retrofit',
             'filters' => ['healthcare', 'vfd'],
             'title' => 'Multi-Specialty Hospital — Anandapur, Kolkata',
-            'system' => 'HVAC Secondary Pumping Loop (Zone A & Zone B)',
-            'challenge' => 'Secondary chilled-water pumps were forced into 24×7 manual fixed-speed operation (50 Hz) due to faulty VFD panels and main controllers, causing heavy off-peak energy waste.',
-            'solution' => '2× Grundfos VFD Panels with Load-Demand Controller (auto variable-speed modulation across NB 65-160/174 in Zone A and NB 80-200/180 in Zone B).',
+            'system' => 'HVAC Secondary Chilled Water Loop (Zone A & Zone B)',
+            'challenge' => 'Secondary chilled-water loops ran at fixed 50 Hz manual speed due to faulty VFD panels and controllers, drawing full motor power even during partial hospital cooling loads.',
+            'solution' => '2× Secondary VFD Control Panels with Modbus & Wireless Module (18.5 kW 2P/2V 2DPT Panel for Zone A; 30 kW 3P/3V 2DPT Panel for Zone B) matching pump speed to real-time differential pressure.',
             'kwh_yr' => '1,25,160',
             'inr_yr' => '₹12.52 Lakh',
             'investment' => '₹16.88 Lakh',
-            'payback' => '1.3 yrs',
+            'payback' => '1.30 yrs',
             'co2_yr' => '89.9 t',
             'pumps_scope' => '2 Secondary Loops (Zone A: 1W+1S · Zone B: 1W+2S)',
-            'lifecycle_10' => '₹1.25 Cr+',
-            'lifecycle_15' => '₹1.88 Cr+',
+            'lifecycle_10' => '₹1.31 Cr',
+            'lifecycle_15' => '₹2.23 Cr',
             'duty_rows' => [
-                ['Zone A Secondary Loop', '136.8 m³/hr @ 31.7 m', '402 → 266 kWh/day', '47,665 kWh/yr (₹4.77 L/yr)', 'NB 65-160/174 + VFD Panel'],
-                ['Zone B Secondary Loop', '213.7 m³/hr @ 34.7 m', '718 → 494 kWh/day', '78,698 kWh/yr (₹7.87 L/yr)', 'NB 80-200/180 + VFD Panel'],
+                ['Zone A Secondary Loop', '136.8 m³/hr @ 31.7 m', '402 → 266 kWh/day', '47,665 kWh/yr (₹4.77 L/yr)', '18.5 kW VFD Panel + Modbus + Wireless (NB 65-160/174)'],
+                ['Zone B Secondary Loop', '213.7 m³/hr @ 34.7 m', '718 → 494 kWh/day', '78,698 kWh/yr (₹7.87 L/yr)', '30 kW VFD Panel + Modbus + Wireless (NB 80-200/180)'],
             ],
             'load_profile' => [
                 ['100%', '50 Hz', '8.0 hrs/day', '15.9 kW (A) · 30.0 kW (B)'],
@@ -43,13 +68,13 @@ function ts_get_energy_audit_cases(): array {
                 ['60%',  '30 Hz', '1.5 hrs/day', '4.1 kW (A) · 6.6 kW (B)'],
                 ['50%',  '25 Hz', '0.5 hrs/day', '2.7 kW (A) · 3.8 kW (B)'],
             ],
-            'notes' => 'Calculated at ₹10/kWh across 350 operating days/year. Variable-speed cube-law modulation matches secondary flow directly to hospital thermal demand.',
+            'notes' => 'ISO 14414 Energy Check at ₹10.00/kWh with 3% annual energy escalation and 718 g/kWh CO₂ factor. Projected 15-year lifecycle savings: ₹2.23 Cr.',
         ],
         [
             'id' => 'kolkata-aviation-hvac',
             'tag' => 'Aviation & Hospitality · Pump Replacement',
             'filters' => ['hospitality', 'replacement'],
-            'title' => 'Leading Aviation Catering Facility — Kolkata',
+            'title' => 'Leading Aviation Catering Facility — Kolkata (HVAC)',
             'system' => 'HVAC Condenser & Chilled Water Circulation',
             'challenge' => 'Legacy fixed-speed condenser and chilled-water pumps operating 8,400 hours/year were running well off Best Efficiency Point (BEP), driving high continuous base load.',
             'solution' => 'Direct high-efficiency hydraulic upgrade to 2× Grundfos NB 50-125/135 (Condenser) and 2× Grundfos NB 50-160/150 (Chilled Water) with zero piping rework.',
@@ -66,7 +91,7 @@ function ts_get_energy_audit_cases(): array {
                 ['Chilled Water Pump',   '54.0 m³/hr @ 30.0 m', '8,400 hrs/yr', '17,388 kWh/yr', '2× Grundfos NB 50-160/150 (54 m³/h @ 30 m)'],
             ],
             'load_profile' => [],
-            'notes' => 'ISO 14414 Energy Check (±10% accuracy) at ₹10/kWh with 3% annual energy escalation and 718 g/kWh CO₂ factor. Pays back in roughly 6 months.',
+            'notes' => 'ISO 14414 Energy Check (±10% accuracy, Apr 2025) at ₹10.00/kWh with 3% annual energy escalation. Pays back in roughly 6 months.',
         ],
         [
             'id' => 'embypass-hospital-chw',
@@ -88,7 +113,7 @@ function ts_get_energy_audit_cases(): array {
                 ['Chilled Water Pump (1W 2S)', '70.0 m³/hr @ 30.0 m', '8,400 hrs/yr', '53,340 kWh/yr', 'Grundfos NB 50-160/167'],
             ],
             'load_profile' => [],
-            'notes' => 'ISO 14414 Energy Check at ₹10/kWh and 718 g/kWh CO₂ factor. Delivers ₹95.85 Lakh in projected 15-year lifecycle savings.',
+            'notes' => 'ISO 14414 Energy Check (Dec 2024) at ₹10.00/kWh and 718 g/kWh CO₂ factor. Delivers ₹95.85 Lakh in projected 15-year lifecycle savings.',
         ],
         [
             'id' => 'kolkata-aviation-phe',
@@ -110,7 +135,7 @@ function ts_get_energy_audit_cases(): array {
                 ['Soft Water Transfer Pump', '17.0 m³/hr @ 44.8 m', '7,000 hrs/yr', '20,720 kWh/yr', 'Grundfos CRE 15-3 PV'],
             ],
             'load_profile' => [],
-            'notes' => 'Demonstrates disciplined ISO 14414 auditing: 3 pumps inspected, only 1 recommended for capital replacement where payback clears the <3-year threshold.',
+            'notes' => 'Disciplined ISO 14414 audit (May 2025): 3 pumps inspected, only 1 recommended for capital replacement where payback clears the <3-year threshold.',
         ],
         [
             'id' => 'dhakuria-hospital-primary',
@@ -132,7 +157,7 @@ function ts_get_energy_audit_cases(): array {
                 ['Primary Chilled Water Pump', '130.0 m³/hr @ 10.0 m', '8,400 hrs/yr', '18,900 kWh/yr', 'Grundfos TP 100-125/4 (95 m³/h @ 11 m)'],
             ],
             'load_profile' => [],
-            'notes' => 'ISO 14414 Energy Check at ₹10/kWh. Operating at BEP simultaneously cuts power draw and minimizes vibration, seal wear, and unplanned downtime.',
+            'notes' => 'ISO 14414 Energy Check (Jan 2025) at ₹10.00/kWh. Operating at BEP cuts power draw while minimizing vibration, seal wear, and unplanned downtime.',
         ],
     ];
 }
@@ -141,7 +166,10 @@ function ts_is_energy_audit_target_page(): bool {
     if (is_admin()) return false;
     $uri = isset($_SERVER['REQUEST_URI']) ? strtolower((string) $_SERVER['REQUEST_URI']) : '';
     $path = trim((string) parse_url($uri, PHP_URL_PATH), '/');
-    return in_array($path, ['energy-audits', 'pumping-energy-audits', 'energy-audit', 'pumping', 'projects'], true);
+    if (in_array($path, ['pumping', 'projects'], true)) {
+        return true;
+    }
+    return (strpos($path, 'energy-audit') !== false) || (strpos($path, 'pump-audit') !== false);
 }
 
 function ts_render_energy_audit_cases_html(): string {
@@ -153,36 +181,36 @@ function ts_render_energy_audit_cases_html(): string {
       <div class="tsea-container">
         <div class="tsea-header">
           <div>
-            <span class="tsea-eyebrow">ISO 14414 Pump System Energy Assessments &middot; Eastern India</span>
+            <span class="tsea-eyebrow">ISO 14414 Pump System Energy Assessments &middot; West Bengal</span>
             <h2 class="tsea-h2">Verified Pump Energy Audit <em>Case Studies</em></h2>
             <p class="tsea-sub">
-              Real-world HVAC &amp; PHE pumping audits executed by Techno Services with Grundfos Energy Optimization across Kolkata hospitals and aviation-catering facilities. Client identities are anonymized to respect commercial confidentiality.
+              Real-world HVAC &amp; PHE pumping audits executed by Techno Services with Grundfos Energy Optimization across Kolkata and Bardhaman hospitals and aviation-catering facilities. Client identities are anonymized to respect commercial confidentiality.
             </p>
           </div>
           <a class="tsea-cta-top" href="<?php echo esc_url($contact); ?>">Book a Pump Energy Audit &rarr;</a>
         </div>
 
-        <!-- Aggregate Verified KPI Strip -->
+        <!-- Aggregate Verified KPI Strip (All 6 Audits) -->
         <div class="tsea-kpi-grid">
           <div class="tsea-kpi">
-            <strong>2,90,864 kWh</strong>
-            <span>Annual Energy Saved (5 Audits)</span>
+            <strong>4,20,224 kWh</strong>
+            <span>Annual Energy Saved (6 Audits)</span>
           </div>
           <div class="tsea-kpi">
-            <strong>&#8377;29.09 Lakh</strong>
-            <span>Annual Operating Savings (@ &#8377;10/kWh)</span>
+            <strong>&#8377;38.14 Lakh</strong>
+            <span>Annual Operating Cost Savings</span>
           </div>
           <div class="tsea-kpi">
             <strong>0.51 &ndash; 2.31 yrs</strong>
-            <span>Payback Window (1.2 yr Blended)</span>
+            <span>Payback Window (1.18 yr Blended)</span>
           </div>
           <div class="tsea-kpi">
-            <strong>~209 tCO&#8322;/yr</strong>
+            <strong>301.7 tCO&#8322;/yr</strong>
             <span>Annual Carbon Emission Reduction</span>
           </div>
         </div>
 
-        <!-- How an ISO 14414 Pump Energy Audit Works (LCC 85/10/5 + 4-Step Process) -->
+        <!-- How an ISO 14414 Pump Energy Audit Works -->
         <div class="tsea-method-box">
           <div class="tsea-lcc">
             <div class="tsea-lcc-head">
@@ -210,23 +238,23 @@ function ts_render_energy_audit_cases_html(): string {
             <div class="tsea-step">
               <span class="tsea-step-num">03</span>
               <h4>ISO 14414 Modeling (&plusmn;10%)</h4>
-              <p>Engineer right-sized Grundfos pump replacements or auto-VFD panels without disruptive piping rework.</p>
+              <p>Engineer right-sized Grundfos replacements or VFD panels without disruptive piping rework, plus Spot &amp; Multi-Day Pump Audits.</p>
             </div>
             <div class="tsea-step">
               <span class="tsea-step-num">04</span>
               <h4>15-Year ROI &amp; CO&#8322; Report</h4>
-              <p>Deliver board-ready kWh savings, payback period, 10/15-year lifecycle cashflow, and IEA CO&#8322; impact.</p>
+              <p>Deliver board-ready kWh savings, payback period, 10/15-year lifecycle cashflow (&#8377;6.86 Cr across these 6 sites), and IEA CO&#8322; impact.</p>
             </div>
           </div>
         </div>
 
         <!-- Filter Pills -->
         <div class="tsea-filters" role="group" aria-label="Filter Pump Audit Case Studies">
-          <button type="button" class="tsea-filter active" data-tsea-filter="all">All Audits (5)</button>
-          <button type="button" class="tsea-filter" data-tsea-filter="healthcare">Healthcare HVAC (3)</button>
+          <button type="button" class="tsea-filter active" data-tsea-filter="all">All Audits (6)</button>
+          <button type="button" class="tsea-filter" data-tsea-filter="healthcare">Healthcare HVAC (4)</button>
           <button type="button" class="tsea-filter" data-tsea-filter="hospitality">Aviation &amp; Hospitality (2)</button>
           <button type="button" class="tsea-filter" data-tsea-filter="vfd">VFD / Variable Speed (2)</button>
-          <button type="button" class="tsea-filter" data-tsea-filter="replacement">Hydraulic Replacement (4)</button>
+          <button type="button" class="tsea-filter" data-tsea-filter="replacement">Hydraulic Replacement (5)</button>
         </div>
 
         <!-- Case Study Cards -->
@@ -264,7 +292,7 @@ function ts_render_energy_audit_cases_html(): string {
         <div class="tsea-bottom-cta">
           <div>
             <h3>Running Fixed-Speed HVAC, Utility, or Process Pumps 16&ndash;24 Hours a Day?</h3>
-            <p>Request an ISO 14414 Energy Check, Spot Measurement, or Multi-Day Load-Profile Pump Audit across Kolkata, West Bengal, Odisha, or North-East India.</p>
+            <p>Request an ISO 14414 Energy Check, Spot Measurement, Demand vs. Supply Check, or Multi-Day Pump Audit across Kolkata, West Bengal, Odisha, or North-East India.</p>
           </div>
           <a class="tsea-cta-top" href="<?php echo esc_url($contact); ?>">Schedule Free Site Assessment &rarr;</a>
         </div>
@@ -409,14 +437,13 @@ add_action('wp_head', function () {
       .tsea-bottom-cta h3 { margin: 0 0 6px !important; font-size: 20px !important; color: #FFFFFF !important; font-weight: 800 !important; }
       .tsea-bottom-cta p { margin: 0; font-size: 14px; color: #CBD5E1; max-width: 680px; }
 
-      /* Modal */
       .tsea-modal {
         position: fixed; inset: 0; z-index: 1000002; background: rgba(7, 15, 29, 0.8);
         backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px;
       }
       .tsea-modal.open { display: flex; }
       .tsea-modal-card {
-        position: relative; max-width: 820px; width: 100%; max-height: 90vh; overflow-y: auto;
+        position: relative; max-width: 860px; width: 100%; max-height: 90vh; overflow-y: auto;
         background: #FFFFFF; border-radius: 20px; padding: 30px; color: #0F172A;
         box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
       }
@@ -480,7 +507,6 @@ add_action('wp_footer', function () {
           if (!root || root.dataset.tseaBound) return;
           root.dataset.tseaBound = '1';
 
-          // Filter pills
           root.querySelectorAll('[data-tsea-filter]').forEach(function (btn) {
             btn.addEventListener('click', function () {
               var f = btn.getAttribute('data-tsea-filter');
@@ -495,7 +521,6 @@ add_action('wp_footer', function () {
             });
           });
 
-          // Modal controls
           var modal = document.getElementById('tseaModal');
           var body = document.getElementById('tseaModalBody');
           var closeBtn = document.getElementById('tseaModalClose');
