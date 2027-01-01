@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Techno Services — Interactive New Year 2027 Edition (Full January, Auto-Expiring)
- * Description: Sitewide New Year 2027 visual transformation with 3 switchable templates (Editorial Fireworks, Winter Sky 20/27, Midnight Gold), zero-overlap hero polish, interactive celebrations, and 1600x900 official real-logo PNG card downloads. Active through Jan 31, 2027 23:59:59 IST.
+ * Description: Sitewide New Year 2027 experience with mobile-safe full-width mounting, prominent company-name brand header lockups across all 3 templates (Winter Sky 20/27, Editorial Fireworks, Midnight Gold), and 1600x900 official real-logo PNG downloads. Active through Jan 31, 2027 23:59:59 IST.
  */
 
 if (!defined('ABSPATH')) {
@@ -33,7 +33,7 @@ add_action('wp_head', function () {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@500;600;700;800;900&display=swap" />
     <style id="ts-newyear-2027-css">
-      body { overflow-x: clip; }
+      html, body { overflow-x: clip; }
 
       /* 1. Top Animated New Year Foil Hairline */
       #tsny-top-foil {
@@ -115,7 +115,7 @@ add_action('wp_head', function () {
       }
       body.tsny-fx-paused .tsny-fx-dot { background: #94A3B8; box-shadow: none; }
 
-      /* 3. Main Header Celebratory Pill (Crisp Navy SVG Icon on Gold) */
+      /* 3. Main Header Celebratory Pill */
       .tsny-header-pill {
         display: inline-flex !important;
         align-items: center !important;
@@ -145,11 +145,11 @@ add_action('wp_head', function () {
         width: 13px; height: 13px; display: inline-block; flex-shrink: 0;
       }
 
-      /* 4. Above-the-Fold Hero Transformation (Zero Overlap with Bottom Dock) */
+      /* 4. Above-the-Fold Hero Transformation (Safe Full-Width Mount) */
       .tsny-live-hero {
         position: relative !important;
         overflow: hidden !important;
-        padding-top: 16px !important;
+        padding-top: 18px !important;
         padding-bottom: 76px !important;
         background-image:
           radial-gradient(circle at 10% 16%, rgba(246, 207, 101, 0.18) 0%, transparent 36%),
@@ -164,7 +164,6 @@ add_action('wp_head', function () {
         z-index: 0;
         overflow: hidden;
       }
-      /* In-flow children get z-index in JS so existing position:absolute layers never shift layout */
       .tsny-hero-spin {
         transform-box: fill-box;
         transform-origin: center;
@@ -186,6 +185,7 @@ add_action('wp_head', function () {
         margin: 0 0 10px !important;
         padding: 7px 16px !important;
         min-height: 0 !important;
+        max-width: 100% !important;
         border-radius: 999px !important;
         background: linear-gradient(135deg, #FFF3CC 0%, #F6CC5B 58%, #E3A12B 100%) !important;
         border: 1.5px solid #FFF9E6 !important;
@@ -194,7 +194,8 @@ add_action('wp_head', function () {
         font-size: 12.5px !important;
         font-weight: 800 !important;
         letter-spacing: 0.02em !important;
-        line-height: 1.2 !important;
+        line-height: 1.25 !important;
+        text-align: left !important;
         cursor: pointer !important;
         box-shadow: 0 8px 22px rgba(246, 207, 101, 0.3) !important;
         transition: transform 0.2s ease, box-shadow 0.2s ease !important;
@@ -209,6 +210,7 @@ add_action('wp_head', function () {
         justify-content: center;
         width: 20px;
         height: 20px;
+        flex-shrink: 0;
         border-radius: 50%;
         background: #0D1726;
         color: #F6CF65;
@@ -237,14 +239,23 @@ add_action('wp_head', function () {
         border: 1.5px solid rgba(246, 207, 101, 0.58) !important;
       }
 
-      /* 5. FULL-BLEED INTERACTIVE 3-TEMPLATE SHOWCASE BAND */
+      /* 5. FULL-BLEED INTERACTIVE 3-TEMPLATE SHOWCASE BAND (Hard Full-Width Guardrails) */
       .tsny-stage-wrap {
         position: relative;
-        width: 100%;
+        display: block !important;
+        grid-column: 1 / -1 !important;
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        box-sizing: border-box !important;
+        clear: both !important;
         padding: 36px 20px 44px;
         transition: background 0.35s ease;
         overflow: hidden;
         cursor: crosshair;
+      }
+      .tsny-stage-wrap *, .tsny-stage-wrap *::before, .tsny-stage-wrap *::after {
+        box-sizing: border-box;
       }
       .tsny-stage-wrap[data-tpl="editorial"] {
         background: #EAE3DC;
@@ -276,7 +287,7 @@ add_action('wp_head', function () {
         font-family: 'Outfit', system-ui, sans-serif;
         font-size: 12px;
         font-weight: 800;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
         color: #2B2B2B;
       }
@@ -289,13 +300,13 @@ add_action('wp_head', function () {
         gap: 6px;
         padding: 5px;
         border-radius: 999px;
-        background: rgba(17, 24, 39, 0.1);
+        background: rgba(17, 24, 39, 0.12);
         backdrop-filter: blur(8px);
       }
       .tsny-stage-wrap[data-tpl="royal"] .tsny-switcher-pills { background: rgba(255, 255, 255, 0.1); }
       .tsny-tpl-btn {
         margin: 0 !important;
-        padding: 7px 15px !important;
+        padding: 7px 14px !important;
         min-height: 0 !important;
         border: none !important;
         border-radius: 999px !important;
@@ -330,7 +341,7 @@ add_action('wp_head', function () {
         margin: 0 auto;
         border-radius: 22px;
         overflow: hidden;
-        padding: 44px 48px;
+        padding: 40px 44px;
         box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18);
         transition: all 0.35s ease;
       }
@@ -354,11 +365,11 @@ add_action('wp_head', function () {
         position: relative;
         z-index: 2;
         display: grid;
-        grid-template-columns: 1fr 1.08fr;
-        gap: 40px;
+        grid-template-columns: 1fr 1.12fr;
+        gap: 38px;
         align-items: center;
       }
-      .tsny-stage-wrap[data-tpl="winter"] .tsny-board-grid { grid-template-columns: 1.08fr 1fr; }
+      .tsny-stage-wrap[data-tpl="winter"] .tsny-board-grid { grid-template-columns: 1.12fr 1fr; }
       .tsny-stage-wrap[data-tpl="winter"] .tsny-art-col { order: 2; }
       .tsny-stage-wrap[data-tpl="winter"] .tsny-copy-col { order: 1; }
 
@@ -367,11 +378,11 @@ add_action('wp_head', function () {
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 330px;
+        min-height: 310px;
       }
       .tsny-art-svg {
         width: 100%;
-        max-width: 470px;
+        max-width: 450px;
         height: auto;
         display: block;
         filter: drop-shadow(0 10px 24px rgba(15, 23, 42, 0.08));
@@ -384,33 +395,85 @@ add_action('wp_head', function () {
       .tsny-corner-stripe { display: none; position: absolute; pointer-events: none; z-index: 1; }
       .tsny-stage-wrap[data-tpl="editorial"] .tsny-corner-stripe { display: block; }
 
+      /* Highlighted Company Name Brand Plaque (Per Suranjana's Feedback) */
       .tsny-brand-lockup {
         display: inline-flex;
         align-items: center;
-        gap: 12px;
+        gap: 14px;
+        max-width: 100%;
+        padding: 12px 18px 12px 14px;
         margin-bottom: 18px;
+        border-radius: 16px;
+        transition: all 0.25s ease;
+      }
+      .tsny-stage-wrap[data-tpl="winter"] .tsny-brand-lockup {
+        background: #FFFFFF;
+        border: 2px solid #1256B6;
+        border-left: 7px solid #1256B6;
+        box-shadow: 0 10px 26px rgba(18, 86, 182, 0.14);
+      }
+      .tsny-stage-wrap[data-tpl="editorial"] .tsny-brand-lockup {
+        background: #232323;
+        border: 1.5px solid #232323;
+        border-left: 7px solid #DFB92D;
+        box-shadow: 0 10px 24px rgba(35, 35, 35, 0.16);
+      }
+      .tsny-stage-wrap[data-tpl="royal"] .tsny-brand-lockup {
+        background: rgba(255, 255, 255, 0.09);
+        border: 1.5px solid rgba(246, 207, 101, 0.65);
+        border-left: 7px solid #F6CF65;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
       }
       .tsny-logo-box {
-        width: 46px; height: 46px;
+        width: 54px; height: 54px;
         border-radius: 12px;
         background: #FFFFFF;
         padding: 4px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
-        border: 1.5px solid rgba(15, 23, 42, 0.12);
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+        border: 1.5px solid rgba(18, 86, 182, 0.22);
         flex-shrink: 0;
       }
       .tsny-logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
-      .tsny-brand-meta { font-family: 'Outfit', system-ui, sans-serif; line-height: 1.25; }
-      .tsny-brand-meta strong { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-      .tsny-brand-meta span { font-size: 11.5px; opacity: 0.78; }
+      .tsny-brand-meta { font-family: 'Outfit', system-ui, sans-serif; line-height: 1.18; }
+      .tsny-brand-name {
+        display: block;
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .tsny-brand-sub {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-top: 2px;
+      }
+      .tsny-brand-tag {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        margin-top: 3px;
+        opacity: 0.85;
+      }
+      .tsny-stage-wrap[data-tpl="winter"] .tsny-brand-name { color: #0D47A1; }
+      .tsny-stage-wrap[data-tpl="winter"] .tsny-brand-sub { color: #F25C19; }
+      .tsny-stage-wrap[data-tpl="winter"] .tsny-brand-tag { color: #2B5E86; }
+      .tsny-stage-wrap[data-tpl="editorial"] .tsny-brand-name { color: #FFFFFF; }
+      .tsny-stage-wrap[data-tpl="editorial"] .tsny-brand-sub { color: #F6CF65; }
+      .tsny-stage-wrap[data-tpl="editorial"] .tsny-brand-tag { color: #D6CFC7; }
+      .tsny-stage-wrap[data-tpl="royal"] .tsny-brand-name { color: #FFFFFF; }
+      .tsny-stage-wrap[data-tpl="royal"] .tsny-brand-sub { color: #F6CF65; }
+      .tsny-stage-wrap[data-tpl="royal"] .tsny-brand-tag { color: #BAE6FD; }
 
       .tsny-display-h2 {
-        margin: 0 0 14px !important;
+        margin: 0 0 12px !important;
         font-family: 'Outfit', system-ui, sans-serif !important;
-        font-size: clamp(38px, 4.8vw, 62px) !important;
+        font-size: clamp(34px, 4.6vw, 58px) !important;
         font-weight: 900 !important;
         line-height: 0.98 !important;
         letter-spacing: -0.02em !important;
@@ -434,10 +497,10 @@ add_action('wp_head', function () {
       }
 
       .tsny-lead-copy {
-        margin: 0 0 20px !important;
+        margin: 0 0 18px !important;
         font-family: 'Outfit', system-ui, sans-serif !important;
-        font-size: 15.5px !important;
-        line-height: 1.6 !important;
+        font-size: 15px !important;
+        line-height: 1.58 !important;
         max-width: 540px !important;
       }
       .tsny-stage-wrap[data-tpl="editorial"] .tsny-lead-copy { color: #4B4B4B !important; }
@@ -468,14 +531,14 @@ add_action('wp_head', function () {
       .tsny-div-box {
         padding: 13px 16px;
         border-radius: 12px;
-        margin: 0 0 22px;
+        margin: 0 0 20px;
         font-family: 'Outfit', system-ui, sans-serif;
         font-size: 13.5px;
         line-height: 1.5;
         cursor: default;
       }
       .tsny-stage-wrap[data-tpl="editorial"] .tsny-div-box { background: #F2ECE4; border-left: 4px solid #DF5F46; color: #333333; }
-      .tsny-stage-wrap[data-tpl="winter"] .tsny-div-box { background: rgba(255, 255, 255, 0.72); border-left: 4px solid #F25C19; color: #133E63; }
+      .tsny-stage-wrap[data-tpl="winter"] .tsny-div-box { background: rgba(255, 255, 255, 0.75); border-left: 4px solid #F25C19; color: #133E63; }
       .tsny-stage-wrap[data-tpl="royal"] .tsny-div-box { background: rgba(255, 255, 255, 0.06); border-left: 4px solid #F6CF65; color: #E5EDF6; }
       .tsny-div-box a { display: inline-block; margin-top: 6px; font-weight: 800; text-decoration: none; }
       .tsny-stage-wrap[data-tpl="editorial"] .tsny-div-box a { color: #B8422C !important; }
@@ -511,7 +574,7 @@ add_action('wp_head', function () {
       .tsny-stage-wrap[data-tpl="royal"] .tsny-btn-sec { background: rgba(255, 255, 255, 0.08) !important; color: #FFFFFF !important; border: 1.5px solid rgba(246, 207, 101, 0.58) !important; border-radius: 10px !important; box-shadow: none !important; }
 
       .tsny-oem-foot {
-        margin-top: 26px;
+        margin-top: 24px;
         padding-top: 16px;
         border-top: 1px solid rgba(127, 127, 127, 0.22);
         display: flex;
@@ -536,7 +599,7 @@ add_action('wp_head', function () {
       }
       body.tsny-fx-paused #tsny-fw-canvas { opacity: 0; }
 
-      /* 7. Polished Modal (Clean Side-by-Side CTAs + Razor-Sharp Close Button) */
+      /* 7. Polished Modal */
       #tsny-modal {
         position: fixed;
         inset: 0;
@@ -547,7 +610,7 @@ add_action('wp_head', function () {
         display: none;
         align-items: center;
         justify-content: center;
-        padding: 18px;
+        padding: 16px;
       }
       #tsny-modal.open { display: flex; }
       .tsny-modal-shell {
@@ -690,19 +753,64 @@ add_action('wp_head', function () {
         border-radius: 10px !important;
       }
 
+      /* Tablet & Phone Responsive Polish */
       @media (max-width: 920px) {
-        .tsny-board { padding: 30px 22px; }
+        .tsny-board { padding: 28px 22px; }
         .tsny-board-grid,
         .tsny-stage-wrap[data-tpl="winter"] .tsny-board-grid,
-        .tsny-modal-shell { grid-template-columns: 1fr; }
+        .tsny-modal-shell { grid-template-columns: 1fr; gap: 24px; }
         .tsny-stage-wrap[data-tpl="winter"] .tsny-art-col { order: 1; }
         .tsny-stage-wrap[data-tpl="winter"] .tsny-copy-col { order: 2; }
+        .tsny-art-col { min-height: 0; }
+        .tsny-art-svg { max-width: 310px; }
         .tsny-modal-canvas-col { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
         #tsny-fw-canvas { top: 68px; height: calc(100vh - 68px); }
       }
       @media (max-width: 640px) {
         .tsny-header-pill { display: none !important; }
+        .tsny-live-hero { padding-top: 14px !important; padding-bottom: 92px !important; }
+        .tsny-hero-pill {
+          font-size: 11.5px !important;
+          padding: 6px 12px !important;
+          gap: 6px !important;
+        }
+        .tsny-stage-wrap { padding: 22px 12px 30px !important; }
+        .tsny-switcher-bar {
+          flex-direction: column;
+          align-items: stretch;
+          text-align: center;
+          gap: 10px;
+          margin-bottom: 14px;
+        }
+        .tsny-switcher-pills {
+          width: 100%;
+          justify-content: center;
+          border-radius: 14px;
+          padding: 5px;
+        }
+        .tsny-tpl-btn {
+          font-size: 11.5px !important;
+          padding: 7px 10px !important;
+          flex: 1 1 auto;
+          text-align: center;
+        }
+        .tsny-board { padding: 22px 16px !important; border-radius: 16px !important; }
+        .tsny-corner-stripe { display: none !important; }
+        .tsny-art-svg { max-width: 265px !important; }
+        .tsny-brand-lockup { padding: 10px 12px; gap: 10px; width: 100%; }
+        .tsny-logo-box { width: 44px; height: 44px; }
+        .tsny-brand-name { font-size: 16px; }
+        .tsny-brand-sub { font-size: 11px; }
+        .tsny-display-h2 { font-size: 34px !important; }
+        .tsny-lead-copy { font-size: 14px !important; }
+        .tsny-cta-row { flex-direction: column; align-items: stretch; }
+        .tsny-btn { width: 100%; justify-content: center; }
+        .tsny-modal-canvas-col { padding: 14px; }
+        .tsny-modal-body { padding: 22px 18px 24px; }
+        .tsny-modal-title { font-size: 28px !important; }
         .tsny-modal-actions { grid-template-columns: 1fr; }
+        .tsny-modal-tabs { border-radius: 14px; }
+        .tsny-modal-tab { font-size: 11px !important; padding: 6px 10px !important; }
       }
       @media (prefers-reduced-motion: reduce) {
         #tsny-fw-canvas, #tsny-top-foil, .tsny-spark-dot, .tsny-hero-spin, .tsny-hero-spin-rev { animation: none !important; }
@@ -725,18 +833,17 @@ add_action('wp_footer', function () {
 
     <!-- Full-Bleed Interactive 3-Template New Year 2027 Showcase -->
     <template id="tsny-stage-tpl">
-      <section class="tsny-stage-wrap" id="tsnyStageWrap" data-tpl="editorial" aria-label="Happy New Year 2027 — Techno Services Engineering Systems Pvt. Ltd.">
+      <section class="tsny-stage-wrap" id="tsnyStageWrap" data-tpl="winter" aria-label="Happy New Year 2027 — Techno Services Engineering Systems Pvt. Ltd.">
         <div class="tsny-switcher-bar">
-          <div class="tsny-switcher-label">January 2027 Celebration Edition &middot; Choose Interactive Theme</div>
+          <div class="tsny-switcher-label">January 2027 Celebration Edition &middot; Choose Theme</div>
           <div class="tsny-switcher-pills" role="group" aria-label="New Year 2027 Visual Template">
-            <button type="button" class="tsny-tpl-btn active" data-tsny-tpl="editorial">01 &middot; Editorial Fireworks</button>
-            <button type="button" class="tsny-tpl-btn" data-tsny-tpl="winter">02 &middot; Winter Sky 20/27</button>
+            <button type="button" class="tsny-tpl-btn active" data-tsny-tpl="winter">01 &middot; Winter Sky 20/27</button>
+            <button type="button" class="tsny-tpl-btn" data-tsny-tpl="editorial">02 &middot; Editorial Fireworks</button>
             <button type="button" class="tsny-tpl-btn" data-tsny-tpl="royal">03 &middot; Midnight Gold</button>
           </div>
         </div>
 
         <div class="tsny-board" id="tsnyBoard">
-          <!-- Template 1 Architectural Striped Edge Spheres -->
           <svg class="tsny-corner-stripe" style="left:-46px;top:42%;width:92px;height:92px;" viewBox="0 0 100 100" aria-hidden="true">
             <defs><pattern id="tsnyDiagL" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="5" height="10" fill="#2F2F2F"/></pattern></defs>
             <circle cx="50" cy="50" r="48" fill="url(#tsnyDiagL)"/>
@@ -749,7 +856,49 @@ add_action('wp_footer', function () {
           <div class="tsny-board-grid">
             <div class="tsny-art-col">
 
-              <!-- ART 01: Editorial Bauhaus Geometric Fireworks -->
+              <!-- ART 01: Winter Sky Botanical Wreath & Stacked 20 / 27 -->
+              <div class="tsny-art-panel tsny-art-winter">
+                <svg class="tsny-art-svg" viewBox="0 0 460 420" role="img" aria-label="2027 Winter Celebration Wreath">
+                  <circle cx="230" cy="205" r="168" fill="#FFFFFF" opacity="0.45"/>
+                  <circle cx="62" cy="86" r="5" fill="#FFFFFF"/>
+                  <circle cx="404" cy="96" r="6" fill="#FFFFFF"/>
+                  <circle cx="54" cy="316" r="5" fill="#FFFFFF"/>
+                  <circle cx="398" cy="322" r="4.5" fill="#FFFFFF"/>
+                  <polygon points="88,62 93,74 106,74 96,82 100,94 88,87 76,94 80,82 70,74 83,74" fill="#F9B233"/>
+                  <polygon points="396,262 400,271 410,271 402,277 405,287 396,281 387,287 390,277 382,271 392,271" fill="#F9B233"/>
+                  <polygon points="230,26 235,38 248,38 238,46 242,58 230,51 218,58 222,46 212,38 225,38" fill="#F9B233"/>
+                  <g>
+                    <circle cx="230" cy="205" r="144" fill="none" stroke="#1E7453" stroke-width="2.5" stroke-dasharray="6 9" opacity="0.65"/>
+                    <?php
+                    for ($i = 0; $i < 16; $i++) {
+                        $deg = $i * 22.5;
+                        $rad = deg2rad($deg);
+                        $lx = round(230 + cos($rad) * 146, 1);
+                        $ly = round(205 + sin($rad) * 146, 1);
+                        $leafColor = ($i % 2 === 0) ? '#156A4E' : '#2E936C';
+                        echo '<ellipse cx="' . $lx . '" cy="' . $ly . '" rx="17" ry="7.5" fill="' . $leafColor . '" transform="rotate(' . ($deg + 55) . ' ' . $lx . ' ' . $ly . ')"/>';
+                        if ($i % 4 === 1) {
+                            $bx = round(230 + cos($rad) * 158, 1);
+                            $by = round(205 + sin($rad) * 158, 1);
+                            $orn = ($i === 1) ? '#F25C19' : (($i === 5) ? '#55B4E6' : (($i === 9) ? '#F9B233' : '#E53935'));
+                            echo '<circle cx="' . $bx . '" cy="' . $by . '" r="13" fill="' . $orn . '" stroke="#FFFFFF" stroke-width="2"/>';
+                        }
+                    }
+                    ?>
+                  </g>
+                  <text x="230" y="192" text-anchor="middle" fill="#1256B6" font-family="Outfit, sans-serif" font-weight="900" font-size="110" letter-spacing="8">20</text>
+                  <text x="230" y="288" text-anchor="middle" fill="#1256B6" font-family="Outfit, sans-serif" font-weight="900" font-size="110" letter-spacing="8">27</text>
+                  <g transform="translate(230,348)">
+                    <path d="M-12,0 C-56,-34 -74,18 -14,16 Z" fill="#F24322"/>
+                    <path d="M12,0 C56,-34 74,18 14,16 Z" fill="#F24322"/>
+                    <path d="M-8,12 L-34,54 L-12,44 L-2,16 Z" fill="#D93214"/>
+                    <path d="M8,12 L34,54 L12,44 L2,16 Z" fill="#D93214"/>
+                    <rect x="-14" y="-8" width="28" height="24" rx="8" fill="#FF5A36"/>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- ART 02: Editorial Bauhaus Geometric Fireworks -->
               <div class="tsny-art-panel tsny-art-editorial">
                 <svg class="tsny-art-svg" viewBox="0 0 480 410" role="img" aria-label="Geometric Gold and Coral Fireworks Jan 2027">
                   <g class="tsny-hero-spin-rev" fill="#DF5F46">
@@ -811,49 +960,7 @@ add_action('wp_footer', function () {
                 </svg>
               </div>
 
-              <!-- ART 02: Winter Sky Botanical Wreath & Stacked 20 / 27 -->
-              <div class="tsny-art-panel tsny-art-winter">
-                <svg class="tsny-art-svg" viewBox="0 0 460 420" role="img" aria-label="2027 Winter Celebration Wreath">
-                  <circle cx="230" cy="205" r="168" fill="#FFFFFF" opacity="0.45"/>
-                  <circle cx="62" cy="86" r="5" fill="#FFFFFF"/>
-                  <circle cx="404" cy="96" r="6" fill="#FFFFFF"/>
-                  <circle cx="54" cy="316" r="5" fill="#FFFFFF"/>
-                  <circle cx="398" cy="322" r="4.5" fill="#FFFFFF"/>
-                  <polygon points="88,62 93,74 106,74 96,82 100,94 88,87 76,94 80,82 70,74 83,74" fill="#F9B233"/>
-                  <polygon points="396,262 400,271 410,271 402,277 405,287 396,281 387,287 390,277 382,271 392,271" fill="#F9B233"/>
-                  <polygon points="230,26 235,38 248,38 238,46 242,58 230,51 218,58 222,46 212,38 225,38" fill="#F9B233"/>
-                  <g>
-                    <circle cx="230" cy="205" r="144" fill="none" stroke="#1E7453" stroke-width="2.5" stroke-dasharray="6 9" opacity="0.65"/>
-                    <?php
-                    for ($i = 0; $i < 16; $i++) {
-                        $deg = $i * 22.5;
-                        $rad = deg2rad($deg);
-                        $lx = round(230 + cos($rad) * 146, 1);
-                        $ly = round(205 + sin($rad) * 146, 1);
-                        $leafColor = ($i % 2 === 0) ? '#156A4E' : '#2E936C';
-                        echo '<ellipse cx="' . $lx . '" cy="' . $ly . '" rx="17" ry="7.5" fill="' . $leafColor . '" transform="rotate(' . ($deg + 55) . ' ' . $lx . ' ' . $ly . ')"/>';
-                        if ($i % 4 === 1) {
-                            $bx = round(230 + cos($rad) * 158, 1);
-                            $by = round(205 + sin($rad) * 158, 1);
-                            $orn = ($i === 1) ? '#F25C19' : (($i === 5) ? '#55B4E6' : (($i === 9) ? '#F9B233' : '#E53935'));
-                            echo '<circle cx="' . $bx . '" cy="' . $by . '" r="13" fill="' . $orn . '" stroke="#FFFFFF" stroke-width="2"/>';
-                        }
-                    }
-                    ?>
-                  </g>
-                  <text x="230" y="192" text-anchor="middle" fill="#1256B6" font-family="Outfit, sans-serif" font-weight="900" font-size="110" letter-spacing="8">20</text>
-                  <text x="230" y="288" text-anchor="middle" fill="#1256B6" font-family="Outfit, sans-serif" font-weight="900" font-size="110" letter-spacing="8">27</text>
-                  <g transform="translate(230,348)">
-                    <path d="M-12,0 C-56,-34 -74,18 -14,16 Z" fill="#F24322"/>
-                    <path d="M12,0 C56,-34 74,18 14,16 Z" fill="#F24322"/>
-                    <path d="M-8,12 L-34,54 L-12,44 L-2,16 Z" fill="#D93214"/>
-                    <path d="M8,12 L34,54 L12,44 L2,16 Z" fill="#D93214"/>
-                    <rect x="-14" y="-8" width="28" height="24" rx="8" fill="#FF5A36"/>
-                  </g>
-                </svg>
-              </div>
-
-              <!-- ART 03: Midnight Royal Gala & Champagne Gold Fireworks -->
+              <!-- ART 03: Midnight Royal Gala -->
               <div class="tsny-art-panel tsny-art-royal">
                 <svg class="tsny-art-svg" viewBox="0 0 480 390" role="img" aria-label="2027 Champagne Gold Fireworks Gala">
                   <defs>
@@ -892,8 +999,9 @@ add_action('wp_footer', function () {
               <div class="tsny-brand-lockup">
                 <span class="tsny-logo-box"><img src="<?php echo esc_url($logo_url); ?>" alt="Techno Services" /></span>
                 <div class="tsny-brand-meta">
-                  <strong>Techno Services Engineering Systems Pvt. Ltd.</strong>
-                  <span>Concept to Commissioning &bull; Est. 2007 &bull; Kolkata &bull; Guwahati &bull; Maheshtala Works</span>
+                  <span class="tsny-brand-name">Techno Services</span>
+                  <span class="tsny-brand-sub">Engineering Systems Pvt. Ltd.</span>
+                  <span class="tsny-brand-tag">Concept to Commissioning &bull; Est. 2007</span>
                 </div>
               </div>
 
@@ -923,7 +1031,7 @@ add_action('wp_footer', function () {
 
           <div class="tsny-oem-foot">
             <div><strong>7 Authorized OEMs:</strong> Grundfos &bull; Ion Exchange &bull; Aqua Machineries &bull; SAM Turbo &bull; Premium Transmission &bull; WEG / Marathon &bull; Bharat Bijlee</div>
-            <div>&#10022; Click anywhere on this banner for celebratory bursts</div>
+            <div>&#10022; Tap anywhere on this banner for celebratory bursts</div>
           </div>
         </div>
       </section>
@@ -936,8 +1044,8 @@ add_action('wp_footer', function () {
         <div class="tsny-modal-canvas-col">
           <canvas id="tsnyCardCanvas" width="1600" height="900"></canvas>
           <div class="tsny-modal-tabs" role="group" aria-label="Select Card Template">
-            <button type="button" class="tsny-modal-tab active" data-tsny-tpl="editorial">01 &middot; Editorial Fireworks</button>
-            <button type="button" class="tsny-modal-tab" data-tsny-tpl="winter">02 &middot; Winter Sky 20/27</button>
+            <button type="button" class="tsny-modal-tab active" data-tsny-tpl="winter">01 &middot; Winter Sky 20/27</button>
+            <button type="button" class="tsny-modal-tab" data-tsny-tpl="editorial">02 &middot; Editorial Fireworks</button>
             <button type="button" class="tsny-modal-tab" data-tsny-tpl="royal">03 &middot; Midnight Gold</button>
           </div>
         </div>
@@ -945,7 +1053,7 @@ add_action('wp_footer', function () {
           <p class="tsny-modal-kicker">Official New Year Greeting &middot; January 2027</p>
           <h2 class="tsny-modal-title">Concept to Commissioning &mdash; <em>Ready for 2027</em></h2>
           <p class="tsny-modal-desc">
-            Switch between all three 2027 editions&mdash;<strong>Editorial Fireworks</strong>, <strong>Winter Sky 20/27</strong>, and <strong>Midnight Gold</strong>&mdash;and download a crisp 1600&times;900 PNG featuring the original Techno Services emblem for WhatsApp, email, or LinkedIn.
+            Switch between all three 2027 editions&mdash;<strong>Winter Sky 20/27</strong>, <strong>Editorial Fireworks</strong>, and <strong>Midnight Gold</strong>&mdash;and download a crisp 1600&times;900 PNG with our highlighted company lockup and original emblem.
           </p>
           <div class="tsny-modal-actions">
             <button type="button" class="tsny-btn tsny-modal-dl" id="tsnyDownloadPng">Download HD PNG &darr;</button>
@@ -967,8 +1075,8 @@ add_action('wp_footer', function () {
 
         var modal    = document.getElementById('tsny-modal');
         var paused   = localStorage.getItem('tsny_2027_paused') === '1';
-        var savedTpl = localStorage.getItem('tsny_2027_tpl');
-        var tpl      = (savedTpl === 'winter' || savedTpl === 'royal' || savedTpl === 'editorial') ? savedTpl : 'editorial';
+        var savedTpl = localStorage.getItem('tsny_2027_tpl_v2');
+        var tpl      = (savedTpl === 'editorial' || savedTpl === 'royal' || savedTpl === 'winter') ? savedTpl : 'winter';
         var logoImg  = null;
 
         var TAB_DATA = {
@@ -1008,8 +1116,7 @@ add_action('wp_footer', function () {
           ctx.save();
           ctx.font = fontSpec;
           var tw = ctx.measureText(label).width;
-          var padX = 28;
-          var w = Math.ceil(tw + padX * 2);
+          var w = Math.ceil(tw + 56);
           ctx.fillStyle = bgCol;
           rrect(ctx, x, y, w, h, radius);
           ctx.fill();
@@ -1018,6 +1125,66 @@ add_action('wp_footer', function () {
           ctx.textAlign = 'center';
           ctx.fillText(label, x + w / 2, y + h / 2 + 1);
           ctx.restore();
+        }
+
+        function drawBrandPlaque(ctx, opts) {
+          var x = opts.x, y = opts.y, w = opts.w, h = opts.h;
+          ctx.save();
+          // Subtle card shadow
+          ctx.shadowColor = opts.shadow || 'rgba(10, 25, 50, 0.16)';
+          ctx.shadowBlur = 24;
+          ctx.shadowOffsetY = 8;
+          ctx.fillStyle = opts.bg;
+          rrect(ctx, x, y, w, h, 20);
+          ctx.fill();
+          ctx.restore();
+
+          // Border + bold left accent stripe
+          ctx.save();
+          ctx.strokeStyle = opts.border;
+          ctx.lineWidth = 3;
+          rrect(ctx, x, y, w, h, 20);
+          ctx.stroke();
+
+          ctx.beginPath();
+          rrect(ctx, x, y, w, h, 20);
+          ctx.clip();
+          ctx.fillStyle = opts.stripe;
+          ctx.fillRect(x, y, 14, h);
+          ctx.restore();
+
+          // Crisp original TS logo inside rounded white frame
+          var ls = 92;
+          var lx = x + 30;
+          var ly = y + Math.round((h - ls) / 2);
+          ctx.save();
+          ctx.fillStyle = '#FFFFFF';
+          rrect(ctx, lx, ly, ls, ls, 16);
+          ctx.fill();
+          ctx.strokeStyle = opts.logoBorder;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          if (logoImg) {
+            ctx.drawImage(logoImg, lx + 7, ly + 7, ls - 14, ls - 14);
+          }
+          ctx.restore();
+
+          // Prominent Company Name Typography
+          var tx = lx + ls + 22;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'alphabetic';
+
+          ctx.fillStyle = opts.nameCol;
+          ctx.font = '900 44px Outfit, system-ui, sans-serif';
+          ctx.fillText('TECHNO SERVICES', tx, y + 58);
+
+          ctx.fillStyle = opts.subCol;
+          ctx.font = '800 22px Outfit, system-ui, sans-serif';
+          ctx.fillText('ENGINEERING SYSTEMS PVT. LTD.', tx, y + 90);
+
+          ctx.fillStyle = opts.tagCol;
+          ctx.font = '700 14px Outfit, system-ui, sans-serif';
+          ctx.fillText('CONCEPT TO COMMISSIONING  \u2022  EST. 2007  \u2022  KOLKATA & GUWAHATI', tx, y + 116);
         }
 
         function drawStar(ctx, cx, cy, spikes, outerR, innerR, color) {
@@ -1067,20 +1234,6 @@ add_action('wp_footer', function () {
           ctx.restore();
         }
 
-        function drawLogoBadge(ctx, x, y, size, borderCol) {
-          ctx.save();
-          ctx.fillStyle = '#FFFFFF';
-          rrect(ctx, x, y, size, size, 16);
-          ctx.fill();
-          ctx.strokeStyle = borderCol;
-          ctx.lineWidth = 3;
-          ctx.stroke();
-          if (logoImg) {
-            ctx.drawImage(logoImg, x + 7, y + 7, size - 14, size - 14);
-          }
-          ctx.restore();
-        }
-
         function drawOfficialCard() {
           var c = document.getElementById('tsnyCardCanvas');
           if (!c) return;
@@ -1092,130 +1245,8 @@ add_action('wp_footer', function () {
           ctx.textBaseline = 'alphabetic';
           ctx.textAlign = 'left';
 
-          if (tpl === 'editorial') {
-            // TEMPLATE 01: Warm Stone Frame + Editorial Ivory Canvas + Geometric Fireworks
-            ctx.fillStyle = '#EAE3DC';
-            ctx.fillRect(0, 0, W, H);
-            ctx.fillStyle = '#FAF7F2';
-            rrect(ctx, 44, 44, W - 88, H - 88, 18);
-            ctx.fill();
-
-            // Corner diagonal-striped architectural spheres (clipped softly to outer canvas)
-            drawStripedCircle(ctx, 48, 455, 68, '#2E2E2E');
-            drawStripedCircle(ctx, W - 48, H - 56, 84, '#2E2E2E');
-            // Signature gold 5-petal star motif (bottom-right near striped sphere)
-            drawGoldFlowerMotif(ctx, W - 210, H - 148, 30);
-
-            // Top Brand Lockup
-            drawLogoBadge(ctx, 96, 84, 78, '#DFB92D');
-            ctx.fillStyle = '#2B2B2B';
-            ctx.font = '800 25px Outfit, system-ui, sans-serif';
-            ctx.fillText('TECHNO SERVICES', 192, 120);
-            ctx.fillStyle = '#6B655E';
-            ctx.font = '600 15px Outfit, system-ui, sans-serif';
-            ctx.fillText('ENGINEERING SYSTEMS PVT. LTD.  \u2022  CONCEPT TO COMMISSIONING', 192, 148);
-
-            // Dotted Coral Burst (Left)
-            ctx.fillStyle = '#DF5F46';
-            ctx.beginPath(); ctx.arc(218, 440, 10, 0, Math.PI * 2); ctx.fill();
-            for (var ring = 1; ring <= 3; ring++) {
-              var rad = ring * 28, cnt = ring * 8, dr = 6.6 - ring * 0.9;
-              for (var i = 0; i < cnt; i++) {
-                var a = (Math.PI * 2 * i) / cnt;
-                ctx.beginPath();
-                ctx.arc(218 + Math.cos(a) * rad, 440 + Math.sin(a) * rad, dr, 0, Math.PI * 2);
-                ctx.fill();
-              }
-            }
-
-            // Hero Golden-Ochre Sunburst Disc
-            ctx.fillStyle = '#DFB92D';
-            ctx.beginPath(); ctx.arc(412, 378, 148, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = '#FAF7F2';
-            ctx.lineWidth = 3.5;
-            for (var j = 0; j < 16; j++) {
-              var aj = (Math.PI * 2 * j) / 16;
-              ctx.beginPath();
-              ctx.moveTo(412, 378);
-              ctx.lineTo(412 + Math.cos(aj) * 148, 378 + Math.sin(aj) * 148);
-              ctx.stroke();
-            }
-            ctx.fillStyle = '#FAF7F2';
-            ctx.beginPath(); ctx.arc(412, 378, 9, 0, Math.PI * 2); ctx.fill();
-
-            // Coral Sunburst (Right of Gold)
-            ctx.strokeStyle = '#DF5F46';
-            ctx.lineCap = 'round';
-            ctx.lineWidth = 6.2;
-            for (var k = 0; k < 24; k++) {
-              var ak = (Math.PI * 2 * k) / 24;
-              var rk = (k % 2 === 0) ? 104 : 74;
-              ctx.beginPath();
-              ctx.moveTo(588, 502);
-              ctx.moveTo(588 + Math.cos(ak) * 16, 502 + Math.sin(ak) * 16);
-              ctx.lineTo(588 + Math.cos(ak) * rk, 502 + Math.sin(ak) * rk);
-              ctx.stroke();
-            }
-            ctx.fillStyle = '#DF5F46';
-            ctx.beginPath(); ctx.arc(588, 502, 12, 0, Math.PI * 2); ctx.fill();
-
-            // Charcoal Spoked Wheel (Bottom-Left)
-            ctx.fillStyle = '#313131';
-            ctx.beginPath(); ctx.arc(218, 608, 78, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = '#FAF7F2';
-            ctx.lineWidth = 2;
-            for (var m = 0; m < 16; m++) {
-              var am = (Math.PI * 2 * m) / 16;
-              ctx.beginPath();
-              ctx.moveTo(218, 608);
-              ctx.lineTo(218 + Math.cos(am) * 78, 608 + Math.sin(am) * 78);
-              ctx.stroke();
-            }
-
-            // JAN 2027 Editorial Stamp (Balanced between wheel & coral burst)
-            ctx.fillStyle = '#2B2B2B';
-            ctx.font = '800 50px Outfit, system-ui, sans-serif';
-            ctx.fillText('JAN 2027', 332, 650);
-            ctx.fillStyle = '#DF5F46';
-            ctx.font = '700 17px Outfit, system-ui, sans-serif';
-            ctx.fillText('EST. 2007  \u2022  20TH YEAR', 334, 682);
-
-            // Right Side Bold Editorial Typography
-            ctx.fillStyle = '#2D2D2D';
-            ctx.font = '900 104px Outfit, system-ui, sans-serif';
-            ctx.fillText('HAPPY', 784, 336);
-            ctx.fillText('NEW YEAR', 784, 438);
-            ctx.fillStyle = '#DF5F46';
-            ctx.font = '800 32px Outfit, system-ui, sans-serif';
-            ctx.fillText('2027  \u2022  KOLKATA  \u2022  GUWAHATI', 788, 494);
-
-            ctx.fillStyle = '#4E4A45';
-            ctx.font = '500 22px Outfit, system-ui, sans-serif';
-            ctx.fillText('Wishing our clients, OEM partners, and engineering', 788, 550);
-            ctx.fillText('teams across Eastern & NE India a prosperous 2027.', 788, 584);
-            ctx.fillStyle = '#2B2B2B';
-            ctx.font = '700 20px Outfit, system-ui, sans-serif';
-            ctx.fillText('Pumping \u2022 Treatment \u2022 Power Drives \u2022 Smart Solar', 788, 626);
-
-            // Auto-Fitted Charcoal Badge CTA (Zero Overflow)
-            drawFittedPill(
-              ctx, 788, 662, 54, 8,
-              '#2D2D2D', '#FFFFFF',
-              '700 19px Outfit, system-ui, sans-serif',
-              'WWW.TECHNOSERVICESENGINEERING.COM'
-            );
-
-            // Subtle Footer Divider + OEM Strip
-            ctx.strokeStyle = 'rgba(43, 43, 43, 0.14)';
-            ctx.lineWidth = 1.5;
-            ctx.beginPath(); ctx.moveTo(96, 774); ctx.lineTo(W - 210, 774); ctx.stroke();
-
-            ctx.fillStyle = '#5F5952';
-            ctx.font = '600 16px Outfit, system-ui, sans-serif';
-            ctx.fillText('Authorized OEMs: Grundfos \u2022 Ion Exchange \u2022 Aqua Machineries \u2022 SAM Turbo \u2022 Premium Transmission \u2022 WEG/Marathon \u2022 Bharat Bijlee', 96, 812);
-
-          } else if (tpl === 'winter') {
-            // TEMPLATE 02: Cerulean Frame + Luminous Winter Sky + Botanical Wreath + Stacked 20/27
+          if (tpl === 'winter') {
+            // TEMPLATE 01: Cerulean Frame + Winter Sky + Highlighted Company Plaque + 20/27 Wreath
             ctx.fillStyle = '#6EB1D2';
             ctx.fillRect(0, 0, W, H);
             var wBg = ctx.createLinearGradient(0, 0, W, H);
@@ -1236,49 +1267,54 @@ add_action('wp_footer', function () {
             ctx.fill();
 
             // Floating Stars & Snow Dots
-            drawStar(ctx, 560, 210, 5, 22, 10, '#F9B233');
-            drawStar(ctx, 640, 670, 5, 20, 9, '#F9B233');
-            drawStar(ctx, 1140, 136, 5, 24, 11, '#F9B233');
-            drawStar(ctx, 1430, 570, 5, 18, 8, '#F9B233');
+            drawStar(ctx, 690, 260, 5, 20, 9, '#F9B233');
+            drawStar(ctx, 645, 682, 5, 19, 8, '#F9B233');
+            drawStar(ctx, 1175, 124, 5, 23, 10, '#F9B233');
+            drawStar(ctx, 1450, 560, 5, 18, 8, '#F9B233');
             ctx.fillStyle = '#FFFFFF';
-            [[160,210,7],[680,170,6],[780,450,8],[1445,250,7],[740,740,6]].forEach(function (pt) {
+            [[760,445,7],[1460,235,7],[745,740,6]].forEach(function (pt) {
               ctx.beginPath(); ctx.arc(pt[0], pt[1], pt[2], 0, Math.PI * 2); ctx.fill();
             });
 
-            // Top Left Logo Lockup
-            drawLogoBadge(ctx, 96, 86, 78, '#1256B6');
-            ctx.fillStyle = '#1256B6';
-            ctx.font = '800 25px Outfit, system-ui, sans-serif';
-            ctx.fillText('TECHNO SERVICES', 192, 121);
-            ctx.fillStyle = '#2B5E86';
-            ctx.font = '600 15px Outfit, system-ui, sans-serif';
-            ctx.fillText('ENGINEERING SYSTEMS PVT. LTD.  \u2022  EST. 2007', 192, 148);
+            // Highlighted Prominent Company Brand Plaque
+            drawBrandPlaque(ctx, {
+              x: 88, y: 74, w: 770, h: 136,
+              bg: '#FFFFFF',
+              border: '#1256B6',
+              stripe: '#1256B6',
+              logoBorder: 'rgba(18, 86, 182, 0.3)',
+              nameCol: '#0D47A1',
+              subCol: '#F25C19',
+              tagCol: '#2B5E86',
+              shadow: 'rgba(18, 86, 182, 0.16)'
+            });
 
             // Vibrant Coral-Vermilion Headline
             ctx.fillStyle = '#F25C19';
-            ctx.font = '900 96px Outfit, system-ui, sans-serif';
-            ctx.fillText('HAPPY', 96, 330);
-            ctx.fillText('NEW YEAR!', 96, 428);
+            ctx.font = '900 92px Outfit, system-ui, sans-serif';
+            ctx.fillText('HAPPY', 88, 326);
+            ctx.fillText('NEW YEAR!', 88, 420);
 
-            ctx.fillStyle = '#1B4B72';
-            ctx.font = '500 23px Outfit, system-ui, sans-serif';
-            ctx.fillText('Wishing our clients, OEM partners, and engineering', 96, 492);
-            ctx.fillText('teams across Eastern & NE India a brilliant 2027.', 96, 528);
-            ctx.fillText('Concept to Commissioning across Pumping, Water', 96, 572);
-            ctx.fillText('Treatment, Power Transmission & Smart Solar.', 96, 608);
+            ctx.fillStyle = '#164268';
+            ctx.font = '500 22.5px Outfit, system-ui, sans-serif';
+            ctx.fillText('Wishing our clients, OEM partners, and engineering', 88, 480);
+            ctx.fillText('teams across Eastern & NE India a brilliant 2027.', 88, 514);
+            ctx.fillStyle = '#0D47A1';
+            ctx.font = '700 21px Outfit, system-ui, sans-serif';
+            ctx.fillText('Pumping \u2022 Water Treatment \u2022 Power Drives \u2022 Smart Solar', 88, 560);
 
-            // Auto-Fitted Pill CTA (Zero Overflow)
+            // Auto-Fitted Pill CTA
             drawFittedPill(
-              ctx, 96, 650, 56, 28,
+              ctx, 88, 608, 56, 28,
               '#F25C19', '#FFFFFF',
               '800 19px Outfit, system-ui, sans-serif',
               'WWW.TECHNOSERVICESENGINEERING.COM'
             );
 
             // Right Side Botanical Celebration Wreath + Stacked 20 / 27
-            var wx = 1140, wy = 415, wr = 228;
-            ctx.fillStyle = 'rgba(255,255,255,0.52)';
-            ctx.beginPath(); ctx.arc(wx, wy, wr + 28, 0, Math.PI * 2); ctx.fill();
+            var wx = 1175, wy = 416, wr = 222;
+            ctx.fillStyle = 'rgba(255,255,255,0.56)';
+            ctx.beginPath(); ctx.arc(wx, wy, wr + 26, 0, Math.PI * 2); ctx.fill();
 
             for (var p = 0; p < 18; p++) {
               var deg = p * 20;
@@ -1289,14 +1325,14 @@ add_action('wp_footer', function () {
               ctx.translate(lx, ly);
               ctx.rotate(rad2 + 1.0);
               ctx.fillStyle = (p % 2 === 0) ? '#156A4E' : '#2E936C';
-              ctx.beginPath(); ctx.ellipse(0, 0, 28, 12, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.ellipse(0, 0, 27, 11.5, 0, 0, Math.PI * 2); ctx.fill();
               ctx.restore();
               if (p % 3 === 1) {
                 var ox = wx + Math.cos(rad2) * (wr + 16);
                 var oy = wy + Math.sin(rad2) * (wr + 16);
                 var oCols = ['#F25C19', '#F9B233', '#3CA0D0', '#E53935'];
                 ctx.fillStyle = oCols[p % oCols.length];
-                ctx.beginPath(); ctx.arc(ox, oy, 18, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(ox, oy, 17, 0, Math.PI * 2); ctx.fill();
                 ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3; ctx.stroke();
               }
             }
@@ -1304,27 +1340,152 @@ add_action('wp_footer', function () {
             // Stacked 20 / 27 centered cleanly
             ctx.fillStyle = '#1256B6';
             ctx.textAlign = 'center';
-            ctx.font = '900 176px Outfit, system-ui, sans-serif';
+            ctx.font = '900 172px Outfit, system-ui, sans-serif';
             ctx.fillText('20', wx, wy - 14);
-            ctx.fillText('27', wx, wy + 134);
+            ctx.fillText('27', wx, wy + 130);
             ctx.textAlign = 'left';
 
             // Festive Bow at Bottom of Wreath
             ctx.fillStyle = '#F24322';
             ctx.beginPath();
-            ctx.ellipse(wx - 46, wy + wr + 6, 44, 24, -0.25, 0, Math.PI * 2);
-            ctx.ellipse(wx + 46, wy + wr + 6, 44, 24, 0.25, 0, Math.PI * 2);
+            ctx.ellipse(wx - 44, wy + wr + 6, 42, 23, -0.25, 0, Math.PI * 2);
+            ctx.ellipse(wx + 44, wy + wr + 6, 42, 23, 0.25, 0, Math.PI * 2);
             ctx.fill();
             ctx.fillStyle = '#FF6240';
             rrect(ctx, wx - 20, wy + wr - 10, 40, 34, 12);
             ctx.fill();
 
-            ctx.fillStyle = '#1C4E78';
+            // Clean Footer
+            ctx.strokeStyle = 'rgba(18, 86, 182, 0.16)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(88, 772); ctx.lineTo(W - 88, 772); ctx.stroke();
+            ctx.fillStyle = '#164268';
             ctx.font = '600 16px Outfit, system-ui, sans-serif';
-            ctx.fillText('Authorized OEMs: Grundfos \u2022 Ion Exchange \u2022 Aqua Machineries \u2022 SAM Turbo \u2022 Premium Transmission \u2022 WEG/Marathon \u2022 Bharat Bijlee', 96, 814);
+            ctx.fillText('Authorized OEMs: Grundfos \u2022 Ion Exchange \u2022 Aqua Machineries \u2022 SAM Turbo \u2022 Premium Transmission \u2022 WEG/Marathon \u2022 Bharat Bijlee', 88, 812);
+
+          } else if (tpl === 'editorial') {
+            // TEMPLATE 02: Warm Stone Frame + Editorial Ivory Canvas + Highlighted Dark-Gold Brand Plaque
+            ctx.fillStyle = '#EAE3DC';
+            ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = '#FAF7F2';
+            rrect(ctx, 44, 44, W - 88, H - 88, 18);
+            ctx.fill();
+
+            drawStripedCircle(ctx, 48, 475, 68, '#2E2E2E');
+            drawStripedCircle(ctx, W - 48, H - 56, 84, '#2E2E2E');
+            drawGoldFlowerMotif(ctx, W - 210, H - 148, 30);
+
+            // Highlighted Prominent Charcoal + Gold Company Brand Plaque
+            drawBrandPlaque(ctx, {
+              x: 92, y: 74, w: 800, h: 136,
+              bg: '#232323',
+              border: '#232323',
+              stripe: '#DFB92D',
+              logoBorder: '#DFB92D',
+              nameCol: '#FFFFFF',
+              subCol: '#F6CF65',
+              tagCol: '#D6CFC7',
+              shadow: 'rgba(35, 35, 35, 0.18)'
+            });
+
+            // Dotted Coral Burst (Left)
+            ctx.fillStyle = '#DF5F46';
+            ctx.beginPath(); ctx.arc(218, 468, 10, 0, Math.PI * 2); ctx.fill();
+            for (var ring = 1; ring <= 3; ring++) {
+              var rad = ring * 27, cnt = ring * 8, dr = 6.4 - ring * 0.9;
+              for (var i = 0; i < cnt; i++) {
+                var a = (Math.PI * 2 * i) / cnt;
+                ctx.beginPath();
+                ctx.arc(218 + Math.cos(a) * rad, 468 + Math.sin(a) * rad, dr, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+
+            // Hero Golden-Ochre Sunburst Disc
+            ctx.fillStyle = '#DFB92D';
+            ctx.beginPath(); ctx.arc(412, 404, 142, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#FAF7F2';
+            ctx.lineWidth = 3.5;
+            for (var j = 0; j < 16; j++) {
+              var aj = (Math.PI * 2 * j) / 16;
+              ctx.beginPath();
+              ctx.moveTo(412, 404);
+              ctx.lineTo(412 + Math.cos(aj) * 142, 404 + Math.sin(aj) * 142);
+              ctx.stroke();
+            }
+            ctx.fillStyle = '#FAF7F2';
+            ctx.beginPath(); ctx.arc(412, 404, 9, 0, Math.PI * 2); ctx.fill();
+
+            // Coral Sunburst (Right of Gold)
+            ctx.strokeStyle = '#DF5F46';
+            ctx.lineCap = 'round';
+            ctx.lineWidth = 6;
+            for (var k = 0; k < 24; k++) {
+              var ak = (Math.PI * 2 * k) / 24;
+              var rk = (k % 2 === 0) ? 100 : 72;
+              ctx.beginPath();
+              ctx.moveTo(585 + Math.cos(ak) * 16, 524 + Math.sin(ak) * 16);
+              ctx.lineTo(585 + Math.cos(ak) * rk, 524 + Math.sin(ak) * rk);
+              ctx.stroke();
+            }
+            ctx.fillStyle = '#DF5F46';
+            ctx.beginPath(); ctx.arc(585, 524, 12, 0, Math.PI * 2); ctx.fill();
+
+            // Charcoal Spoked Wheel
+            ctx.fillStyle = '#313131';
+            ctx.beginPath(); ctx.arc(218, 624, 74, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#FAF7F2';
+            ctx.lineWidth = 2;
+            for (var m = 0; m < 16; m++) {
+              var am = (Math.PI * 2 * m) / 16;
+              ctx.beginPath();
+              ctx.moveTo(218, 624);
+              ctx.lineTo(218 + Math.cos(am) * 74, 624 + Math.sin(am) * 74);
+              ctx.stroke();
+            }
+
+            // JAN 2027 Stamp
+            ctx.fillStyle = '#2B2B2B';
+            ctx.font = '800 48px Outfit, system-ui, sans-serif';
+            ctx.fillText('JAN 2027', 330, 668);
+            ctx.fillStyle = '#DF5F46';
+            ctx.font = '700 16px Outfit, system-ui, sans-serif';
+            ctx.fillText('EST. 2007  \u2022  20TH YEAR', 332, 698);
+
+            // Right Side Bold Editorial Typography
+            ctx.fillStyle = '#2D2D2D';
+            ctx.font = '900 102px Outfit, system-ui, sans-serif';
+            ctx.fillText('HAPPY', 784, 356);
+            ctx.fillText('NEW YEAR', 784, 456);
+            ctx.fillStyle = '#DF5F46';
+            ctx.font = '800 32px Outfit, system-ui, sans-serif';
+            ctx.fillText('2027  \u2022  KOLKATA  \u2022  GUWAHATI', 788, 510);
+
+            ctx.fillStyle = '#4E4A45';
+            ctx.font = '500 22px Outfit, system-ui, sans-serif';
+            ctx.fillText('Wishing our clients, OEM partners, and engineering', 788, 562);
+            ctx.fillText('teams across Eastern & NE India a prosperous 2027.', 788, 596);
+            ctx.fillStyle = '#2B2B2B';
+            ctx.font = '700 20px Outfit, system-ui, sans-serif';
+            ctx.fillText('Pumping \u2022 Treatment \u2022 Power Drives \u2022 Smart Solar', 788, 636);
+
+            drawFittedPill(
+              ctx, 788, 672, 54, 8,
+              '#2D2D2D', '#FFFFFF',
+              '700 19px Outfit, system-ui, sans-serif',
+              'WWW.TECHNOSERVICESENGINEERING.COM'
+            );
+
+            ctx.strokeStyle = 'rgba(43, 43, 43, 0.14)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(92, 774); ctx.lineTo(W - 210, 774); ctx.stroke();
+
+            ctx.fillStyle = '#5F5952';
+            ctx.font = '600 16px Outfit, system-ui, sans-serif';
+            ctx.fillText('Authorized OEMs: Grundfos \u2022 Ion Exchange \u2022 Aqua Machineries \u2022 SAM Turbo \u2022 Premium Transmission \u2022 WEG/Marathon \u2022 Bharat Bijlee', 92, 812);
 
           } else {
-            // TEMPLATE 03: Midnight Royal Gala & Champagne Gold Fireworks
+            // TEMPLATE 03: Midnight Royal Gala + Highlighted Glass-Gold Company Plaque
             var rBg = ctx.createLinearGradient(0, 0, W, H);
             rBg.addColorStop(0, '#050D1A');
             rBg.addColorStop(0.55, '#0D2140');
@@ -1332,20 +1493,17 @@ add_action('wp_footer', function () {
             ctx.fillStyle = rBg;
             ctx.fillRect(0, 0, W, H);
 
-            // Bokeh radial aura
-            var aura = ctx.createRadialGradient(1190, 400, 30, 1190, 400, 420);
+            var aura = ctx.createRadialGradient(1195, 410, 30, 1195, 410, 420);
             aura.addColorStop(0, 'rgba(246, 207, 101, 0.34)');
             aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
             ctx.fillStyle = aura;
             ctx.fillRect(0, 0, W, H);
 
-            // Gold Frame
             ctx.strokeStyle = 'rgba(246, 207, 101, 0.65)';
             ctx.lineWidth = 3;
             rrect(ctx, 32, 32, W - 64, H - 64, 18);
             ctx.stroke();
 
-            // Multi-layered Golden Firework Starbursts
             function goldBurst(bx, by, br, rays) {
               for (var i = 0; i < rays; i++) {
                 var a = (Math.PI * 2 * i) / rays;
@@ -1362,11 +1520,11 @@ add_action('wp_footer', function () {
                 ctx.fill();
               }
             }
-            goldBurst(990, 185, 96, 24);
-            goldBurst(1375, 200, 122, 28);
-            goldBurst(1425, 575, 70, 18);
+            goldBurst(1015, 185, 92, 24);
+            goldBurst(1380, 200, 120, 28);
+            goldBurst(1425, 575, 68, 18);
 
-            // Subtle Industrial & Howrah Bridge Silhouette (Right Lower)
+            // Subtle Industrial & Howrah Bridge Silhouette
             ctx.save();
             ctx.fillStyle = 'rgba(246, 207, 101, 0.16)';
             ctx.beginPath();
@@ -1381,60 +1539,59 @@ add_action('wp_footer', function () {
             ctx.fill();
             ctx.restore();
 
-            // Original Logo + Header
-            drawLogoBadge(ctx, 84, 82, 86, '#F6CF65');
-            ctx.fillStyle = '#FFFFFF';
-            ctx.font = '800 30px Outfit, system-ui, sans-serif';
-            ctx.fillText('TECHNO SERVICES', 192, 121);
-            ctx.fillStyle = '#F6CF65';
-            ctx.font = '600 16px Outfit, system-ui, sans-serif';
-            ctx.fillText('ENGINEERING SYSTEMS PVT. LTD.', 192, 150);
-
-            ctx.fillStyle = '#F6CF65';
-            ctx.font = '700 18px Outfit, system-ui, sans-serif';
-            ctx.fillText('CONCEPT TO COMMISSIONING  \u2022  EST. 2007', 84, 268);
+            // Highlighted Glass-Gold Company Brand Plaque
+            drawBrandPlaque(ctx, {
+              x: 84, y: 74, w: 780, h: 136,
+              bg: 'rgba(255, 255, 255, 0.09)',
+              border: 'rgba(246, 207, 101, 0.72)',
+              stripe: '#F6CF65',
+              logoBorder: '#F6CF65',
+              nameCol: '#FFFFFF',
+              subCol: '#F6CF65',
+              tagCol: '#BAE6FD',
+              shadow: 'rgba(0, 0, 0, 0.35)'
+            });
 
             ctx.fillStyle = '#FFFFFF';
             ctx.font = '700 76px Georgia, serif';
-            ctx.fillText('Happy New Year', 84, 354);
+            ctx.fillText('Happy New Year', 84, 344);
 
             ctx.fillStyle = '#F6CF65';
             ctx.font = '700 26px Outfit, system-ui, sans-serif';
-            ctx.fillText('Powering Industrial & Infrastructure Progress', 84, 412);
+            ctx.fillText('Powering Industrial & Infrastructure Progress', 84, 404);
 
             ctx.fillStyle = '#DCE6F2';
             ctx.font = '400 22px Outfit, system-ui, sans-serif';
-            ctx.fillText('Wishing our esteemed clients, OEM principals, and engineering', 84, 476);
-            ctx.fillText('teams across Eastern & North-East India a prosperous 2027.', 84, 512);
-            ctx.fillText('Pumping  \u2022  Water Treatment  \u2022  Power Drives  \u2022  Smart Solar', 84, 558);
+            ctx.fillText('Wishing our esteemed clients, OEM principals, and engineering', 84, 468);
+            ctx.fillText('teams across Eastern & North-East India a prosperous 2027.', 84, 504);
+            ctx.fillText('Pumping  \u2022  Water Treatment  \u2022  Power Drives  \u2022  Smart Solar', 84, 550);
 
             drawFittedPill(
-              ctx, 84, 606, 52, 10,
+              ctx, 84, 602, 54, 10,
               '#F6CF65', '#081426',
               '800 18px Outfit, system-ui, sans-serif',
               'WWW.TECHNOSERVICESENGINEERING.COM'
             );
 
-            // Monumental Gold 2027 + Orbital Accent (Zero overlap with left copy)
+            // Monumental Gold 2027 + Orbital Accent
             ctx.save();
             ctx.strokeStyle = 'rgba(246, 207, 101, 0.58)';
             ctx.lineWidth = 2.5;
             ctx.beginPath();
-            ctx.ellipse(1210, 428, 268, 76, -0.14, 0, Math.PI * 2);
+            ctx.ellipse(1215, 430, 265, 76, -0.14, 0, Math.PI * 2);
             ctx.stroke();
             ctx.restore();
 
-            var gTxt = ctx.createLinearGradient(930, 310, 1490, 500);
+            var gTxt = ctx.createLinearGradient(940, 310, 1490, 500);
             gTxt.addColorStop(0, '#F6CF65');
             gTxt.addColorStop(0.5, '#FFF7DB');
             gTxt.addColorStop(1, '#C98E1F');
             ctx.fillStyle = gTxt;
             ctx.textAlign = 'center';
-            ctx.font = '700 220px Georgia, serif';
-            ctx.fillText('2027', 1205, 492);
+            ctx.font = '700 218px Georgia, serif';
+            ctx.fillText('2027', 1210, 494);
             ctx.textAlign = 'left';
 
-            // Footer
             ctx.strokeStyle = 'rgba(246, 207, 101, 0.25)';
             ctx.lineWidth = 1.5;
             ctx.beginPath(); ctx.moveTo(84, 735); ctx.lineTo(W - 84, 735); ctx.stroke();
@@ -1452,8 +1609,8 @@ add_action('wp_footer', function () {
         }
 
         function applyTemplate(next) {
-          tpl = (next === 'winter' || next === 'royal') ? next : 'editorial';
-          localStorage.setItem('tsny_2027_tpl', tpl);
+          tpl = (next === 'editorial' || next === 'royal') ? next : 'winter';
+          localStorage.setItem('tsny_2027_tpl_v2', tpl);
           document.body.classList.toggle('tsny-tpl-winter', tpl === 'winter');
           document.body.classList.toggle('tsny-tpl-royal', tpl === 'royal');
           var wrap = document.getElementById('tsnyStageWrap');
@@ -1482,7 +1639,6 @@ add_action('wp_footer', function () {
           if (modal) modal.classList.remove('open');
         }
 
-        // Preload original TS logo & redraw once web fonts finish loading
         (function () {
           var img = new Image();
           img.crossOrigin = 'anonymous';
@@ -1512,40 +1668,40 @@ add_action('wp_footer', function () {
             winter:    ['#F25C19', '#1256B6', '#F9B233', '#FFFFFF', '#55B4E6'],
             royal:     ['#F6CF65', '#FFF2C6', '#E5A93B', '#FFFFFF', '#38BDF8']
           };
-          var cols = palettes[tpl] || palettes.editorial;
-          var n = count || 36;
+          var cols = palettes[tpl] || palettes.winter;
+          var n = count || 34;
           for (var i = 0; i < n; i++) {
             var a = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.22;
-            var spd = 1.8 + Math.random() * 4.5;
+            var spd = 1.8 + Math.random() * 4.4;
             particles.push({
               x: x, y: y,
               vx: Math.cos(a) * spd,
               vy: Math.sin(a) * spd - 0.5,
               alpha: 1,
               decay: 0.012 + Math.random() * 0.011,
-              size: 2 + Math.random() * 2.8,
+              size: 2 + Math.random() * 2.6,
               rect: (tpl === 'editorial' && i % 3 === 0),
               rot: Math.random() * Math.PI,
               color: cols[Math.floor(Math.random() * cols.length)]
             });
           }
-          if (particles.length > 260) particles.splice(0, particles.length - 260);
+          if (particles.length > 240) particles.splice(0, particles.length - 240);
         }
 
         if (fwCanvas && fwCtx && !reduceMotion) {
           resizeFw();
           window.addEventListener('resize', resizeFw, { passive: true });
-          setTimeout(function () { spawnBurst(window.innerWidth * 0.8, 120, 34); }, 500);
-          setTimeout(function () { spawnBurst(window.innerWidth * 0.2, 165, 28); }, 1350);
+          setTimeout(function () { spawnBurst(window.innerWidth * 0.78, 120, 32); }, 500);
+          setTimeout(function () { spawnBurst(window.innerWidth * 0.22, 165, 26); }, 1350);
           setInterval(function () {
-            if (!paused && !document.hidden && particles.length < 36) {
+            if (!paused && !document.hidden && particles.length < 34) {
               spawnBurst(
                 window.innerWidth * (0.14 + Math.random() * 0.72),
                 60 + Math.random() * Math.min(240, fwCanvas.height * 0.42),
-                26
+                24
               );
             }
-          }, 5400);
+          }, 5600);
 
           (function loop() {
             fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
@@ -1578,6 +1734,36 @@ add_action('wp_footer', function () {
           })();
         }
 
+        // Mobile-safe Hero Section Finder: NEVER returns an inner grid/flex column
+        function findOuterHeroSection(h1El) {
+          if (!h1El) return null;
+          var cur = h1El.parentElement;
+          var best = null;
+          while (cur && cur !== document.body && cur !== document.documentElement) {
+            var tag = cur.tagName;
+            var id  = (cur.id || '').toLowerCase();
+            var cls = (typeof cur.className === 'string' ? cur.className : '').toLowerCase();
+            if (
+              tag === 'MAIN' || tag === 'ARTICLE' ||
+              id === 'page' || id === 'content' || id === 'primary' ||
+              cls.indexOf('entry-content') !== -1 || cls.indexOf('site-main') !== -1 || cls.indexOf('ast-container') !== -1
+            ) {
+              break;
+            }
+            var r = cur.getBoundingClientRect();
+            var pEl = cur.parentElement;
+            var pStyle = pEl ? getComputedStyle(pEl) : null;
+            var pDisp = pStyle ? pStyle.display : 'block';
+            var pDir  = pStyle ? pStyle.flexDirection : '';
+            var parentIsMultiCol = (pDisp.indexOf('grid') !== -1) || (pDisp.indexOf('flex') !== -1 && pDir.indexOf('row') !== -1);
+            if (r.height > 220 && r.width >= window.innerWidth * 0.90 && !parentIsMultiCol) {
+              best = cur;
+            }
+            cur = pEl;
+          }
+          return best;
+        }
+
         function applyLiveNewYearTheme() {
           // A. Top Utility Bar
           var topbar = null;
@@ -1594,7 +1780,7 @@ add_action('wp_footer', function () {
             lights.id = 'tsny-star-lights';
             lights.setAttribute('aria-hidden', 'true');
             var pal = ['gold', 'coral', 'sky', 'white'];
-            var cnt = window.innerWidth < 768 ? 16 : 36;
+            var cnt = window.innerWidth < 768 ? 14 : 36;
             for (var i = 0; i < cnt; i++) {
               var sp = document.createElement('span');
               sp.className = 'tsny-spark-dot ' + pal[i % pal.length];
@@ -1643,18 +1829,10 @@ add_action('wp_footer', function () {
             }
           }
 
-          // C. Above-the-Fold Hero Transformation (Zero CTA Overlap + Layered Bokeh Bursts)
+          // C. Above-the-Fold Hero Transformation
           var h1 = document.querySelector('h1');
-          var hero = null;
-          var cur = h1 ? h1.parentElement : null;
-          while (cur && cur !== document.body && cur !== document.documentElement) {
-            var cr = cur.getBoundingClientRect();
-            if (cur.tagName !== 'MAIN' && cur.id !== 'page' && cur.id !== 'content' && cr.height > 260 && cr.height < 1300) {
-              hero = cur;
-              if (cr.width >= window.innerWidth * 0.96) break;
-            }
-            cur = cur.parentElement;
-          }
+          var hero = findOuterHeroSection(h1);
+
           if (h1) {
             h1.querySelectorAll('span, em, strong, b, mark').forEach(function (sp) {
               sp.style.setProperty('background', 'linear-gradient(115deg, #F6CF65 0%, #FFF3C4 48%, #E5A93B 100%)', 'important');
@@ -1663,19 +1841,25 @@ add_action('wp_footer', function () {
               sp.style.setProperty('color', 'transparent', 'important');
               sp.style.setProperty('-webkit-text-fill-color', 'transparent', 'important');
             });
+            if (!document.querySelector('.tsny-hero-pill') && h1.parentNode) {
+              var pill = document.createElement('button');
+              pill.type = 'button';
+              pill.className = 'tsny-hero-pill';
+              pill.innerHTML = DARK_SPARK_SVG + '<span>Happy New Year 2027 &middot; Official 2027 Cards</span><span class="tsny-pill-arrow">&rarr;</span>';
+              pill.addEventListener('click', openModal);
+              h1.parentNode.insertBefore(pill, h1.parentNode.firstChild);
+            }
           }
+
           if (hero && hero !== document.body && !hero.classList.contains('tsny-live-hero')) {
             hero.classList.add('tsny-live-hero');
 
-            // Refined Architectural Firework & Bokeh Backdrop
             var decor = document.createElement('div');
             decor.className = 'tsny-hero-decor';
             decor.setAttribute('aria-hidden', 'true');
             decor.innerHTML =
               '<svg viewBox="0 0 1440 740" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;opacity:0.42;">' +
-                '<defs>' +
-                  '<radialGradient id="tsnyBgGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F6CF65" stop-opacity="0.35"/><stop offset="100%" stop-color="#F6CF65" stop-opacity="0"/></radialGradient>' +
-                '</defs>' +
+                '<defs><radialGradient id="tsnyBgGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F6CF65" stop-opacity="0.35"/><stop offset="100%" stop-color="#F6CF65" stop-opacity="0"/></radialGradient></defs>' +
                 '<circle cx="110" cy="140" r="150" fill="url(#tsnyBgGlow)"/>' +
                 '<g class="tsny-hero-spin" stroke="#F6CF65" stroke-linecap="round" fill="none">' +
                   '<circle cx="110" cy="140" r="88" stroke-width="1" stroke-dasharray="3 10" opacity="0.5"/>' +
@@ -1691,12 +1875,9 @@ add_action('wp_footer', function () {
                   '<line x1="1340" y1="42" x2="1340" y2="168" stroke-width="1.4" opacity="0.5"/>' +
                   '<line x1="1277" y1="105" x2="1403" y2="105" stroke-width="1.4" opacity="0.5"/>' +
                 '</g>' +
-                '<g fill="#FFF2C6" opacity="0.38">' +
-                  '<circle cx="340" cy="92" r="2.2"/><circle cx="620" cy="70" r="2.8"/><circle cx="775" cy="142" r="2"/>' +
-                  '<circle cx="240" cy="390" r="1.8"/><circle cx="660" cy="510" r="2.4"/><circle cx="1380" cy="480" r="2.2"/>' +
-                '</g>' +
                 '<text x="720" y="655" text-anchor="middle" fill="#F6CF65" opacity="0.055" font-family="Outfit,sans-serif" font-weight="900" font-size="300" letter-spacing="18">2027</text>' +
               '</svg>';
+
             Array.prototype.forEach.call(hero.children, function (ch) {
               if (ch === decor) return;
               var pos = getComputedStyle(ch).position;
@@ -1709,15 +1890,6 @@ add_action('wp_footer', function () {
             });
             hero.appendChild(decor);
 
-            if (h1 && !hero.querySelector('.tsny-hero-pill')) {
-              var pill = document.createElement('button');
-              pill.type = 'button';
-              pill.className = 'tsny-hero-pill';
-              pill.innerHTML = DARK_SPARK_SVG + '<span>Happy New Year 2027 &middot; Official Greeting &amp; 2027 Cards</span><span class="tsny-pill-arrow">&rarr;</span>';
-              pill.addEventListener('click', openModal);
-              if (h1.parentNode) h1.parentNode.insertBefore(pill, h1.parentNode.firstChild);
-            }
-
             var ctaIdx = 0;
             hero.querySelectorAll('a[href], button:not(.tsny-hero-pill)').forEach(function (el) {
               var t = (el.textContent || '').trim();
@@ -1727,19 +1899,18 @@ add_action('wp_footer', function () {
               }
             });
 
-            // Highlight the exact outer REAL HARDWARE showcase card cleanly
             var bestCard = null;
             hero.querySelectorAll('div, section, article').forEach(function (d) {
               var txt = d.textContent || '';
               var r = d.getBoundingClientRect();
-              if (txt.indexOf('REAL HARDWARE') !== -1 && r.width > 300 && r.width < 660 && r.height > 320) {
+              if (txt.indexOf('REAL HARDWARE') !== -1 && r.width > 260 && r.width < 660 && r.height > 280) {
                 bestCard = d;
               }
             });
             if (bestCard) bestCard.classList.add('tsny-hero-card-festive');
           }
 
-          // D. Keep Quick Enquiry cleanly aligned beside Techno AI at bottom-left
+          // D. Keep Quick Enquiry cleanly aligned beside Techno AI on desktop
           function findVisibleCornerPill(regex) {
             var best = null;
             document.querySelectorAll('button, a, div, aside').forEach(function (el) {
@@ -1777,13 +1948,20 @@ add_action('wp_footer', function () {
           setTimeout(alignBottomWidgets, 450);
           setTimeout(alignBottomWidgets, 1400);
 
-          // E. Mount Full-Bleed 3-Template Interactive Showcase Band
+          // E. Mount Full-Bleed Showcase ONLY at a Full-Width Block Boundary (Never Inside a Grid/Flex Row)
           var stageTpl = document.getElementById('tsny-stage-tpl');
           var footer = document.querySelector('footer, #colophon, .site-footer, .ts-footer');
           if (stageTpl && !document.getElementById('tsnyStageWrap')) {
+            var mounted = false;
             if (IS_HOME && hero && hero.parentNode) {
-              hero.parentNode.insertBefore(stageTpl.content.cloneNode(true), hero.nextSibling);
-            } else if (footer && footer.parentNode) {
+              var hpStyle = getComputedStyle(hero.parentNode);
+              var hpMultiCol = (hpStyle.display.indexOf('grid') !== -1) || (hpStyle.display.indexOf('flex') !== -1 && hpStyle.flexDirection.indexOf('row') !== -1);
+              if (!hpMultiCol) {
+                hero.parentNode.insertBefore(stageTpl.content.cloneNode(true), hero.nextSibling);
+                mounted = true;
+              }
+            }
+            if (!mounted && footer && footer.parentNode) {
               footer.parentNode.insertBefore(stageTpl.content.cloneNode(true), footer);
             }
 
@@ -1795,7 +1973,7 @@ add_action('wp_footer', function () {
               stageWrap.addEventListener('click', function (e) {
                 if (e.target && e.target.closest && e.target.closest('button, a')) return;
                 var topOff = window.innerWidth < 920 ? 68 : 108;
-                spawnBurst(e.clientX, Math.max(30, e.clientY - topOff), 42);
+                spawnBurst(e.clientX, Math.max(30, e.clientY - topOff), 40);
               });
             }
 
@@ -1822,7 +2000,7 @@ add_action('wp_footer', function () {
             btn.dataset.tsnyBound = '1';
             btn.addEventListener('click', function () {
               applyTemplate(btn.getAttribute('data-tsny-tpl'));
-              spawnBurst(window.innerWidth * 0.5, 140, 34);
+              spawnBurst(window.innerWidth * 0.5, 140, 32);
             });
           });
           applyTemplate(tpl);
@@ -1840,13 +2018,13 @@ add_action('wp_footer', function () {
             if (!c) return;
             drawOfficialCard();
             try {
-              var names = { editorial: 'Editorial-Fireworks', winter: 'Winter-Sky-2027', royal: 'Midnight-Gold' };
+              var names = { winter: 'Winter-Sky-2027', editorial: 'Editorial-Fireworks', royal: 'Midnight-Gold' };
               var a = document.createElement('a');
               a.download = 'Techno-Services-New-Year-2027-' + (names[tpl] || 'Official') + '.png';
               a.href = c.toDataURL('image/png');
               a.click();
             } catch (err) {
-              alert('Right-click the greeting card preview to save the image.');
+              alert('Right-click or long-press the greeting card preview to save the image.');
             }
           });
         }
