@@ -149,8 +149,8 @@ add_action('wp_head', function () {
       .tsny-live-hero {
         position: relative !important;
         overflow: hidden !important;
-        padding-top: 24px !important;
-        padding-bottom: 84px !important;
+        padding-top: 16px !important;
+        padding-bottom: 76px !important;
         background-image:
           radial-gradient(circle at 10% 16%, rgba(246, 207, 101, 0.18) 0%, transparent 36%),
           radial-gradient(circle at 88% 14%, rgba(224, 90, 71, 0.14) 0%, transparent 32%),
@@ -164,10 +164,7 @@ add_action('wp_head', function () {
         z-index: 0;
         overflow: hidden;
       }
-      .tsny-live-hero > *:not(.tsny-hero-decor) {
-        position: relative;
-        z-index: 2;
-      }
+      /* In-flow children get z-index in JS so existing position:absolute layers never shift layout */
       .tsny-hero-spin {
         transform-box: fill-box;
         transform-origin: center;
@@ -1700,7 +1697,17 @@ add_action('wp_footer', function () {
                 '</g>' +
                 '<text x="720" y="655" text-anchor="middle" fill="#F6CF65" opacity="0.055" font-family="Outfit,sans-serif" font-weight="900" font-size="300" letter-spacing="18">2027</text>' +
               '</svg>';
-            hero.insertBefore(decor, hero.firstChild);
+            Array.prototype.forEach.call(hero.children, function (ch) {
+              if (ch === decor) return;
+              var pos = getComputedStyle(ch).position;
+              if (pos === 'static') {
+                ch.style.position = 'relative';
+                ch.style.zIndex = '2';
+              } else if (pos === 'relative') {
+                ch.style.zIndex = '2';
+              }
+            });
+            hero.appendChild(decor);
 
             if (h1 && !hero.querySelector('.tsny-hero-pill')) {
               var pill = document.createElement('button');
